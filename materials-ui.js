@@ -4,7 +4,7 @@ const data=globalThis.SLNMaterialsData;
 const guides=globalThis.SLNTeacherGuides;
 const editorial=globalThis.SLNEditorial;
 const catalog=globalThis.SLNCourseCatalog;
-const ids=new Set(["pengertian","latar-belakang-tujuan","modul-juknis","kelas","proyek"]);
+const ids=new Set(["pengertian","latar-belakang-tujuan","modul-juknis","kelas","proyek","fasilitas-ketentuan"]);
 const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
 const put=(p,...children)=>{p.append(...children);return p;};
 const section=(parent,title,intro)=>{const x=el("section","mat-section");x.append(el("h4","mat-heading",title));if(intro)x.append(el("p","mat-copy",intro));parent.append(x);return x;};
@@ -26,11 +26,28 @@ if(c.note)narrative(section(root,"Catatan ketersediaan kelas"),[c.note]);
 const access=section(root,"Cara mengakses kelas","Gunakan akun Nyalaakademi yang sesuai dan kode voucher apabila diperlukan. Jika fasilitas belum muncul, hubungi Salwa agar sekolah memperoleh arahan akses yang tepat.");visualFlow(access,[["Masuk ke Nyalaakademi","Gunakan akun peserta sesuai mekanisme akses yang diinformasikan konsultan."],["Pastikan fasilitas kelas","Jika diperlukan, klaim voucher yang diberikan kepada sekolah."],["Buka kelas sesuai urutan","Gunakan tautan langsung pada sampul atau judul kelas di atas."]]);links(access,[["Masuk Nyalaakademi","https://nyalaakademi.nyalanesia.id/web/login"],["Klaim voucher","https://nyalaakademi.nyalanesia.id/en/elearning/voucher"],["Kelas saya","https://nyalaakademi.nyalanesia.id/en/slides/all?my=1"]]);
 }
 function projectClasses(parent,id,i){const c=catalog[id];const matching=c.projectClasses[i].map(n=>c.courses.find(x=>x.id===n)).filter(Boolean);const wrap=el("div","mat-project-class");wrap.append(el("h6","mat-rule-heading","Bekal kelas yang relevan"),el("p","mat-copy","Pelajari materi berikut sesuai fasilitas paket sekolah. Daftar ini merupakan rekomendasi untuk membantu persiapan proyek."));links(wrap,matching.map(x=>[x.title,x.url]));parent.append(wrap);}
+function facilityTable(parent,rows,label){
+const wrap=el("div","mat-facility-scroll");wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",label);
+const table=el("table","mat-facility-table");const head=el("thead","");const header=el("tr","");["Fasilitas","Dasar","Lengkap","Optimal"].forEach(n=>{const th=el("th","",n);th.scope="col";header.append(th);});head.append(header);table.append(head);
+const body=el("tbody","");rows.forEach(([name,...values])=>{const row=el("tr","");const th=el("th","",name);th.scope="row";row.append(th);values.forEach((value,i)=>{const cell=el("td",value==="Tidak tersedia"?"mat-facility-unavailable":value==="Konfirmasi"||value==="Tercantum"?"mat-facility-uncertain":"",value);cell.dataset.package=["Dasar","Lengkap","Optimal"][i];row.append(cell);});body.append(row);});table.append(body);wrap.append(table);parent.append(wrap);
+}
+function renderFacilities(root,id){
+const f=globalThis.SLNFacilities;const a=f.areas[id];
+narrative(section(root,"Kenali fasilitas sekolah Bapak/Ibu"),[a.intro,"Perbandingan berikut membantu Bapak/Ibu memahami fasilitas program sebelum menyusun rencana kegiatan. Pastikan paket sekolah sesuai dengan informasi pendaftaran atau perjanjian program. Fasilitas penghargaan tidak berarti sekolah otomatis menjadi pemenang."]);
+facilityTable(section(root,"Perbandingan fasilitas "+editorial[id].name),a.rows,"Perbandingan fasilitas literasi berdasarkan paket");
+narrative(section(root,"Cara membaca tabel"),[f.shared.notes,"Tidak tersedia berarti dokumen secara eksplisit mengecualikan paket tersebut atau program literasi tidak termasuk cakupan paket. Konfirmasi berarti informasi belum cukup jelas untuk menyatakan hak fasilitas."]);
+const notes=section(root,"Ketentuan khusus yang perlu diperhatikan");a.notes.forEach((n,i)=>notes.append(put(el("article","mat-goal"),el("span","mat-flow-number",String(i+1)),put(el("div",""),el("p","",n)))));
+visualFlow(section(root,"Cara memanfaatkan fasilitas"),a.usage);
+facilityTable(section(root,"Gambaran paket SLN secara keseluruhan","Tabel ini menjelaskan fasilitas lintas literasi, bukan kuota tambahan untuk setiap bidang."),f.shared.rows,"Perbandingan umum paket SLN");
+const cert=section(root,"Sertifikat, piagam dan penghargaan","Dokumen membedakan fasilitas pembelajaran dari apresiasi hasil implementasi. Ikuti ketentuan akses kelas dan pelaporan proyek yang berlaku.");
+grid(cert,[["Sertifikat kelas","Sertifikat berkaitan dengan pemanfaatan kelas di Nyalaakademi. Periksa mekanisme penyelesaian kelas pada LMS."],["Piagam Sekolah Aktif","Apresiasi implementasi literasi sekolah mengikuti ketentuan program dan pelaporan."],["Penghargaan nasional","Sekolah dapat mengikuti penilaian sesuai ketentuan. Penghargaan diberikan berdasarkan hasil penjurian, bukan otomatis karena memilih paket tertentu."]]);
+}
 function render(root,id,menu){
 root.replaceChildren();const d=data[id];if(!d||!ids.has(menu))return;
 const e=editorial[id];
-const hero=el("header","mat-hero");hero.append(el("p","mat-kicker",e.name.toUpperCase()),el("h4","mat-title",menu==="pengertian"?e.headline:menu==="latar-belakang-tujuan"?"Mengapa "+e.name+" penting dikembangkan?":menu==="kelas"?"Urutan belajar "+e.name:menu==="proyek"?"Panduan praktik "+e.name:"Panduan pelaksanaan "+e.name));root.append(hero);
-if(menu==="kelas"){renderCourses(root,id);
+const hero=el("header","mat-hero");hero.append(el("p","mat-kicker",e.name.toUpperCase()),el("h4","mat-title",menu==="pengertian"?e.headline:menu==="latar-belakang-tujuan"?"Mengapa "+e.name+" penting dikembangkan?":menu==="fasilitas-ketentuan"?"Fasilitas dan ketentuan "+e.name:menu==="kelas"?"Urutan belajar "+e.name:menu==="proyek"?"Panduan praktik "+e.name:"Panduan pelaksanaan "+e.name));root.append(hero);
+if(menu==="fasilitas-ketentuan"){renderFacilities(root,id);
+}else if(menu==="kelas"){renderCourses(root,id);
 }else if(menu==="pengertian"){
 drawing(root,id,"concept","Ilustrasi konsep pembelajaran, bukan dokumentasi peserta.");
 narrative(section(root,"Memahami "+e.name),e.intro);
@@ -46,7 +63,7 @@ grid(section(root,"Manfaat bagi warga sekolah"),d.benefits.map((x,i)=>[["Siswa",
 narrative(section(root,"Sebelum Bapak/Ibu memulai"),[e.bridge]);
 drawing(root,id,"concept","Gambaran kegiatan dan hasil pembelajaran.");
 visualFlow(section(root,"Gambaran perjalanan program"),e.visual);
-grid(section(root,"Fasilitas dan pembelajaran","Ketersediaan fasilitas mengikuti paket program sekolah."),d.facilities);
+narrative(section(root,"Fasilitas dan pembelajaran"),["Ketersediaan fasilitas mengikuti paket program sekolah. Buka menu Fasilitas dan Ketentuan Program untuk melihat perbandingan Dasar, Lengkap, dan Optimal, termasuk catatan jika dokumen sumber memuat informasi berbeda."]);
 const roles=section(root,"Siapa yang terlibat?");
 grid(roles,[["Guru koordinator","Mengatur pelaksanaan, menghubungkan tim sekolah dengan konsultan, serta mengoordinasikan pengumpulan hasil."],["Guru pendamping","Memberikan arahan, membantu pembagian kerja, mengatur batasan kegiatan dan mendampingi siswa."],["Siswa","Mengikuti pembelajaran, berkarya, bekerja sama dan merefleksikan pengalaman sesuai proyek."]]);
 const overview=section(root,"Kenali proyek yang dapat dilaksanakan di sekolah Bapak/Ibu","Setiap proyek memiliki peserta dan hasil akhir yang berbeda. Bacalah keterangan berikut untuk mengetahui kegiatan yang sesuai dengan jenjang dan fasilitas sekolah. Proyek yang bersifat opsional tidak wajib dilaksanakan.");

@@ -78,9 +78,9 @@ const SECTIONS = Object.freeze([
     description: "Ruang untuk petunjuk pengumpulan, format berkas, dan status kiriman proyek.",
   },
   {
-    id: "poster-implementasi",
-    label: "Poster Implementasi",
-    description: "Ruang untuk poster, materi publikasi, dan dokumentasi visual implementasi.",
+    id: "fasilitas-ketentuan",
+    label: "Fasilitas dan Ketentuan Program",
+    description: "Perbandingan fasilitas Paket Dasar, Lengkap, dan Optimal serta ketentuan pemanfaatannya.",
   },
   {
     id: "tools-implementasi",
