@@ -16,6 +16,8 @@ test("index loads every declared local stylesheet and script", () => {
 
   assert.ok(resources.includes("materials-ui.js"));
   assert.ok(resources.includes("content/sains.js"));
+  assert.match(html, /id="fullscreen-toggle"/);
+  assert.match(html, /id="maximize-window"/);
   assert.match(html, /id="materials-root"/);
   resources.forEach((resource) => {
     const filePath = resource.split("?")[0];
