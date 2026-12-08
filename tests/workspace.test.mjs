@@ -18,7 +18,8 @@ test("index loads every declared local stylesheet and script", () => {
   assert.ok(resources.includes("content/sains.js"));
   assert.match(html, /id="materials-root"/);
   resources.forEach((resource) => {
-    assert.ok(fs.existsSync(path.join(root, resource)), `Missing local resource: ${resource}`);
+    const filePath = resource.split("?")[0];
+    assert.ok(fs.existsSync(path.join(root, filePath)), `Missing local resource: ${filePath}`);
   });
 });
 
