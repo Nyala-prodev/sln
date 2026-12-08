@@ -313,9 +313,19 @@ function initializeWorkspace() {
     dockButtons.find((button) => button.dataset.areaId === state.activeAreaId)?.focus();
   });
 
-  maximizeButton.addEventListener("click", () => {
+  maximizeButton.addEventListener("click", async () => {
     state.windowMode = transitionWindowMode(state.windowMode, "toggleMaximize");
     syncWindowState();
+    try {
+      if (state.windowMode === "maximized" && !document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else if (state.windowMode === "open" && document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+    } catch (_error) {
+      const message = document.querySelector("#fullscreen-message");
+      if (message) message.textContent = "Mode layar penuh tidak tersedia pada browser ini.";
+    }
     maximizeButton.focus();
   });
 
@@ -327,7 +337,7 @@ function initializeWorkspace() {
   });
 
   const fullscreenButtons = [document.querySelector("#fullscreen-toggle"),document.querySelector("#home-fullscreen")].filter(Boolean);
-  const syncFullscreen = () => {const active=Boolean(document.fullscreenElement); fullscreenButtons.forEach(b=>{b.querySelector("span").textContent=active?"Keluar layar penuh":"Layar penuh";b.setAttribute("aria-pressed",String(active));});};
+  const syncFullscreen = () => {const active=Boolean(document.fullscreenElement); fullscreenButtons.forEach(b=>{b.querySelector("span").textContent=active?"Keluar layar penuh":"Layar penuh";b.setAttribute("aria-label",active?"Keluar dari layar penuh":"Aktifkan layar penuh");b.setAttribute("aria-pressed",String(active));});if(!active&&state.windowMode==="maximized"){state.windowMode="open";syncWindowState();}};
   fullscreenButtons.forEach(b=>{b.disabled=!document.fullscreenEnabled;b.addEventListener("click",async()=>{const msg=document.querySelector("#fullscreen-message");try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();msg.textContent="";}catch(e){msg.textContent="Mode layar penuh tidak tersedia pada browser ini.";}syncFullscreen();});});
   document.addEventListener("fullscreenchange",syncFullscreen);syncFullscreen();
   createTabs();
