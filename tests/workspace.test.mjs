@@ -54,3 +54,10 @@ test("Tebak Kata Baku saves its own record key", () => {
   assert.match(html, /let key='nyala-baku-'\+level\+'-'\+mode/);
   assert.doesNotMatch(html, /let key='nyala-sentence-'\+level\+'-'\+mode/);
 });
+
+test("browser fullscreen preserves workspace chrome and dock", () => {
+  const css = fs.readFileSync(path.join(root, "workspace-polish.css"), "utf8");
+  assert.doesNotMatch(css, /:fullscreen[^{}]*\.main-dock[^{}]*\{[^{}]*display\s*:\s*none/);
+  assert.match(css, /:fullscreen \.material-window\.is-maximized\{[^}]*bottom:100px/);
+  assert.match(css, /:fullscreen \.material-window\.is-maximized\{[^}]*transform:none/);
+});
