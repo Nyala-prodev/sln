@@ -167,8 +167,13 @@ function initializeWorkspace() {
     panelDescription.textContent = section.description;
 
     const showGames = Boolean(activeArea) && section.id === "tools-implementasi";
-    placeholderBadge.hidden = showGames;
-    placeholderContent.hidden = showGames;
+    const showMaterials = Boolean(activeArea) && globalThis.SLNMaterials.has(activeArea.id, section.id);
+    const materialsRoot = document.querySelector("#materials-root");
+    placeholderBadge.hidden = showGames || showMaterials;
+    placeholderContent.hidden = showGames || showMaterials;
+    materialsRoot.hidden = !showMaterials;
+    if (showMaterials) globalThis.SLNMaterials.render(materialsRoot, activeArea.id, section.id);
+    else materialsRoot.replaceChildren();
     gamesRoot.hidden = !showGames;
     if (showGames) globalThis.SLNCatalog.mount(gamesRoot, activeArea.id);
     else globalThis.SLNCatalog.reset(gamesRoot);
