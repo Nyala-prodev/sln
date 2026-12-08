@@ -87,6 +87,11 @@ const SECTIONS = Object.freeze([
     label: "Tools Implementasi Literasi",
     description: "Ruang untuk perangkat bantu, templat, serta tautan pendukung implementasi.",
   },
+  {
+    id: "dokumen-lampiran",
+    label: "Dokumen dan Lampiran",
+    description: "Referensi dokumen pendukung dan lampiran proyek.",
+  },
 ]);
 
 globalThis.SLN_DATA = Object.freeze({ ACCESS_PASSWORD, LITERACY_AREAS, SECTIONS });

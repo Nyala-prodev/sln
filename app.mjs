@@ -177,13 +177,17 @@ function initializeWorkspace() {
     gamesRoot.hidden = !showGames;
     if (showGames) globalThis.SLNCatalog.mount(gamesRoot, activeArea.id);
     else globalThis.SLNCatalog.reset(gamesRoot);
+    panel.scrollTop = 0;
+    panel.dataset.rendered = String(showMaterials);
   }
 
   function syncWindowState() {
     const visible = ["open", "maximized"].includes(state.windowMode);
     appWindow.hidden = !visible;
     appWindow.classList.toggle("is-maximized", state.windowMode === "maximized");
-    document.body.dataset.windowActive = String(state.windowMode !== "closed");
+    document.body.dataset.windowActive = String(visible);
+    document.body.dataset.windowMode = state.windowMode;
+    document.querySelector(".desktop-intro").inert = visible;
 
     maximizeButton.setAttribute(
       "aria-label",
@@ -322,6 +326,10 @@ function initializeWorkspace() {
     }
   });
 
+  const fullscreenButtons = [document.querySelector("#fullscreen-toggle"),document.querySelector("#home-fullscreen")].filter(Boolean);
+  const syncFullscreen = () => {const active=Boolean(document.fullscreenElement); fullscreenButtons.forEach(b=>{b.querySelector("span").textContent=active?"Keluar layar penuh":"Layar penuh";b.setAttribute("aria-pressed",String(active));});};
+  fullscreenButtons.forEach(b=>{b.disabled=!document.fullscreenEnabled;b.addEventListener("click",async()=>{const msg=document.querySelector("#fullscreen-message");try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();msg.textContent="";}catch(e){msg.textContent="Mode layar penuh tidak tersedia pada browser ini.";}syncFullscreen();});});
+  document.addEventListener("fullscreenchange",syncFullscreen);syncFullscreen();
   createTabs();
   updateTabOrientation(compactLayout);
   compactLayout.addEventListener("change", updateTabOrientation);

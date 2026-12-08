@@ -4,7 +4,7 @@ const data=globalThis.SLNMaterialsData;
 const guides=globalThis.SLNTeacherGuides;
 const editorial=globalThis.SLNEditorial;
 const catalog=globalThis.SLNCourseCatalog;
-const ids=new Set(["pengertian","latar-belakang-tujuan","modul-juknis","kelas","proyek","fasilitas-ketentuan","pengumpulan-proyek"]);
+const ids=new Set(["pengertian","latar-belakang-tujuan","modul-juknis","kelas","proyek","fasilitas-ketentuan","pengumpulan-proyek","dokumen-lampiran"]);
 const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
 const put=(p,...children)=>{p.append(...children);return p;};
 const section=(parent,title,intro)=>{const x=el("section","mat-section");x.append(el("h4","mat-heading",title));if(intro)x.append(el("p","mat-copy",intro));parent.append(x);return x;};
@@ -45,8 +45,11 @@ grid(cert,[["Sertifikat kelas","Sertifikat berkaitan dengan pemanfaatan kelas di
 function render(root,id,menu){
 root.replaceChildren();const d=data[id];if(!d||!ids.has(menu))return;
 const e=editorial[id];
-const hero=el("header","mat-hero");hero.append(el("p","mat-kicker",e.name.toUpperCase()),el("h4","mat-title",menu==="pengertian"?e.headline:menu==="latar-belakang-tujuan"?"Mengapa "+e.name+" penting dikembangkan?":menu==="pengumpulan-proyek"?"Cara mengunggah proyek "+e.name:menu==="fasilitas-ketentuan"?"Fasilitas dan ketentuan "+e.name:menu==="kelas"?"Urutan belajar "+e.name:menu==="proyek"?"Panduan praktik "+e.name:"Panduan pelaksanaan "+e.name));root.append(hero);
-if(menu==="pengumpulan-proyek"){
+const hero=el("header","mat-hero");hero.append(el("p","mat-kicker",e.name.toUpperCase()),el("h4","mat-title",menu==="pengertian"?e.headline:menu==="latar-belakang-tujuan"?"Mengapa "+e.name+" penting dikembangkan?":menu==="dokumen-lampiran"?"Dokumen dan lampiran "+e.name:menu==="pengumpulan-proyek"?"Cara mengunggah proyek "+e.name:menu==="fasilitas-ketentuan"?"Fasilitas dan ketentuan "+e.name:menu==="kelas"?"Urutan belajar "+e.name:menu==="proyek"?"Panduan praktik "+e.name:"Panduan pelaksanaan "+e.name));root.append(hero);
+if(menu==="dokumen-lampiran"){
+narrative(section(root,"Dokumen pendukung kegiatan"),["Bagian ini membantu Bapak/Ibu mengetahui dokumen yang diperlukan untuk menyiapkan dan melaporkan proyek. Daftar berikut mengacu pada panduan pelaksanaan. Tautan dokumen resmi belum tersedia di halaman ini; hubungi Salwa untuk memperoleh lampiran sesuai kebutuhan sekolah."]);
+d.projects.forEach((p,i)=>{const s=section(root,p.title);bullets(s,guides[id][i].report);});
+}else if(menu==="pengumpulan-proyek"){
 narrative(section(root,"Pengumpulan hasil proyek"),["Setelah kegiatan selesai dan dokumen proyek telah disiapkan sesuai panduan, Bapak/Ibu dapat mengunggah hasil proyek melalui dashboard Nyalanesia. Gunakan akun sekolah yang memiliki akses ke proyek terkait."]);
 const upload=section(root,"Lima langkah mengunggah proyek");
 visualFlow(upload,[["Masuk ke nyalanesia.id","Buka situs Nyalanesia dan masuk ke akun yang digunakan untuk program sekolah."],["Buka dashboard","Masuk ke halaman Dashboard."],["Pilih literasi","Pilih "+e.name+" pada dashboard."],["Pilih proyek","Pilih proyek yang akan dilaporkan sesuai kegiatan yang telah dilaksanakan."],["Klik Unggah Proyek","Klik Unggah Proyek pada proyek yang dipilih."]]);
