@@ -313,19 +313,37 @@ function initializeWorkspace() {
     dockButtons.find((button) => button.dataset.areaId === state.activeAreaId)?.focus();
   });
 
-  maximizeButton.addEventListener("click", async () => {
-    state.windowMode = transitionWindowMode(state.windowMode, "toggleMaximize");
-    syncWindowState();
+  async function enterBrowserFullscreen() {
+    if (document.fullscreenElement) return true;
+    if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) return false;
+
     try {
-      if (state.windowMode === "maximized" && !document.fullscreenElement) {
-        await document.documentElement.requestFullscreen();
-      } else if (state.windowMode === "open" && document.fullscreenElement) {
-        await document.exitFullscreen();
-      }
+      await document.documentElement.requestFullscreen();
+      return Boolean(document.fullscreenElement);
     } catch (_error) {
-      const message = document.querySelector("#fullscreen-message");
-      if (message) message.textContent = "Mode layar penuh tidak tersedia pada browser ini.";
+      return false;
     }
+  }
+
+  maximizeButton.addEventListener("click", async () => {
+    const shouldMaximize = state.windowMode !== "maximized";
+    const fullscreenRequest = shouldMaximize ? enterBrowserFullscreen() : null;
+
+    state.windowMode = shouldMaximize ? "maximized" : "open";
+    syncWindowState();
+
+    if (shouldMaximize) {
+      const enteredFullscreen = await fullscreenRequest;
+      const message = document.querySelector("#fullscreen-message");
+      if (message) {
+        message.textContent = enteredFullscreen
+          ? ""
+          : "Browser menolak mode layar penuh. Izinkan fullscreen pada pengaturan situs.";
+      }
+    } else if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    }
+
     maximizeButton.focus();
   });
 
@@ -336,9 +354,37 @@ function initializeWorkspace() {
     }
   });
 
-  const fullscreenButtons = [document.querySelector("#fullscreen-toggle"),document.querySelector("#home-fullscreen")].filter(Boolean);
-  const syncFullscreen = () => {const active=Boolean(document.fullscreenElement); fullscreenButtons.forEach(b=>{b.querySelector("span").textContent=active?"Keluar layar penuh":"Layar penuh";b.setAttribute("aria-label",active?"Keluar dari layar penuh":"Aktifkan layar penuh");b.setAttribute("aria-pressed",String(active));});if(!active&&state.windowMode==="maximized"){state.windowMode="open";syncWindowState();}};
-  fullscreenButtons.forEach(b=>{b.disabled=!document.fullscreenEnabled;b.addEventListener("click",async()=>{const msg=document.querySelector("#fullscreen-message");try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();if(msg)msg.textContent="";}catch(e){if(msg)msg.textContent="Mode layar penuh tidak tersedia pada browser ini.";}syncFullscreen();});});
+  const fullscreenButtons = [
+    document.querySelector("#fullscreen-toggle"),
+    document.querySelector("#home-fullscreen"),
+  ].filter(Boolean);
+
+  const syncFullscreen = () => {
+    const active = Boolean(document.fullscreenElement);
+    fullscreenButtons.forEach((button) => {
+      button.querySelector("span").textContent = active ? "Keluar layar penuh" : "Layar penuh";
+      button.setAttribute("aria-label", active ? "Keluar dari layar penuh" : "Aktifkan layar penuh");
+      button.setAttribute("aria-pressed", String(active));
+    });
+  };
+
+  fullscreenButtons.forEach((button) => {
+    button.disabled = !document.fullscreenEnabled;
+    button.addEventListener("click", async () => {
+      const message = document.querySelector("#fullscreen-message");
+      const leavingFullscreen = Boolean(document.fullscreenElement);
+      const succeeded = leavingFullscreen
+        ? await document.exitFullscreen().then(() => true, () => false)
+        : await enterBrowserFullscreen();
+
+      if (message) {
+        message.textContent = succeeded
+          ? ""
+          : "Browser menolak mode layar penuh. Izinkan fullscreen pada pengaturan situs.";
+      }
+      syncFullscreen();
+    });
+  });
   document.addEventListener("fullscreenchange",syncFullscreen);syncFullscreen();
   createTabs();
   updateTabOrientation(compactLayout);
