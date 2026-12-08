@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman atau Bahaya — Literasi Digital Anti-Cyberbullying (320 Kasus)</title>
+  <style>
+    :root {
+      --bg-1: #e0e7ff;
+      --bg-2: #f8fafc;
+      --bg-3: #ede9fe;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #4338ca;
+      --primary-dark: #312e81;
+      --primary-light: #c7d2fe;
+      --safe: #16a34a;
+      --safe-bg: #f0fdf4;
+      --safe-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(67, 56, 202, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(67, 56, 202, 0.16);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #4f46e5 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* START SCREEN */
+    .hero-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.24rem;
+      color: #1e1b4b;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .bank-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #312e81;
+      border: 1px solid #a5b4fc;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 0 9px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #a5b4fc;
+      background: #eef2ff;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.15);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .best-bar {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .best-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(67, 56, 202, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #eef2ff;
+    }
+
+    /* GAME SCREEN */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .hud-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hud-item strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4338ca, #818cf8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .level-SD { background: #dcfce7; color: #166534; }
+    .level-SMP { background: #dbeafe; color: #1e40af; }
+    .level-SMA { background: #fef3c7; color: #92400e; }
+
+    .q-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .scenario-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #3730a3;
+      background: #e0e7ff;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.13rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.52;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .q-prompt {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .binary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .verdict-btn {
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .verdict-btn .v-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .verdict-btn .v-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .verdict-btn .v-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .verdict-btn.safe-btn:hover:not(:disabled) {
+      border-color: var(--safe);
+      background: var(--safe-bg);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.16);
+    }
+
+    .verdict-btn.safe-btn .v-title {
+      color: #15803d;
+    }
+
+    .verdict-btn.danger-btn:hover:not(:disabled) {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.16);
+    }
+
+    .verdict-btn.danger-btn .v-title {
+      color: #b91c1c;
+    }
+
+    .verdict-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+      transform: none;
+    }
+
+    .verdict-btn.picked-correct {
+      opacity: 1 !important;
+      border-color: var(--safe);
+      background: var(--safe-bg);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+    }
+
+    .verdict-btn.picked-wrong {
+      opacity: 1 !important;
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+    }
+
+    .verdict-btn.reveal-right {
+      opacity: 0.96 !important;
+      border-color: var(--safe);
+      border-style: dashed;
+      background: var(--safe-bg);
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-desc {
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* RESULT SCREEN */
+    .result-hero {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rank-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1e1b4b;
+    }
+
+    .rank-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .result-actions .primary-btn {
+      margin-top: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left-color: var(--safe); }
+    .review-item.bad { border-left-color: var(--danger); }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hud, .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .q-text {
+        font-size: 1.03rem;
+      }
+      .binary-grid, .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* SLN Design System v1 — standalone visual layer */
+:root{--sln-accent:#6944b9;--sln-dark:#49318a;--sln-soft:#eee6ff;--sln-bg:#faf7ff;--sln-ink:#17243b;--sln-muted:#526178;--sln-line:#d9e2ef;--sln-shadow:0 5px 0 #dfe6ef,0 12px 28px #20304a0c;--primary:var(--sln-accent);--primary-dark:var(--sln-dark);--primary-light:var(--sln-soft);--primary-soft:var(--sln-soft);--text:var(--sln-ink);--text-muted:var(--sln-muted);--radius:20px;--border:var(--sln-line)}
+body{background:linear-gradient(145deg,var(--sln-soft),var(--sln-bg) 45%,#fff);color:var(--sln-ink);font-family:Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;min-width:0}
+button,input,select{font-family:inherit} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sln-accent);outline-offset:3px} button{touch-action:manipulation} 
+body{padding:20px 12px 36px}.app{max-width:880px;border:1px solid var(--sln-line);border-radius:20px;box-shadow:var(--sln-shadow)}.topbar{background:linear-gradient(125deg,var(--sln-dark),var(--sln-accent));padding:16px 20px}.brand h1{font-size:1.15rem;line-height:1.3}.brand-icon{border:1px solid #ffffff55;border-radius:12px}.brand p{font-size:.8rem}.screen{padding:22px}.hero-box{background:linear-gradient(125deg,var(--sln-soft),var(--sln-bg));border:1px solid var(--sln-line);border-radius:18px;position:relative;overflow:hidden}.hero-box h2{color:var(--sln-dark);font-size:1.4rem}.hero-box p{color:var(--sln-muted)}.pill{border-color:var(--sln-line);color:var(--sln-dark)}.choice-card{border-color:var(--sln-line);border-radius:14px;min-height:58px}.choice-card.selected{background:var(--sln-soft);border-color:var(--sln-accent);box-shadow:0 0 0 2px var(--sln-soft)}.primary-btn{background:var(--sln-accent);box-shadow:0 4px 0 var(--sln-dark);border-radius:14px;min-height:48px}.secondary-btn{border-color:var(--sln-line);min-height:44px}.hud-item,.stat-card,.best-bar{border-color:var(--sln-line);border-radius:14px;background:var(--sln-bg)}.progress-fill{background:var(--sln-accent)}.progress-wrap{background:var(--sln-soft)}.question-card{border-color:var(--sln-line);border-radius:18px;background:var(--sln-bg)}.q-text{color:var(--sln-ink);overflow-wrap:anywhere}.scenario-label,.feed-label,.topic-tag,.clue-label,.domino-label{background:var(--sln-soft);color:var(--sln-dark)}.option-btn,.decision-btn,.phenomenon-btn,.impact-btn,.verdict-btn{min-height:48px;border-radius:14px}.option-btn:not(:disabled),.decision-btn:not(:disabled),.phenomenon-btn:not(:disabled),.impact-btn:not(:disabled),.verdict-btn:not(:disabled){border-color:var(--sln-line)}.result-hero{border-radius:18px}.icon-btn{min-height:40px}.sln-emblem{width:80px;height:80px;float:right;margin:0 0 10px 12px;filter:drop-shadow(0 3px 0 #24304b15)}@media(max-width:550px){body{padding:10px 8px 24px}.screen{padding:15px}.topbar{padding:12px}.hero-box h2{font-size:1.15rem}.sln-emblem{width:58px;height:58px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-item{min-width:0}.options-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-card{min-width:0}.brand h1{font-size:1rem}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>#sln-mastery-panel{margin:16px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#17243b;font:14px/1.5 system-ui,sans-serif}#sln-mastery-panel p{margin:6px 0}#sln-mastery-panel progress{width:100%;height:12px;accent-color:var(--primary,#3356bd)}#sln-mastery-panel small{color:#475569}</style></head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div>
+          <h1>Aman atau Bahaya</h1>
+          <p>SLN Mini Games · Literasi Digital • Tangguh &amp; Berempati Anti-Cyberbullying</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" type="button" title="Suara">🔊 Suara</button>
+        <button id="homeBtn" class="icon-btn" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box"><svg class="sln-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="7" y="7" width="86" height="86" rx="24" fill="#6944b9"/><circle cx="81" cy="19" r="5" fill="#ffe18a"/><path d="M50 22l25 10v18q0 20-25 30-25-10-25-30V32z" fill="none" stroke="white" stroke-width="5"/><path d="M38 50l8 8 16-18" fill="none" stroke="#ffe18a" stroke-width="5"/></svg>
+        <h2>Saring Sebelum Berbagi, Lindungi Diri &amp; Sesama!</h2>
+        <p>Setiap pesan, stiker, komentar, dan unggahan membawa dampak nyata bagi perasaan serta keamanan orang lain. Nilai situasi digital berikut, lalu tentukan apakah termasuk tindakan <strong>🛡️ AMAN</strong> atau <strong>🚨 BAHAYA</strong>!</p>
+        <div class="bank-badges" id="bankBadges"></div>
+      </div>
+
+      <div class="section-label">1. Pilih Jenjang</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="choice-card selected" data-level="ALL" type="button">
+          <strong>🌐 Semua Jenjang</strong>
+          <span id="cnt-ALL">320 kasus campuran</span>
+        </button>
+        <button class="choice-card" data-level="SD" type="button">
+          <strong>🌱 SD</strong>
+          <span id="cnt-SD">107 kasus dasar</span>
+        </button>
+        <button class="choice-card" data-level="SMP" type="button">
+          <strong>🌿 SMP</strong>
+          <span id="cnt-SMP">107 kasus menengah</span>
+        </button>
+        <button class="choice-card" data-level="SMA" type="button">
+          <strong>🌳 SMA</strong>
+          <span id="cnt-SMA">106 kasus lanjutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Pilih Jumlah Kasus per Sesi</div>
+      <div class="option-grid" id="countOptions">
+        <button class="choice-card selected" data-count="10" type="button">
+          <strong>⚡ 10 Kasus</strong>
+          <span>Main cepat (~2 menit)</span>
+        </button>
+        <button class="choice-card" data-count="20" type="button">
+          <strong>🎯 20 Kasus</strong>
+          <span>Latihan standar</span>
+        </button>
+        <button class="choice-card" data-count="35" type="button">
+          <strong>🔥 35 Kasus</strong>
+          <span>Tantangan penuh</span>
+        </button>
+        <button class="choice-card" data-count="MAX" type="button">
+          <strong>🏆 Semua Tersedia</strong>
+          <span>Mode maraton</span>
+        </button>
+      </div>
+
+      <div class="best-bar">
+        <span>🏅 Skor Tertinggi: <strong id="bestScoreText">0</strong></span>
+        <span>✅ Dikuasai: <strong id="masteredText">0 / 320</strong></span>
+        <span>📊 Sesi Selesai: <strong id="gamesPlayedText">0</strong></span>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">🛡️ Mulai Misi Warga Digital</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <small>Progres</small>
+          <strong id="hudProgress">1 / 10</strong>
+        </div>
+        <div class="hud-item">
+          <small>Skor</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Streak</small>
+          <strong id="hudStreak">🔥 0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Benar</small>
+          <strong id="hudCorrect">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span id="qLevelTag" class="level-tag level-SD">Jenjang SD</span>
+          <span id="qNumber" class="q-number">Kasus #1</span>
+        </div>
+        <div class="scenario-label">💬 Situasi / Interaksi di Ruang Digital:</div>
+        <div id="qText" class="q-text">Memuat kasus interaksi digital...</div>
+        <div class="q-prompt">⬇️ Termasuk perilaku digital yang AMAN atau BAHAYA?</div>
+      </div>
+
+      <div class="binary-grid">
+        <button id="btnSafe" class="verdict-btn safe-btn" type="button">
+          <span class="v-icon">🛡️</span>
+          <span class="v-title">AMAN</span>
+          <span class="v-sub">Etis, berempati &amp; melindungi privasi</span>
+        </button>
+        <button id="btnDanger" class="verdict-btn danger-btn" type="button">
+          <span class="v-icon">🚨</span>
+          <span class="v-title">BAHAYA</span>
+          <span class="v-sub">Perundungan, intimidasi &amp; melanggar privasi</span>
+        </button>
+      </div>
+
+      <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+        <div class="feedback-title">
+          <span id="feedbackHeadline"></span>
+          <span id="feedbackPoints"></span>
+        </div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="primary-btn" type="button">Lanjut Kasus Berikutnya ➜</button>
+      </div>
+
+      <div class="shortcut-hint">Pintasan keyboard: <strong>1 / A</strong> = Aman • <strong>2 / B</strong> = Bahaya • <strong>Enter / Spasi</strong> = Lanjut</div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankEmoji" class="rank-emoji">🛡️</div>
+        <div id="rankTitle" class="rank-title">Duta Etika &amp; Keamanan Digital</div>
+        <div id="rankSub" class="rank-sub">Luar biasa! Kamu mampu membedakan interaksi digital yang sehat dari perundungan siber.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <small>Skor Akhir</small>
+          <strong id="resScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Akurasi</small>
+          <strong id="resAcc">0%</strong>
+        </div>
+        <div class="stat-card">
+          <small>Benar / Salah</small>
+          <strong id="resRatio">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Streak Terbaik</small>
+          <strong id="resBestStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="replayBtn" class="primary-btn" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <button id="backMenuBtn" class="secondary-btn" type="button">⚙️ Ganti Pengaturan</button>
+      </div>
+
+      <div class="review-header">
+        <h3>📝 Ulasan Kasus &amp; Refleksi Etika Digital</h3>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Salah Saja</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL LENGKAP: 320 KASUS (107 SD + 107 SMP + 106 SMA)
+    // Format: [jenjang, situasiDigital, isAman (true = AMAN, false = BAHAYA), refleksi]
+    // =========================================================================
+    const BANK_SOAL = [
+      // ==================== SD: 50 KASUS ====================
+      ["SD", "Mengirim stiker lucu dari foto wajah teman yang sedang menguap ke grup kelas tanpa izinnya.", false, "Membuat atau menyebarkan stiker dari foto teman tanpa izin dapat membuatnya malu dan sedih; selalu minta izin lebih dulu."],
+      ["SD", "Memuji gambar buatan teman di kolom komentar kelas daring dengan kalimat sopan dan menyemangati.", true, "Komentar positif membuat teman merasa dihargai dan menciptakan suasana belajar daring yang ramah."],
+      ["SD", "Mengejek teman yang salah menjawab kuis daring dengan tulisan 'Haha payah banget gitu aja nggak bisa!' di chat kelas.", false, "Setiap orang bisa membuat kesalahan saat belajar; mengejek kesalahan teman di depan umum adalah bentuk perundungan siber."],
+      ["SD", "Mengajak teman baru di kelas bergabung ke dalam kelompok belajar online melalui pesan yang ramah.", true, "Sikap terbuka dan inklusif membantu teman baru merasa diterima di lingkungan sekolah."],
+      ["SD", "Sengaja mengeluarkan satu teman dari grup obrolan permainan karena ia tidak punya item game mahal.", false, "Mengucilkan teman secara sengaja di ruang digital (exclusion) termasuk bentuk cyberbullying yang menyakitkan."],
+      ["SD", "Segera memberi tahu orang tua atau guru saat menerima pesan kasar dari orang tidak dikenal di game online.", true, "Melapor kepada orang dewasa tepercaya adalah langkah paling aman ketika menghadapi gangguan di internet."],
+      ["SD", "Menyebarkan rahasia pribadi teman yang diceritakan lewat pesan pribadi ke grup chat lain.", false, "Membocorkan rahasia teman merusak kepercayaan dan dapat membuat korban dikucilkan."],
+      ["SD", "Meminta izin terlebih dahulu sebelum memotret teman dan mengunggahnya ke media sosial keluarga.", true, "Menghormati persetujuan orang lain sebelum membagikan fotonya adalah aturan dasar warga digital yang baik."],
+      ["SD", "Menulis komentar mengejek bentuk tubuh atau warna kulit teman di bawah foto profilnya.", false, "Mengejek fisik orang lain (body shaming) melukai perasaan dan tidak boleh dilakukan di mana pun."],
+      ["SD", "Menekan tombol blokir dan laporkan (report) saat ada akun asing mengirim kata-kata kotor di game.", true, "Fitur blokir dan laporkan membantu menjaga ruang bermain tetap aman dari pemain yang berperilaku buruk."],
+      ["SD", "Ikut-ikutan mengetik emoji tertawa saat ada teman yang dipermalukan di grup obrolan sekolah.", false, "Ikut menertawakan korban sama saja mendukung pelaku perundungan dan memperparah kesedihan teman."],
+      ["SD", "Mengirim pesan pribadi untuk menghibur teman yang sedang sedih karena diejek di dunia maya.", true, "Dukungan teman sebaya memberi kekuatan besar bagi korban perundungan agar tidak merasa sendirian."],
+      ["SD", "Membuat nama panggilan ejekan untuk teman sekelas dan memakainya terus-menerus di chat.", false, "Julukan yang merendahkan bukanlah candaan jika membuat orang lain tidak nyaman."],
+      ["SD", "Menggunakan bahasa yang santun saat berbeda pendapat dengan teman di forum diskusi kelas.", true, "Perbedaan pendapat adalah hal biasa; menyampaikannya dengan sopan menjaga pertemanan tetap rukun."],
+      ["SD", "Mengancam teman lewat pesan singkat agar mau memberikan jawaban PR jika tidak ingin dijauhi.", false, "Mengancam atau memaksa teman lewat pesan digital adalah tindakan intimidasi yang berbahaya."],
+      ["SD", "Menyimpan tangkapan layar (screenshot) pesan perundungan sebagai bukti untuk ditunjukkan kepada guru atau orang tua.", true, "Bukti tangkapan layar memudahkan guru dan orang tua memahami kejadian sebenarnya dan menolong korban."],
+      ["SD", "Membagikan nomor telepon dan alamat rumah teman di kolom komentar publik tanpa izin.", false, "Informasi pribadi seperti nomor HP dan alamat rumah harus dijaga kerahasiaannya demi keselamatan."],
+      ["SD", "Menjaga kata sandi akun belajar dan akun game tetap rahasia dan tidak membagikannya kepada teman.", true, "Menjaga kerahasiaan kata sandi mencegah orang lain menyalahgunakan akun untuk mengirim pesan buruk atas nama kita."],
+      ["SD", "Mengubah foto teman menjadi gambar aneh lalu mengirimkannya ke grup agar ditertawakan bersama.", false, "Mengedit foto orang lain untuk bahan tertawaan adalah tindakan tidak menghormati martabat sesama."],
+      ["SD", "Mengingatkan teman dengan baik-baik lewat pesan pribadi agar tidak menulis komentar kasar di grup.", true, "Menegur secara sopan membantu menghentikan perundungan sejak dini tanpa memicu pertengkaran."],
+      ["SD", "Mengirim pesan bertubi-tubi (spam) berisi ejekan ke ponsel teman hingga ia ketakutan.", false, "Teror pesan berulang membuat penerima merasa cemas, tertekan, dan tidak aman."],
+      ["SD", "Berhenti bermain sejenak dan menenangkan diri saat merasa marah ketika kalah bermain game bersama teman.", true, "Mengendalikan emosi sebelum mengetik mencegah kita mengucapkan kata-kata kasar yang nantinya disesali."],
+      ["SD", "Mengaku sebagai teman sendiri menggunakan akun palsu untuk mengirim pesan usil kepada orang lain.", false, "Menyamar sebagai orang lain dapat merusak nama baik teman tersebut dan memicu salah paham besar."],
+      ["SD", "Mengucapkan terima kasih dan memberi apresiasi setelah teman membantu menjelaskan tugas lewat chat.", true, "Ucapan terima kasih menumbuhkan budaya saling menghargai dalam komunikasi daring."],
+      ["SD", "Mengajak teman-teman lain untuk memusuhi dan tidak membalas pesan satu anak tertentu di grup kelas.", false, "Mengajak memboikot atau memusuhi teman adalah perundungan sosial yang berdampak buruk pada kesehatan mental."],
+      ["SD", "Mengecek kembali tulisan pesan sebelum menekan tombol kirim agar tidak menyinggung perasaan pembaca.", true, "Tulisan di chat tidak memiliki nada suara, sehingga membacanya ulang membantu memastikan pesan tetap ramah."],
+      ["SD", "Merekam teman yang sedang menangis atau terjatuh lalu mengunggah videonya untuk bahan tertawaan.", false, "Saat teman mengalami musibah atau sedih, kita seharusnya menolongnya, bukan merekamnya untuk ditertawakan."],
+      ["SD", "Mengatur akun media sosial atau game bersama orang tua agar hanya teman dikenal yang bisa mengirim pesan.", true, "Pengaturan privasi dengan pendampingan orang tua melindungi anak dari kontak asing yang berisiko."],
+      ["SD", "Mengomentari hasil karya teman dengan tulisan 'Jelek banget, mending dihapus aja!' di grup sekolah.", false, "Komentar yang menjatuhkan memadamkan semangat berkarya teman; gunakan kalimat yang sopan dan membangun."],
+      ["SD", "Membela teman yang diejek di chat dengan kalimat tenang seperti, 'Yuk kita pakai kata-kata yang baik ya.'", true, "Keberanian membela teman dengan kalimat damai dapat langsung menghentikan perundungan di grup."],
+      ["SD", "Menyebarkan gosip bohong tentang teman lewat pesan berantai agar teman-teman lain menjauhinya.", false, "Menyebarkan kebohongan untuk merusak pertemanan orang lain termasuk perundungan siber."],
+      ["SD", "Mematuhi aturan waktu penggunaan gawai dan menjaga etika sopan santun seperti saat berbicara tatap muka.", true, "Aturan kesopanan di dunia maya sama pentingnya dengan kesopanan saat bertemu langsung."],
+      ["SD", "Menertawakan logat bicara atau daerah asal teman saat panggilan video kelas berlangsung.", false, "Keberagaman daerah dan logat bahasa di Indonesia patut dihormati, bukan ditertawakan."],
+      ["SD", "Meminta maaf dengan tulus jika pesan yang kita tulis ternyata membuat teman salah paham atau tersinggung.", true, "Berani meminta maaf menunjukkan kedewasaan dan kepedulian terhadap perasaan orang lain."],
+      ["SD", "Mengirim gambar seram atau menjijikkan secara sengaja untuk menakut-nakuti adik kelas lewat chat.", false, "Mengirim konten menakutkan secara sengaja membuat penerima merasa terteror dan tidak nyaman."],
+      ["SD", "Melaporkan komentar jahat yang ditemukan di video anak-anak menggunakan fitur 'Laporkan / Report'.", true, "Melaporkan konten berbahaya membantu pengelola aplikasi menghapus komentar perundungan."],
+      ["SD", "Memaksa teman mengirimkan foto pribadinya sebagai syarat agar boleh ikut bermain dalam tim game.", false, "Tidak seorang pun boleh memaksa orang lain mengirimkan foto pribadi; segera tolak dan beri tahu orang tua."],
+      ["SD", "Menghargai perbedaan hobi dan kesukaan teman saat mengobrol di grup hobi sekolah.", true, "Menghormati perbedaan minat membuat obrolan kelompok tetap menyenangkan dan bebas ejekan."],
+      ["SD", "Menulis kata-kata kasar dengan huruf kapital semua (HURUF BESAR) untuk membentak teman di chat.", false, "Menulis dengan huruf kapital penuh di ruang digital bermakna berteriak dan terkesan kasar."],
+      ["SD", "Bertanya dengan sopan apabila kurang mengerti maksud pesan teman daripada langsung marah.", true, "Klarifikasi yang sopan mencegah kesalahpahaman yang sering memicu pertengkaran di grup chat."],
+      ["SD", "Membuat grup chat khusus hanya untuk membicarakan keburukan dan kekurangan satu teman sekelas.", false, "Grup yang dibuat untuk menggunjing dan merendahkan seseorang adalah bentuk perundungan terencana."],
+      ["SD", "Membagikan informasi bermanfaat tentang jadwal piket atau tugas sekolah secara jelas dan ramah di grup.", true, "Menggunakan grup kelas untuk saling membantu belajar adalah contoh pemanfaatan teknologi yang positif."],
+      ["SD", "Mengambil foto profil teman tanpa izin lalu memakainya untuk mengejeknya di akun lain.", false, "Penyalahgunaan foto profil melanggar privasi dan merugikan pemilik foto."],
+      ["SD", "Menolak ajakan teman untuk ikut mengejek seseorang di kolom komentar media sosial.", true, "Berani berkata tidak pada ajakan merundung melindungi diri sendiri dan korban dari dampak buruk."],
+      ["SD", "Menyindir teman secara terang-terangan di status pesan agar semua orang tahu siapa yang dimaksud.", false, "Menyindir di ruang publik digital mempermalukan orang lain dan memperkeruh suasana pertemanan."],
+      ["SD", "Memberi dukungan semangat kepada teman yang gugup sebelum tampil lomba daring.", true, "Kalimat penyemangat sederhana meningkatkan rasa percaya diri teman saat tampil."],
+      ["SD", "Mematikan mikrofon teman secara sengaja berkali-kali saat diskusi kelompok daring untuk mengerjainya.", false, "Mengganggu teman yang sedang berbicara menghambat proses belajar dan termasuk perundungan daring."],
+      ["SD", "Mendiskusikan dengan orang tua jika melihat teman di kelas tampak murung karena masalah di internet.", true, "Kepedulian terhadap tanda-tanda kesedihan teman membantu ia segera mendapat pertolongan yang tepat."],
+      ["SD", "Mengancam akan menyebarkan nilai ulangan teman yang rendah ke seluruh grup sekolah.", false, "Nilai akademik bersifat pribadi; mengancam menyebarkannya untuk mempermalukan teman adalah tindakan intimidasi."],
+      ["SD", "Memperlakukan setiap orang di internet dengan rasa hormat yang sama seperti saat bertemu langsung di sekolah.", true, "Prinsip emas etika digital: di balik setiap layar ada manusia sungguhan yang memiliki perasaan."],
+
+      // ==================== SMP: 50 KASUS ====================
+      ["SMP", "Mengunggah tangkapan layar percakapan pribadi teman ke story media sosial tanpa izin untuk mempermalukannya.", false, "Percakapan pribadi dilindungi etika privasi; menyebarkannya untuk mempermalukan seseorang adalah pelanggaran serius."],
+      ["SMP", "Menegur pelaku perundungan secara asertif tanpa membalas dengan hinaan, lalu menghubungi korban secara pribadi untuk memberi dukungan.", true, "Intervensi asertif memutus rantai kebencian tanpa memicu pertengkaran baru sekaligus memulihkan rasa aman korban."],
+      ["SMP", "Melakukan doxxing dengan menyebarkan alamat rumah, nomor WhatsApp, dan nama sekolah seseorang di kolom komentar publik.", false, "Doxxing membahayakan keselamatan fisik korban di dunia nyata dan melanggar hukum perlindungan data pribadi."],
+      ["SMP", "Mengaktifkan pengaturan privasi akun agar hanya pengikut yang disetujui yang dapat melihat unggahan dan mengirim pesan langsung.", true, "Mengelola privasi akun membatasi akses pihak asing yang berniat melakukan perundungan atau penipuan."],
+      ["SMP", "Membuat akun anonim (second account/alter) khusus untuk mengirim komentar kebencian (hate comments) kepada teman sebaya.", false, "Anonimitas tidak menghapus tanggung jawab moral maupun jejak digital; komentar kebencian tetap menyakiti korban."],
+      ["SMP", "Menyaring komentar otomatis (keyword filter) pada akun media sosial untuk mencegah masuknya kata-kata kasar dan perundungan.", true, "Fitur filter kata kunci membantu melindungi kesehatan mental kreator dan pengguna dari serangan komentar toksik."],
+      ["SMP", "Mengedit foto teman menjadi meme bernada body shaming lalu menyebarkannya di grup angkatan.", false, "Meme yang merendahkan fisik seseorang bukanlah humor, melainkan perundungan visual yang berdampak jangka panjang."],
+      ["SMP", "Menyimpan bukti digital lengkap berupa tanggal, tangkapan layar, dan tautan URL sebelum melaporkan kasus cyberbullying kepada guru BK atau orang tua.", true, "Dokumentasi kronologis yang rapi sangat penting sebagai dasar penanganan oleh sekolah maupun pihak berwenang."],
+      ["SMP", "Sengaja mengucilkan seorang siswa dari seluruh koordinasi tugas kelompok di grup chat hingga ia tertinggal informasi.", false, "Pengucilan sistematis (cyber-ostracism) merugikan hak belajar korban dan berdampak berat pada kesejahteraan psikologisnya."],
+      ["SMP", "Menggunakan prinsip 'THINK' (True, Helpful, Inspiring, Necessary, Kind) sebelum mengunggah status atau komentar di media sosial.", true, "Saringan THINK melatih kesadaran diri agar setiap jejak digital kita bermanfaat dan tidak menyakiti siapa pun."],
+      ["SMP", "Merekam diam-diam teman di ruang ganti atau saat mengalami kejadian memalukan lalu menyebarkannya ke grup pesan.", false, "Perekaman tanpa izin di ruang privat adalah pelanggaran privasi berat dan bentuk perundungan digital yang merusak."],
+      ["SMP", "Menghormati batasan teman yang belum siap fotonya diunggah ke media sosial dengan memotong (crop) atau tidak mengunggahnya.", true, "Menghargai persetujuan digital (digital consent) memperkuat rasa saling percaya dalam pertemanan."],
+      ["SMP", "Menekan tombol 'Like' dan membagikan ulang (repost) konten perundungan terhadap teman sekolah karena menganggapnya sekadar bercanda.", false, "Menyukai dan membagikan ulang konten perundungan memperluas jangkauan penghinaan terhadap korban."],
+      ["SMP", "Mengalihkan pembicaraan di grup chat ketika topik mulai mengarah pada gosip dan penghinaan terhadap seseorang.", true, "Mengalihkan topik obrolan adalah strategi halus namun efektif untuk meredam perundungan berkelompok."],
+      ["SMP", "Melakukan flaming atau memancing pertengkaran sengit dengan kata-kata kasar dan merendahkan martabat di forum diskusi pelajar.", false, "Flaming merusak kualitas diskusi daring dan menciptakan lingkungan digital yang penuh permusuhan."],
+      ["SMP", "Mengkritik ide atau argumen teman dalam diskusi daring secara objektif tanpa menyerang fisik, keluarga, maupun latar belakang pribadinya.", true, "Berpikir kritis berfokus pada gagasan dan argumen, bukan menyerang karakter atau fisik lawan bicara."],
+      ["SMP", "Mengancam akan menyebarkan foto pribadi teman jika ia menolak permintaan tertentu di aplikasi perpesanan.", false, "Ancaman penyebaran konten pribadi merupakan pemerasan digital yang harus segera dilaporkan kepada orang dewasa/pihak berwajib."],
+      ["SMP", "Segera memutus komunikasi dengan pelaku pemerasan digital, menyimpan bukti, dan meminta bantuan orang dewasa tepercaya atau layanan resmi.", true, "Jangan pernah menuruti tuntutan pemeras karena pelaku biasanya terus meminta lebih; cari bantuan tepercaya segera."],
+      ["SMP", "Mengirim pesan sindiran pasif-agresif (subtweeting/status sindiran) setiap hari yang ditujukan untuk menjatuhkan mental teman sekelas.", false, "Serangan pasif-agresif berulang menciptakan tekanan psikologis kronis dan memicu perpecahan di kelas."],
+      ["SMP", "Mengatur batas waktu layar (screen time) dan mengambil jeda detoks digital saat interaksi di media sosial mulai memicu stres.", true, "Menjaga keseimbangan waktu daring dan luring melindungi kesehatan mental serta fokus belajar."],
+      ["SMP", "Membajak atau masuk ke akun media sosial teman yang lupa logout di komputer sekolah untuk mengirim status memalukan.", false, "Akses tidak sah ke akun orang lain melanggar etika keamanan siber dan merusak reputasi pemilik akun."],
+      ["SMP", "Membantu teman mengamankan akunnya dengan mengganti kata sandi kuat dan mengaktifkan autentikasi dua faktor (2FA).", true, "Literasi keamanan akun melindungi diri sendiri dan teman dari peretasan maupun penyamaran identitas."],
+      ["SMP", "Menjadikan kondisi ekonomi atau pekerjaan orang tua teman sebagai bahan ejekan di kolom komentar live streaming.", false, "Merendahkan martabat keluarga seseorang adalah bentuk perundungan verbal yang melanggar nilai kemanusiaan."],
+      ["SMP", "Menjadi upstander dengan melaporkan akun penyebar ujaran kebencian melalui fitur pelaporan platform secara kolektif.", true, "Laporan kolektif dari banyak pengguna mempercepat sistem moderasi platform menindak akun pelaku."],
+      ["SMP", "Mengirim spam panggilan telepon dan pesan teror tengah malam kepada seseorang secara berkelompok (cyber-mobbing).", false, "Serangan beramai-ramai mengganggu waktu istirahat, menimbulkan ketakutan mendalam, dan merupakan bentuk kekerasan psikis."],
+      ["SMP", "Mengklarifikasi kesalahpahaman komunikasi teks secara langsung atau lewat panggilan suara agar tidak berlarut-larut menjadi konflik digital.", true, "Komunikasi tatap muka atau suara menghadirkan intonasi dan empati yang sering hilang dalam pesan teks."],
+      ["SMP", "Menyebarkan rumor fitnah tentang kesehatan atau kehidupan pribadi teman melalui fitur pesan rahasia/anonim (NGL/tellonym).", false, "Fitur tanya-jawab anonim tidak boleh disalahgunakan untuk menyebar fitnah atau menjatuhkan harga diri orang lain."],
+      ["SMP", "Mematikan fitur pesan anonim pada profil media sosial ketika mulai disalahgunakan untuk mengirim hinaan dan fitnah.", true, "Menutup celah interaksi anonim yang toksik adalah langkah sehat menjaga ketenangan ruang pribadi digital."],
+      ["SMP", "Membuat jajak pendapat (polling) daring untuk memilih 'siapa siswa paling aneh atau tidak disukai' di sekolah.", false, "Polling bernada merendahkan secara terbuka mempermalukan korban di depan seluruh komunitas sekolah."],
+      ["SMP", "Menggunakan media sosial untuk kampanye positif seperti berbagi tips belajar, karya seni, dan dukungan kesehatan mental teman sebaya.", true, "Konten positif membangun ekosistem digital yang inspiratif dan saling menguatkan."],
+      ["SMP", "Mengejek teman yang baru belajar membuat konten kreatif dengan komentar merendahkan agar ia berhenti berkarya.", false, "Setiap kreator memulai dari tahap belajar; komentar destruktif menghambat kepercayaan diri dan kreativitas remaja."],
+      ["SMP", "Memberikan masukan yang membangun (konstruktif) melalui pesan pribadi jika melihat kekeliruan pada karya teman.", true, "Menyampaikan saran perbaikan secara pribadi menjaga harga diri teman sekaligus membantunya berkembang."],
+      ["SMP", "Mengakses dan menyebarkan isi buku harian digital atau galeri pribadi teman tanpa persetujuan pemiliknya.", false, "Pelanggaran privasi digital sama seriusnya dengan membuka barang pribadi orang lain tanpa izin."],
+      ["SMP", "Memahami bahwa jejak digital bersifat permanen sehingga selalu menjaga etika dan empati dalam setiap unggahan.", true, "Setiap komentar dan unggahan dapat tersimpan lama dan memengaruhi masa depan pendidikan maupun karier kita."],
+      ["SMP", "Memprovokasi dua kelompok siswa agar saling menghina di kolom komentar media sosial demi meningkatkan jumlah tayangan.", false, "Memanfaatkan konflik dan kebencian demi popularitas (clout chasing) merusak kedamaian lingkungan sekolah."],
+      ["SMP", "Menolak membagikan tautan atau video yang berisi kekerasan dan perundungan terhadap anak maupun remaja.", true, "Memutus rantai penyebaran konten kekerasan mencegah trauma berulang bagi korban."],
+      ["SMP", "Merendahkan kemampuan bermain atau identitas gender pemain lain dengan kata-kata kasar di obrolan suara game daring.", false, "Ruang gim daring seharusnya menjadi tempat rekreasi yang sportif dan aman bagi semua pemain."],
+      ["SMP", "Memanfaatkan fitur bisukan (mute) dan blokir terhadap pemain toksik di game online demi menjaga kesehatan mental.", true, "Menggunakan fitur kendali pemain mencegah kita terpancing emosi oleh perilaku toksik orang asing."],
+      ["SMP", "Using nama dan foto guru atau teman untuk membuat akun parodi yang berisi penghinaan.", false, "Peniruan identitas (impersonation) bermuatan penghinaan melanggar aturan platform dan hukum yang berlaku."],
+      ["SMP", "Menghubungi layanan konseling sekolah atau sahabat tepercaya saat merasa tertekan akibat komentar jahat di dunia maya.", true, "Mencari dukungan saat mengalami tekanan mental adalah tanda keberanian dan kepedulian pada diri sendiri."],
+      ["SMP", "Mengomentari perubahan fisik teman saat masa pubertas dengan istilah yang mempermalukan di depan publik daring.", false, "Masa pertumbuhan setiap remaja berbeda; komentar fisik yang merendahkan memicu krisis percaya diri."],
+      ["SMP", "Membangun kesepakatan etika grup kelas bersama wali kelas agar semua anggota merasa aman dan dihargai.", true, "Kesepakatan bersama menciptakan rasa tanggung jawab kolektif dalam menjaga kenyamanan ruang belajar digital."],
+      ["SMP", "Mengancam akan mengeluarkan anggota grup jika tidak ikut mengejek target yang ditentukan admin grup.", false, "Penyalahgunaan wewenang admin grup untuk memaksa perundungan adalah bentuk intimidasi terstruktur."],
+      ["SMP", "Menghargai hak privasi digital orang lain dengan tidak menandai (tag) teman pada unggahan tanpa persetujuannya.", true, "Tidak semua orang ingin aktivitasnya muncul di lini masa publik; meminta izin menjaga kenyamanan bersama."],
+      ["SMP", "Menyebarkan data nilai atau catatan pelanggaran teman di forum publik untuk merusak reputasinya.", false, "Data akademik dan kedisiplinan bersifat rahasia; menyebarkannya di ruang publik adalah perundungan siber."],
+      ["SMP", "Mendengarkan cerita teman yang menjadi korban perundungan siber tanpa menghakimi atau menyalahkan penampilannya.", true, "Empati tanpa menghakimi membantu korban merasa didengar dan berani mencari solusi pemulihan."],
+      ["SMP", "Memakai stiker wajah teman yang diedit tidak pantas sebagai balasan rutin setiap kali teman tersebut berbicara di grup.", false, "Perlakuan berulang yang membungkam atau mempermalukan seseorang di grup merupakan cyberbullying."],
+      ["SMP", "Memverifikasi kebenaran kabar tentang seseorang sebelum mempercayai maupun meneruskannya ke grup obrolan lain.", true, "Cek fakta sebelum berbagi mencegah penyebaran fitnah yang dapat menghancurkan nama baik seseorang."],
+      ["SMP", "Merekayasa tangkapan layar percakapan palsu (fake chat) seolah-olah teman menulis kata-kata buruk agar ia dimusuhi.", false, "Pemalsuan bukti digital untuk memfitnah orang lain adalah pelanggaran etika berat dan berisiko hukum."],
+      ["SMP", "Menumbuhkan empati digital dengan membayangkan perasaan diri sendiri apabila berada di posisi penerima pesan.", true, "Empati digital adalah kompas utama yang menjaga interaksi teknologi tetap manusiawi dan beradab."],
+
+      // ==================== SMA: 50 KASUS ====================
+      ["SMA", "Menggunakan teknologi deepfake atau kecerdasan buatan (AI) untuk memanipulasi wajah dan suara teman ke dalam konten memalukan atau tidak senonoh.", false, "Manipulasi sintetis (deepfake) tanpa persetujuan merupakan kekerasan berbasis siber yang melanggar hukum dan merusak martabat korban."],
+      ["SMA", "Menerapkan intervensi pengamat aktif (active bystander) dengan mendokumentasikan bukti perundungan siber, mendampingi korban melapor, dan tidak menyebarluaskan kontennya.", true, "Pengamat aktif memutus siklus perundungan dengan melindungi korban serta mengamankan bukti secara bertanggung jawab."],
+      ["SMA", "Melakukan doxxing terorganisasi dengan mempublikasikan NIK, alamat rumah, data keluarga, dan lokasi real-time seseorang untuk memicu persekusi daring.", false, "Doxxing melanggar Undang-Undang Perlindungan Data Pribadi dan mengancam keselamatan jiwa korban secara langsung."],
+      ["SMA", "Memahami bahwa tindakan mendistribusikan ulang konten pencemaran nama baik atau perundungan elektronik memiliki konsekuensi hukum berdasarkan UU ITE dan perlindungan anak.", true, "Literasi hukum digital menyadarkan pelajar bahwa 'sekadar meneruskan' konten merugikan tetap memiliki tanggung jawab hukum."],
+      ["SMA", "Melakukan catfishing dengan membangun identitas palsu untuk memanipulasi emosi seseorang lalu menyebarkan percakapan pribadinya ke publik.", false, "Penipuan identitas yang diikuti penyebaran informasi privat menyebabkan trauma psikologis mendalam bagi korban."],
+      ["SMA", "Melakukan audit jejak digital dan pengaturan keamanan privasi berkala guna mencegah penyalahgunaan data pribadi untuk pemerasan atau perundungan.", true, "Pengelolaan kebersihan siber (cyber hygiene) memperkuat ketahanan diri di era konektivitas terbuka."],
+      ["SMA", "Memicu perundungan massal (brigading/cancel mob) terhadap individu tanpa verifikasi fakta dengan menyertakan akun dan lokasi sekolah atau kerjanya.", false, "Persekusi massa daring sering kali menghancurkan hidup seseorang berdasarkan informasi yang tidak utuh atau keliru."],
+      ["SMA", "Membedakan secara jernih antara kebebasan berpendapat yang mengkritik kebijakan/gagasan dengan ujaran kebencian atau serangan personal (ad hominem) terhadap individu.", true, "Demokrasi digital yang sehat menjunjung tinggi kritik berbasis data dan argumen tanpa merendahkan martabat manusia."],
+      ["SMA", "Melakukan sextortion atau mengancam akan menyebarkan konten intim/pribadi seseorang kecuali korban memenuhi tuntutan uang atau permintaan lainnya.", false, "Pemerasan berbasis konten intim adalah kejahatan siber serius; korban harus dilindungi dan didukung untuk melapor."],
+      ["SMA", "Mengarahkan korban pemerasan digital (sextortion) untuk tidak menuruti tuntutan pelaku, mengamankan bukti, dan segera melapor ke pihak berwenang atau layanan perlindungan resmi.", true, "Menghentikan pembayaran/kepatuhan pada pemeras dan melibatkan lembaga perlindungan resmi memutus kendali pelaku."],
+      ["SMA", "Melakukan cyberstalking dengan memantau terus-menerus lokasi GPS, aktivitas daring, dan lingkaran pertemanan seseorang untuk mengintimidasi.", false, "Penguntitan siber menciptakan rasa tidak aman permanen dan merupakan bentuk kekerasan psikologis serta pelanggaran privasi."],
+      ["SMA", "Mematikan berbagi lokasi langsung (live location) pada unggahan media sosial publik dan hanya membagikannya secara terbatas kepada keluarga terdekat.", true, "Menunda unggahan lokasi (delayed posting) dan membatasi berbagi lokasi langsung mencegah penguntitan fisik."],
+      ["SMA", "Menyebarkan disinformasi bermuatan SARA atau stigma kesehatan mental terhadap siswa tertentu di forum kampus/sekolah agar ia dikucilkan.", false, "Stigmatisasi dan ujaran kebencian merusak kohesi sosial serta memperburuk kondisi kesehatan mental korban."],
+      ["SMA", "Membangun budaya dukungan sebaya (peer support) dan literasi kesehatan mental di lingkungan sekolah untuk menurunkan kerentanan remaja terhadap cyberbullying.", true, "Ekosistem sekolah yang suportif menjadi benteng sosial paling efektif mencegah dampak buruk perundungan siber."],
+      ["SMA", "Membuat grup tertutup (burn book digital) untuk memberi peringkat fisik, menyebarkan rumor, dan merendahkan martabat sesama pelajar.", false, "Ruang tertutup tidak membenarkan objektivikasi dan perendungan terorganisasi terhadap sesama siswa."],
+      ["SMA", "Menggunakan mekanisme pelaporan pelanggaran hak privasi dan konten berbahaya (NCII/harassment) pada platform digital maupun layanan aduan resmi pemerintah.", true, "Pemanfaatan kanal pelaporan resmi mempercepat penghapusan konten berbahaya (takedown) dari ruang publik."],
+      ["SMA", "Melakukan gaslighting digital dalam hubungan atau pertemanan dengan memanipulasi pesan agar korban meragukan kewarasan dan ingatannya sendiri.", false, "Manipulasi psikologis digital merusak kepercayaan diri korban dan merupakan pola relasi yang tidak sehat."],
+      ["SMA", "Menetapkan batasan digital (digital boundaries) yang sehat dalam komunikasi grup organisasi maupun pertemanan agar terhindar dari intimidasi emosional.", true, "Batasan waktu dan etika komunikasi yang jelas menjaga kesehatan mental serta profesionalisme remaja."],
+      ["SMA", "Menyusup ke akun cloud atau email seseorang untuk menghapus tugas penting dan menyebarkan dokumen pribadinya ke publik.", false, "Peretasan dan sabotase data akademik adalah pelanggaran berat etika maupun hukum keamanan informasi."],
+      ["SMA", "Mengaktifkan autentikasi dua faktor (2FA) berbasis aplikasi autentikator serta menggunakan pengelola kata sandi untuk melindungi identitas digital dari peretasan.", true, "Perlindungan akun berlapis mencegah pengambilalihan akun yang kerap dipakai pelaku untuk menyebar fitnah."],
+      ["SMA", "Merekam percakapan konseling atau curhat pribadi teman yang sedang mengalami krisis mental lalu menjadikannya konten podcast atau thread viral.", false, "Mengeksploitasi kerentanan mental seseorang demi konten viral melanggar etika kemanusiaan dan kepercayaan."],
+      ["SMA", "Menjaga kerahasiaan informasi sensitif yang dipercayakan teman dan mengarahkannya kepada tenaga profesional seperti psikolog atau konselor.", true, "Mendampingi teman mengakses bantuan profesional adalah wujud kepedulian sejati yang bertanggung jawab."],
+      ["SMA", "Melakukan victim blaming di kolom komentar dengan menyalahkan korban perundungan siber atas pakaian atau ekspresi dirinya di internet.", false, "Tanggung jawab tindakan perundungan sepenuhnya berada pada pelaku, bukan pada korban yang diserang."],
+      ["SMA", "Menggeser fokus diskusi publik dari menyalahkan korban menuju akuntabilitas pelaku perundungan dan perbaikan keamanan ruang digital.", true, "Perspektif yang berpihak pada keadilan mendorong perubahan norma sosial digital yang lebih aman."],
+      ["SMA", "Menggunakan bot atau jaringan akun palsu (astroturfing) untuk membanjiri kolom komentar seseorang dengan ancaman kekerasan.", false, "Serangan terkoordinasi menggunakan akun otomatis bertujuan membungkam dan meneror target secara sistematis."],
+      ["SMA", "Mengevaluasi dampak psikologis dan sosial jangka panjang sebelum mengunggah konten yang melibatkan pihak ketiga di ruang publik digital.", true, "Refleksi etis sebelum publikasi mencegah penyesalan dan kerugian bagi orang lain di masa depan."],
+      ["SMA", "Membagikan rekaman kecelakaan atau kondisi medis darurat seseorang secara close-up tanpa sensor demi mengejar sensasi dan pengikut.", false, "Menyebarkan visual korban musibah melanggar privasi keluarga korban dan menunjukkan rendahnya empati digital."],
+      ["SMA", "Mengutamakan empati dan martabat manusia dengan tidak menyebarkan foto/video korban kecelakaan atau kekerasan di media sosial.", true, "Menghormati martabat manusia di situasi darurat adalah ciri kedewasaan warga digital yang beradab."],
+      ["SMA", "Melakukan outing atau membuka informasi sensitif mengenai latar belakang keluarga maupun kondisi pribadi seseorang tanpa persetujuan eksplisit.", false, "Membuka informasi sensitif orang lain tanpa izin dapat memicu diskriminasi dan bahaya bagi yang bersangkutan."],
+      ["SMA", "Meminta persetujuan sadar dan eksplisit (informed consent) sebelum mempublikasikan kisah, foto, atau karya kolaborasi orang lain.", true, "Prinsip informed consent menjamin bahwa setiap pihak memahami dan menyetujui bagaimana identitas atau karyanya ditampilkan."],
+      ["SMA", "Mengirim pesan ancaman bunuh diri atau dorongan melukai diri sendiri kepada seseorang yang sedang mengalami tekanan psikologis di internet.", false, "Mendorong seseorang melukai diri sendiri adalah tindakan sangat berbahaya yang mengancam nyawa manusia."],
+      ["SMA", "Segera melaporkan konten atau pesan yang mendorong tindakan menyakiti diri sendiri kepada fitur keselamatan platform dan orang dewasa/tenaga ahli terdekat.", true, "Respons cepat melaporkan konten berisiko tinggi dapat menyelamatkan nyawa seseorang yang sedang dalam krisis."],
+      ["SMA", "Mengeksploitasi kebocoran data pribadi (data breach) untuk mencari nomor telepon dan alamat seseorang guna melakukan teror pesan.", false, "Menggunakan data hasil kebocoran untuk mengintimidasi orang lain adalah pelanggaran hukum perlindungan data."],
+      ["SMA", "Memeriksa keamanan alamat email pada layanan pengecekan kebocoran data tepercaya dan segera memperbarui kredensial yang terdampak.", true, "Langkah proaktif memitigasi kebocoran data menjaga keamanan identitas digital pribadi."],
+      ["SMA", "Melakukan dogpiling atau ikut menyerang akun seseorang secara beramai-ramai setelah melihat potongan video di luar konteks aslinya.", false, "Menghakimi berdasarkan potongan informasi tanpa konteks kerap melahirkan perundungan salah sasaran."],
+      ["SMA", "Menerapkan verifikasi konteks penuh (lateral reading) sebelum menilai atau mengomentari potongan video viral yang berpotensi menghancurkan reputasi orang lain.", true, "Membaca menyamping (lateral reading) melatih ketelitian berpikir kritis dan mencegah penghakiman tergesa-gesa."],
+      ["SMA", "Mengintimidasi anggota tim proyek daring dengan ancaman mencoret namanya jika tidak menuruti tuntutan di luar kesepakatan bersama.", false, "Penyalahgunaan relasi kuasa dalam kerja tim daring menciptakan lingkungan kolaborasi yang toksik."],
+      ["SMA", "Menyelesaikan konflik kerja kelompok daring melalui komunikasi transparan, pembagian peran adil, dan dokumentasi progres yang objektif.", true, "Tata kelola kolaborasi yang jelas mencegah konflik personal dan menumbuhkan akuntabilitas bersama."],
+      ["SMA", "Menyebarkan tangkapan layar transaksi keuangan atau kondisi kesulitan ekonomi keluarga teman untuk merendahkannya di grup alumni/kelas.", false, "Menyerang kondisi finansial seseorang di ruang publik digital adalah bentuk penghinaan martabat yang kejam."],
+      ["SMA", "Menghormati keragaman latar belakang sosial-ekonomi teman dengan menjaga komunikasi daring tetap inklusif dan bebas dari pamer yang merendahkan.", true, "Kepekaan sosial menjaga solidaritas pertemanan tetap kuat di tengah perbedaan kondisi ekonomi."],
+      ["SMA", "Membuat situs web atau halaman publikasi daring yang didedikasikan khusus untuk menyerang karakter dan masa depan seorang siswa.", false, "Kampanye pencemaran nama baik terstruktur meninggalkan jejak digital merusak yang berdampak panjang pada korban."],
+      ["SMA", "Memanfaatkan ruang digital untuk membangun portofolio karya positif, diskusi ilmiah sehat, dan jejaring kolaborasi antarpelajar.", true, "Jejak digital yang produktif menjadi aset berharga bagi pengembangan potensi dan masa depan pelajar."],
+      ["SMA", "Mengirim tautan phishing berkedok hadiah atau verifikasi akun untuk mengambil alih akun media sosial teman yang tidak disukai.", false, "Rekayasa sosial (phishing) untuk meretas akun adalah tindak pidana siber dan bentuk serangan digital."],
+      ["SMA", "Memeriksa alamat domain tautan secara teliti dan tidak pernah memasukkan kredensial login pada halaman mencurigakan.", true, "Kewaspadaan terhadap tautan phishing melindungi akun dari pembajakan yang sering berujung pada pemerasan."],
+      ["SMA", "Menjadikan aksen daerah, bahasa ibu, atau disabilitas seseorang sebagai bahan parodi mengejek dalam video pendek daring.", false, "Konten parodi yang merendahkan kelompok rentan atau identitas budaya melanggengkan diskriminasi."],
+      ["SMA", "Membuat konten digital yang aksesibel dan menghormati keberagaman budaya, bahasa, serta kemampuan setiap individu.", true, "Inklusivitas digital memastikan teknologi menjadi ruang pemberdayaan yang ramah bagi semua orang."],
+      ["SMA", "Menekan teman secara daring agar menghapus unggahan prestasi atau karyanya karena iri dan ingin mendominasi perhatian publik.", false, "Mengintimidasi orang lain agar menyembunyikan pencapaiannya menghambat budaya saling mengapresiasi."],
+      ["SMA", "Merayakan pencapaian positif rekan sebaya di ruang digital sebagai bagian dari ekosistem komunitas belajar yang sehat.", true, "Apresiasi tulus terhadap prestasi teman membangun lingkungan sosial yang saling mendukung untuk maju."],
+      ["SMA", "Menganggap cyberbullying sebagai hal wajar di internet sehingga memilih diam sambil terus meneruskan unggahan penghinaan tersebut ke grup lain.", false, "Normalisasi perundungan siber membuat kekerasan digital terus berulang; kita punya kuasa untuk menghentikannya."],
+      ["SMA", "Memutus rantai penyebaran perundungan siber dengan berhenti meneruskan konten merugikan, melaporkan pelanggaran, dan menegakkan etika digital beradab.", true, "Kesadaran diri dan keberanian mengambil sikap etis menjadikan generasi muda pelopor ruang digital yang aman dan manusiawi."],
+      // Tambahan bank soal: variasi konteks pembelajaran
+      ["SD", "Di grup tugas kelas, menghentikan kiriman lelucon setelah penerima mengatakan tidak nyaman.", true, "Menghormati batas orang lain mengurangi risiko perundungan."],
+      ["SD", "Di grup tugas kelas, tetap mengirim lelucon yang sama setelah penerima meminta berhenti.", false, "Mengabaikan permintaan berhenti dapat berubah menjadi pelecehan."],
+      ["SD", "Di grup tugas kelas, meminta moderator meninjau komentar yang menyerang seseorang.", true, "Moderator dapat membantu menangani masalah tanpa memperbesar konflik."],
+      ["SD", "Di grup tugas kelas, mengajak anggota lain membalas komentar menyerang dengan hinaan.", false, "Serangan balasan memperpanjang konflik dan dapat melukai lebih banyak orang."],
+      ["SD", "Di grup tugas kelas, menyampaikan koreksi tugas tanpa merendahkan penulisnya.", true, "Kritik yang membahas karya membantu proses belajar."],
+      ["SD", "Di grup tugas kelas, menempelkan label bodoh pada penulis tugas yang keliru.", false, "Label merendahkan menyerang pribadi, bukan membantu memperbaiki tugas."],
+      ["SD", "Di grup tugas kelas, menawarkan bantuan kepada anggota yang berulang kali menjadi sasaran olok-olok.", true, "Dukungan dan bantuan orang tepercaya dapat mengurangi isolasi."],
+      ["SD", "Di grup tugas kelas, meminta korban olok-olok untuk diam karena dianggap terlalu sensitif.", false, "Menyalahkan korban membuatnya makin sulit meminta pertolongan."],
+      ["SD", "Di grup tugas kelas, meminta persetujuan sebelum meneruskan rekaman suara pribadi.", true, "Persetujuan menjaga kendali orang atas informasi pribadinya."],
+      ["SD", "Di grup tugas kelas, meneruskan rekaman suara pribadi untuk mempermalukan pengirim.", false, "Rekaman pribadi yang disebar untuk mempermalukan dapat merusak rasa aman."],
+      ["SD", "Di grup tugas kelas, memeriksa siapa yang dapat melihat tautan dokumen sebelum membagikannya.", true, "Pembatasan akses melindungi data peserta."],
+      ["SD", "Di grup tugas kelas, membuka dokumen berisi nomor telepon anggota untuk semua pengguna internet.", false, "Dokumen publik dapat membocorkan informasi pribadi."],
+      ["SD", "Di grup tugas kelas, menghapus akses akun lama yang tidak lagi digunakan pada perangkat bersama.", true, "Keluar dari akun mengurangi peluang penyalahgunaan."],
+      ["SD", "Di grup tugas kelas, membiarkan akun aktif pada perangkat bersama setelah selesai.", false, "Sesi aktif dapat digunakan orang lain atas nama pemilik akun."],
+      ["SD", "Di grup tugas kelas, mengirim undangan melalui kanal yang telah disepakati bersama.", true, "Kanal yang disepakati menjaga kenyamanan dan pilihan peserta."],
+      ["SD", "Di grup tugas kelas, memaksa anggota mengaktifkan kamera di ruang pribadi meski ia menolak.", false, "Memaksa akses kamera melanggar batas privasi."],
+      ["SD", "Di grup tugas kelas, memeriksa aturan komunitas sebelum mengunggah konten yang sensitif.", true, "Aturan komunitas membantu menjaga ruang yang nyaman."],
+      ["SD", "Di grup tugas kelas, mengunggah konten mengejutkan untuk menakut-nakuti anggota lain.", false, "Konten yang sengaja menakut-nakuti dapat menimbulkan tekanan."],
+      ["SD", "Di grup tugas kelas, menolak ajakan bertemu orang asing tanpa pendamping atau verifikasi yang memadai.", true, "Verifikasi dan bantuan orang tepercaya mengurangi risiko pertemuan tidak aman."],
+      ["SD", "Di grup tugas kelas, mengirim lokasi pribadi kepada akun asing yang baru dikenal.", false, "Lokasi pribadi dapat disalahgunakan oleh orang asing."],
+      ["SD", "Di ruang obrolan permainan anak, menghentikan kiriman lelucon setelah penerima mengatakan tidak nyaman.", true, "Menghormati batas orang lain mengurangi risiko perundungan."],
+      ["SD", "Di ruang obrolan permainan anak, tetap mengirim lelucon yang sama setelah penerima meminta berhenti.", false, "Mengabaikan permintaan berhenti dapat berubah menjadi pelecehan."],
+      ["SD", "Di ruang obrolan permainan anak, meminta moderator meninjau komentar yang menyerang seseorang.", true, "Moderator dapat membantu menangani masalah tanpa memperbesar konflik."],
+      ["SD", "Di ruang obrolan permainan anak, mengajak anggota lain membalas komentar menyerang dengan hinaan.", false, "Serangan balasan memperpanjang konflik dan dapat melukai lebih banyak orang."],
+      ["SD", "Di ruang obrolan permainan anak, menyampaikan koreksi tugas tanpa merendahkan penulisnya.", true, "Kritik yang membahas karya membantu proses belajar."],
+      ["SD", "Di ruang obrolan permainan anak, menempelkan label bodoh pada penulis tugas yang keliru.", false, "Label merendahkan menyerang pribadi, bukan membantu memperbaiki tugas."],
+      ["SD", "Di ruang obrolan permainan anak, menawarkan bantuan kepada anggota yang berulang kali menjadi sasaran olok-olok.", true, "Dukungan dan bantuan orang tepercaya dapat mengurangi isolasi."],
+      ["SD", "Di ruang obrolan permainan anak, meminta korban olok-olok untuk diam karena dianggap terlalu sensitif.", false, "Menyalahkan korban membuatnya makin sulit meminta pertolongan."],
+      ["SD", "Di ruang obrolan permainan anak, meminta persetujuan sebelum meneruskan rekaman suara pribadi.", true, "Persetujuan menjaga kendali orang atas informasi pribadinya."],
+      ["SD", "Di ruang obrolan permainan anak, meneruskan rekaman suara pribadi untuk mempermalukan pengirim.", false, "Rekaman pribadi yang disebar untuk mempermalukan dapat merusak rasa aman."],
+      ["SD", "Di ruang obrolan permainan anak, memeriksa siapa yang dapat melihat tautan dokumen sebelum membagikannya.", true, "Pembatasan akses melindungi data peserta."],
+      ["SD", "Di ruang obrolan permainan anak, membuka dokumen berisi nomor telepon anggota untuk semua pengguna internet.", false, "Dokumen publik dapat membocorkan informasi pribadi."],
+      ["SD", "Di ruang obrolan permainan anak, menghapus akses akun lama yang tidak lagi digunakan pada perangkat bersama.", true, "Keluar dari akun mengurangi peluang penyalahgunaan."],
+      ["SD", "Di ruang obrolan permainan anak, membiarkan akun aktif pada perangkat bersama setelah selesai.", false, "Sesi aktif dapat digunakan orang lain atas nama pemilik akun."],
+      ["SD", "Di ruang obrolan permainan anak, mengirim undangan melalui kanal yang telah disepakati bersama.", true, "Kanal yang disepakati menjaga kenyamanan dan pilihan peserta."],
+      ["SD", "Di ruang obrolan permainan anak, memaksa anggota mengaktifkan kamera di ruang pribadi meski ia menolak.", false, "Memaksa akses kamera melanggar batas privasi."],
+      ["SD", "Di ruang obrolan permainan anak, memeriksa aturan komunitas sebelum mengunggah konten yang sensitif.", true, "Aturan komunitas membantu menjaga ruang yang nyaman."],
+      ["SD", "Di ruang obrolan permainan anak, mengunggah konten mengejutkan untuk menakut-nakuti anggota lain.", false, "Konten yang sengaja menakut-nakuti dapat menimbulkan tekanan."],
+      ["SD", "Di ruang obrolan permainan anak, menolak ajakan bertemu orang asing tanpa pendamping atau verifikasi yang memadai.", true, "Verifikasi dan bantuan orang tepercaya mengurangi risiko pertemuan tidak aman."],
+      ["SD", "Di ruang obrolan permainan anak, mengirim lokasi pribadi kepada akun asing yang baru dikenal.", false, "Lokasi pribadi dapat disalahgunakan oleh orang asing."],
+      ["SD", "Di kelas video bersama guru, menghentikan kiriman lelucon setelah penerima mengatakan tidak nyaman.", true, "Menghormati batas orang lain mengurangi risiko perundungan."],
+      ["SD", "Di kelas video bersama guru, tetap mengirim lelucon yang sama setelah penerima meminta berhenti.", false, "Mengabaikan permintaan berhenti dapat berubah menjadi pelecehan."],
+      ["SD", "Di kelas video bersama guru, meminta moderator meninjau komentar yang menyerang seseorang.", true, "Moderator dapat membantu menangani masalah tanpa memperbesar konflik."],
+      ["SD", "Di kelas video bersama guru, mengajak anggota lain membalas komentar menyerang dengan hinaan.", false, "Serangan balasan memperpanjang konflik dan dapat melukai lebih banyak orang."],
+      ["SD", "Di kelas video bersama guru, menyampaikan koreksi tugas tanpa merendahkan penulisnya.", true, "Kritik yang membahas karya membantu proses belajar."],
+      ["SD", "Di kelas video bersama guru, menempelkan label bodoh pada penulis tugas yang keliru.", false, "Label merendahkan menyerang pribadi, bukan membantu memperbaiki tugas."],
+      ["SD", "Di kelas video bersama guru, menawarkan bantuan kepada anggota yang berulang kali menjadi sasaran olok-olok.", true, "Dukungan dan bantuan orang tepercaya dapat mengurangi isolasi."],
+      ["SD", "Di kelas video bersama guru, meminta korban olok-olok untuk diam karena dianggap terlalu sensitif.", false, "Menyalahkan korban membuatnya makin sulit meminta pertolongan."],
+      ["SD", "Di kelas video bersama guru, meminta persetujuan sebelum meneruskan rekaman suara pribadi.", true, "Persetujuan menjaga kendali orang atas informasi pribadinya."],
+      ["SD", "Di kelas video bersama guru, meneruskan rekaman suara pribadi untuk mempermalukan pengirim.", false, "Rekaman pribadi yang disebar untuk mempermalukan dapat merusak rasa aman."],
+      ["SD", "Di kelas video bersama guru, memeriksa siapa yang dapat melihat tautan dokumen sebelum membagikannya.", true, "Pembatasan akses melindungi data peserta."],
+      ["SD", "Di kelas video bersama guru, membuka dokumen berisi nomor telepon anggota untuk semua pengguna internet.", false, "Dokumen publik dapat membocorkan informasi pribadi."],
+      ["SD", "Di kelas video bersama guru, menghapus akses akun lama yang tidak lagi digunakan pada perangkat bersama.", true, "Keluar dari akun mengurangi peluang penyalahgunaan."],
+      ["SD", "Di kelas video bersama guru, membiarkan akun aktif pada perangkat bersama setelah selesai.", false, "Sesi aktif dapat digunakan orang lain atas nama pemilik akun."],
+      ["SD", "Di kelas video bersama guru, mengirim undangan melalui kanal yang telah disepakati bersama.", true, "Kanal yang disepakati menjaga kenyamanan dan pilihan peserta."],
+      ["SD", "Di kelas video bersama guru, memaksa anggota mengaktifkan kamera di ruang pribadi meski ia menolak.", false, "Memaksa akses kamera melanggar batas privasi."],
+      ["SD", "Di kelas video bersama guru, memeriksa aturan komunitas sebelum mengunggah konten yang sensitif.", true, "Aturan komunitas membantu menjaga ruang yang nyaman."],
+      ["SMP", "Di grup proyek antarkelas, menghentikan kiriman lelucon setelah penerima mengatakan tidak nyaman.", true, "Menghormati batas orang lain mengurangi risiko perundungan."],
+      ["SMP", "Di grup proyek antarkelas, tetap mengirim lelucon yang sama setelah penerima meminta berhenti.", false, "Mengabaikan permintaan berhenti dapat berubah menjadi pelecehan."],
+      ["SMP", "Di grup proyek antarkelas, meminta moderator meninjau komentar yang menyerang seseorang.", true, "Moderator dapat membantu menangani masalah tanpa memperbesar konflik."],
+      ["SMP", "Di grup proyek antarkelas, mengajak anggota lain membalas komentar menyerang dengan hinaan.", false, "Serangan balasan memperpanjang konflik dan dapat melukai lebih banyak orang."],
+      ["SMP", "Di grup proyek antarkelas, menyampaikan koreksi tugas tanpa merendahkan penulisnya.", true, "Kritik yang membahas karya membantu proses belajar."],
+      ["SMP", "Di grup proyek antarkelas, menempelkan label bodoh pada penulis tugas yang keliru.", false, "Label merendahkan menyerang pribadi, bukan membantu memperbaiki tugas."],
+      ["SMP", "Di grup proyek antarkelas, menawarkan bantuan kepada anggota yang berulang kali menjadi sasaran olok-olok.", true, "Dukungan dan bantuan orang tepercaya dapat mengurangi isolasi."],
+      ["SMP", "Di grup proyek antarkelas, meminta korban olok-olok untuk diam karena dianggap terlalu sensitif.", false, "Menyalahkan korban membuatnya makin sulit meminta pertolongan."],
+      ["SMP", "Di grup proyek antarkelas, meminta persetujuan sebelum meneruskan rekaman suara pribadi.", true, "Persetujuan menjaga kendali orang atas informasi pribadinya."],
+      ["SMP", "Di grup proyek antarkelas, meneruskan rekaman suara pribadi untuk mempermalukan pengirim.", false, "Rekaman pribadi yang disebar untuk mempermalukan dapat merusak rasa aman."],
+      ["SMP", "Di grup proyek antarkelas, memeriksa siapa yang dapat melihat tautan dokumen sebelum membagikannya.", true, "Pembatasan akses melindungi data peserta."],
+      ["SMP", "Di grup proyek antarkelas, membuka dokumen berisi nomor telepon anggota untuk semua pengguna internet.", false, "Dokumen publik dapat membocorkan informasi pribadi."],
+      ["SMP", "Di grup proyek antarkelas, menghapus akses akun lama yang tidak lagi digunakan pada perangkat bersama.", true, "Keluar dari akun mengurangi peluang penyalahgunaan."],
+      ["SMP", "Di grup proyek antarkelas, membiarkan akun aktif pada perangkat bersama setelah selesai.", false, "Sesi aktif dapat digunakan orang lain atas nama pemilik akun."],
+      ["SMP", "Di grup proyek antarkelas, mengirim undangan melalui kanal yang telah disepakati bersama.", true, "Kanal yang disepakati menjaga kenyamanan dan pilihan peserta."],
+      ["SMP", "Di grup proyek antarkelas, memaksa anggota mengaktifkan kamera di ruang pribadi meski ia menolak.", false, "Memaksa akses kamera melanggar batas privasi."],
+      ["SMP", "Di grup proyek antarkelas, memeriksa aturan komunitas sebelum mengunggah konten yang sensitif.", true, "Aturan komunitas membantu menjaga ruang yang nyaman."],
+      ["SMP", "Di grup proyek antarkelas, mengunggah konten mengejutkan untuk menakut-nakuti anggota lain.", false, "Konten yang sengaja menakut-nakuti dapat menimbulkan tekanan."],
+      ["SMP", "Di grup proyek antarkelas, menolak ajakan bertemu orang asing tanpa pendamping atau verifikasi yang memadai.", true, "Verifikasi dan bantuan orang tepercaya mengurangi risiko pertemuan tidak aman."],
+      ["SMP", "Di grup proyek antarkelas, mengirim lokasi pribadi kepada akun asing yang baru dikenal.", false, "Lokasi pribadi dapat disalahgunakan oleh orang asing."],
+      ["SMP", "Di forum komunitas hobi sekolah, menghentikan kiriman lelucon setelah penerima mengatakan tidak nyaman.", true, "Menghormati batas orang lain mengurangi risiko perundungan."],
+      ["SMP", "Di forum komunitas hobi sekolah, tetap mengirim lelucon yang sama setelah penerima meminta berhenti.", false, "Mengabaikan permintaan berhenti dapat berubah menjadi pelecehan."],
+      ["SMP", "Di forum komunitas hobi sekolah, meminta moderator meninjau komentar yang menyerang seseorang.", true, "Moderator dapat membantu menangani masalah tanpa memperbesar konflik."],
+      ["SMP", "Di forum komunitas hobi sekolah, mengajak anggota lain membalas komentar menyerang dengan hinaan.", false, "Serangan balasan memperpanjang konflik dan dapat melukai lebih banyak orang."],
+      ["SMP", "Di forum komunitas hobi sekolah, menyampaikan koreksi tugas tanpa merendahkan penulisnya.", true, "Kritik yang membahas karya membantu proses belajar."],
+      ["SMP", "Di forum komunitas hobi sekolah, menempelkan label bodoh pada penulis tugas yang keliru.", false, "Label merendahkan menyerang pribadi, bukan membantu memperbaiki tugas."],
+      ["SMP", "Di forum komunitas hobi sekolah, menawarkan bantuan kepada anggota yang berulang kali menjadi sasaran olok-olok.", true, "Dukungan dan bantuan orang tepercaya dapat mengurangi isolasi."],
+      ["SMP", "Di forum komunitas hobi sekolah, meminta korban olok-olok untuk diam karena dianggap terlalu sensitif.", false, "Menyalahkan korban membuatnya makin sulit meminta pertolongan."],
+      ["SMP", "Di forum komunitas hobi sekolah, meminta persetujuan sebelum meneruskan rekaman suara pribadi.", true, "Persetujuan menjaga kendali orang atas informasi pribadinya."],
+      ["SMP", "Di forum komunitas hobi sekolah, meneruskan rekaman suara pribadi untuk mempermalukan pengirim.", false, "Rekaman pribadi yang disebar untuk mempermalukan dapat merusak rasa aman."],
+      ["SMP", "Di forum komunitas hobi sekolah, memeriksa siapa yang dapat melihat tautan dokumen sebelum membagikannya.", true, "Pembatasan akses melindungi data peserta."],
+      ["SMP", "Di forum komunitas hobi sekolah, membuka dokumen berisi nomor telepon anggota untuk semua pengguna internet.", false, "Dokumen publik dapat membocorkan informasi pribadi."],
+      ["SMP", "Di forum komunitas hobi sekolah, menghapus akses akun lama yang tidak lagi digunakan pada perangkat bersama.", true, "Keluar dari akun mengurangi peluang penyalahgunaan."],
+      ["SMP", "Di forum komunitas hobi sekolah, membiarkan akun aktif pada perangkat bersama setelah selesai.", false, "Sesi aktif dapat digunakan orang lain atas nama pemilik akun."],
+      ["SMP", "Di forum komunitas hobi sekolah, mengirim undangan melalui kanal yang telah disepakati bersama.", true, "Kanal yang disepakati menjaga kenyamanan dan pilihan peserta."],
+      ["SMP", "Di forum komunitas hobi sekolah, memaksa anggota mengaktifkan kamera di ruang pribadi meski ia menolak.", false, "Memaksa akses kamera melanggar batas privasi."],
+      ["SMP", "Di forum komunitas hobi sekolah, memeriksa aturan komunitas sebelum mengunggah konten yang sensitif.", true, "Aturan komunitas membantu menjaga ruang yang nyaman."],
+      ["SMP", "Di forum komunitas hobi sekolah, mengunggah konten mengejutkan untuk menakut-nakuti anggota lain.", false, "Konten yang sengaja menakut-nakuti dapat menimbulkan tekanan."],
+      ["SMP", "Di forum komunitas hobi sekolah, menolak ajakan bertemu orang asing tanpa pendamping atau verifikasi yang memadai.", true, "Verifikasi dan bantuan orang tepercaya mengurangi risiko pertemuan tidak aman."],
+      ["SMP", "Di forum komunitas hobi sekolah, mengirim lokasi pribadi kepada akun asing yang baru dikenal.", false, "Lokasi pribadi dapat disalahgunakan oleh orang asing."],
+      ["SMP", "Di ruang diskusi organisasi siswa, menghentikan kiriman lelucon setelah penerima mengatakan tidak nyaman.", true, "Menghormati batas orang lain mengurangi risiko perundungan."],
+      ["SMP", "Di ruang diskusi organisasi siswa, tetap mengirim lelucon yang sama setelah penerima meminta berhenti.", false, "Mengabaikan permintaan berhenti dapat berubah menjadi pelecehan."],
+      ["SMP", "Di ruang diskusi organisasi siswa, meminta moderator meninjau komentar yang menyerang seseorang.", true, "Moderator dapat membantu menangani masalah tanpa memperbesar konflik."],
+      ["SMP", "Di ruang diskusi organisasi siswa, mengajak anggota lain membalas komentar menyerang dengan hinaan.", false, "Serangan balasan memperpanjang konflik dan dapat melukai lebih banyak orang."],
+      ["SMP", "Di ruang diskusi organisasi siswa, menyampaikan koreksi tugas tanpa merendahkan penulisnya.", true, "Kritik yang membahas karya membantu proses belajar."],
+      ["SMP", "Di ruang diskusi organisasi siswa, menempelkan label bodoh pada penulis tugas yang keliru.", false, "Label merendahkan menyerang pribadi, bukan membantu memperbaiki tugas."],
+      ["SMP", "Di ruang diskusi organisasi siswa, menawarkan bantuan kepada anggota yang berulang kali menjadi sasaran olok-olok.", true, "Dukungan dan bantuan orang tepercaya dapat mengurangi isolasi."],
+      ["SMP", "Di ruang diskusi organisasi siswa, meminta korban olok-olok untuk diam karena dianggap terlalu sensitif.", false, "Menyalahkan korban membuatnya makin sulit meminta pertolongan."],
+      ["SMP", "Di ruang diskusi organisasi siswa, meminta persetujuan sebelum meneruskan rekaman suara pribadi.", true, "Persetujuan menjaga kendali orang atas informasi pribadinya."],
+      ["SMP", "Di ruang diskusi organisasi siswa, meneruskan rekaman suara pribadi untuk mempermalukan pengirim.", false, "Rekaman pribadi yang disebar untuk mempermalukan dapat merusak rasa aman."],
+      ["SMP", "Di ruang diskusi organisasi siswa, memeriksa siapa yang dapat melihat tautan dokumen sebelum membagikannya.", true, "Pembatasan akses melindungi data peserta."],
+      ["SMP", "Di ruang diskusi organisasi siswa, membuka dokumen berisi nomor telepon anggota untuk semua pengguna internet.", false, "Dokumen publik dapat membocorkan informasi pribadi."],
+      ["SMP", "Di ruang diskusi organisasi siswa, menghapus akses akun lama yang tidak lagi digunakan pada perangkat bersama.", true, "Keluar dari akun mengurangi peluang penyalahgunaan."],
+      ["SMP", "Di ruang diskusi organisasi siswa, membiarkan akun aktif pada perangkat bersama setelah selesai.", false, "Sesi aktif dapat digunakan orang lain atas nama pemilik akun."],
+      ["SMP", "Di ruang diskusi organisasi siswa, mengirim undangan melalui kanal yang telah disepakati bersama.", true, "Kanal yang disepakati menjaga kenyamanan dan pilihan peserta."],
+      ["SMP", "Di ruang diskusi organisasi siswa, memaksa anggota mengaktifkan kamera di ruang pribadi meski ia menolak.", false, "Memaksa akses kamera melanggar batas privasi."],
+      ["SMP", "Di ruang diskusi organisasi siswa, memeriksa aturan komunitas sebelum mengunggah konten yang sensitif.", true, "Aturan komunitas membantu menjaga ruang yang nyaman."],
+      ["SMA", "Di kanal panitia acara sekolah, menghentikan kiriman lelucon setelah penerima mengatakan tidak nyaman.", true, "Menghormati batas orang lain mengurangi risiko perundungan."],
+      ["SMA", "Di kanal panitia acara sekolah, tetap mengirim lelucon yang sama setelah penerima meminta berhenti.", false, "Mengabaikan permintaan berhenti dapat berubah menjadi pelecehan."],
+      ["SMA", "Di kanal panitia acara sekolah, meminta moderator meninjau komentar yang menyerang seseorang.", true, "Moderator dapat membantu menangani masalah tanpa memperbesar konflik."],
+      ["SMA", "Di kanal panitia acara sekolah, mengajak anggota lain membalas komentar menyerang dengan hinaan.", false, "Serangan balasan memperpanjang konflik dan dapat melukai lebih banyak orang."],
+      ["SMA", "Di kanal panitia acara sekolah, menyampaikan koreksi tugas tanpa merendahkan penulisnya.", true, "Kritik yang membahas karya membantu proses belajar."],
+      ["SMA", "Di kanal panitia acara sekolah, menempelkan label bodoh pada penulis tugas yang keliru.", false, "Label merendahkan menyerang pribadi, bukan membantu memperbaiki tugas."],
+      ["SMA", "Di kanal panitia acara sekolah, menawarkan bantuan kepada anggota yang berulang kali menjadi sasaran olok-olok.", true, "Dukungan dan bantuan orang tepercaya dapat mengurangi isolasi."],
+      ["SMA", "Di kanal panitia acara sekolah, meminta korban olok-olok untuk diam karena dianggap terlalu sensitif.", false, "Menyalahkan korban membuatnya makin sulit meminta pertolongan."],
+      ["SMA", "Di kanal panitia acara sekolah, meminta persetujuan sebelum meneruskan rekaman suara pribadi.", true, "Persetujuan menjaga kendali orang atas informasi pribadinya."],
+      ["SMA", "Di kanal panitia acara sekolah, meneruskan rekaman suara pribadi untuk mempermalukan pengirim.", false, "Rekaman pribadi yang disebar untuk mempermalukan dapat merusak rasa aman."],
+      ["SMA", "Di kanal panitia acara sekolah, memeriksa siapa yang dapat melihat tautan dokumen sebelum membagikannya.", true, "Pembatasan akses melindungi data peserta."],
+      ["SMA", "Di kanal panitia acara sekolah, membuka dokumen berisi nomor telepon anggota untuk semua pengguna internet.", false, "Dokumen publik dapat membocorkan informasi pribadi."],
+      ["SMA", "Di kanal panitia acara sekolah, menghapus akses akun lama yang tidak lagi digunakan pada perangkat bersama.", true, "Keluar dari akun mengurangi peluang penyalahgunaan."],
+      ["SMA", "Di kanal panitia acara sekolah, membiarkan akun aktif pada perangkat bersama setelah selesai.", false, "Sesi aktif dapat digunakan orang lain atas nama pemilik akun."],
+      ["SMA", "Di kanal panitia acara sekolah, mengirim undangan melalui kanal yang telah disepakati bersama.", true, "Kanal yang disepakati menjaga kenyamanan dan pilihan peserta."],
+      ["SMA", "Di kanal panitia acara sekolah, memaksa anggota mengaktifkan kamera di ruang pribadi meski ia menolak.", false, "Memaksa akses kamera melanggar batas privasi."],
+      ["SMA", "Di kanal panitia acara sekolah, memeriksa aturan komunitas sebelum mengunggah konten yang sensitif.", true, "Aturan komunitas membantu menjaga ruang yang nyaman."],
+      ["SMA", "Di kanal panitia acara sekolah, mengunggah konten mengejutkan untuk menakut-nakuti anggota lain.", false, "Konten yang sengaja menakut-nakuti dapat menimbulkan tekanan."],
+      ["SMA", "Di kanal panitia acara sekolah, menolak ajakan bertemu orang asing tanpa pendamping atau verifikasi yang memadai.", true, "Verifikasi dan bantuan orang tepercaya mengurangi risiko pertemuan tidak aman."],
+      ["SMA", "Di kanal panitia acara sekolah, mengirim lokasi pribadi kepada akun asing yang baru dikenal.", false, "Lokasi pribadi dapat disalahgunakan oleh orang asing."],
+      ["SMA", "Di forum tim lomba antarsekolah, menghentikan kiriman lelucon setelah penerima mengatakan tidak nyaman.", true, "Menghormati batas orang lain mengurangi risiko perundungan."],
+      ["SMA", "Di forum tim lomba antarsekolah, tetap mengirim lelucon yang sama setelah penerima meminta berhenti.", false, "Mengabaikan permintaan berhenti dapat berubah menjadi pelecehan."],
+      ["SMA", "Di forum tim lomba antarsekolah, meminta moderator meninjau komentar yang menyerang seseorang.", true, "Moderator dapat membantu menangani masalah tanpa memperbesar konflik."],
+      ["SMA", "Di forum tim lomba antarsekolah, mengajak anggota lain membalas komentar menyerang dengan hinaan.", false, "Serangan balasan memperpanjang konflik dan dapat melukai lebih banyak orang."],
+      ["SMA", "Di forum tim lomba antarsekolah, menyampaikan koreksi tugas tanpa merendahkan penulisnya.", true, "Kritik yang membahas karya membantu proses belajar."],
+      ["SMA", "Di forum tim lomba antarsekolah, menempelkan label bodoh pada penulis tugas yang keliru.", false, "Label merendahkan menyerang pribadi, bukan membantu memperbaiki tugas."],
+      ["SMA", "Di forum tim lomba antarsekolah, menawarkan bantuan kepada anggota yang berulang kali menjadi sasaran olok-olok.", true, "Dukungan dan bantuan orang tepercaya dapat mengurangi isolasi."],
+      ["SMA", "Di forum tim lomba antarsekolah, meminta korban olok-olok untuk diam karena dianggap terlalu sensitif.", false, "Menyalahkan korban membuatnya makin sulit meminta pertolongan."],
+      ["SMA", "Di forum tim lomba antarsekolah, meminta persetujuan sebelum meneruskan rekaman suara pribadi.", true, "Persetujuan menjaga kendali orang atas informasi pribadinya."],
+      ["SMA", "Di forum tim lomba antarsekolah, meneruskan rekaman suara pribadi untuk mempermalukan pengirim.", false, "Rekaman pribadi yang disebar untuk mempermalukan dapat merusak rasa aman."],
+      ["SMA", "Di forum tim lomba antarsekolah, memeriksa siapa yang dapat melihat tautan dokumen sebelum membagikannya.", true, "Pembatasan akses melindungi data peserta."],
+      ["SMA", "Di forum tim lomba antarsekolah, membuka dokumen berisi nomor telepon anggota untuk semua pengguna internet.", false, "Dokumen publik dapat membocorkan informasi pribadi."],
+      ["SMA", "Di forum tim lomba antarsekolah, menghapus akses akun lama yang tidak lagi digunakan pada perangkat bersama.", true, "Keluar dari akun mengurangi peluang penyalahgunaan."],
+      ["SMA", "Di forum tim lomba antarsekolah, membiarkan akun aktif pada perangkat bersama setelah selesai.", false, "Sesi aktif dapat digunakan orang lain atas nama pemilik akun."],
+      ["SMA", "Di forum tim lomba antarsekolah, mengirim undangan melalui kanal yang telah disepakati bersama.", true, "Kanal yang disepakati menjaga kenyamanan dan pilihan peserta."],
+      ["SMA", "Di forum tim lomba antarsekolah, memaksa anggota mengaktifkan kamera di ruang pribadi meski ia menolak.", false, "Memaksa akses kamera melanggar batas privasi."],
+      ["SMA", "Di forum tim lomba antarsekolah, memeriksa aturan komunitas sebelum mengunggah konten yang sensitif.", true, "Aturan komunitas membantu menjaga ruang yang nyaman."],
+      ["SMA", "Di forum tim lomba antarsekolah, mengunggah konten mengejutkan untuk menakut-nakuti anggota lain.", false, "Konten yang sengaja menakut-nakuti dapat menimbulkan tekanan."],
+      ["SMA", "Di forum tim lomba antarsekolah, menolak ajakan bertemu orang asing tanpa pendamping atau verifikasi yang memadai.", true, "Verifikasi dan bantuan orang tepercaya mengurangi risiko pertemuan tidak aman."],
+      ["SMA", "Di forum tim lomba antarsekolah, mengirim lokasi pribadi kepada akun asing yang baru dikenal.", false, "Lokasi pribadi dapat disalahgunakan oleh orang asing."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, menghentikan kiriman lelucon setelah penerima mengatakan tidak nyaman.", true, "Menghormati batas orang lain mengurangi risiko perundungan."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, tetap mengirim lelucon yang sama setelah penerima meminta berhenti.", false, "Mengabaikan permintaan berhenti dapat berubah menjadi pelecehan."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, meminta moderator meninjau komentar yang menyerang seseorang.", true, "Moderator dapat membantu menangani masalah tanpa memperbesar konflik."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, mengajak anggota lain membalas komentar menyerang dengan hinaan.", false, "Serangan balasan memperpanjang konflik dan dapat melukai lebih banyak orang."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, menyampaikan koreksi tugas tanpa merendahkan penulisnya.", true, "Kritik yang membahas karya membantu proses belajar."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, menempelkan label bodoh pada penulis tugas yang keliru.", false, "Label merendahkan menyerang pribadi, bukan membantu memperbaiki tugas."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, menawarkan bantuan kepada anggota yang berulang kali menjadi sasaran olok-olok.", true, "Dukungan dan bantuan orang tepercaya dapat mengurangi isolasi."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, meminta korban olok-olok untuk diam karena dianggap terlalu sensitif.", false, "Menyalahkan korban membuatnya makin sulit meminta pertolongan."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, meminta persetujuan sebelum meneruskan rekaman suara pribadi.", true, "Persetujuan menjaga kendali orang atas informasi pribadinya."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, meneruskan rekaman suara pribadi untuk mempermalukan pengirim.", false, "Rekaman pribadi yang disebar untuk mempermalukan dapat merusak rasa aman."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, memeriksa siapa yang dapat melihat tautan dokumen sebelum membagikannya.", true, "Pembatasan akses melindungi data peserta."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, membuka dokumen berisi nomor telepon anggota untuk semua pengguna internet.", false, "Dokumen publik dapat membocorkan informasi pribadi."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, menghapus akses akun lama yang tidak lagi digunakan pada perangkat bersama.", true, "Keluar dari akun mengurangi peluang penyalahgunaan."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, membiarkan akun aktif pada perangkat bersama setelah selesai.", false, "Sesi aktif dapat digunakan orang lain atas nama pemilik akun."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, mengirim undangan melalui kanal yang telah disepakati bersama.", true, "Kanal yang disepakati menjaga kenyamanan dan pilihan peserta."],
+      ["SMA", "Di ruang kolaborasi proyek sukarela, memaksa anggota mengaktifkan kamera di ruang pribadi meski ia menolak.", false, "Memaksa akses kamera melanggar batas privasi."]
+    ];
+
+    // =========================================================================
+    // STATE & DOM
+    // =========================================================================
+    const state = {
+      selectedLevel: "ALL",
+      selectedCount: "10",
+      soundOn: true,
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answered: false,
+      history: [],
+      reviewFilter: "all"
+    };
+
+    const STORAGE_KEY = "literasi_digital_aman_bahaya_v1";
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio API untuk efek suara ringan offline
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: parsed.bestScore || 0,
+          gamesPlayed: parsed.gamesPlayed || 0,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : []
+        };
+      } catch {
+        return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+      }
+    }
+
+    function saveSessionStats(newScore, newlyMasteredIndices) {
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      if (newScore > stats.bestScore) stats.bestScore = newScore;
+      const set = new Set(stats.mastered);
+      newlyMasteredIndices.forEach((idx) => set.add(idx));
+      stats.mastered = Array.from(set);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+      renderStats();
+    }
+
+    function renderStats() {
+      const stats = loadStats();
+      $("bestScoreText").textContent = stats.bestScore;
+      $("masteredText").textContent = `${stats.mastered.length} / ${BANK_SOAL.length}`;
+      $("gamesPlayedText").textContent = stats.gamesPlayed;
+    }
+
+    function initBankInfo() {
+      const counts = { SD: 0, SMP: 0, SMA: 0 };
+      BANK_SOAL.forEach(([lvl]) => { if (counts[lvl] !== undefined) counts[lvl]++; });
+      const total = BANK_SOAL.length;
+
+      $("bankBadges").innerHTML = `
+        <span class="pill">📚 Total: ${total} Kasus</span>
+        <span class="pill">🌱 SD: ${counts.SD}</span>
+        <span class="pill">🌿 SMP: ${counts.SMP}</span>
+        <span class="pill">🌳 SMA: ${counts.SMA}</span>
+      `;
+      $("cnt-ALL").textContent = `${total} kasus campuran`;
+      $("cnt-SD").textContent = `${counts.SD} kasus dasar`;
+      $("cnt-SMP").textContent = `${counts.SMP} kasus menengah`;
+      $("cnt-SMA").textContent = `${counts.SMA} kasus lanjutan`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      ["startScreen", "gameScreen", "resultScreen"].forEach((s) => {
+        $(s).classList.toggle("active", s === id);
+      });
+      $("homeBtn").style.display = id === "startScreen" ? "none" : "inline-block";
+    }
+
+    function startGame() {
+      const stats = loadStats();
+      const masteredSet = new Set([...stats.mastered,...MT.mastered().map(Number)]);
+
+      const filtered = BANK_SOAL
+        .map((q, origIdx) => ({ q, origIdx }))
+        .filter(({ q }) => state.selectedLevel === "ALL" || q[0] === state.selectedLevel);
+
+      // Prioritaskan kasus yang belum pernah dikuasai siswa
+      const unmastered = shuffle(filtered.filter((item) => !masteredSet.has(item.origIdx)));
+      const alreadyMastered = shuffle(filtered.filter((item) => masteredSet.has(item.origIdx)));
+      const orderedPool = [...unmastered, ...alreadyMastered];
+
+      const limit = state.selectedCount === "MAX"
+        ? orderedPool.length
+        : Math.min(Number(state.selectedCount), orderedPool.length);
+
+      state.deck = orderedPool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen("gameScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const { q } = state.deck[state.index];
+      const [level, scenarioText] = q;
+      const total = state.deck.length;
+      state.answered = false;
+
+      $("hudProgress").textContent = `${state.index + 1} / ${total}`;
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${(state.index / total) * 100}%`;
+
+      const lvlTag = $("qLevelTag");
+      lvlTag.textContent = `Jenjang ${level}`;
+      lvlTag.className = `level-tag level-${level}`;
+
+      $("qNumber").textContent = `Kasus #${state.index + 1}`;
+      $("qText").textContent = scenarioText;
+
+      $("btnSafe").disabled = false;
+      $("btnDanger").disabled = false;
+      $("btnSafe").className = "verdict-btn safe-btn";
+      $("btnDanger").className = "verdict-btn danger-btn";
+
+      $("feedbackBox").className = "feedback-box";
+      $("nextWrap").classList.remove("show");
+      $("nextBtn").textContent = state.index === total - 1
+        ? "Lihat Hasil Akhir 🏆"
+        : "Lanjut Kasus Berikutnya ➜";
+    }
+
+    function submitAnswer(userChoseSafe) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const { q, origIdx } = state.deck[state.index];
+      const [level, scenarioText, actualIsSafe, reflection] = q;
+      const isRight = userChoseSafe === actualIsSafe;
+
+      let gained = 0;
+      if (isRight) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = 10 + Math.min((state.streak - 1) * 2, 10);
+        state.score += gained;
+      } else {
+        state.streak = 0;
+      }
+
+      MT.record(String(origIdx),isRight,state.score);state.history.push({
+        origIdx,
+        level,
+        scenarioText,
+        userChoseSafe,
+        actualIsSafe,
+        reflection,
+        isRight
+      });
+
+      playTone(isRight);
+
+      const btnSafe = $("btnSafe");
+      const btnDanger = $("btnDanger");
+      btnSafe.disabled = true;
+      btnDanger.disabled = true;
+
+      const pickedBtn = userChoseSafe ? btnSafe : btnDanger;
+      const rightBtn = actualIsSafe ? btnSafe : btnDanger;
+
+      pickedBtn.classList.add(isRight ? "picked-correct" : "picked-wrong");
+      if (!isRight) {
+        rightBtn.classList.add("reveal-right");
+      }
+
+      const labelStatus = actualIsSafe ? "🛡️ AMAN" : "🚨 BAHAYA";
+      const fb = $("feedbackBox");
+      fb.className = `feedback-box show ${isRight ? "correct" : "wrong"}`;
+      $("feedbackHeadline").textContent = isRight
+        ? `🎉 Tepat! Perilaku ini tergolong ${labelStatus}.`
+        : `💡 Kurang tepat! Perilaku ini sebenarnya tergolong ${labelStatus}.`;
+      $("feedbackPoints").textContent = isRight ? `+${gained} poin` : "+0 poin";
+      $("feedbackDesc").textContent = reflection;
+
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextWrap").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.deck.length;
+      const wrong = total - state.correctCount;
+      const acc = Math.round((state.correctCount / total) * 100);
+      const newlyMastered = state.history.filter((h) => h.isRight).map((h) => h.origIdx);
+
+      saveSessionStats(state.score, newlyMastered);
+
+      let emoji = "🌱";
+      let title = "Tunas Warga Digital";
+      let sub = "Langkah awal yang baik! Pelajari ulasan kasus di bawah agar kepekaan etika digitalmu makin tajam.";
+      if (acc >= 90) {
+        emoji = "🏆";
+        title = "Duta Etika & Keamanan Digital";
+        sub = "Luar biasa! Kamu mampu mengenali batas aman, melindungi privasi, dan mencegah perundungan siber dengan sangat tepat.";
+      } else if (acc >= 75) {
+        emoji = "🛡️";
+        title = "Pelindung Ruang Siber";
+        sub = "Hebat! Sebagian besar situasi interaksi digital berhasil kamu nilai dengan bijak dan berempati.";
+      } else if (acc >= 55) {
+        emoji = "💡";
+        title = "Penjelajah Etika Digital";
+        sub = "Cukup mantap! Terus berlatih agar seluruh 320 kasus literasi digital dapat kamu kuasai.";
+      }
+
+      $("rankEmoji").textContent = emoji;
+      $("rankTitle").textContent = title;
+      $("rankSub").textContent = sub;
+      $("resScore").textContent = state.score;
+      $("resAcc").textContent = `${acc}%`;
+      $("resRatio").textContent = `${state.correctCount} / ${wrong}`;
+      $("resBestStreak").textContent = `🔥 ${state.bestStreak}`;
+
+      state.reviewFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderReview();
+      showScreen("resultScreen");
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isRight)
+        : state.history;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="review-item ok"><div class="review-q">🎯 Sempurna! Tidak ada jawaban salah pada sesi ini.</div></div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => {
+        const rightLabel = item.actualIsSafe ? "🛡️ AMAN" : "🚨 BAHAYA";
+        const userLabel = item.userChoseSafe ? "🛡️ AMAN" : "🚨 BAHAYA";
+        return `
+          <div class="review-item ${item.isRight ? "ok" : "bad"}">
+            <div class="review-q">${idx + 1}. [${item.level}] ${item.scenarioText}</div>
+            <div class="review-meta">
+              ${item.isRight
+                ? `✅ <strong>Penilaian Tepat:</strong> ${rightLabel}`
+                : `❌ <strong>Pilihanmu:</strong> ${userLabel} • ✅ <strong>Seharusnya:</strong> ${rightLabel}`
+              }
+            </div>
+            <div class="review-exp">💡 ${item.reflection}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("#levelOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.querySelectorAll("#countOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = btn.dataset.count;
+      });
+    });
+
+    $("startBtn").addEventListener("click", startGame);
+    $("btnSafe").addEventListener("click", () => submitAnswer(true));
+    $("btnDanger").addEventListener("click", () => submitAnswer(false));
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("replayBtn").addEventListener("click", startGame);
+    $("backMenuBtn").addEventListener("click", () => showScreen("startScreen"));
+    $("homeBtn").addEventListener("click", () => showScreen("startScreen"));
+
+    $("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggle").textContent = state.soundOn ? "🔊 Suara" : "🔇 Bisukan";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("gameScreen").classList.contains("active")) return;
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        if (key === "1" || key === "a") submitAnswer(true);
+        if (key === "2" || key === "b") submitAnswer(false);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    initBankInfo();
+    renderStats();
+  
+const MT = (()=>{
+ const key='sln.mastery.v1.17'; let data={items:{},attempts:0,correct:0,best:0},available=true;
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&x.items)data=x;}catch(e){available=false;}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch(e){available=false;}};
+ const id=(l,x)=>l+':'+BANK[l].indexOf(x);
+ const wordId=(l,x)=>l+':'+BANK[l].findIndex(y=>y.w===x.w&&y.h===x.h);
+ const known=()=>(()=>{try{return (loadStats().mastered||[]).map(String)}catch(e){return []}})();
+ const levels=()=>[...new Set(BANK_SOAL.map(q=>q[0]))].map(l=>({name:({SD1:'SD 1–3',SD2:'SD 4–6',SMA:'SMA/SMK'})[l]||l,ids:BANK_SOAL.flatMap((q,i)=>q[0]===l?[String(i)]:[])}));
+ const ids=()=>levels().flatMap(x=>x.ids);
+ const mastered=()=>[...new Set([...known(),...Object.keys(data.items).filter(k=>data.items[k].ok)])].filter(k=>ids().includes(k));
+ const prioritize=(arr,keyFn)=>{const m=new Set(mastered());return arr.slice().sort((a,b)=>Number(m.has(keyFn(a)))-Number(m.has(keyFn(b))));};
+ function render(){const el=document.getElementById('sln-mastery-panel');if(!el)return;const all=ids(),m=new Set(mastered()),done=new Set([...m,...Object.keys(data.items)]);let count=all.filter(k=>done.has(k)).length;const pct=all.length?Math.round(m.size/all.length*100):0;el.querySelector('[data-metrics]').textContent=`Dikerjakan ${count}/${all.length} · Dikuasai ${m.size} (${pct}%) · Akurasi ${data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—'} · Rekor baru ${data.best}`;el.querySelector('progress').max=all.length||1;el.querySelector('progress').value=m.size;el.querySelector('[data-levels]').textContent=levels().map(l=>l.name+': '+l.ids.filter(k=>m.has(k)).length+'/'+l.ids.length).join(' · ');el.querySelector('[data-storage]').textContent=available?'Progres lokal; akurasi dihitung sejak pembaruan.':'Penyimpanan lokal tidak tersedia; progres hanya sementara.';}
+ function record(k,ok,score,skip=false){if(!ids().includes(k))return;const x=data.items[k]||{ok:false};x.ok=x.ok||!!ok;data.items[k]=x;if(!skip){data.attempts++;if(ok)data.correct++;}data.best=Math.max(data.best,Number(score)||0);save();render();}
+ const panel=document.createElement('section');panel.id='sln-mastery-panel';panel.setAttribute('aria-label','Progres pembelajaran');panel.innerHTML='<strong>Progres pembelajaran</strong><p data-metrics></p><progress value="0" max="1" aria-label="Penguasaan soal"></progress><p data-levels></p><small data-storage></small>';const host=document.querySelector('.app')||document.querySelector('main')||document.body;host.append(panel);queueMicrotask(render);
+ return {id,wordId,record,prioritize,mastered};
+})();
+</script>
+</body>
+</html>

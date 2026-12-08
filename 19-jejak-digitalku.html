@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jejak Digitalku — Reputasi &amp; Privasi Daring (320 Kasus)</title>
+  <style>
+    :root {
+      --bg-1: #ccfbf1;
+      --bg-2: #f8fafc;
+      --bg-3: #e0e7ff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #99f6e4;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(15, 118, 110, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(15, 118, 110, 0.16);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #0d9488 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* START SCREEN */
+    .hero-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eef2ff 100%);
+      border: 1px solid #99f6e4;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.24rem;
+      color: #134e4a;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .bank-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #115e59;
+      border: 1px solid #5eead4;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 0 9px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #5eead4;
+      background: #f0fdfa;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .best-bar {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .best-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #14b8a6 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #f0fdfa;
+    }
+
+    /* GAME SCREEN */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .hud-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hud-item strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #2dd4bf);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .level-SD { background: #dcfce7; color: #166534; }
+    .level-SMP { background: #dbeafe; color: #1e40af; }
+    .level-SMA { background: #fef3c7; color: #92400e; }
+
+    .q-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .scenario-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.11rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.52;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0d9488;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .q-prompt {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* 3 DECISION CARDS */
+    .decisions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .decision-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .decision-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(15, 118, 110, 0.12);
+    }
+
+    .decision-key {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #0f766e;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .decision-btn:hover:not(:disabled) .decision-key {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .decision-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    .decision-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+    }
+
+    .decision-btn.picked-correct {
+      opacity: 1 !important;
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .decision-btn.picked-correct .decision-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .decision-btn.picked-wrong {
+      opacity: 1 !important;
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    .decision-btn.picked-wrong .decision-key {
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    .decision-btn.reveal-right {
+      opacity: 0.98 !important;
+      border-color: var(--ok);
+      border-style: dashed;
+      background: var(--ok-bg);
+    }
+
+    .decision-btn.reveal-right .decision-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-desc {
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* RESULT SCREEN */
+    .result-hero {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #f0fdfa 0%, #eef2ff 100%);
+      border: 1px solid #99f6e4;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rank-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #134e4a;
+    }
+
+    .rank-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .result-actions .primary-btn {
+      margin-top: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left-color: var(--ok); }
+    .review-item.bad { border-left-color: var(--bad); }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hud, .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .q-text {
+        font-size: 1.02rem;
+      }
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* SLN Design System v1 — standalone visual layer */
+:root{--sln-accent:#6944b9;--sln-dark:#49318a;--sln-soft:#eee6ff;--sln-bg:#faf7ff;--sln-ink:#17243b;--sln-muted:#526178;--sln-line:#d9e2ef;--sln-shadow:0 5px 0 #dfe6ef,0 12px 28px #20304a0c;--primary:var(--sln-accent);--primary-dark:var(--sln-dark);--primary-light:var(--sln-soft);--primary-soft:var(--sln-soft);--text:var(--sln-ink);--text-muted:var(--sln-muted);--radius:20px;--border:var(--sln-line)}
+body{background:linear-gradient(145deg,var(--sln-soft),var(--sln-bg) 45%,#fff);color:var(--sln-ink);font-family:Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;min-width:0}
+button,input,select{font-family:inherit} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sln-accent);outline-offset:3px} button{touch-action:manipulation} 
+body{padding:20px 12px 36px}.app{max-width:880px;border:1px solid var(--sln-line);border-radius:20px;box-shadow:var(--sln-shadow)}.topbar{background:linear-gradient(125deg,var(--sln-dark),var(--sln-accent));padding:16px 20px}.brand h1{font-size:1.15rem;line-height:1.3}.brand-icon{border:1px solid #ffffff55;border-radius:12px}.brand p{font-size:.8rem}.screen{padding:22px}.hero-box{background:linear-gradient(125deg,var(--sln-soft),var(--sln-bg));border:1px solid var(--sln-line);border-radius:18px;position:relative;overflow:hidden}.hero-box h2{color:var(--sln-dark);font-size:1.4rem}.hero-box p{color:var(--sln-muted)}.pill{border-color:var(--sln-line);color:var(--sln-dark)}.choice-card{border-color:var(--sln-line);border-radius:14px;min-height:58px}.choice-card.selected{background:var(--sln-soft);border-color:var(--sln-accent);box-shadow:0 0 0 2px var(--sln-soft)}.primary-btn{background:var(--sln-accent);box-shadow:0 4px 0 var(--sln-dark);border-radius:14px;min-height:48px}.secondary-btn{border-color:var(--sln-line);min-height:44px}.hud-item,.stat-card,.best-bar{border-color:var(--sln-line);border-radius:14px;background:var(--sln-bg)}.progress-fill{background:var(--sln-accent)}.progress-wrap{background:var(--sln-soft)}.question-card{border-color:var(--sln-line);border-radius:18px;background:var(--sln-bg)}.q-text{color:var(--sln-ink);overflow-wrap:anywhere}.scenario-label,.feed-label,.topic-tag,.clue-label,.domino-label{background:var(--sln-soft);color:var(--sln-dark)}.option-btn,.decision-btn,.phenomenon-btn,.impact-btn,.verdict-btn{min-height:48px;border-radius:14px}.option-btn:not(:disabled),.decision-btn:not(:disabled),.phenomenon-btn:not(:disabled),.impact-btn:not(:disabled),.verdict-btn:not(:disabled){border-color:var(--sln-line)}.result-hero{border-radius:18px}.icon-btn{min-height:40px}.sln-emblem{width:80px;height:80px;float:right;margin:0 0 10px 12px;filter:drop-shadow(0 3px 0 #24304b15)}@media(max-width:550px){body{padding:10px 8px 24px}.screen{padding:15px}.topbar{padding:12px}.hero-box h2{font-size:1.15rem}.sln-emblem{width:58px;height:58px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-item{min-width:0}.options-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-card{min-width:0}.brand h1{font-size:1rem}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>#sln-mastery-panel{margin:16px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#17243b;font:14px/1.5 system-ui,sans-serif}#sln-mastery-panel p{margin:6px 0}#sln-mastery-panel progress{width:100%;height:12px;accent-color:var(--primary,#3356bd)}#sln-mastery-panel small{color:#475569}</style></head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">👣</div>
+        <div>
+          <h1>Jejak Digitalku</h1>
+          <p>SLN Mini Games · Literasi Digital • Reputasi Positif &amp; Privasi Daring</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" type="button" title="Suara">🔊 Suara</button>
+        <button id="homeBtn" class="icon-btn" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box"><svg class="sln-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="7" y="7" width="86" height="86" rx="24" fill="#6944b9"/><circle cx="81" cy="19" r="5" fill="#ffe18a"/><rect x="33" y="21" width="34" height="58" rx="8" fill="none" stroke="white" stroke-width="5"/><path d="M41 44h18M41 53h18" stroke="#ffe18a" stroke-width="5" stroke-linecap="round"/></svg>
+        <h2>Bangun Reputasi Positif, Jaga Privasi Sepanjang Masa!</h2>
+        <p>Setiap unggahan, komentar, pengaturan privasi, dan data yang kamu bagikan membentuk <strong>jejak digital</strong> yang bertahan lama. Analisis setiap situasi berikut, lalu pilih <strong>1 dari 3 keputusan paling bijak</strong>!</p>
+        <div class="bank-badges" id="bankBadges"></div>
+      </div>
+
+      <div class="section-label">1. Pilih Jenjang</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="choice-card selected" data-level="ALL" type="button">
+          <strong>🌐 Semua Jenjang</strong>
+          <span id="cnt-ALL">320 kasus campuran</span>
+        </button>
+        <button class="choice-card" data-level="SD" type="button">
+          <strong>🌱 SD</strong>
+          <span id="cnt-SD">107 kasus dasar</span>
+        </button>
+        <button class="choice-card" data-level="SMP" type="button">
+          <strong>🌿 SMP</strong>
+          <span id="cnt-SMP">107 kasus menengah</span>
+        </button>
+        <button class="choice-card" data-level="SMA" type="button">
+          <strong>🌳 SMA</strong>
+          <span id="cnt-SMA">106 kasus lanjutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Pilih Jumlah Kasus per Sesi</div>
+      <div class="option-grid" id="countOptions">
+        <button class="choice-card selected" data-count="10" type="button">
+          <strong>⚡ 10 Kasus</strong>
+          <span>Main cepat (~3 menit)</span>
+        </button>
+        <button class="choice-card" data-count="20" type="button">
+          <strong>🎯 20 Kasus</strong>
+          <span>Latihan standar</span>
+        </button>
+        <button class="choice-card" data-count="35" type="button">
+          <strong>🔥 35 Kasus</strong>
+          <span>Tantangan penuh</span>
+        </button>
+        <button class="choice-card" data-count="MAX" type="button">
+          <strong>🏆 Semua Tersedia</strong>
+          <span>Mode maraton</span>
+        </button>
+      </div>
+
+      <div class="best-bar">
+        <span>🏅 Skor Tertinggi: <strong id="bestScoreText">0</strong></span>
+        <span>✅ Dikuasai: <strong id="masteredText">0 / 320</strong></span>
+        <span>📊 Sesi Selesai: <strong id="gamesPlayedText">0</strong></span>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">👣 Mulai Misi Jejak Digital</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <small>Progres</small>
+          <strong id="hudProgress">1 / 10</strong>
+        </div>
+        <div class="hud-item">
+          <small>Skor</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Streak</small>
+          <strong id="hudStreak">🔥 0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Benar</small>
+          <strong id="hudCorrect">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span id="qLevelTag" class="level-tag level-SD">Jenjang SD</span>
+          <span id="qNumber" class="q-number">Kasus #1</span>
+        </div>
+        <div class="scenario-label">🔐 Situasi Reputasi &amp; Privasi Daring:</div>
+        <div id="qText" class="q-text">Memuat situasi jejak digital...</div>
+        <div class="q-prompt">⬇️ Pilih 1 dari 3 keputusan terbaik di bawah ini:</div>
+      </div>
+
+      <div id="decisionsList" class="decisions-list"></div>
+
+      <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+        <div class="feedback-title">
+          <span id="feedbackHeadline"></span>
+          <span id="feedbackPoints"></span>
+        </div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="primary-btn" type="button">Lanjut Kasus Berikutnya ➜</button>
+      </div>
+
+      <div class="shortcut-hint">Pintasan keyboard: <strong>1 / A</strong>, <strong>2 / B</strong>, <strong>3 / C</strong> = Pilih Keputusan • <strong>Enter / Spasi</strong> = Lanjut</div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankEmoji" class="rank-emoji">👣</div>
+        <div id="rankTitle" class="rank-title">Arsitek Jejak Digital Positif</div>
+        <div id="rankSub" class="rank-sub">Luar biasa! Keputusanmu menjaga privasi pribadi sekaligus membangun reputasi daring yang membanggakan.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <small>Skor Akhir</small>
+          <strong id="resScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Akurasi</small>
+          <strong id="resAcc">0%</strong>
+        </div>
+        <div class="stat-card">
+          <small>Benar / Salah</small>
+          <strong id="resRatio">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Streak Terbaik</small>
+          <strong id="resBestStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="replayBtn" class="primary-btn" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <button id="backMenuBtn" class="secondary-btn" type="button">⚙️ Ganti Pengaturan</button>
+      </div>
+
+      <div class="review-header">
+        <h3>📝 Ulasan Keputusan &amp; Refleksi Jejak Digital</h3>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Salah Saja</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL LENGKAP: 320 KASUS (107 SD + 107 SMP + 106 SMA)
+    // Format: [jenjang, situasi, [keputusanTerbaik, pengecoh1, pengecoh2], refleksi]
+    // Catatan: Opsi ke-0 selalu keputusan terbaik; saat ditampilkan urutannya diacak otomatis.
+    // =========================================================================
+    const BANK_SOAL = [
+      // ==================== SD: 50 KASUS ====================
+      ["SD", "Kamu membuat akun baru di permainan edukasi online dan diminta mengisi nama pengguna (username).", [
+        "Memakai nama samaran (nickname) yang kreatif tanpa mencantumkan nama lengkap maupun tahun lahir.",
+        "Menuliskan nama lengkap sesuai akta kelahiran ditambah alamat rumah.",
+        "Menggunakan nomor telepon orang tua sebagai nama pengguna."
+      ], "Nama samaran melindungi identitas asli anak dari orang asing di ruang bermain daring."],
+      ["SD", "Seorang pemain yang belum pernah kamu kenal di dunia nyata bertanya di kolom obrolan: 'Kamu sekolah di mana dan rumahmu di jalan apa?'", [
+        "Menolak menjawab dengan sopan, tidak membagikan alamat, lalu memberi tahu orang tua.",
+        "Memberi tahu nama sekolah saja asalkan tidak menyebutkan nomor rumah.",
+        "Menyebutkan alamat lengkap agar terlihat ramah dan mendapat teman baru."
+      ], "Nama sekolah dan alamat rumah termasuk informasi pribadi penting yang tidak boleh diberikan kepada orang asing."],
+      ["SD", "Kamu merasa kesal karena teman sekelas tidak sengaja menjatuhkan bukumu, lalu ingin menulis status kemarahan di media sosial.", [
+        "Menahan diri tidak menulis di media sosial, menenangkan hati, lalu membicarakannya baik-baik saat bertemu.",
+        "Menulis sindiran dengan huruf kapital penuh supaya semua teman tahu dia bersalah.",
+        "Mengunggah foto teman tersebut sambil memberi tulisan ejekan."
+      ], "Unggahan emosional meninggalkan jejak digital negatif yang sulit dihapus meskipun kemarahan sudah reda."],
+      ["SD", "Selesai mengerjakan tugas di komputer perpustakaan sekolah, bel tanda pulang berbunyi.", [
+        "Menekan tombol keluar (Logout) dari akun belajar terlebih dahulu sebelum mematikan atau meninggalkan komputer.",
+        "Langsung menutup layar browser tanpa keluar akun karena terburu-buru pulang.",
+        "Membiarkan akun tetap terbuka agar besok tidak perlu mengetik kata sandi lagi."
+      ], "Selalu keluar (logout) dari perangkat bersama mencegah orang lain membuka atau menyalahgunakan akun kita."],
+      ["SD", "Keluargamu sedang berlibur ke luar kota selama tiga hari dan kamu ingin mengunggah foto jalan-jalan ke media sosial keluarga.", [
+        "Menyimpan foto terlebih dahulu dan baru mengunggahnya setelah tiba kembali di rumah dengan selamat.",
+        "Mengunggah foto secara langsung disertai tulisan 'Rumah kami kosong sampai hari Minggu!'.",
+        "Membagikan lokasi langsung (live location) setiap jam agar semua orang tahu rumah sedang kosong."
+      ], "Mengumumkan rumah dalam keadaan kosong di internet dapat mengundang risiko pencurian."],
+      ["SD", "Saat membuat kata sandi baru untuk akun belajar daring, apa pilihan yang paling aman?", [
+        "Membuat kombinasi huruf besar, huruf kecil, dan angka yang unik serta mencatatnya di buku catatan rahasia bersama orang tua.",
+        "Memakai kata sandi '12345678' atau tanggal lahir agar mudah ditebak.",
+        "Menggunakan nama depan sendiri tanpa angka supaya cepat diketik."
+      ], "Kata sandi yang kuat dan tidak mengandung data pribadi mudah ditebak membuat akun lebih aman."],
+      ["SD", "Kamu memotret teman yang sedang tertawa lucu di kelas dan ingin mengunggahnya ke grup atau status.", [
+        "Meminta izin terlebih dahulu kepada teman tersebut dan menghormati keputusannya jika ia menolak.",
+        "Langsung mengunggahnya karena menurutmu foto itu sangat lucu.",
+        "Mengunggahnya diam-diam tanpa memberi tahu teman yang ada di dalam foto."
+      ], "Meminta izin sebelum mengunggah foto orang lain menunjukkan rasa hormat terhadap privasi teman."],
+      ["SD", "Sebuah situs permainan gratis memunculkan formulir yang meminta nomor HP dan alamat email orang tua sebelum mulai bermain.", [
+        "Menutup halaman tersebut dan bertanya kepada orang tua sebelum mengisi data pribadi apa pun.",
+        "Mengisi nomor HP dan alamat rumah secara asal maupun asli tanpa bertanya kepada orang tua.",
+        "Meminjam KTP orang tua untuk difoto dan dikirim ke situs permainan."
+      ], "Anak-anak perlu selalu berkonsultasi dengan orang tua sebelum memberikan data pribadi di situs web."],
+      ["SD", "Kamu melihat banyak komentar kasar di bawah sebuah video anak-anak di internet.", [
+        "Tidak ikut menulis komentar kasar dan berpindah menonton tayangan lain yang bermanfaat.",
+        "Ikut menuliskan kata-kata kasar supaya terlihat keren di kolom komentar.",
+        "Membalas semua komentar kasar dengan makian yang lebih keras."
+      ], "Setiap komentar yang kita tulis tercatat pada akun kita dan mencerminkan kepribadian kita di dunia maya."],
+      ["SD", "Kamu diminta memilih foto profil untuk akun permainan daring yang dapat dilihat oleh seluruh pemain di dunia.", [
+        "Memasang gambar ilustrasi, avatar, atau foto hewan peliharaan daripada foto wajah jarak dekat.",
+        "Memasang foto wajah jelas dengan seragam lengkap terlihat nama sekolah.",
+        "Memasang foto bersama seluruh anggota keluarga di depan rumah."
+      ], "Avatar atau ilustrasi menjaga privasi visual anak di ruang publik internet."],
+      ["SD", "Aplikasi permainan baru meminta izin untuk mengakses daftar kontak dan galeri foto di tabletmu.", [
+        "Menolak izin yang tidak berhubungan dengan permainan dan meminta bantuan orang tua mengecek pengaturannya.",
+        "Menyetujui semua permintaan izin tanpa membaca agar game cepat terbuka.",
+        "Memberikan izin akses ke semua foto keluarga supaya permainan berjalan lancar."
+      ], "Aplikasi permainan sederhana tidak membutuhkan akses ke kontak maupun foto pribadi."],
+      ["SD", "Sebuah akun asing tanpa foto profil mengirimkan permintaan pertemanan di aplikasi obrolan.", [
+        "Menolak atau mengabaikan permintaan pertemanan dari akun yang tidak dikenal di dunia nyata.",
+        "Langsung menerima pertemanan supaya jumlah teman terlihat banyak.",
+        "Menerima pertemanan lalu mengirimkan foto selfie perkenalan."
+      ], "Berteman hanya dengan orang yang dikenal di dunia nyata menjaga lingkaran komunikasi tetap aman."],
+      ["SD", "Kamu meraih juara lomba menggambar dan menerima piagam yang mencantumkan alamat rumah lengkap serta nomor induk siswa.", [
+        "Menutupi bagian alamat rumah dan nomor induk sebelum memotret piagam untuk dibagikan.",
+        "Memotret piagam secara utuh dengan zoom jelas pada bagian alamat rumah.",
+        "Menuliskan tambahan nomor HP di samping foto piagam sebelum diunggah."
+      ], "Menyamarkan informasi sensitif pada sertifikat memungkinkan kita berbagi kebahagiaan tanpa membocorkan data pribadi."],
+      ["SD", "Saat bermain game bersama teman, timmu kalah dan kamu merasa sangat kecewa.", [
+        "Mengucapkan 'Permainan yang seru, ayo coba lagi nanti!' dengan sikap sportif.",
+        "Mengetik kata-kata mengejek di obrolan tim untuk menyalahkan teman.",
+        "Mengeluarkan kata kasar lalu memblokir semua teman sekelas."
+      ], "Sikap sportif di dunia maya membangun reputasi sebagai teman bermain yang menyenangkan dan dewasa."],
+      ["SD", "Sebuah halaman web menawarkan stiker animasi gratis jika kamu memasukkan alamat email dan kata sandi akun belajarmu.", [
+        "Menutup halaman tersebut karena kata sandi tidak boleh dimasukkan di luar halaman login resmi.",
+        "Memasukkan kata sandi akun belajar demi mendapatkan stiker lucu.",
+        "Memasukkan kata sandi akun milik kakak agar tidak memakai akun sendiri."
+      ], "Menjaga kata sandi hanya pada situs resmi mencegah pencurian akun dan penyalahgunaan identitas."],
+      ["SD", "Kamu melihat kembali komentar lama di akunmu yang ternyata bernada kurang sopan saat masih lebih kecil.", [
+        "Segera menghapus komentar kurang sopan tersebut dan berkomitmen menulis komentar positif ke depannya.",
+        "Membiarkannya saja dan menambahkan komentar kasar baru di bawahnya.",
+        "Membagikan ulang komentar kasar itu agar dilihat lebih banyak orang."
+      ], "Membersihkan jejak digital lama yang kurang baik membantu memperbaiki citra diri di masa depan."],
+      ["SD", "Orang tuamu membantumu mengatur pengaturan privasi pada akun media sosial keluarga.", [
+        "Mengatur akun menjadi privat sehingga hanya keluarga dan teman dekat tepercaya yang dapat melihat unggahan.",
+        "Mengatur akun menjadi terbuka untuk seluruh dunia agar siapa saja bebas mengunduh foto.",
+        "Menuliskan kata sandi akun di bagian bio profil agar tidak lupa."
+      ], "Pengaturan akun privat membatasi siapa saja yang dapat melihat aktivitas dan foto keluarga."],
+      ["SD", "Teman bermain mengajak bertukar kata sandi akun game dengan alasan ingin saling membantu menyelesaikan misi.", [
+        "Menolak dengan sopan karena kata sandi adalah rahasia pribadi dan mengajak bermain bersama di waktu luang.",
+        "Memberikan kata sandi akun karena percaya teman tidak akan mengubah apa pun.",
+        "Menuliskan kata sandi di grup chat agar semua teman bisa memakainya bergantian."
+      ], "Bahkan kepada sahabat dekat sekalipun, kata sandi pribadi tidak sepatutnya dibagikan."],
+      ["SD", "Kamu memotret sepeda barumu di halaman depan rumah dan ingin membagikannya kepada sepupu.", [
+        "Memastikan nomor rumah dan pelat nomor kendaraan keluarga tidak terlihat di dalam bingkai foto.",
+        "Mengambil foto tepat di bawah papan alamat jalan dan nomor rumah yang jelas.",
+        "Menambahkan teks lokasi titik GPS rumah secara rinci di atas foto."
+      ], "Petunjuk visual seperti nomor rumah dan pelat kendaraan dapat dipakai untuk melacak alamat tempat tinggal."],
+      ["SD", "Teman sekelas membagikan gambar pemandangan hasil karyanya di grup belajar kelas.", [
+        "Memberikan apresiasi tulus seperti 'Wah, perpaduan warna langitnya bagus sekali!'",
+        "Menulis komentar 'Biasa aja, gambarku jauh lebih bagus dari ini.'",
+        "Mengunduh gambarnya lalu mengunggah ulang dengan mengaku sebagai karya sendiri."
+      ], "Komentar yang menghargai karya orang lain menciptakan jejak interaksi yang ramah dan terpuji."],
+      ["SD", "Saat membuka peramban di komputer sekolah, muncul kotak pertanyaan: 'Simpan kata sandi untuk situs ini?'", [
+        "Memilih tombol 'Jangan Pernah' (Never) agar kata sandi tidak tersimpan di komputer umum.",
+        "Memilih tombol 'Simpan' supaya siswa berikutnya bisa ikut masuk.",
+        "Memilih 'Simpan' lalu meninggalkan komputer dalam keadaan menyala."
+      ], "Menyimpan kata sandi di perangkat publik memudahkan pengguna berikutnya mengakses akun pribadi kita."],
+      ["SD", "Kamu ingin membagikan jadwal kegiatanmu setiap minggu di profil akun media sosial.", [
+        "Tidak membagikan jadwal kegiatan rutin pribadi agar keselamatan dan privasi tetap terjaga.",
+        "Menuliskan jam berangkat sekolah, rute jalan kaki, dan jam pulang secara lengkap.",
+        "Mengumumkan tempat les dan jam sendirian menunggu jemputan setiap sore."
+      ], "Membagikan rutinitas harian secara terbuka di internet dapat membahayakan keselamatan anak."],
+      ["SD", "Di grup obrolan kelas, terjadi perbedaan pendapat mengenai tema hiasan kelas.", [
+        "Menyampaikan usulan dengan kalimat sopan dan menghormati pilihan mayoritas teman.",
+        "Mengirim pesan berulang kali dengan huruf kapital untuk memaksakan pendapat sendiri.",
+        "Mengejek teman yang mengusulkan ide berbeda dengan sebutan tidak kreatif."
+      ], "Cara kita berdiskusi di grup mencerminkan karakter dan kesantunan kita di lingkungan sekolah."],
+      ["SD", "Kamu mengaktifkan kunci layar (PIN atau pola) pada tablet belajar milikmu.", [
+        "Menjaga kerahasiaan PIN kunci layar agar foto dan akun belajar tetap terlindungi.",
+        "Menggunakan PIN '0000' dan memberi tahu semua orang di tempat umum.",
+        "Mematikan kunci layar sepenuhnya agar siapa saja bebas membuka pesan pribadi."
+      ], "Kunci layar adalah lapisan perlindungan pertama untuk menjaga privasi data pada perangkat."],
+      ["SD", "Kamu ingin mengunggah foto bersama kakek dan nenek saat acara ulang tahun keluarga.", [
+        "Meminta izin kepada kakek, nenek, dan orang tua sebelum membagikan foto tersebut.",
+        "Mengunggahnya tanpa izin sambil menuliskan alamat lengkap rumah kakek.",
+        "Mengunggah foto saat kakek belum siap berpose agar terlihat lucu."
+      ], "Setiap anggota keluarga berhak dimintai persetujuan sebelum fotonya dipublikasikan."],
+      ["SD", "Kamu melihat orang lain menuliskan alamat email dan nomor teleponnya di kolom komentar publik YouTube.", [
+        "Tidak meniru tindakan tersebut karena data kontak publik rentan dikirimi pesan penipuan.",
+        "Ikut menuliskan nomor HP sendiri di kolom komentar agar mendapat kenalan baru.",
+        "Mencatat nomor tersebut untuk dikirimi pesan iseng."
+      ], "Kolom komentar publik dapat dibaca jutaan orang sehingga bukan tempat untuk menaruh kontak pribadi."],
+      ["SD", "Teman tidak sengaja mengirimkan foto kartu identitas orang tuanya ke grup obrolan kelas.", [
+        "Segera menghubungi teman lewat pesan pribadi agar ia menghapus pesan tersebut untuk semua orang.",
+        "Menyimpan foto tersebut lalu menyebarkannya ke grup lain.",
+        "Menertawakan kecerobohan teman di grup kelas."
+      ], "Membantu teman segera menarik kembali data sensitif yang salah kirim adalah sikap peduli privasi sesama."],
+      ["SD", "Kamu ingin mencari gambar hewan langka untuk ditempel di tugas kliping sekolah.", [
+        "Mencari gambar bersama orang tua di situs edukasi ramah anak dan mencantumkan sumbernya.",
+        "Mengunduh gambar dari situs acak yang memunculkan banyak iklan mencurigakan.",
+        "Mengaku bahwa foto satwa langka tersebut hasil jepretan kamera sendiri."
+      ], "Menggunakan sumber edukasi tepercaya menjaga keamanan perangkat sekaligus melatih kejujuran akademik."],
+      ["SD", "Sebuah kuis hiburan daring meminta kamu menuliskan nama hewan peliharaan pertama dan nama sekolah dasar.", [
+        "Tidak mengisi kuis tersebut karena informasi tersebut sering dipakai untuk pertanyaan keamanan akun.",
+        "Mengisi semua jawaban dengan jujur dan membagikannya ke seluruh teman.",
+        "Mengisi data pribadi orang tua agar hasil kuis lebih akurat."
+      ], "Banyak kuis daring mengumpulkan informasi pribadi yang umum digunakan sebagai pertanyaan pemulihan kata sandi."],
+      ["SD", "Kamu menemukan ponsel teman tertinggal di bangku taman sekolah dengan layar terbuka.", [
+        "Langsung menyerahkan ponsel tersebut kepada guru piket tanpa membuka aplikasi atau pesannya.",
+        "Membaca isi pesan pribadi teman terlebih dahulu sebelum mengembalikannya.",
+        "Mengunggah status iseng dari akun media sosial teman yang sedang terbuka."
+      ], "Menghormati privasi perangkat orang lain menunjukkan integritas dan rasa saling percaya."],
+      ["SD", "Kamu membuat gambar digital yang bagus dan ingin membagikannya di galeri kelas daring.", [
+        "Menambahkan tanda nama kecil (watermark) di sudut gambar agar karya tetap memiliki identitas pembuatnya.",
+        "Menuliskan alamat rumah lengkap dan nomor telepon di tengah gambar.",
+        "Mengunggah karya milik teman tanpa mencantumkan namanya."
+      ], "Tanda nama sederhana melindungi hak karya tanpa perlu membocorkan data pribadi sensitif."],
+      ["SD", "Seorang pemain di game online meminta kamu pindah mengobrol ke aplikasi lain di luar game.", [
+        "Menolak ajakan pindah aplikasi dan segera melapor kepada orang tua.",
+        "Langsung memberikan nomor WhatsApp pribadi agar bisa mengobrol lebih bebas.",
+        "Mengikuti tautan obrolan rahasia yang dikirimkan pemain asing tersebut."
+      ], "Orang asing yang mengajak berpindah ke saluran pribadi di luar pengawasan platform patut diwaspadai."],
+      ["SD", "Kamu meminjam ponsel kakak untuk mencari bahan tugas sekolah di internet.", [
+        "Menggunakan peramban dengan tertib dan menutup tab pencarian tugas setelah selesai tanpa membuka pesan pribadi kakak.",
+        "Membuka galeri foto dan pesan pribadi kakak tanpa izin.",
+        "Mengubah pengaturan profil media sosial kakak secara diam-diam."
+      ], "Menjaga batasan privasi anggota keluarga berlaku di dunia nyata maupun pada perangkat digital."],
+      ["SD", "Apa yang dimaksud dengan 'jejak digital' saat kamu menggunakan internet?", [
+        "Semua catatan aktivitas yang tertinggal di internet seperti unggahan, komentar, dan riwayat pencarian.",
+        "Jejak sepatu yang menempel di lantai ruang laboratorium komputer.",
+        "Gambar telapak kaki yang dipasang sebagai latar belakang layar ponsel."
+      ], "Memahami konsep jejak digital membantu anak menyadari bahwa aktivitas daring meninggalkan rekaman."],
+      ["SD", "Kamu ingin berkomentar pada video tutorial membuat kerajinan kertas.", [
+        "Menulis kalimat sopan seperti 'Terima kasih tutorialnya mudah diikuti dan hasilnya rapi!'",
+        "Menulis komentar mengejek bentuk tangan pembuat video.",
+        "Menuliskan alamat rumah lengkap agar dikirimi hasil kerajinannya."
+      ], "Komentar yang membangun meninggalkan rekam jejak digital yang positif dan menyenangkan."],
+      ["SD", "Sebuah aplikasi senter di ponsel meminta izin akses ke lokasi GPS dan daftar kontak.", [
+        "Menolak izin tersebut karena senter hanya membutuhkan akses lampu kilat kamera.",
+        "Memberikan semua izin agar lampu senter menyala lebih terang.",
+        "Mengirimkan daftar kontak secara manual kepada pembuat aplikasi."
+      ], "Memahami kesesuaian fungsi aplikasi dengan izin yang diminta melatih kesadaran privasi sejak dini."],
+      ["SD", "Teman mengajak membuat video menirukan gerakan berbahaya dari internet untuk diunggah ke media sosial.", [
+        "Menolak dengan tegas karena keselamatan diri jauh lebih penting daripada jumlah penonton.",
+        "Ikut merekam agar dianggap pemberani oleh teman-teman.",
+        "Menyuruh adik kecil melakukannya untuk direkam."
+      ], "Menjaga keselamatan dan memilih konten positif melindungi masa depan serta reputasi anak."],
+      ["SD", "Kamu melihat teman memposting foto raport yang memperlihatkan nilai dan nomor induk pribadinya.", [
+        "Mengingatkan teman dengan baik-baik lewat pesan pribadi untuk menyamarkan nomor induknya.",
+        "Menyebarkan foto raport tersebut ke grup lain untuk dibandingkan.",
+        "Mengejek nilai teman di kolom komentar terbuka."
+      ], "Saling mengingatkan untuk menjaga kerahasiaan dokumen sekolah membangun lingkungan digital yang aman."],
+      ["SD", "Mengapa kita harus berpikir sebelum mengunggah foto atau tulisan ke internet?", [
+        "Karena unggahan di internet dapat disimpan orang lain dan bertahan sangat lama meskipun sudah dihapus.",
+        "Karena internet akan otomatis mati jika kita mengunggah foto.",
+        "Karena komputer hanya bisa menyimpan satu foto saja."
+      ], "Kesadaran bahwa unggahan sulit ditarik kembali membuat kita lebih bijak sebelum menekan tombol kirim."],
+      ["SD", "Kamu menggunakan foto diri saat mengikuti kegiatan menanam pohon di sekolah untuk majalah dinding digital.", [
+        "Memastikan foto sudah disetujui guru dan tidak mencantumkan data kontak pribadi siswa.",
+        "Menuliskan nomor telepon masing-masing siswa di bawah foto.",
+        "Mengunggah foto tanpa sepengetahuan sekolah maupun orang tua."
+      ], "Kegiatan positif seperti pelestarian lingkungan menjadi contoh jejak digital baik bila dikelola dengan aman."],
+      ["SD", "Saat bermain tebak-tebakan di forum anak, ada pertanyaan 'Apa nama jalan tempat tinggalmu sekarang?'", [
+        "Melewati pertanyaan tersebut dan memilih menjawab tebak-tebakan pengetahuan umum saja.",
+        "Menjawab nama jalan, nomor rumah, dan patokan dekat rumah.",
+        "Mengunggah foto depan rumah sebagai bukti jawaban."
+      ], "Data lokasi tempat tinggal harus selalu dijaga kerahasiaannya di forum publik."],
+      ["SD", "Kamu menerima email konfirmasi pendaftaran akun belajar di rumah.", [
+        "Memeriksa bersama orang tua dan menyimpan informasi akun dengan aman tanpa dibagikan ke teman.",
+        "Meneruskan email tersebut ke seluruh grup obrolan game.",
+        "Memotret isi email lalu menjadikannya foto profil."
+      ], "Informasi pendaftaran akun memuat detail sensitif yang perlu disimpan secara pribadi."],
+      ["SD", "Teman sekelas membuat saluran berbagi cerita dongeng suara dan meminta pendapatmu.", [
+        "Memberikan dukungan semangat dan saran membangun dengan bahasa yang ramah.",
+        "Menertawakan suaranya di kolom komentar agar dilihat orang lain.",
+        "Membagikan nomor telepon teman tersebut di deskripsi video."
+      ], "Dukungan positif antar-teman menciptakan jejak kebersamaan yang sehat di dunia maya."],
+      ["SD", "Kamu melihat tautan undian berhadiah muncul saat membaca komik daring.", [
+        "Mengabaikan iklan tersebut dan tidak memasukkan nama maupun alamat rumah.",
+        "Mengisi nama lengkap, sekolah, dan nomor HP agar dikirim hadiah.",
+        "Membagikan tautan iklan tersebut ke seluruh anggota keluarga."
+      ], "Menghindari formulir hadiah yang meminta data pribadi melindungi keluarga dari penyalahgunaan data."],
+      ["SD", "Setelah selesai memakai aplikasi belajar di ponsel orang tua, apa langkah terbaik?", [
+        "Mengembalikan ponsel kepada orang tua dengan sopan dan tidak mengubah pengaturan privasi perangkat.",
+        "Mengunduh berbagai aplikasi tambahan tanpa izin orang tua.",
+        "Mengirim pesan dari akun media sosial orang tua kepada temanmu."
+      ], "Menghormati perangkat orang tua bagian dari tanggung jawab penggunaan gawai bersama."],
+      ["SD", "Kamu ingin menuliskan biodata singkat di profil aplikasi baca buku sekolah.", [
+        "Menuliskan hobi membaca dan buku favorit tanpa mencantumkan alamat rumah atau nomor HP.",
+        "Menuliskan alamat rumah lengkap dan jadwal pulang sekolah.",
+        "Menuliskan nama ibu kandung dan tanggal lahir lengkap."
+      ], "Biodata singkat cukup berisi minat positif tanpa membuka informasi identitas sensitif."],
+      ["SD", "Seseorang di ruang obrolan game mengaku bisa memberimu koin gratis jika kamu mengirimkan foto kartu pelajar.", [
+        "Menolak permintaan tersebut, memblokir akunnya, dan memberi tahu orang tua.",
+        "Mengirimkan foto kartu pelajar karena ingin mendapat koin gratis.",
+        "Meminjam kartu pelajar kakak untuk difoto dan dikirim."
+      ], "Kartu pelajar memuat identitas resmi sekolah yang tidak boleh diserahkan kepada orang asing."],
+      ["SD", "Kamu membantu merapikan meja komputer keluarga dan melihat catatan kata sandi tertempel di layar monitor.", [
+        "Menyarankan kepada orang tua untuk menyimpan catatan kata sandi di tempat tertutup yang aman.",
+        "Memotret catatan kata sandi tersebut dan mengirimkannya ke grup teman.",
+        "Membagikan kata sandi tersebut agar teman bisa ikut memakai komputer."
+      ], "Menyimpan kata sandi di tempat tertutup mencegah kebocoran akses akun keluarga."],
+      ["SD", "Saat berdiskusi kelompok daring, salah satu teman kesulitan menyalakan kamera karena jaringan lambat.", [
+        "Memaklumi kondisinya dengan ramah dan melanjutkan diskusi menggunakan suara atau chat.",
+        "Mengejeknya di chat karena tidak menyalakan kamera.",
+        "Memaksanya menyalakan kamera dan memotret layar wajahnya untuk disebar."
+      ], "Menghargai kenyamanan dan kondisi teknis teman mencerminkan empati di ruang digital."],
+      ["SD", "Bagaimana cara membangun jejak digital yang baik sejak bangku sekolah dasar?", [
+        "Selalu berbahasa santun, menjaga rahasia data pribadi, dan membagikan karya atau hal bermanfaat.",
+        "Sebanyak mungkin membagikan foto lokasi harian dan rahasia teman.",
+        "Menggunakan akun anonim untuk mengomentari semua unggahan orang lain dengan kasar."
+      ], "Kebiasaan sopan dan menjaga privasi sejak dini membentuk reputasi digital yang positif di masa depan."],
+
+      // ==================== SMP: 50 KASUS ====================
+      ["SMP", "Kamu memiliki akun kedua (second account) yang dikunci privat dan berniat mengunggah keluhan bernada sindiran tentang salah satu guru.", [
+        "Membatalkan niat mengunggah sindiran karena konten di akun privat tetap dapat di-screenshot dan merusak reputasi.",
+        "Tetap mengunggahnya karena merasa akun privat aman dari pengawasan siapa pun.",
+        "Mengunggahnya lalu menghapusnya setelah 10 menit agar tidak terlacak."
+      ], "Akun privat bukanlah jaminan kerahasiaan mutlak; tangkapan layar dapat menyebarkan unggahan ke ruang publik."],
+      ["SMP", "Teman menandai (tag) akunmu pada sebuah foto pesta ulang tahun yang menampilkan suasana kurang pantas.", [
+        "Mengaktifkan fitur peninjauan tanda (tag review) dan menghapus tanda akunmu dari foto tersebut.",
+        "Membiarkan foto tersebut terpampang di profil utama agar terlihat populer.",
+        "Membalas dengan mengunggah foto memalukan milik teman tersebut."
+      ], "Mengontrol penandaan foto membantu menjaga citra profil agar tetap sesuai nilai yang kamu pegang."],
+      ["SMP", "Bangga diterima di SMP favorit, kamu memotret kartu pelajar baru yang memuat NISN, tanggal lahir, dan alamat lengkap untuk diunggah ke story.", [
+        "Menyamarkan NISN, tanggal lahir, dan alamat rumah terlebih dahulu sebelum membagikan foto kartu pelajar.",
+        "Mengunggah foto kartu pelajar secara utuh agar semua pengikut dapat membacanya.",
+        "Menambahkan nomor WhatsApp pribadi di keterangan foto kartu pelajar."
+      ], "NISN dan tanggal lahir adalah data kependudukan pendidikan yang rawan disalahgunakan jika dipublikasikan."],
+      ["SMP", "Seorang teman mengunggah foto candid dirimu yang kurang pantas ke story media sosial tanpa meminta izin terlebih dahulu.", [
+        "Menghubunginya secara pribadi dengan sopan untuk meminta foto tersebut dihapus dari story.",
+        "Menyerangnya di kolom komentar publik dengan kata-kata kasar.",
+        "Membuat akun palsu untuk melaporkan akun teman tersebut secara massal."
+      ], "Komunikasi pribadi yang asertif menyelesaikan pelanggaran privasi pertemanan secara dewasa tanpa memperkeruh suasana."],
+      ["SMP", "Setiap kali berkumpul bersama teman di kafe atau pusat perbelanjaan, kamu terbiasa memakai stiker lokasi langsung (live geotag).", [
+        "Menonaktifkan lokasi langsung saat berada di tempat tersebut dan baru mengunggah foto setelah pulang.",
+        "Selalu membagikan lokasi langsung secara rinci termasuk nomor meja tempat duduk.",
+        "Menandai lokasi seluruh teman yang ikut berkumpul tanpa bertanya kepada mereka."
+      ], "Menunda unggahan lokasi (delayed posting) mencegah penguntitan fisik di waktu nyata."],
+      ["SMP", "Kamu ingin membagikan cerita pribadi tentang perjuangan pulih dari cedera olahraga hanya kepada sahabat terdekat.", [
+        "Mengatur daftar pemirsa unggahan ke fitur 'Teman Dekat' (Close Friends) yang telah diseleksi dengan cermat.",
+        "Mengunggahnya secara publik agar ribuan orang asing dapat berkomentar bebas.",
+        "Mengirimkannya ke seluruh grup angkatan yang berisi ratusan anggota."
+      ], "Mengelola audiens unggahan menyesuaikan tingkat keterbukaan informasi dengan lingkaran kepercayaanmu."],
+      ["SMP", "Sebuah aplikasi filter foto viral meminta izin akses penuh ke Daftar Kontak, Log Panggilan, dan Pesan SMS.", [
+        "Membatalkan pemasangan aplikasi tersebut karena permintaan izinnya jauh melampaui fungsi pengolah foto.",
+        "Menyetujui seluruh izin karena aplikasi tersebut sedang tren di kalangan remaja.",
+        "Memberikan izin sementara lalu membiarkannya tetap aktif di latar belakang."
+      ], "Aplikasi pengolah foto tidak membutuhkan akses kontak maupun SMS; izin berlebihan berisiko mencuri data pribadi."],
+      ["SMP", "Menjelang pemilihan pengurus OSIS, panitia seleksi menelusuri jejak media sosial para kandidat.", [
+        "Melakukan audit profil secara mandiri, mengarsipkan unggahan kurang pantas, dan menonjolkan kegiatan positif.",
+        "Membuat akun baru sehari sebelum seleksi sambil membiarkan akun lama penuh komentar kasar tetap aktif.",
+        "Menghapus seluruh foto profil tetapi tetap menulis komentar mengejek kandidat lain."
+      ], "Organisasi sekolah dan lembaga pendidikan kerap meninjau rekam jejak digital untuk menilai integritas calon pengurus."],
+      ["SMP", "Seseorang di grup obrolan hobi meminta foto selfie sambil memegang kartu identitas dengan iming-iming hadiah pulsa.", [
+        "Menolak tegas karena foto wajah bersama kartu identitas dapat disalahgunakan untuk verifikasi pinjaman ilegal.",
+        "Mengirimkan foto selfie memegang kartu pelajar asalkan bagian tanda tangan ditutup.",
+        "Meminta adik berfoto dengan kartu identitas untuk dikirimkan."
+      ], "Swafoto dengan kartu identitas (e-KYC) merupakan syarat verifikasi keuangan yang sangat berbahaya jika jatuh ke tangan asing."],
+      ["SMP", "Kamu membaca unggahan opini yang membuatmu kesal di media sosial dan ingin membalas di kolom komentar.", [
+        "Mengambil jeda menenangkan diri dan menyampaikan tanggapan secara objektif tanpa serangan personal.",
+        "Menuliskan komentar makian menggunakan akun utama agar terlihat berani.",
+        "Mengajak teman-teman menyerang akun penulis unggahan secara beramai-ramai."
+      ], "Komentar publik yang santun dan berbasis argumen menjaga martabat diri di ruang diskusi terbuka."],
+      ["SMP", "Apa perbedaan utama antara jejak digital aktif dan jejak digital pasif?", [
+        "Jejak aktif dibuat secara sadar melalui unggahan/komentar, sedangkan jejak pasif terekam otomatis lewat riwayat penjelajahan, lokasi, dan cookies.",
+        "Jejak aktif hanya ada di komputer, sedangkan jejak pasif hanya ada di ponsel.",
+        "Jejak aktif bisa dihapus selamanya, sedangkan jejak pasif hanya muncul saat baterai penuh."
+      ], "Memahami kedua jenis jejak digital membuat pelajar sadar bahwa data aktivitas terekam meski tidak mengunggah status."],
+      ["SMP", "Kamu sering memakai tombol 'Masuk dengan Google' saat mencoba berbagai situs kuis dan permainan web.", [
+        "Meninjau pengaturan keamanan akun Google secara berkala dan mencabut izin akses situs yang sudah tidak digunakan.",
+        "Membiarkan ratusan situs pihak ketiga tetap terhubung dengan akun utama selamanya.",
+        "Menggunakan akun belajar resmi sekolah untuk mendaftar ke seluruh situs hiburan."
+      ], "Mencabut akses aplikasi pihak ketiga yang tidak terpakai memutus celah kebocoran data dari layanan eksternal."],
+      ["SMP", "Teman mengajak membuat video konten prank yang mengagetkan pengunjung perpustakaan umum demi mengejar jumlah tayangan.", [
+        "Menolak ajakan tersebut karena mengganggu kenyamanan publik dan menciptakan jejak digital yang memalukan.",
+        "Ikut merekam asalkan wajahmu tidak terlihat di kamera.",
+        "Mengunggah video tersebut dengan menandai lokasi perpustakaan."
+      ], "Konten yang merugikan orang lain demi popularitas dapat merusak reputasi hingga bertahun-tahun kemudian."],
+      ["SMP", "Sahabatmu menceritakan masalah pribadinya lewat pesan langsung dan memintamu menjaga kerahasiaannya.", [
+        "Menjaga kepercayaan tersebut dengan tidak mengambil tangkapan layar maupun meneruskannya kepada siapa pun.",
+        "Mengambil tangkapan layar percakapan lalu mengirimkannya ke satu teman dekat lain.",
+        "Menjadikan inti curhatannya sebagai status sindiran tanpa menyebut nama."
+      ], "Menjaga kerahasiaan komunikasi privat adalah fondasi etika privasi dan kepercayaan antar-teman."],
+      ["SMP", "Kamu tidak ingin profil media sosial pribadimu mudah muncul saat nama lengkapmu dicari di mesin pencari umum.", [
+        "Mengaktifkan opsi pembatasan pengindeksan mesin pencari pada pengaturan privasi akun media sosial.",
+        "Mengganti nama profil menjadi tulisan 'Jangan Dicari' tetapi tetap membiarkan akun terbuka publik.",
+        "Menuliskan alamat rumah di bio agar orang tahu itu akun aslimu."
+      ], "Pengaturan privasi mesin pencari membantu mengendalikan visibilitas profil di luar platform media sosial."],
+      ["SMP", "Kamu membeli tiket kereta api antar-kota atau tiket acara dan ingin membagikan antusiasme perjalanan di media sosial.", [
+        "Menyamarkan kode QR, kode batang (barcode), dan kode pemesanan (booking code) sebelum mengunggah foto tiket.",
+        "Memotret tiket secara penuh sehingga kode QR dapat dipindai dengan jelas oleh pengikut.",
+        "Menuliskan nomor identitas pemesan di bagian keterangan unggahan."
+      ], "Kode pemesanan dan barcode pada tiket dapat digunakan pihak tak bertanggung jawab untuk mengakses atau mengubah jadwal perjalanan."],
+      ["SMP", "Sebuah akun asing mengaku sebagai pencari bakat model remaja dan meminta foto pribadi lewat pesan langsung.", [
+        "Tidak mengirim foto apa pun, memblokir akun tersebut, dan berdiskusi dengan orang tua atau guru BK.",
+        "Mengirimkan beberapa foto terlebih dahulu untuk melihat apakah tawarannya nyata.",
+        "Memberikan alamat rumah agar pihak agensi bisa datang langsung."
+      ], "Modus pencari bakat palsu sering memanfaatkan keinginan remaja untuk terkenal demi mengumpulkan foto pribadi."],
+      ["SMP", "Saat ini kamu memakai satu kata sandi yang sama persis untuk akun email utama, media sosial, dan gim daring.", [
+        "Membuat kata sandi berbeda dan kuat untuk setiap akun penting serta mengaktifkan autentikasi dua faktor (2FA).",
+        "Menambahkan satu angka di belakang kata sandi yang sama untuk semua akun.",
+        "Menyimpan daftar kata sandi di catatan media sosial dengan status privat."
+      ], "Kata sandi unik mencegah efek domino apabila salah satu layanan mengalami kebocoran data."],
+      ["SMP", "Dalam acara pentas seni sekolah, seorang siswa lupa lirik lagu di atas panggung dan tampak gugup.", [
+        "Memberikan tepuk tangan dukungan dan tidak menyebarkan rekaman kegugupannya untuk bahan olok-olok.",
+        "Merekam momen salah lirik tersebut lalu membuat video parodi di media sosial.",
+        "Mengunggah potongannya ke grup angkatan dengan emoji tertawa."
+      ], "Menahan diri dari menyebarkan momen rentan orang lain menjaga empati dan martabat komunitas sekolah."],
+      ["SMP", "Kamu menyadari iklan di media sosial selalu menampilkan barang yang baru saja kamu cari di peramban.", [
+        "Meninjau pengaturan personalisasi iklan, membatasi pelacakan lintas aplikasi, dan membersihkan cookies secara berkala.",
+        "Menghapus aplikasi kalkulator karena mengira kalkulator merekam pencarian.",
+        "Membagikan data profil secara terbuka agar iklan menjadi semakin banyak."
+      ], "Mengelola izin pelacakan iklan dan cookies memberi kendali lebih besar atas jejak data penjelajahan."],
+      ["SMP", "Kamu memotret keponakan yang masih balita dan ingin mengunggahnya ke akun media sosial publikmu.", [
+        "Meminta izin kepada orang tua anak tersebut dan mempertimbangkan privasi jangka panjang sang anak.",
+        "Mengunggahnya secara publik disertai nama lengkap dan tempat penitipan anaknya.",
+        "Mengunggah foto saat anak tersebut sedang menangis tanpa busana lengkap."
+      ], "Praktik berbagi foto anak secara bijak (sharenting yang bertanggung jawab) melindungi privasi anak sejak kecil."],
+      ["SMP", "Aplikasi prakiraan cuaca meminta izin akses lokasi saat pertama kali dibuka.", [
+        "Memberikan izin 'Perkiraan Lokasi' (Approximate Location) hanya saat aplikasi digunakan.",
+        "Memberikan izin 'Lokasi Presisi Setiap Saat' meskipun aplikasi sedang ditutup.",
+        "Memasukkan alamat rumah dan nomor kamar secara manual."
+      ], "Perkiraan lokasi kota sudah cukup untuk menampilkan cuaca tanpa perlu membocorkan koordinat titik rumah."],
+      ["SMP", "Diskusi di forum hobi daring mulai memanas dan beberapa anggota saling melontarkan hinaan pribadi.", [
+        "Menarik diri dari perdebatan toksik atau mengembalikan diskusi ke topik hobi secara objektif.",
+        "Ikut menghina supaya dianggap membela kelompokmu.",
+        "Membocorkan akun media sosial pribadi lawan debat agar diserang."
+      ], "Menjaga kepala dingin di forum daring melindungi reputasi kita dari jejak konflik yang tidak produktif."],
+      ["SMP", "Kamu memenangkan lomba karya ilmiah remaja dan menulis artikel sains populer di blog sekolah.", [
+        "Mendokumentasikan proses riset dan hasil karya secara rapi sebagai portofolio jejak digital positif.",
+        "Mengunggah data mentah responden penelitian yang memuat nama dan alamat lengkap peserta.",
+        "Menyalin artikel dari internet tanpa mencantumkan sumber agar terlihat cepat selesai."
+      ], "Karya tulis dan prestasi akademik menjadi aset jejak digital berharga untuk jenjang pendidikan berikutnya."],
+      ["SMP", "Setelah mengaktifkan autentikasi dua faktor (2FA), aplikasi menampilkan daftar kode pemulihan cadangan (backup codes).", [
+        "Mencatat atau mencetak kode pemulihan tersebut dan menyimpannya di tempat aman offline bersama orang tua.",
+        "Menyimpannya di unggahan foto media sosial yang diatur privat.",
+        "Mengabaikan kode pemulihan karena yakin ponsel tidak akan pernah hilang."
+      ], "Kode pemulihan offline sangat penting untuk memulihkan akses akun apabila ponsel hilang atau rusak."],
+      ["SMP", "Seorang kenalan baru di internet memintamu mengirimkan foto pribadi dengan fitur 'sekali lihat' (view once).", [
+        "Tetap menolak mengirim foto pribadi sensitif karena penerima tetap bisa memotret layar memakai perangkat lain.",
+        "Mengirimkannya karena yakin fitur sekali lihat mustahil disimpan penerima.",
+        "Mengirimkannya asalkan wajah ditutup sebagian dengan stiker."
+      ], "Fitur pesan sementara tidak menghapus risiko tangkapan layar atau pemotretan eksternal oleh penerima."],
+      ["SMP", "Kamu membuat folder Google Drive untuk mengumpulkan tugas kelompok bersama empat teman sekelas.", [
+        "Mengatur izin berbagi tautan khusus untuk alamat email anggota kelompok dan guru pembimbing.",
+        "Mengatur tautan menjadi 'Siapa saja di internet yang memiliki tautan dapat mengedit'.",
+        "Membagikan tautan terbuka folder tugas ke kolom komentar media sosial publik."
+      ], "Pembatasan akses kolaborasi melindungi karya tugas kelompok dari perubahan atau pencurian pihak luar."],
+      ["SMP", "Sebuah berita duka atau musibah kecelakaan diunggah di portal berita media sosial.", [
+        "Menyampaikan belasungkawa secara sopan atau menahan diri dari berkomentar jika tidak memiliki hal empatik untuk disampaikan.",
+        "Menuliskan candaan tidak sensitif demi mendapat banyak tanda suka.",
+        "Meminta foto korban tanpa sensor di kolom komentar."
+      ], "Empati di ruang publik mencerminkan kematangan emosional dan penghormatan terhadap sesama manusia."],
+      ["SMP", "Kamu teringat masih memiliki akun media sosial lama buatan masa SD yang penuh unggahan kekanak-kanakan.", [
+        "Masuk kembali ke akun lama tersebut untuk menghapus unggahan kurang pantas atau menonaktifkannya secara permanen.",
+        "Membiarkannya terbuka publik dengan kata sandi lama yang lemah.",
+        "Menggunakan akun lama itu untuk menulis komentar sindiran kepada teman."
+      ], "Merapikan akun lama mencegah jejak digital masa lalu mengganggu citra diri saat ini."],
+      ["SMP", "Seseorang sering meninggalkan komentar negatif yang memancing emosi di setiap unggahan karyamu.", [
+        "Menggunakan fitur 'Batasi' (Restrict) atau blokir serta menyaring kata kunci komentar negatif.",
+        "Membalas setiap komentar negatif dengan kemarahan panjang lebar.",
+        "Membagikan profil pengomentar ke story agar pengikutmu menyerangnya balik."
+      ], "Fitur moderasi akun membantu menjaga kesehatan mental dan ketenangan ruang berkarya tanpa drama publik."],
+      ["SMP", "Kamu ingin membuka kesempatan kolaborasi karya desain atau musik melalui profil media sosialmu.", [
+        "Mencantumkan alamat email khusus kolaborasi daripada nomor WhatsApp pribadi di bio profil.",
+        "Menuliskan nomor WhatsApp pribadi dan alamat rumah lengkap di bio profil terbuka.",
+        "Meminta orang asing menelepon langsung kapan saja ke nomor pribadi."
+      ], "Alamat email khusus kolaborasi memisahkan interaksi publik dari kontak pribadi sehari-hari."],
+      ["SMP", "Teman mengatakan tidak masalah mengunggah foto memalukan karena nanti bisa langsung dihapus setelah 5 menit.", [
+        "Menjelaskan bahwa dalam hitungan detik foto bisa diunduh atau di-screenshot orang lain sehingga tidak benar-benar hilang.",
+        "Setuju mengunggahnya karena tombol hapus otomatis menghilangkan seluruh salinan di internet.",
+        "Mengunggahnya di jam tengah malam saat dikira tidak ada yang melihat."
+      ], "Kecepatan penyebaran digital membuat pencegahan sebelum mengunggah jauh lebih efektif daripada menghapus belakangan."],
+      ["SMP", "Sebuah unggahan viral mengajak pengguna menjawab: 'Sebutkan nama hewan peliharaan pertama, jalan masa kecil, dan tanggal lahirmu!'", [
+        "Tidak ikut menjawab karena kombinasi informasi tersebut kerap digunakan untuk menebak pertanyaan keamanan akun.",
+        "Menjawab semuanya dengan lengkap di kolom komentar publik.",
+        "Menjawab menggunakan data milik orang tua agar lebih seru."
+      ], "Rekayasa sosial berkedok permainan tanya-jawab mengumpulkan jawaban pertanyaan verifikasi keamanan pengguna."],
+      ["SMP", "Kamu membagikan video latihan paduan suara atau olahraga ekstrakurikuler sekolah ke media sosial.", [
+        "Memastikan tidak menampilkan jadwal latihan rutin rinci maupun titik lokasi gerbang belakang sekolah secara terbuka.",
+        "Menuliskan jadwal pulang latihan setiap hari secara rinci di deskripsi video.",
+        "Merekam seluruh siswa tanpa izin pembina ekstrakurikuler."
+      ], "Menampilkan semangat kegiatan positif tetap aman bila detail jadwal dan lokasi rentan tidak dipublikasikan."],
+      ["SMP", "Saat berada di pusat perbelanjaan atau stasiun, pengaturan Wi-Fi dan Bluetooth ponselmu masih menyala otomatis.", [
+        "Mematikan koneksi otomatis Wi-Fi dan Bluetooth di tempat umum agar perangkat tidak terhubung ke jaringan tak dikenal.",
+        "Membiarkan ponsel terhubung otomatis ke jaringan terbuka mana pun yang tersedia.",
+        "Mengirimkan berkas pribadi melalui Bluetooth terbuka di tempat ramai."
+      ], "Menonaktifkan koneksi otomatis mencegah penyadapan data pada jaringan publik yang tidak terenkripsi."],
+      ["SMP", "Kamu membeli buku atau perlengkapan olahraga secara daring dan ingin menulis ulasan produk.", [
+        "Menulis ulasan jujur dan santun sesuai kondisi barang tanpa menyebarkan data pribadi kurir maupun alamat rumah.",
+        "Memotret paket dengan label alamat rumah dan nomor HP terlihat jelas lalu mengunggahnya di ulasan.",
+        "Menuliskan kata-kata kasar dan fitnah karena pengiriman terlambat satu jam."
+      ], "Menyamarkan label pengiriman saat mengunggah foto ulasan melindungi alamat rumah dan nomor kontak."],
+      ["SMP", "Di laboratorium komputer sekolah, kamu melihat akun media sosial teman masih terbuka di layar komputer sebelah.", [
+        "Segera mengklik tombol Logout tanpa membaca pesan pribadinya, lalu memberi tahu teman tersebut secara pribadi.",
+        "Membaca riwayat obrolan pribadinya terlebih dahulu karena penasaran.",
+        "Menuliskan status lucu menggunakan akun teman tersebut."
+      ], "Menjaga privasi akun teman saat menemukan perangkat terbuka adalah tanda karakter yang dapat dipercaya."],
+      ["SMP", "Kamu tidak sengaja melihat lembaran daftar nilai ulangan seluruh siswa di meja kelas lalu memotretnya.", [
+        "Tidak membagikan foto daftar nilai tersebut kepada siapa pun dan menghapusnya demi menghormati privasi teman.",
+        "Mengunggah foto daftar nilai ke grup angkatan agar semua tahu nilai tertinggi dan terendah.",
+        "Mengirimkan nilai rendah seorang teman ke grup lain untuk bahan candaan."
+      ], "Hasil belajar akademik adalah informasi pribadi setiap siswa yang patut dihormati kerahasiaannya."],
+      ["SMP", "Kamu membuat alamat email baru yang akan digunakan untuk mendaftar lomba akademik dan menghubungi guru.", [
+        "Memilih alamat email rapi menggunakan nama asli atau inisial sopan serta foto profil yang pantas.",
+        "Menggunakan alamat email bernada candaan kasar agar terlihat unik.",
+        "Memakai foto profil meme mengejek saat mengirim email tugas kepada guru."
+      ], "Identitas email yang rapi membangun kesan pertama yang positif dan bertanggung jawab."],
+      ["SMP", "Aplikasi email dan media sosial menyediakan fitur peringatan masuk (login alerts) saat ada perangkat baru mengakses akun.", [
+        "Mengaktifkan notifikasi peringatan login agar segera mengetahui dan mengamankan akun jika ada akses asing.",
+        "Mematikan semua notifikasi keamanan karena dianggap mengganggu.",
+        "Mengabaikan email peringatan login dari kota lain."
+      ], "Peringatan login memungkinkan deteksi dini apabila kata sandi berhasil ditebak pihak lain."],
+      ["SMP", "Terjadi kesalahpahaman di rumah sehingga kamu merasa sedih dan ingin mencurahkan seluruh masalah keluarga di media sosial.", [
+        "Membicarakan perasaan tersebut secara langsung dengan orang tua, keluarga tepercaya, atau guru BK daripada mengumbarnya di internet.",
+        "Mengunggah tangkapan layar pertengkaran keluarga di story publik.",
+        "Menulis utas panjang tentang kekurangan anggota keluarga agar mendapat simpati warganet."
+      ], "Masalah keluarga bersifat privat; mengunggahnya ke ruang publik dapat memperburuk keadaan dan meninggalkan jejak menyakitkan."],
+      ["SMP", "Salah satu teman sekelompokmu menyampaikan bahwa ia tidak nyaman wajahnya dipublikasikan di media sosial.", [
+        "Menghormati batasannya dengan mengambil foto tanpa dirinya atau menutupi wajahnya dengan stiker atas persetujuannya.",
+        "Tetap mengunggah foto wajahnya karena merasa itu hakmu sebagai pemilik kamera.",
+        "Mengejeknya di grup sebagai orang yang terlalu berlebihan."
+      ], "Menghargai persetujuan digital teman mempererat persahabatan yang sehat dan saling menghormati."],
+      ["SMP", "Kamu ingin memasang ekstensi pengubah tampilan warna peramban (browser) dari tautan forum yang tidak dikenal.", [
+        "Hanya memasang ekstensi dari toko resmi peramban dan memeriksa izin akses data yang diminta ekstensi tersebut.",
+        "Memasang ekstensi dari file unduhan bebas dan menyetujui izin membaca seluruh data situs web.",
+        "Memasang puluhan ekstensi acak tanpa memeriksa pengembangnya."
+      ], "Ekstensi peramban berbahaya dapat membaca seluruh aktivitas penjelajahan hingga kata sandi pengguna."],
+      ["SMP", "Setelah menempuh perjalanan liburan bersama keluarga, kamu memotret paspor dan kartu keluarga di meja sebelum disimpan.", [
+        "Tidak pernah memotret dokumen kependudukan untuk diunggah ke media sosial dan menyimpannya secara aman.",
+        "Mengunggah foto paspor ke story dengan keterangan 'Siap berangkat liburan!'.",
+        "Mengirimkan foto kartu keluarga ke grup hobi sebagai bukti asal daerah."
+      ], "Paspor dan kartu keluarga memuat nomor identitas vital yang menjadi sasaran utama pencurian identitas."],
+      ["SMP", "Bagaimana cara terbaik melakukan audit jejak digital diri sendiri secara berkala?", [
+        "Mengetik nama lengkap sendiri di mesin pencari, memeriksa pengaturan privasi tiap akun, dan merapikan unggahan lama.",
+        "Membuat sebanyak mungkin akun anonim baru setiap bulan.",
+        "Menghapus seluruh riwayat browser tetapi tetap mengunggah informasi pribadi setiap hari."
+      ], "Audit berkala membantu memastikan informasi yang tampil tentang diri kita di internet tetap akurat dan aman."],
+
+      // ==================== SMA: 50 KASUS ====================
+      ["SMA", "Menjelang seleksi masuk perguruan tinggi (SNBP/SNBT/jalur prestasi) dan pendaftaran beasiswa, langkah strategis apa yang perlu dilakukan terkait jejak digital?", [
+        "Melakukan audit nama di mesin pencari, membersihkan unggahan tidak pantas, dan menonjolkan portofolio karya serta prestasi.",
+        "Membiarkan seluruh unggahan emosional masa lalu tetap publik karena panitia tidak pernah memeriksa internet.",
+        "Menghapus seluruh nama asli di internet dan menggantinya dengan karakter acak."
+      ], "Penilai beasiswa, kampus, dan rekruter kerap menelusuri nama kandidat untuk melihat rekam jejak karakter dan prestasi."],
+      ["SMA", "Kamu memotret kegiatan riset lapangan menggunakan kamera ponsel dan ingin membagikan file foto asli kepada publik di forum terbuka.", [
+        "Menghapus metadata EXIF (koordinat GPS, waktu pengambilan, dan tipe perangkat) sebelum membagikan foto ke ruang publik.",
+        "Mengirimkan file foto mentah beresolusi penuh agar siapa pun bisa melihat titik koordinat GPS lokasi pengambilan.",
+        "Menambahkan alamat rumah peneliti di dalam metadata foto."
+      ], "Metadata EXIF pada file foto asli dapat menyimpan koordinat GPS presisi tempat foto diambil."],
+      ["SMA", "Saat melamar program magang siswa atau kepanitiaan tingkat nasional, alamat email seperti apa yang sebaiknya digunakan?", [
+        "Alamat email profesional menggunakan nama lengkap asli yang mudah dibaca dan rapi.",
+        "Alamat email lama dengan kata-kata candaan atau istilah gaul ekstrem.",
+        "Alamat email milik teman agar tidak perlu memeriksa kotak masuk sendiri."
+      ], "Alamat email profesional mencerminkan kesiapan, keseriusan, dan kredibilitas pelamar."],
+      ["SMA", "Kamu menemukan akun media sosial palsu yang memakai foto dan nama lengkapmu untuk menipu orang lain.", [
+        "Mendokumentasikan bukti tangkapan layar, melaporkannya melalui fitur peniruan identitas (impersonation), dan membuat klarifikasi resmi.",
+        "Membiarkannya saja hingga korban penipuan mendatangi sekolahmu.",
+        "Membuat akun palsu balik untuk menyerang akun penipu tersebut."
+      ], "Dokumentasi bukti dan pelaporan resmi mempercepat penghapusan akun tiruan sekaligus melindungi reputasimu."],
+      ["SMA", "Sebagai siswa SMA kelas 12, bagaimana cara membangun jejak digital profesional yang mendukung karier masa depan?", [
+        "Membangun portofolio karya terstruktur di platform seperti LinkedIn, GitHub, atau blog akademik secara jujur dan konsisten.",
+        "Mengunggah sertifikat palsu agar terlihat memiliki banyak pengalaman organisasi.",
+        "Mengunggah keluhan tentang setiap tugas sekolah di jaringan profesional."
+      ], "Portofolio digital yang autentik menjadi bukti nyata kompetensi dan minat akademik pelajar."],
+      ["SMA", "Sebuah situs web investasi atau pinjaman daring yang tidak terdaftar di OJK meminta unggahan foto KTP dan swafoto memegang KTP.", [
+        "Menolak keras dan keluar dari situs karena foto KTP dan swafoto sangat rawan disalahgunakan untuk kejahatan finansial.",
+        "Mengunggah foto KTP asalkan bagian alamat ditutup sedikit dengan jari.",
+        "Menggunakan KTP anggota keluarga untuk menguji keamanan situs tersebut."
+      ], "Kebocoran foto KTP dan swafoto dapat membuat korban terjerat pinjaman ilegal atas nama identitasnya."],
+      ["SMA", "Kamu perlu mengirimkan pindaian KTP atau kartu identitas untuk pendaftaran resmi seleksi perguruan tinggi atau pembukaan rekening bank.", [
+        "Menambahkan tanda air (watermark) bertuliskan tujuan pengiriman dan tanggal di area aman tanpa menutupi data utama.",
+        "Mengirimkan salinan polos tanpa tanda air ke beberapa nomor WhatsApp perantara.",
+        "Mengunggah salinan dokumen tersebut ke folder penyimpanan publik agar mudah diunduh."
+      ], "Watermark membatasi penyalahgunaan salinan identitas apabila terjadi kebocoran di pihak penerima."],
+      ["SMA", "Selama bertahun-tahun kamu sering memakai fitur OAuth ('Masuk dengan Google/Apple') pada puluhan situs web dan aplikasi.", [
+        "Melakukan audit aplikasi terhubung secara berkala dan mencabut izin akses layanan yang tidak lagi dipakai.",
+        "Membiarkan seluruh aplikasi lama tetap memiliki izin membaca informasi profil akun utama.",
+        "Membagikan token akses akun kepada pengembang aplikasi."
+      ], "Mencabut izin OAuth lama memperkecil permukaan serangan apabila salah satu layanan pihak ketiga diretas."],
+      ["SMA", "Kamu mengalami pengalaman kurang menyenangkan saat mengikuti kegiatan eksternal dan ingin menyampaikan kritik.", [
+        "Menyampaikan evaluasi secara konstruktif melalui saluran resmi penyelenggara tanpa penghinaan personal di media sosial.",
+        "Membuat utas viral yang menyerang nama baik individu tertentu tanpa ruang klarifikasi.",
+        "Membocorkan nomor telepon panitia acara ke kolom komentar publik."
+      ], "Komunikasi kritis yang santun dan melalui jalur tepat menjaga profesionalisme serta menghindarkan risiko hukum."],
+      ["SMA", "Dalam perspektif Undang-Undang Perlindungan Data Pribadi (UU PDP), bagaimana sikap yang tepat terhadap data pribadi orang lain?", [
+        "Tidak mengumpulkan, menyebarkan, atau mempublikasikan data pribadi orang lain tanpa persetujuan sah dari pemilik data.",
+        "Bebas menyebarkan nomor telepon dan alamat teman selama tidak disertai ancaman.",
+        "Mengunggah daftar NIK teman sekelas karena dianggap sudah menjadi teman dekat."
+      ], "UU PDP melindungi hak setiap individu atas kerahasiaan data pribadi umum maupun spesifik."],
+      ["SMA", "Kamu sedang menelusuri informasi sensitif terkait kesehatan mental atau konsultasi medis melalui peramban web.", [
+        "Mengaktifkan perlindungan pelacakan ketat (anti-tracking), membersihkan cookies pihak ketiga, dan memakai mesin pencari ramah privasi.",
+        "Masuk ke seluruh akun media sosial secara bersamaan di tab yang sama tanpa perlindungan pelacak.",
+        "Membagikan riwayat pencarian medis ke grup obrolan publik."
+      ], "Pelacak lintas situs (cross-site trackers) dapat merekam minat pencarian sensitif untuk profil iklan."],
+      ["SMA", "Kamu menerima pemberitahuan bahwa alamat emailmu tercatat dalam kebocoran data (data breach) dari sebuah situs web lama.", [
+        "Segera mengganti kata sandi pada situs tersebut dan seluruh akun lain yang pernah memakai sandi serupa, lalu mengaktifkan 2FA.",
+        "Mengabaikan peringatan tersebut selama akun email masih bisa dibuka hari ini.",
+        "Mengunggah daftar kata sandi lamamu ke forum untuk mengecek apakah masih aktif."
+      ], "Pelaku kejahatan siber sering memakai teknik credential stuffing untuk mencoba sandi bocor pada akun lain."],
+      ["SMA", "Sebagai panitia publikasi seminar SMA, kamu diminta mengunggah pengumuman daftar peserta yang lolos seleksi.", [
+        "Hanya menampilkan nama dan kode registrasi peserta tanpa mempublikasikan nomor WhatsApp, alamat, maupun email lengkap.",
+        "Mengunggah file spreadsheet lengkap berisi nama, nomor HP, email, dan alamat rumah seluruh peserta.",
+        "Menempelkan tangkapan layar formulir pendaftaran mentah ke akun Instagram acara."
+      ], "Panitia kegiatan bertanggung jawab melindungi data pribadi peserta yang dipercayakan saat pendaftaran."],
+      ["SMA", "Mengapa menghapus unggahan kontroversial setelah sempat ramai dibagikan tidak menjamin jejak digitalnya lenyap?", [
+        "Karena salinan konten dapat tersimpan melalui tangkapan layar pengguna lain, mesin cache, maupun situs pengarsip web.",
+        "Karena tombol hapus pada media sosial sebenarnya tidak berfungsi sama sekali.",
+        "Karena setiap unggahan otomatis dicetak oleh penyedia layanan internet."
+      ], "Sifat duplikasi digital membuat pencegahan sebelum publikasi menjadi prinsip utama manajemen reputasi."],
+      ["SMA", "Kamu menggunakan layanan kecerdasan buatan (AI) generatif publik untuk membantu merapikan tulisan atau ringkasan dokumen.", [
+        "Menghapus seluruh nama asli, NIK, nomor rekening, dan rahasia organisasi sebelum memasukkan teks ke layanan AI publik.",
+        "Menempelkan dokumen kontrak lengkap berisi identitas dan data sensitif tanpa penyamaran.",
+        "Memasukkan kata sandi akun sekolah agar AI dapat merapikan email secara otomatis."
+      ], "Input pada layanan AI publik berpotensi digunakan untuk evaluasi atau pelatihan sistem sehingga data rahasia wajib disamarkan."],
+      ["SMA", "Kamu menerima hasil pemeriksaan kesehatan atau surat keterangan dokter untuk izin kegiatan sekolah.", [
+        "Mengirimkan dokumen medis hanya kepada wali kelas atau unit kesehatan sekolah melalui saluran resmi, bukan mengunggahnya ke media sosial.",
+        "Mengunggah foto hasil laboratorium medis lengkap ke story media sosial.",
+        "Membagikan nomor rekam medis di grup umum angkatan."
+      ], "Data kesehatan termasuk kategori data pribadi spesifik yang memerlukan perlindungan tingkat tinggi."],
+      ["SMA", "Sebelum menyetujui syarat penggunaan aplikasi baru yang mengumpulkan data biometrik wajah dan suara, tindakan terbaik adalah...", [
+        "Membaca kebijakan privasi terkait penyimpanan serta pembagian data, dan menolak jika pengumpulan data tidak proporsional.",
+        "Menekan 'Setuju' secepat mungkin agar tidak membuang waktu membaca ketentuan.",
+        "Memberikan izin akses penuh terhadap kamera dan mikrofon di latar belakang sepanjang hari."
+      ], "Literasi kebijakan privasi melindungi data biometrik yang bersifat permanen dan tidak dapat diganti seperti kata sandi."],
+      ["SMA", "Terjadi perdebatan tajam mengenai isu sosial di ruang diskusi daring antarpelajar.", [
+        "Menyampaikan argumen berbasis data terverifikasi dengan bahasa akademis tanpa menyerang martabat pribadi pihak lain.",
+        "Menggali foto lama lawan diskusi untuk dijadikan bahan ejekan personal (ad hominem).",
+        "Mengancam akan menyebarkan alamat sekolah lawan diskusi jika tidak menghapus komentarnya."
+      ], "Kualitas argumen di ruang publik menunjukkan kedewasaan intelektual dan etika kewargaan digital."],
+      ["SMA", "Saat berada di kafe, muncul jaringan Wi-Fi terbuka bernama 'Free_Cafe_WiFi_SuperFast' tanpa kata sandi.", [
+        "Menghindari jaringan terbuka mencurigakan tersebut (potensi Evil Twin Attack) dan menggunakan paket data seluler untuk transaksi penting.",
+        "Langsung membuka aplikasi mobile banking menggunakan Wi-Fi terbuka tersebut.",
+        "Mengirimkan salinan dokumen identitas melalui jaringan terbuka tanpa enkripsi."
+      ], "Titik akses palsu (Evil Twin) sering meniru nama Wi-Fi tempat umum untuk menyadap lalu lintas pengguna."],
+      ["SMA", "Kamu merekam rapat koordinasi panitia pensi sekolah yang membahas rincian anggaran dan nomor kontak sponsor.", [
+        "Mengatur visibilitas rekaman video menjadi 'Tidak Publik' (Private/Restricted) khusus pengurus dan menyensor bagian data sensitif.",
+        "Mengunggah rekaman rapat secara publik di YouTube dengan judul mencolok.",
+        "Membagikan tautan terbuka folder anggaran dan kontak sponsor ke bio media sosial."
+      ], "Informasi keuangan internal dan kontak mitra harus dibatasi hanya bagi pihak yang berwenang."],
+      ["SMA", "Untuk menjaga keamanan identitas digital jangka panjang, bagaimana strategi pengelolaan nomor telepon pribadi yang bijak?", [
+        "Memisahkan nomor utama untuk perbankan dan pemulihan akun dari nomor/email sekunder untuk registrasi belanja daring.",
+        "Mencantumkan nomor telepon utama yang terhubung ke perbankan pada seluruh formulir kupon belanja publik.",
+        "Menggunakan nomor telepon yang sama di semua bio media sosial terbuka."
+      ], "Pemisahan kanal komunikasi mengurangi risiko target penipuan terarah dan pembajakan nomor (SIM swap)."],
+      ["SMA", "Kamu melihat video perselisihan di ruang publik dan seseorang mengajak menyebarkan wajah serta identitas pelaku ke media sosial.", [
+        "Menolak menyebarkan identitas pribadi tanpa proses verifikasi berwenang untuk mencegah penghakiman massa dan pelanggaran hukum.",
+        "Ikut mengunggah identitas lengkapnya agar menjadi viral.",
+        "Menambahkan tuduhan tambahan tanpa bukti agar unggahan lebih ramai."
+      ], "Main hakim sendiri di media sosial (doxxing/trial by social media) melanggar asas praduga tak bersalah dan hukum privasi."],
+      ["SMA", "Kamu mengelola puluhan akun belajar, organisasi, dan layanan produktivitas dengan tingkat keamanan tinggi.", [
+        "Menggunakan pengelola kata sandi (password manager) terenkripsi untuk menghasilkan sandi acak unik sepanjang 16 karakter pada tiap layanan.",
+        "Menyimpan seluruh kata sandi di dokumen teks biasa tanpa enkripsi di desktop.",
+        "Menggunakan tanggal lahir yang dibalik sebagai kata sandi semua akun."
+      ], "Password manager memudahkan penggunaan kata sandi kompleks yang unik tanpa membebani ingatan."],
+      ["SMA", "Saat mengunggah proyek pemrograman ke repositori publik GitHub, kamu menyadari kunci API (API key) ikut terunggah di dalam kode.", [
+        "Segera mencabut/merotasi kunci API tersebut, membersihkan riwayat commit sensitif, dan menyimpannya di variabel lingkungan (.env).",
+        "Menghapus baris kunci API di commit terbaru saja sambil membiarkan kunci lama tetap aktif di riwayat commit.",
+        "Membiarkannya saja karena mengira tidak ada orang yang membaca repositori pelajar."
+      ], "Bot pemindai otomatis terus memantau repositori publik untuk mencuri kunci API yang terekspos dalam hitungan menit."],
+      ["SMA", "Kamu menampilkan proyek desain aplikasi hasil kerja tim di portofolio daring pribadimu.", [
+        "Mencantumkan peran spesifikmu serta memberikan kredit transparan kepada seluruh anggota tim kolaborator.",
+        "Mengklaim seluruh proyek sebagai karya tunggal pribadi tanpa menyebut rekan tim.",
+        "Mengunggah data uji coba yang memakai identitas asli pengguna tanpa penyamaran."
+      ], "Kejujuran atribusi membangun reputasi integritas yang sangat dihargai di lingkungan kampus maupun industri."],
+      ["SMA", "Sebuah tautan kuesioner daring beredar tanpa mencantumkan nama peneliti, asal institusi, maupun pernyataan kerahasiaan data.", [
+        "Memastikan kejelasan identitas peneliti, tujuan studi, dan jaminan anonimitas sebelum mengisi data apa pun.",
+        "Mengisi nama lengkap, NIK, dan nomor rekening pada kuesioner anonim tersebut.",
+        "Meneruskan tautan kuesioner mencurigakan ke seluruh grup tanpa verifikasi."
+      ], "Survei akademik yang beretika selalu menyertakan lembar informasi penelitian (informed consent) dan perlindungan data responden."],
+      ["SMA", "Merayakan kelulusan SMA, kamu ingin membagikan foto ijazah atau surat keterangan lulus sebagai ungkapan syukur.", [
+        "Menyamarkan nomor seri ijazah, NISN, tanggal lahir, dan tanda tangan pejabat sebelum mempublikasikan foto.",
+        "Memotret halaman depan dan belakang ijazah secara utuh tanpa sensor.",
+        "Menambahkan foto kartu identitas di samping ijazah dalam satu unggahan publik."
+      ], "Nomor seri ijazah dan NISN merupakan data akademik resmi yang rawan dipalsukan jika dipublikasikan terbuka."],
+      ["SMA", "Kamu ingin meminimalkan penyimpanan riwayat aktivitas penjelajahan dan lini masa lokasi pada akun Google pribadimu.", [
+        "Mengaktifkan fitur penghapusan otomatis (auto-delete) untuk riwayat aktivitas web dan menonaktifkan riwayat lokasi yang tidak diperlukan.",
+        "Membagikan linimasa lokasi perjalanan tahunan secara publik ke seluruh kontak.",
+        "Membiarkan pelacakan lokasi aktif di seluruh perangkat tanpa pernah ditinjau."
+      ], "Pengaturan retensi data otomatis menjaga jejak aktivitas tetap ramping dan terkendali."],
+      ["SMA", "Seseorang mengancam akan menyebarkan tangkapan layar percakapan lama atau foto pribadimu kecuali kamu menuruti permintaannya.", [
+        "Menghentikan komunikasi, menyimpan seluruh bukti ancaman, mengunci privasi akun, dan segera melapor kepada orang tua atau pihak berwenang.",
+        "Menuruti tuntutan pelaku dengan harapan ia akan menghapus file setelahnya.",
+        "Menghapus semua bukti pesan ancaman agar tidak diketahui siapa pun."
+      ], "Menuruti pemeras digital tidak menghentikan ancaman; pelaporan dan pengamanan bukti adalah langkah perlindungan utama."],
+      ["SMA", "Terjadi ketidakcocokan cara kerja dengan rekan tim saat mengikuti lomba debat atau karya tulis.", [
+        "Menyelesaikan evaluasi secara profesional dan tertutup tanpa menuliskan ulasan negatif tentang rekan tim di media sosial.",
+        "Membuat utas panjang yang menyalahkan rekan tim di ruang publik.",
+        "Mengunggah tangkapan layar percakapan internal tim ke forum lomba."
+      ], "Menjaga etika kolaborasi meskipun terjadi perbedaan pendapat mencerminkan kedewasaan profesional."],
+      ["SMA", "Saat mengirimkan CV dan portofolio PDF untuk melamar beasiswa, file tersebut dibuat dari aplikasi pengolah kata yang menyimpan metadata penulis dan komentar revisi.", [
+        "Memeriksa properti dokumen dan mengekspor salinan PDF bersih tanpa komentar revisi tersembunyi maupun alamat rumah lengkap.",
+        "Mengirimkan file dokumen mentah yang masih berisi catatan revisi internal dan koreksi kasar.",
+        "Mencantumkan nomor NIK dan foto kartu keluarga di halaman pertama CV."
+      ], "Membersihkan metadata dan komentar tersembunyi mencegah kebocoran informasi internal pada dokumen publik."],
+      ["SMA", "Akun Instagram resmi OSIS atau organisasi sekolah dikelola oleh beberapa pengurus bidang publikasi.", [
+        "Menggunakan fitur pengelolaan peran akses resmi (admin/editor) tanpa membagikan satu kata sandi pribadi secara massal.",
+        "Menuliskan satu kata sandi utama di grup WhatsApp seluruh pengurus agar semua bisa masuk.",
+        "Memakai nomor telepon pribadi salah satu siswa tanpa pencatatan serah terima resmi."
+      ], "Pengelolaan akses berbasis peran (role-based access) menjamin akuntabilitas dan kemudahan pencabutan akses saat pergantian pengurus."],
+      ["SMA", "Kamu menerima permintaan koneksi di jejaring profesional dari akun tanpa riwayat jelas yang langsung mengirim tautan eksternal.", [
+        "Memeriksa kredibilitas profil secara kritis dan tidak mengklik tautan eksternal mencurigakan.",
+        "Langsung mengklik tautan dan memasukkan kredensial email untuk melihat isi pesan.",
+        "Mengirimkan CV lengkap berisi alamat rumah dan nomor identitas tanpa verifikasi."
+      ], "Waspada terhadap rekayasa sosial di platform profesional mencegah pencurian akun dan data pelamar."],
+      ["SMA", "Untuk melindungi akun email utama dari serangan phishing jarak jauh, metode autentikasi apa yang paling kuat?", [
+        "Mengaktifkan Passkey biometrik perangkat atau kunci keamanan fisik (Hardware Security Key) berbasis standar FIDO2.",
+        "Mengandalkan kata sandi singkat yang mudah diingat tanpa verifikasi kedua.",
+        "Menggunakan kode OTP yang dikirim ke email lain dengan kata sandi sama."
+      ], "Passkey terikat secara kriptografis pada perangkat dan domain asli sehingga kebal terhadap situs phishing tiruan."],
+      ["SMA", "Kamu perlu mengirimkan bukti transfer pembayaran uang kas atau pendaftaran seminar ke grup koordinasi.", [
+        "Menyensor nomor rekening, saldo tersisa, dan informasi identitas sensitif sebelum membagikan bukti transaksi.",
+        "Mengunggah tangkapan layar mutasi rekening harian secara keseluruhan ke grup.",
+        "Membagikan nomor kartu debit beserta masa berlakunya sebagai bukti kepemilikan rekening."
+      ], "Menampilkan hanya detail transaksi yang relevan melindungi keamanan informasi finansial pribadi."],
+      ["SMA", "Kamu menemukan nomor telepon dan alamat rumahmu tercantum tanpa izin pada sebuah direktori situs web publik.", [
+        "Mengajukan permintaan penghapusan data pribadi kepada pengelola situs berdasarkan hak penghapusan subjek data.",
+        "Mengunggah komentar berisi data pribadi pemilik situs sebagai balasan.",
+        "Membiarkannya terbuka sambil menambahkan detail jadwal harian di kolom komentar situs tersebut."
+      ], "Subjek data memiliki hak untuk meminta penghapusan informasi pribadi yang dipublikasikan tanpa dasar hukum."],
+      ["SMA", "Untuk tugas film dokumenter sekolah, kamu mewawancarai seorang narasumber di lingkungan sekitar.", [
+        "Memperoleh persetujuan sadar (informed consent) tertulis atau terekam dari narasumber sebelum mempublikasikan video.",
+        "Merekam narasumber secara diam-diam lalu mengunggahnya ke kanal publik sekolah.",
+        "Menambahkan informasi pribadi narasumber yang tidak disetujui di deskripsi video."
+      ], "Informed consent menjamin penghormatan hak privasi dan martabat narasumber dalam karya jurnalistik pelajar."],
+      ["SMA", "Laptop dan ponsel yang kamu pakai menyimpan berbagai dokumen tugas, foto pribadi, dan akun terhubung.", [
+        "Mengaktifkan enkripsi penyimpanan perangkat, kunci biometrik/PIN kuat, serta fitur pelacakan perangkat hilang (Find My Device).",
+        "Membiarkan perangkat tanpa kunci layar agar mudah dibuka saat terburu-buru.",
+        "Menyimpan seluruh dokumen penting tanpa cadangan maupun perlindungan sandi."
+      ], "Enkripsi perangkat memastikan data tidak dapat dibaca pihak lain apabila perangkat fisik hilang atau dicuri."],
+      ["SMA", "Tren media sosial mengajak pengguna mengunggah kolase foto masa kecil dan sekarang disertai tahun lahir serta nama kota kelahiran.", [
+        "Menyadari bahwa gabungan data biografis tersebut dapat dimanfaatkan untuk merangkai profil identitas dan memilih tidak membagikan detail sensitif.",
+        "Mengikuti tren dengan mencantumkan tanggal lahir lengkap, nama lengkap orang tua, dan sekolah dasar.",
+        "Memaksa teman-teman mengunggah data lengkap mereka agar kolase terlihat ramai."
+      ], "Potongan data kecil yang tampak sepele dapat digabungkan (data aggregation) untuk membentuk profil identitas utuh."],
+      ["SMA", "Kamu ingin memanfaatkan internet untuk memberikan dampak positif bagi masyarakat sekitar menjelang lulus SMA.", [
+        "Menulis artikel edukatif, berbagi ringkasan ilmu bermanfaat, atau mendokumentasikan proyek sosial yang menginspirasi.",
+        "Membuat akun gosip sekolah untuk menarik ribuan pengikut dalam waktu singkat.",
+        "Mengunggah konten sensasional yang memicu pertengkaran antar-pelajar."
+      ], "Kontribusi intelektual dan sosial membangun jejak digital bermakna yang membawa manfaat jangka panjang."],
+      ["SMA", "Kamu menyimpan pindaian dokumen penting keluarga seperti akta kelahiran dan kartu keluarga di layanan penyimpanan awan.", [
+        "Mengenkripsi berkas dokumen vital tersebut dengan kata sandi kuat sebelum diunggah dan melindungi akun awan dengan 2FA.",
+        "Menyimpannya di folder umum tanpa sandi tambahan dengan nama file jelas 'KTP_KK_Asli.pdf'.",
+        "Membagikan tautan folder tersebut melalui pesan singkat tanpa masa kedaluwarsa."
+      ], "Enkripsi sisi klien dan autentikasi dua faktor memberikan perlindungan ganda bagi arsip dokumen vital."],
+      ["SMA", "Penelepon dari nomor tidak dikenal bertanya dengan nada mendesak: 'Halo, apakah benar ini dengan Saudara [Nama Lengkapmu]?'", [
+        "Tidak langsung mengiyakan pertanyaan verifikasi suara, menanyakan identitas pemanggil, dan menutup telepon jika mencurigakan.",
+        "Langsung menjawab 'Ya benar, saya sendiri' lalu menyebutkan tanggal lahir dan alamat rumah.",
+        "Membacakan kode OTP yang masuk ke SMS saat sedang berbicara di telepon."
+      ], "Kewaspadaan terhadap panggilan tak dikenal mencegah perekaman konfirmasi suara maupun rekayasa sosial via telepon."],
+      ["SMA", "Kamu memutuskan berhenti menggunakan salah satu aplikasi media sosial lama dan ingin menghapus aplikasinya dari ponsel.", [
+        "Menghapus akun secara permanen melalui pengaturan platform terlebih dahulu sebelum mencopot pemasangan (uninstall) aplikasi.",
+        "Cukup menghapus ikon aplikasi dari layar utama ponsel karena dikira akun otomatis terhapus.",
+        "Membiarkan akun tetap aktif terbuka tanpa pernah dipantau lagi."
+      ], "Menghapus aplikasi di ponsel tidak menghapus data profil di server platform; penutupan akun harus dilakukan di pengaturan layanan."],
+      ["SMA", "Diterima kuliah di luar kota, kamu merasa senang dan memotret gerbang depan tempat kos baru beserta papan nama jalannya.", [
+        "Menyimpan foto tersebut untuk dikirim secara pribadi kepada orang tua saja, bukan diunggah ke ruang publik.",
+        "Mengunggah foto gerbang kos dan nomor kamar ke story publik agar diketahui semua orang.",
+        "Membagikan titik lokasi langsung tempat kos baru di bio media sosial."
+      ], "Menjaga kerahasiaan alamat tempat tinggal baru sangat penting bagi keamanan pribadi saat merantau."],
+      ["SMA", "Kamu menyelenggarakan diskusi buku daring terbuka bagi pelajar dan menyiapkan tautan rapat Zoom/Google Meet.", [
+        "Membagikan tautan rapat hanya kepada peserta terdaftar melalui email serta mengaktifkan Waiting Room dan kode sandi rapat.",
+        "Memposting tautan rapat terbuka tanpa kata sandi di kolom komentar unggahan viral.",
+        "Mengizinkan siapa saja membagikan layar tanpa persetujuan moderator."
+      ], "Pengaturan Waiting Room dan distribusi tautan terbatas mencegah gangguan penyusup (Zoombombing) dan menjaga privasi peserta."],
+      ["SMA", "Kompas berpikir sederhana apa yang paling efektif digunakan sebelum mempublikasikan konten apa pun ke ruang digital?", [
+        "Bertanya pada diri sendiri: 'Apakah saya tetap bangga dan nyaman jika unggahan ini dibaca guru, kampus, atau rekan kerja 5 tahun lagi?'",
+        "Bertanya pada diri sendiri: 'Apakah unggahan ini bisa memicu kemarahan agar cepat viral?'",
+        "Bertanya pada diri sendiri: 'Apakah orang yang ada di foto ini tidak akan tahu jika saya unggah diam-diam?'"
+      ], "Perspektif jangka panjang membantu menyaring dorongan sesaat demi menjaga reputasi sepanjang karier."],
+      ["SMA", "Seorang teman merasa terpuruk karena kesalahan unggahan lama di masa lalu terus diungkit oleh segelintir orang.", [
+        "Mendampinginya melakukan pembersihan akun, memberi dukungan moral, dan membantu menonjolkan karya-karya positif terbarunya.",
+        "Ikut menyebarkan ulang unggahan lamanya sebagai bahan candaan di grup.",
+        "Menyarankannya membalas dengan menyebarkan aib orang lain."
+      ], "Setiap orang berhak bertumbuh dan memperbaiki diri; dukungan sosial membantu pemulihan reputasi digital secara sehat."],
+      ["SMA", "Bagaimana wujud kematangan literasi digital terkait reputasi dan privasi di era konektivitas modern?", [
+        "Mampu menyeimbangkan keterbukaan berjejaring untuk berkarya dengan perlindungan data pribadi serta etika komunikasi beradab.",
+        "Menutup diri sepenuhnya dari seluruh perkembangan teknologi informasi tanpa mau belajar.",
+        "Membagikan seluruh aspek kehidupan pribadi secara terbuka demi validasi angka pengikut."
+      ], "Warga digital yang tangguh memanfaatkan teknologi secara produktif sambil tetap memegang kendali penuh atas privasi dan martabatnya."],
+      // Tambahan bank soal: variasi konteks pembelajaran
+      ["SD", "Dalam kegiatan di grup tugas kelas, dokumen yang akan dibagikan memuat nomor kontak peserta. Apa keputusan terbaik?", ["Batasi akses dan hapus kontak yang tidak diperlukan.", "Unggah dokumen ke ruang publik.", "Salin nomor kontak ke komentar terbuka."], "Minimalkan data dan batasi akses sesuai kebutuhan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, sebuah foto kegiatan memperlihatkan alamat pada label paket di latar belakang. Apa keputusan terbaik?", ["Potong atau tutupi alamat sebelum unggah.", "Unggah foto tanpa memeriksa latar.", "Perbesar label agar terlihat jelas."], "Detail latar foto dapat mengungkap alamat pribadi."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, akun lama masih dapat diakses dari perangkat pinjaman. Apa keputusan terbaik?", ["Keluar dari akun dan periksa sesi aktif.", "Biarkan sesi aktif supaya praktis.", "Simpan kata sandi di perangkat pinjaman."], "Mengakhiri sesi mengurangi risiko akses tanpa izin."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, teman ingin meneruskan pesan pribadimu ke audiens lebih luas. Apa keputusan terbaik?", ["Sepakati bagian yang boleh dibagikan dan minta data sensitif dihapus.", "Izinkan semua pesan tanpa membaca ulang.", "Sebarkan pesan pribadi teman sebagai balasan."], "Persetujuan harus jelas dan sesuai dengan audiens."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, sebuah aplikasi meminta izin kontak yang tidak diperlukan untuk tugasnya. Apa keputusan terbaik?", ["Tolak izin dan periksa kebutuhan aplikasi.", "Berikan semua izin agar cepat selesai.", "Unggah daftar kontak secara manual."], "Akses hanya untuk data yang diperlukan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, foto teman akan dipakai sebagai gambar profil kelompok. Apa keputusan terbaik?", ["Minta persetujuan teman sebelum memakai foto.", "Gunakan foto karena sudah pernah dipublikasikan.", "Ambil foto dari akun privat tanpa izin."], "Foto yang dapat dilihat tidak otomatis bebas digunakan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, seseorang mengirim tautan formulir dengan permintaan data identitas berlebihan. Apa keputusan terbaik?", ["Konfirmasi kepada pengelola dan isi hanya data yang diperlukan.", "Isi semua data karena formulir tampak resmi.", "Bagikan formulir sebelum memeriksa sumber."], "Validasi tujuan dan minimalkan data yang diserahkan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu hendak mengunggah keluhan tentang anggota kelompok. Apa keputusan terbaik?", ["Bicarakan masalah secara privat dan tanpa menyebut identitas publik.", "Unggah tangkapan layar lengkap ke publik.", "Tambahkan nama dan kontak anggota pada keluhan."], "Keluhan dapat diselesaikan tanpa mempermalukan orang."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu mendapat notifikasi masuk dari perangkat yang tidak dikenal. Apa keputusan terbaik?", ["Periksa melalui pengaturan resmi dan amankan akun.", "Balas notifikasi dengan mengirim kata sandi.", "Abaikan karena akun masih bisa dibuka."], "Periksa aktivitas masuk dan amankan sesi yang mencurigakan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, tautan penyimpanan awan untuk tugas sudah tidak perlu dibuka publik. Apa keputusan terbaik?", ["Cabut akses publik dan berikan akses hanya pada pihak yang membutuhkan.", "Biarkan tautan terbuka selamanya.", "Sebarkan ulang tautan ke grup umum."], "Pembatasan akses perlu diperbarui setelah kebutuhan berakhir."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, sebuah unggahan lama memuat informasi yang kini ingin kamu lindungi. Apa keputusan terbaik?", ["Ubah visibilitas atau hapus unggahan dan periksa salinan yang dapat dikendalikan.", "Menganggap penghapusan menjamin semua salinan hilang.", "Mengunggah ulang informasi agar lebih mudah dicari."], "Penghapusan membantu tetapi tidak menjamin semua salinan lenyap."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, teman meminta berbagi akun untuk mempercepat pekerjaan. Apa keputusan terbaik?", ["Gunakan fitur berbagi atau akun masing-masing dengan izin yang tepat.", "Kirim kata sandi melalui grup.", "Gunakan kata sandi yang sama untuk semua anggota."], "Akses individual mengurangi penyalahgunaan dan memudahkan pengelolaan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu ingin mengumumkan rencana perjalanan kelompok. Apa keputusan terbaik?", ["Bagikan detail seperlunya kepada peserta yang berwenang.", "Publikasikan lokasi dan jadwal pribadi semua peserta.", "Unggah foto tiket lengkap dengan kode pemesanan."], "Rencana perjalanan dan kode tiket dapat mengungkap data pribadi."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, ada komentar yang keliru tentang dirimu di ruang publik. Apa keputusan terbaik?", ["Klarifikasi dengan sopan tanpa membuka informasi sensitif.", "Balas dengan menyebarkan rahasia penulis komentar.", "Publikasikan seluruh percakapan pribadi tanpa pertimbangan."], "Klarifikasi proporsional melindungi reputasi dan privasi."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu menggunakan komputer umum untuk mengunggah tugas. Apa keputusan terbaik?", ["Keluar dari akun dan jangan simpan kata sandi.", "Aktifkan penyimpanan kata sandi.", "Tinggalkan tab akun terbuka."], "Perangkat umum memerlukan pengamanan sesi."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu akan mengisi profil komunitas dengan data tambahan opsional. Apa keputusan terbaik?", ["Isi hanya informasi yang relevan dengan keanggotaan.", "Isi alamat rumah lengkap untuk semua pengguna.", "Cantumkan nomor identitas pada bio."], "Data opsional tidak perlu diberikan jika tidak relevan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, peserta meminta foto dirinya dihapus dari unggahan kelompok. Apa keputusan terbaik?", ["Hormati permintaan dan periksa bagian lain yang dapat dihapus.", "Menolak hanya karena unggahan sudah populer.", "Unggah ulang foto dengan keterangan yang mengejek."], "Menghormati permintaan membantu menjaga kendali atas jejak digital."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, sebuah bot meminta menghubungkan akun pribadi untuk fungsi sederhana. Apa keputusan terbaik?", ["Periksa pengelola, izin, dan alternatif sebelum memberi akses.", "Berikan seluruh izin tanpa membaca.", "Kirim token akses ke komentar publik."], "Aplikasi pihak ketiga dapat memperoleh akses yang luas."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu akan membagikan tangkapan layar jadwal kegiatan. Apa keputusan terbaik?", ["Samarkan nama dan identitas yang tidak diperlukan.", "Tampilkan daftar peserta lengkap tanpa alasan.", "Tambahkan informasi pribadi dari sumber lain."], "Redaksi informasi melindungi identitas peserta."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, rekan ingin memakai foto kartu identitasmu sebagai bukti keanggotaan di ruang publik. Apa keputusan terbaik?", ["Tawarkan verifikasi melalui cara resmi yang lebih terbatas.", "Unggah kartu identitas penuh.", "Minta semua anggota mengunggah kartu identitas."], "Verifikasi harus menggunakan kanal yang tepat dan data minimal."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, dokumen yang akan dibagikan memuat nomor kontak peserta. Apa keputusan terbaik?", ["Batasi akses dan hapus kontak yang tidak diperlukan.", "Unggah dokumen ke ruang publik.", "Salin nomor kontak ke komentar terbuka."], "Minimalkan data dan batasi akses sesuai kebutuhan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, sebuah foto kegiatan memperlihatkan alamat pada label paket di latar belakang. Apa keputusan terbaik?", ["Potong atau tutupi alamat sebelum unggah.", "Unggah foto tanpa memeriksa latar.", "Perbesar label agar terlihat jelas."], "Detail latar foto dapat mengungkap alamat pribadi."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, akun lama masih dapat diakses dari perangkat pinjaman. Apa keputusan terbaik?", ["Keluar dari akun dan periksa sesi aktif.", "Biarkan sesi aktif supaya praktis.", "Simpan kata sandi di perangkat pinjaman."], "Mengakhiri sesi mengurangi risiko akses tanpa izin."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, teman ingin meneruskan pesan pribadimu ke audiens lebih luas. Apa keputusan terbaik?", ["Sepakati bagian yang boleh dibagikan dan minta data sensitif dihapus.", "Izinkan semua pesan tanpa membaca ulang.", "Sebarkan pesan pribadi teman sebagai balasan."], "Persetujuan harus jelas dan sesuai dengan audiens."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, sebuah aplikasi meminta izin kontak yang tidak diperlukan untuk tugasnya. Apa keputusan terbaik?", ["Tolak izin dan periksa kebutuhan aplikasi.", "Berikan semua izin agar cepat selesai.", "Unggah daftar kontak secara manual."], "Akses hanya untuk data yang diperlukan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, foto teman akan dipakai sebagai gambar profil kelompok. Apa keputusan terbaik?", ["Minta persetujuan teman sebelum memakai foto.", "Gunakan foto karena sudah pernah dipublikasikan.", "Ambil foto dari akun privat tanpa izin."], "Foto yang dapat dilihat tidak otomatis bebas digunakan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, seseorang mengirim tautan formulir dengan permintaan data identitas berlebihan. Apa keputusan terbaik?", ["Konfirmasi kepada pengelola dan isi hanya data yang diperlukan.", "Isi semua data karena formulir tampak resmi.", "Bagikan formulir sebelum memeriksa sumber."], "Validasi tujuan dan minimalkan data yang diserahkan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu hendak mengunggah keluhan tentang anggota kelompok. Apa keputusan terbaik?", ["Bicarakan masalah secara privat dan tanpa menyebut identitas publik.", "Unggah tangkapan layar lengkap ke publik.", "Tambahkan nama dan kontak anggota pada keluhan."], "Keluhan dapat diselesaikan tanpa mempermalukan orang."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu mendapat notifikasi masuk dari perangkat yang tidak dikenal. Apa keputusan terbaik?", ["Periksa melalui pengaturan resmi dan amankan akun.", "Balas notifikasi dengan mengirim kata sandi.", "Abaikan karena akun masih bisa dibuka."], "Periksa aktivitas masuk dan amankan sesi yang mencurigakan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, tautan penyimpanan awan untuk tugas sudah tidak perlu dibuka publik. Apa keputusan terbaik?", ["Cabut akses publik dan berikan akses hanya pada pihak yang membutuhkan.", "Biarkan tautan terbuka selamanya.", "Sebarkan ulang tautan ke grup umum."], "Pembatasan akses perlu diperbarui setelah kebutuhan berakhir."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, sebuah unggahan lama memuat informasi yang kini ingin kamu lindungi. Apa keputusan terbaik?", ["Ubah visibilitas atau hapus unggahan dan periksa salinan yang dapat dikendalikan.", "Menganggap penghapusan menjamin semua salinan hilang.", "Mengunggah ulang informasi agar lebih mudah dicari."], "Penghapusan membantu tetapi tidak menjamin semua salinan lenyap."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, teman meminta berbagi akun untuk mempercepat pekerjaan. Apa keputusan terbaik?", ["Gunakan fitur berbagi atau akun masing-masing dengan izin yang tepat.", "Kirim kata sandi melalui grup.", "Gunakan kata sandi yang sama untuk semua anggota."], "Akses individual mengurangi penyalahgunaan dan memudahkan pengelolaan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu ingin mengumumkan rencana perjalanan kelompok. Apa keputusan terbaik?", ["Bagikan detail seperlunya kepada peserta yang berwenang.", "Publikasikan lokasi dan jadwal pribadi semua peserta.", "Unggah foto tiket lengkap dengan kode pemesanan."], "Rencana perjalanan dan kode tiket dapat mengungkap data pribadi."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, ada komentar yang keliru tentang dirimu di ruang publik. Apa keputusan terbaik?", ["Klarifikasi dengan sopan tanpa membuka informasi sensitif.", "Balas dengan menyebarkan rahasia penulis komentar.", "Publikasikan seluruh percakapan pribadi tanpa pertimbangan."], "Klarifikasi proporsional melindungi reputasi dan privasi."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu menggunakan komputer umum untuk mengunggah tugas. Apa keputusan terbaik?", ["Keluar dari akun dan jangan simpan kata sandi.", "Aktifkan penyimpanan kata sandi.", "Tinggalkan tab akun terbuka."], "Perangkat umum memerlukan pengamanan sesi."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu akan mengisi profil komunitas dengan data tambahan opsional. Apa keputusan terbaik?", ["Isi hanya informasi yang relevan dengan keanggotaan.", "Isi alamat rumah lengkap untuk semua pengguna.", "Cantumkan nomor identitas pada bio."], "Data opsional tidak perlu diberikan jika tidak relevan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, peserta meminta foto dirinya dihapus dari unggahan kelompok. Apa keputusan terbaik?", ["Hormati permintaan dan periksa bagian lain yang dapat dihapus.", "Menolak hanya karena unggahan sudah populer.", "Unggah ulang foto dengan keterangan yang mengejek."], "Menghormati permintaan membantu menjaga kendali atas jejak digital."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, sebuah bot meminta menghubungkan akun pribadi untuk fungsi sederhana. Apa keputusan terbaik?", ["Periksa pengelola, izin, dan alternatif sebelum memberi akses.", "Berikan seluruh izin tanpa membaca.", "Kirim token akses ke komentar publik."], "Aplikasi pihak ketiga dapat memperoleh akses yang luas."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu akan membagikan tangkapan layar jadwal kegiatan. Apa keputusan terbaik?", ["Samarkan nama dan identitas yang tidak diperlukan.", "Tampilkan daftar peserta lengkap tanpa alasan.", "Tambahkan informasi pribadi dari sumber lain."], "Redaksi informasi melindungi identitas peserta."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, rekan ingin memakai foto kartu identitasmu sebagai bukti keanggotaan di ruang publik. Apa keputusan terbaik?", ["Tawarkan verifikasi melalui cara resmi yang lebih terbatas.", "Unggah kartu identitas penuh.", "Minta semua anggota mengunggah kartu identitas."], "Verifikasi harus menggunakan kanal yang tepat dan data minimal."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, dokumen yang akan dibagikan memuat nomor kontak peserta. Apa keputusan terbaik?", ["Batasi akses dan hapus kontak yang tidak diperlukan.", "Unggah dokumen ke ruang publik.", "Salin nomor kontak ke komentar terbuka."], "Minimalkan data dan batasi akses sesuai kebutuhan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, sebuah foto kegiatan memperlihatkan alamat pada label paket di latar belakang. Apa keputusan terbaik?", ["Potong atau tutupi alamat sebelum unggah.", "Unggah foto tanpa memeriksa latar.", "Perbesar label agar terlihat jelas."], "Detail latar foto dapat mengungkap alamat pribadi."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, akun lama masih dapat diakses dari perangkat pinjaman. Apa keputusan terbaik?", ["Keluar dari akun dan periksa sesi aktif.", "Biarkan sesi aktif supaya praktis.", "Simpan kata sandi di perangkat pinjaman."], "Mengakhiri sesi mengurangi risiko akses tanpa izin."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, teman ingin meneruskan pesan pribadimu ke audiens lebih luas. Apa keputusan terbaik?", ["Sepakati bagian yang boleh dibagikan dan minta data sensitif dihapus.", "Izinkan semua pesan tanpa membaca ulang.", "Sebarkan pesan pribadi teman sebagai balasan."], "Persetujuan harus jelas dan sesuai dengan audiens."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, sebuah aplikasi meminta izin kontak yang tidak diperlukan untuk tugasnya. Apa keputusan terbaik?", ["Tolak izin dan periksa kebutuhan aplikasi.", "Berikan semua izin agar cepat selesai.", "Unggah daftar kontak secara manual."], "Akses hanya untuk data yang diperlukan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, foto teman akan dipakai sebagai gambar profil kelompok. Apa keputusan terbaik?", ["Minta persetujuan teman sebelum memakai foto.", "Gunakan foto karena sudah pernah dipublikasikan.", "Ambil foto dari akun privat tanpa izin."], "Foto yang dapat dilihat tidak otomatis bebas digunakan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, seseorang mengirim tautan formulir dengan permintaan data identitas berlebihan. Apa keputusan terbaik?", ["Konfirmasi kepada pengelola dan isi hanya data yang diperlukan.", "Isi semua data karena formulir tampak resmi.", "Bagikan formulir sebelum memeriksa sumber."], "Validasi tujuan dan minimalkan data yang diserahkan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu hendak mengunggah keluhan tentang anggota kelompok. Apa keputusan terbaik?", ["Bicarakan masalah secara privat dan tanpa menyebut identitas publik.", "Unggah tangkapan layar lengkap ke publik.", "Tambahkan nama dan kontak anggota pada keluhan."], "Keluhan dapat diselesaikan tanpa mempermalukan orang."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu mendapat notifikasi masuk dari perangkat yang tidak dikenal. Apa keputusan terbaik?", ["Periksa melalui pengaturan resmi dan amankan akun.", "Balas notifikasi dengan mengirim kata sandi.", "Abaikan karena akun masih bisa dibuka."], "Periksa aktivitas masuk dan amankan sesi yang mencurigakan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, tautan penyimpanan awan untuk tugas sudah tidak perlu dibuka publik. Apa keputusan terbaik?", ["Cabut akses publik dan berikan akses hanya pada pihak yang membutuhkan.", "Biarkan tautan terbuka selamanya.", "Sebarkan ulang tautan ke grup umum."], "Pembatasan akses perlu diperbarui setelah kebutuhan berakhir."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, sebuah unggahan lama memuat informasi yang kini ingin kamu lindungi. Apa keputusan terbaik?", ["Ubah visibilitas atau hapus unggahan dan periksa salinan yang dapat dikendalikan.", "Menganggap penghapusan menjamin semua salinan hilang.", "Mengunggah ulang informasi agar lebih mudah dicari."], "Penghapusan membantu tetapi tidak menjamin semua salinan lenyap."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, teman meminta berbagi akun untuk mempercepat pekerjaan. Apa keputusan terbaik?", ["Gunakan fitur berbagi atau akun masing-masing dengan izin yang tepat.", "Kirim kata sandi melalui grup.", "Gunakan kata sandi yang sama untuk semua anggota."], "Akses individual mengurangi penyalahgunaan dan memudahkan pengelolaan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu ingin mengumumkan rencana perjalanan kelompok. Apa keputusan terbaik?", ["Bagikan detail seperlunya kepada peserta yang berwenang.", "Publikasikan lokasi dan jadwal pribadi semua peserta.", "Unggah foto tiket lengkap dengan kode pemesanan."], "Rencana perjalanan dan kode tiket dapat mengungkap data pribadi."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, ada komentar yang keliru tentang dirimu di ruang publik. Apa keputusan terbaik?", ["Klarifikasi dengan sopan tanpa membuka informasi sensitif.", "Balas dengan menyebarkan rahasia penulis komentar.", "Publikasikan seluruh percakapan pribadi tanpa pertimbangan."], "Klarifikasi proporsional melindungi reputasi dan privasi."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu menggunakan komputer umum untuk mengunggah tugas. Apa keputusan terbaik?", ["Keluar dari akun dan jangan simpan kata sandi.", "Aktifkan penyimpanan kata sandi.", "Tinggalkan tab akun terbuka."], "Perangkat umum memerlukan pengamanan sesi."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu akan mengisi profil komunitas dengan data tambahan opsional. Apa keputusan terbaik?", ["Isi hanya informasi yang relevan dengan keanggotaan.", "Isi alamat rumah lengkap untuk semua pengguna.", "Cantumkan nomor identitas pada bio."], "Data opsional tidak perlu diberikan jika tidak relevan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, peserta meminta foto dirinya dihapus dari unggahan kelompok. Apa keputusan terbaik?", ["Hormati permintaan dan periksa bagian lain yang dapat dihapus.", "Menolak hanya karena unggahan sudah populer.", "Unggah ulang foto dengan keterangan yang mengejek."], "Menghormati permintaan membantu menjaga kendali atas jejak digital."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, dokumen yang akan dibagikan memuat nomor kontak peserta. Apa keputusan terbaik?", ["Batasi akses dan hapus kontak yang tidak diperlukan.", "Unggah dokumen ke ruang publik.", "Salin nomor kontak ke komentar terbuka."], "Minimalkan data dan batasi akses sesuai kebutuhan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, sebuah foto kegiatan memperlihatkan alamat pada label paket di latar belakang. Apa keputusan terbaik?", ["Potong atau tutupi alamat sebelum unggah.", "Unggah foto tanpa memeriksa latar.", "Perbesar label agar terlihat jelas."], "Detail latar foto dapat mengungkap alamat pribadi."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, akun lama masih dapat diakses dari perangkat pinjaman. Apa keputusan terbaik?", ["Keluar dari akun dan periksa sesi aktif.", "Biarkan sesi aktif supaya praktis.", "Simpan kata sandi di perangkat pinjaman."], "Mengakhiri sesi mengurangi risiko akses tanpa izin."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, teman ingin meneruskan pesan pribadimu ke audiens lebih luas. Apa keputusan terbaik?", ["Sepakati bagian yang boleh dibagikan dan minta data sensitif dihapus.", "Izinkan semua pesan tanpa membaca ulang.", "Sebarkan pesan pribadi teman sebagai balasan."], "Persetujuan harus jelas dan sesuai dengan audiens."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, sebuah aplikasi meminta izin kontak yang tidak diperlukan untuk tugasnya. Apa keputusan terbaik?", ["Tolak izin dan periksa kebutuhan aplikasi.", "Berikan semua izin agar cepat selesai.", "Unggah daftar kontak secara manual."], "Akses hanya untuk data yang diperlukan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, foto teman akan dipakai sebagai gambar profil kelompok. Apa keputusan terbaik?", ["Minta persetujuan teman sebelum memakai foto.", "Gunakan foto karena sudah pernah dipublikasikan.", "Ambil foto dari akun privat tanpa izin."], "Foto yang dapat dilihat tidak otomatis bebas digunakan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, seseorang mengirim tautan formulir dengan permintaan data identitas berlebihan. Apa keputusan terbaik?", ["Konfirmasi kepada pengelola dan isi hanya data yang diperlukan.", "Isi semua data karena formulir tampak resmi.", "Bagikan formulir sebelum memeriksa sumber."], "Validasi tujuan dan minimalkan data yang diserahkan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu hendak mengunggah keluhan tentang anggota kelompok. Apa keputusan terbaik?", ["Bicarakan masalah secara privat dan tanpa menyebut identitas publik.", "Unggah tangkapan layar lengkap ke publik.", "Tambahkan nama dan kontak anggota pada keluhan."], "Keluhan dapat diselesaikan tanpa mempermalukan orang."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu mendapat notifikasi masuk dari perangkat yang tidak dikenal. Apa keputusan terbaik?", ["Periksa melalui pengaturan resmi dan amankan akun.", "Balas notifikasi dengan mengirim kata sandi.", "Abaikan karena akun masih bisa dibuka."], "Periksa aktivitas masuk dan amankan sesi yang mencurigakan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, tautan penyimpanan awan untuk tugas sudah tidak perlu dibuka publik. Apa keputusan terbaik?", ["Cabut akses publik dan berikan akses hanya pada pihak yang membutuhkan.", "Biarkan tautan terbuka selamanya.", "Sebarkan ulang tautan ke grup umum."], "Pembatasan akses perlu diperbarui setelah kebutuhan berakhir."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, sebuah unggahan lama memuat informasi yang kini ingin kamu lindungi. Apa keputusan terbaik?", ["Ubah visibilitas atau hapus unggahan dan periksa salinan yang dapat dikendalikan.", "Menganggap penghapusan menjamin semua salinan hilang.", "Mengunggah ulang informasi agar lebih mudah dicari."], "Penghapusan membantu tetapi tidak menjamin semua salinan lenyap."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, teman meminta berbagi akun untuk mempercepat pekerjaan. Apa keputusan terbaik?", ["Gunakan fitur berbagi atau akun masing-masing dengan izin yang tepat.", "Kirim kata sandi melalui grup.", "Gunakan kata sandi yang sama untuk semua anggota."], "Akses individual mengurangi penyalahgunaan dan memudahkan pengelolaan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu ingin mengumumkan rencana perjalanan kelompok. Apa keputusan terbaik?", ["Bagikan detail seperlunya kepada peserta yang berwenang.", "Publikasikan lokasi dan jadwal pribadi semua peserta.", "Unggah foto tiket lengkap dengan kode pemesanan."], "Rencana perjalanan dan kode tiket dapat mengungkap data pribadi."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, ada komentar yang keliru tentang dirimu di ruang publik. Apa keputusan terbaik?", ["Klarifikasi dengan sopan tanpa membuka informasi sensitif.", "Balas dengan menyebarkan rahasia penulis komentar.", "Publikasikan seluruh percakapan pribadi tanpa pertimbangan."], "Klarifikasi proporsional melindungi reputasi dan privasi."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu menggunakan komputer umum untuk mengunggah tugas. Apa keputusan terbaik?", ["Keluar dari akun dan jangan simpan kata sandi.", "Aktifkan penyimpanan kata sandi.", "Tinggalkan tab akun terbuka."], "Perangkat umum memerlukan pengamanan sesi."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu akan mengisi profil komunitas dengan data tambahan opsional. Apa keputusan terbaik?", ["Isi hanya informasi yang relevan dengan keanggotaan.", "Isi alamat rumah lengkap untuk semua pengguna.", "Cantumkan nomor identitas pada bio."], "Data opsional tidak perlu diberikan jika tidak relevan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, peserta meminta foto dirinya dihapus dari unggahan kelompok. Apa keputusan terbaik?", ["Hormati permintaan dan periksa bagian lain yang dapat dihapus.", "Menolak hanya karena unggahan sudah populer.", "Unggah ulang foto dengan keterangan yang mengejek."], "Menghormati permintaan membantu menjaga kendali atas jejak digital."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, sebuah bot meminta menghubungkan akun pribadi untuk fungsi sederhana. Apa keputusan terbaik?", ["Periksa pengelola, izin, dan alternatif sebelum memberi akses.", "Berikan seluruh izin tanpa membaca.", "Kirim token akses ke komentar publik."], "Aplikasi pihak ketiga dapat memperoleh akses yang luas."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu akan membagikan tangkapan layar jadwal kegiatan. Apa keputusan terbaik?", ["Samarkan nama dan identitas yang tidak diperlukan.", "Tampilkan daftar peserta lengkap tanpa alasan.", "Tambahkan informasi pribadi dari sumber lain."], "Redaksi informasi melindungi identitas peserta."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, rekan ingin memakai foto kartu identitasmu sebagai bukti keanggotaan di ruang publik. Apa keputusan terbaik?", ["Tawarkan verifikasi melalui cara resmi yang lebih terbatas.", "Unggah kartu identitas penuh.", "Minta semua anggota mengunggah kartu identitas."], "Verifikasi harus menggunakan kanal yang tepat dan data minimal."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, dokumen yang akan dibagikan memuat nomor kontak peserta. Apa keputusan terbaik?", ["Batasi akses dan hapus kontak yang tidak diperlukan.", "Unggah dokumen ke ruang publik.", "Salin nomor kontak ke komentar terbuka."], "Minimalkan data dan batasi akses sesuai kebutuhan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, sebuah foto kegiatan memperlihatkan alamat pada label paket di latar belakang. Apa keputusan terbaik?", ["Potong atau tutupi alamat sebelum unggah.", "Unggah foto tanpa memeriksa latar.", "Perbesar label agar terlihat jelas."], "Detail latar foto dapat mengungkap alamat pribadi."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, akun lama masih dapat diakses dari perangkat pinjaman. Apa keputusan terbaik?", ["Keluar dari akun dan periksa sesi aktif.", "Biarkan sesi aktif supaya praktis.", "Simpan kata sandi di perangkat pinjaman."], "Mengakhiri sesi mengurangi risiko akses tanpa izin."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, teman ingin meneruskan pesan pribadimu ke audiens lebih luas. Apa keputusan terbaik?", ["Sepakati bagian yang boleh dibagikan dan minta data sensitif dihapus.", "Izinkan semua pesan tanpa membaca ulang.", "Sebarkan pesan pribadi teman sebagai balasan."], "Persetujuan harus jelas dan sesuai dengan audiens."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, sebuah aplikasi meminta izin kontak yang tidak diperlukan untuk tugasnya. Apa keputusan terbaik?", ["Tolak izin dan periksa kebutuhan aplikasi.", "Berikan semua izin agar cepat selesai.", "Unggah daftar kontak secara manual."], "Akses hanya untuk data yang diperlukan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, foto teman akan dipakai sebagai gambar profil kelompok. Apa keputusan terbaik?", ["Minta persetujuan teman sebelum memakai foto.", "Gunakan foto karena sudah pernah dipublikasikan.", "Ambil foto dari akun privat tanpa izin."], "Foto yang dapat dilihat tidak otomatis bebas digunakan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, seseorang mengirim tautan formulir dengan permintaan data identitas berlebihan. Apa keputusan terbaik?", ["Konfirmasi kepada pengelola dan isi hanya data yang diperlukan.", "Isi semua data karena formulir tampak resmi.", "Bagikan formulir sebelum memeriksa sumber."], "Validasi tujuan dan minimalkan data yang diserahkan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu hendak mengunggah keluhan tentang anggota kelompok. Apa keputusan terbaik?", ["Bicarakan masalah secara privat dan tanpa menyebut identitas publik.", "Unggah tangkapan layar lengkap ke publik.", "Tambahkan nama dan kontak anggota pada keluhan."], "Keluhan dapat diselesaikan tanpa mempermalukan orang."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu mendapat notifikasi masuk dari perangkat yang tidak dikenal. Apa keputusan terbaik?", ["Periksa melalui pengaturan resmi dan amankan akun.", "Balas notifikasi dengan mengirim kata sandi.", "Abaikan karena akun masih bisa dibuka."], "Periksa aktivitas masuk dan amankan sesi yang mencurigakan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, tautan penyimpanan awan untuk tugas sudah tidak perlu dibuka publik. Apa keputusan terbaik?", ["Cabut akses publik dan berikan akses hanya pada pihak yang membutuhkan.", "Biarkan tautan terbuka selamanya.", "Sebarkan ulang tautan ke grup umum."], "Pembatasan akses perlu diperbarui setelah kebutuhan berakhir."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, sebuah unggahan lama memuat informasi yang kini ingin kamu lindungi. Apa keputusan terbaik?", ["Ubah visibilitas atau hapus unggahan dan periksa salinan yang dapat dikendalikan.", "Menganggap penghapusan menjamin semua salinan hilang.", "Mengunggah ulang informasi agar lebih mudah dicari."], "Penghapusan membantu tetapi tidak menjamin semua salinan lenyap."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, teman meminta berbagi akun untuk mempercepat pekerjaan. Apa keputusan terbaik?", ["Gunakan fitur berbagi atau akun masing-masing dengan izin yang tepat.", "Kirim kata sandi melalui grup.", "Gunakan kata sandi yang sama untuk semua anggota."], "Akses individual mengurangi penyalahgunaan dan memudahkan pengelolaan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu ingin mengumumkan rencana perjalanan kelompok. Apa keputusan terbaik?", ["Bagikan detail seperlunya kepada peserta yang berwenang.", "Publikasikan lokasi dan jadwal pribadi semua peserta.", "Unggah foto tiket lengkap dengan kode pemesanan."], "Rencana perjalanan dan kode tiket dapat mengungkap data pribadi."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, ada komentar yang keliru tentang dirimu di ruang publik. Apa keputusan terbaik?", ["Klarifikasi dengan sopan tanpa membuka informasi sensitif.", "Balas dengan menyebarkan rahasia penulis komentar.", "Publikasikan seluruh percakapan pribadi tanpa pertimbangan."], "Klarifikasi proporsional melindungi reputasi dan privasi."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu menggunakan komputer umum untuk mengunggah tugas. Apa keputusan terbaik?", ["Keluar dari akun dan jangan simpan kata sandi.", "Aktifkan penyimpanan kata sandi.", "Tinggalkan tab akun terbuka."], "Perangkat umum memerlukan pengamanan sesi."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu akan mengisi profil komunitas dengan data tambahan opsional. Apa keputusan terbaik?", ["Isi hanya informasi yang relevan dengan keanggotaan.", "Isi alamat rumah lengkap untuk semua pengguna.", "Cantumkan nomor identitas pada bio."], "Data opsional tidak perlu diberikan jika tidak relevan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, peserta meminta foto dirinya dihapus dari unggahan kelompok. Apa keputusan terbaik?", ["Hormati permintaan dan periksa bagian lain yang dapat dihapus.", "Menolak hanya karena unggahan sudah populer.", "Unggah ulang foto dengan keterangan yang mengejek."], "Menghormati permintaan membantu menjaga kendali atas jejak digital."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, sebuah bot meminta menghubungkan akun pribadi untuk fungsi sederhana. Apa keputusan terbaik?", ["Periksa pengelola, izin, dan alternatif sebelum memberi akses.", "Berikan seluruh izin tanpa membaca.", "Kirim token akses ke komentar publik."], "Aplikasi pihak ketiga dapat memperoleh akses yang luas."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu akan membagikan tangkapan layar jadwal kegiatan. Apa keputusan terbaik?", ["Samarkan nama dan identitas yang tidak diperlukan.", "Tampilkan daftar peserta lengkap tanpa alasan.", "Tambahkan informasi pribadi dari sumber lain."], "Redaksi informasi melindungi identitas peserta."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, rekan ingin memakai foto kartu identitasmu sebagai bukti keanggotaan di ruang publik. Apa keputusan terbaik?", ["Tawarkan verifikasi melalui cara resmi yang lebih terbatas.", "Unggah kartu identitas penuh.", "Minta semua anggota mengunggah kartu identitas."], "Verifikasi harus menggunakan kanal yang tepat dan data minimal."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, dokumen yang akan dibagikan memuat nomor kontak peserta. Apa keputusan terbaik?", ["Batasi akses dan hapus kontak yang tidak diperlukan.", "Unggah dokumen ke ruang publik.", "Salin nomor kontak ke komentar terbuka."], "Minimalkan data dan batasi akses sesuai kebutuhan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, sebuah foto kegiatan memperlihatkan alamat pada label paket di latar belakang. Apa keputusan terbaik?", ["Potong atau tutupi alamat sebelum unggah.", "Unggah foto tanpa memeriksa latar.", "Perbesar label agar terlihat jelas."], "Detail latar foto dapat mengungkap alamat pribadi."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, akun lama masih dapat diakses dari perangkat pinjaman. Apa keputusan terbaik?", ["Keluar dari akun dan periksa sesi aktif.", "Biarkan sesi aktif supaya praktis.", "Simpan kata sandi di perangkat pinjaman."], "Mengakhiri sesi mengurangi risiko akses tanpa izin."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, teman ingin meneruskan pesan pribadimu ke audiens lebih luas. Apa keputusan terbaik?", ["Sepakati bagian yang boleh dibagikan dan minta data sensitif dihapus.", "Izinkan semua pesan tanpa membaca ulang.", "Sebarkan pesan pribadi teman sebagai balasan."], "Persetujuan harus jelas dan sesuai dengan audiens."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, sebuah aplikasi meminta izin kontak yang tidak diperlukan untuk tugasnya. Apa keputusan terbaik?", ["Tolak izin dan periksa kebutuhan aplikasi.", "Berikan semua izin agar cepat selesai.", "Unggah daftar kontak secara manual."], "Akses hanya untuk data yang diperlukan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, foto teman akan dipakai sebagai gambar profil kelompok. Apa keputusan terbaik?", ["Minta persetujuan teman sebelum memakai foto.", "Gunakan foto karena sudah pernah dipublikasikan.", "Ambil foto dari akun privat tanpa izin."], "Foto yang dapat dilihat tidak otomatis bebas digunakan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, seseorang mengirim tautan formulir dengan permintaan data identitas berlebihan. Apa keputusan terbaik?", ["Konfirmasi kepada pengelola dan isi hanya data yang diperlukan.", "Isi semua data karena formulir tampak resmi.", "Bagikan formulir sebelum memeriksa sumber."], "Validasi tujuan dan minimalkan data yang diserahkan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu hendak mengunggah keluhan tentang anggota kelompok. Apa keputusan terbaik?", ["Bicarakan masalah secara privat dan tanpa menyebut identitas publik.", "Unggah tangkapan layar lengkap ke publik.", "Tambahkan nama dan kontak anggota pada keluhan."], "Keluhan dapat diselesaikan tanpa mempermalukan orang."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu mendapat notifikasi masuk dari perangkat yang tidak dikenal. Apa keputusan terbaik?", ["Periksa melalui pengaturan resmi dan amankan akun.", "Balas notifikasi dengan mengirim kata sandi.", "Abaikan karena akun masih bisa dibuka."], "Periksa aktivitas masuk dan amankan sesi yang mencurigakan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, tautan penyimpanan awan untuk tugas sudah tidak perlu dibuka publik. Apa keputusan terbaik?", ["Cabut akses publik dan berikan akses hanya pada pihak yang membutuhkan.", "Biarkan tautan terbuka selamanya.", "Sebarkan ulang tautan ke grup umum."], "Pembatasan akses perlu diperbarui setelah kebutuhan berakhir."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, sebuah unggahan lama memuat informasi yang kini ingin kamu lindungi. Apa keputusan terbaik?", ["Ubah visibilitas atau hapus unggahan dan periksa salinan yang dapat dikendalikan.", "Menganggap penghapusan menjamin semua salinan hilang.", "Mengunggah ulang informasi agar lebih mudah dicari."], "Penghapusan membantu tetapi tidak menjamin semua salinan lenyap."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, teman meminta berbagi akun untuk mempercepat pekerjaan. Apa keputusan terbaik?", ["Gunakan fitur berbagi atau akun masing-masing dengan izin yang tepat.", "Kirim kata sandi melalui grup.", "Gunakan kata sandi yang sama untuk semua anggota."], "Akses individual mengurangi penyalahgunaan dan memudahkan pengelolaan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu ingin mengumumkan rencana perjalanan kelompok. Apa keputusan terbaik?", ["Bagikan detail seperlunya kepada peserta yang berwenang.", "Publikasikan lokasi dan jadwal pribadi semua peserta.", "Unggah foto tiket lengkap dengan kode pemesanan."], "Rencana perjalanan dan kode tiket dapat mengungkap data pribadi."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, ada komentar yang keliru tentang dirimu di ruang publik. Apa keputusan terbaik?", ["Klarifikasi dengan sopan tanpa membuka informasi sensitif.", "Balas dengan menyebarkan rahasia penulis komentar.", "Publikasikan seluruh percakapan pribadi tanpa pertimbangan."], "Klarifikasi proporsional melindungi reputasi dan privasi."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu menggunakan komputer umum untuk mengunggah tugas. Apa keputusan terbaik?", ["Keluar dari akun dan jangan simpan kata sandi.", "Aktifkan penyimpanan kata sandi.", "Tinggalkan tab akun terbuka."], "Perangkat umum memerlukan pengamanan sesi."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu akan mengisi profil komunitas dengan data tambahan opsional. Apa keputusan terbaik?", ["Isi hanya informasi yang relevan dengan keanggotaan.", "Isi alamat rumah lengkap untuk semua pengguna.", "Cantumkan nomor identitas pada bio."], "Data opsional tidak perlu diberikan jika tidak relevan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, peserta meminta foto dirinya dihapus dari unggahan kelompok. Apa keputusan terbaik?", ["Hormati permintaan dan periksa bagian lain yang dapat dihapus.", "Menolak hanya karena unggahan sudah populer.", "Unggah ulang foto dengan keterangan yang mengejek."], "Menghormati permintaan membantu menjaga kendali atas jejak digital."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, sebuah bot meminta menghubungkan akun pribadi untuk fungsi sederhana. Apa keputusan terbaik?", ["Periksa pengelola, izin, dan alternatif sebelum memberi akses.", "Berikan seluruh izin tanpa membaca.", "Kirim token akses ke komentar publik."], "Aplikasi pihak ketiga dapat memperoleh akses yang luas."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu akan membagikan tangkapan layar jadwal kegiatan. Apa keputusan terbaik?", ["Samarkan nama dan identitas yang tidak diperlukan.", "Tampilkan daftar peserta lengkap tanpa alasan.", "Tambahkan informasi pribadi dari sumber lain."], "Redaksi informasi melindungi identitas peserta."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, rekan ingin memakai foto kartu identitasmu sebagai bukti keanggotaan di ruang publik. Apa keputusan terbaik?", ["Tawarkan verifikasi melalui cara resmi yang lebih terbatas.", "Unggah kartu identitas penuh.", "Minta semua anggota mengunggah kartu identitas."], "Verifikasi harus menggunakan kanal yang tepat dan data minimal."],
+      ["SMP", "Dalam kegiatan di kanal belajar perpustakaan, dokumen yang akan dibagikan memuat nomor kontak peserta. Apa keputusan terbaik?", ["Batasi akses dan hapus kontak yang tidak diperlukan.", "Unggah dokumen ke ruang publik.", "Salin nomor kontak ke komentar terbuka."], "Minimalkan data dan batasi akses sesuai kebutuhan."],
+      ["SMP", "Dalam kegiatan di kanal belajar perpustakaan, sebuah foto kegiatan memperlihatkan alamat pada label paket di latar belakang. Apa keputusan terbaik?", ["Potong atau tutupi alamat sebelum unggah.", "Unggah foto tanpa memeriksa latar.", "Perbesar label agar terlihat jelas."], "Detail latar foto dapat mengungkap alamat pribadi."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, dokumen yang akan dibagikan memuat nomor kontak peserta. Apa keputusan terbaik?", ["Batasi akses dan hapus kontak yang tidak diperlukan.", "Unggah dokumen ke ruang publik.", "Salin nomor kontak ke komentar terbuka."], "Minimalkan data dan batasi akses sesuai kebutuhan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, sebuah foto kegiatan memperlihatkan alamat pada label paket di latar belakang. Apa keputusan terbaik?", ["Potong atau tutupi alamat sebelum unggah.", "Unggah foto tanpa memeriksa latar.", "Perbesar label agar terlihat jelas."], "Detail latar foto dapat mengungkap alamat pribadi."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, akun lama masih dapat diakses dari perangkat pinjaman. Apa keputusan terbaik?", ["Keluar dari akun dan periksa sesi aktif.", "Biarkan sesi aktif supaya praktis.", "Simpan kata sandi di perangkat pinjaman."], "Mengakhiri sesi mengurangi risiko akses tanpa izin."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, teman ingin meneruskan pesan pribadimu ke audiens lebih luas. Apa keputusan terbaik?", ["Sepakati bagian yang boleh dibagikan dan minta data sensitif dihapus.", "Izinkan semua pesan tanpa membaca ulang.", "Sebarkan pesan pribadi teman sebagai balasan."], "Persetujuan harus jelas dan sesuai dengan audiens."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, sebuah aplikasi meminta izin kontak yang tidak diperlukan untuk tugasnya. Apa keputusan terbaik?", ["Tolak izin dan periksa kebutuhan aplikasi.", "Berikan semua izin agar cepat selesai.", "Unggah daftar kontak secara manual."], "Akses hanya untuk data yang diperlukan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, foto teman akan dipakai sebagai gambar profil kelompok. Apa keputusan terbaik?", ["Minta persetujuan teman sebelum memakai foto.", "Gunakan foto karena sudah pernah dipublikasikan.", "Ambil foto dari akun privat tanpa izin."], "Foto yang dapat dilihat tidak otomatis bebas digunakan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, seseorang mengirim tautan formulir dengan permintaan data identitas berlebihan. Apa keputusan terbaik?", ["Konfirmasi kepada pengelola dan isi hanya data yang diperlukan.", "Isi semua data karena formulir tampak resmi.", "Bagikan formulir sebelum memeriksa sumber."], "Validasi tujuan dan minimalkan data yang diserahkan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu hendak mengunggah keluhan tentang anggota kelompok. Apa keputusan terbaik?", ["Bicarakan masalah secara privat dan tanpa menyebut identitas publik.", "Unggah tangkapan layar lengkap ke publik.", "Tambahkan nama dan kontak anggota pada keluhan."], "Keluhan dapat diselesaikan tanpa mempermalukan orang."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu mendapat notifikasi masuk dari perangkat yang tidak dikenal. Apa keputusan terbaik?", ["Periksa melalui pengaturan resmi dan amankan akun.", "Balas notifikasi dengan mengirim kata sandi.", "Abaikan karena akun masih bisa dibuka."], "Periksa aktivitas masuk dan amankan sesi yang mencurigakan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, tautan penyimpanan awan untuk tugas sudah tidak perlu dibuka publik. Apa keputusan terbaik?", ["Cabut akses publik dan berikan akses hanya pada pihak yang membutuhkan.", "Biarkan tautan terbuka selamanya.", "Sebarkan ulang tautan ke grup umum."], "Pembatasan akses perlu diperbarui setelah kebutuhan berakhir."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, sebuah unggahan lama memuat informasi yang kini ingin kamu lindungi. Apa keputusan terbaik?", ["Ubah visibilitas atau hapus unggahan dan periksa salinan yang dapat dikendalikan.", "Menganggap penghapusan menjamin semua salinan hilang.", "Mengunggah ulang informasi agar lebih mudah dicari."], "Penghapusan membantu tetapi tidak menjamin semua salinan lenyap."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, teman meminta berbagi akun untuk mempercepat pekerjaan. Apa keputusan terbaik?", ["Gunakan fitur berbagi atau akun masing-masing dengan izin yang tepat.", "Kirim kata sandi melalui grup.", "Gunakan kata sandi yang sama untuk semua anggota."], "Akses individual mengurangi penyalahgunaan dan memudahkan pengelolaan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu ingin mengumumkan rencana perjalanan kelompok. Apa keputusan terbaik?", ["Bagikan detail seperlunya kepada peserta yang berwenang.", "Publikasikan lokasi dan jadwal pribadi semua peserta.", "Unggah foto tiket lengkap dengan kode pemesanan."], "Rencana perjalanan dan kode tiket dapat mengungkap data pribadi."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, ada komentar yang keliru tentang dirimu di ruang publik. Apa keputusan terbaik?", ["Klarifikasi dengan sopan tanpa membuka informasi sensitif.", "Balas dengan menyebarkan rahasia penulis komentar.", "Publikasikan seluruh percakapan pribadi tanpa pertimbangan."], "Klarifikasi proporsional melindungi reputasi dan privasi."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu menggunakan komputer umum untuk mengunggah tugas. Apa keputusan terbaik?", ["Keluar dari akun dan jangan simpan kata sandi.", "Aktifkan penyimpanan kata sandi.", "Tinggalkan tab akun terbuka."], "Perangkat umum memerlukan pengamanan sesi."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu akan mengisi profil komunitas dengan data tambahan opsional. Apa keputusan terbaik?", ["Isi hanya informasi yang relevan dengan keanggotaan.", "Isi alamat rumah lengkap untuk semua pengguna.", "Cantumkan nomor identitas pada bio."], "Data opsional tidak perlu diberikan jika tidak relevan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, peserta meminta foto dirinya dihapus dari unggahan kelompok. Apa keputusan terbaik?", ["Hormati permintaan dan periksa bagian lain yang dapat dihapus.", "Menolak hanya karena unggahan sudah populer.", "Unggah ulang foto dengan keterangan yang mengejek."], "Menghormati permintaan membantu menjaga kendali atas jejak digital."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, sebuah bot meminta menghubungkan akun pribadi untuk fungsi sederhana. Apa keputusan terbaik?", ["Periksa pengelola, izin, dan alternatif sebelum memberi akses.", "Berikan seluruh izin tanpa membaca.", "Kirim token akses ke komentar publik."], "Aplikasi pihak ketiga dapat memperoleh akses yang luas."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu akan membagikan tangkapan layar jadwal kegiatan. Apa keputusan terbaik?", ["Samarkan nama dan identitas yang tidak diperlukan.", "Tampilkan daftar peserta lengkap tanpa alasan.", "Tambahkan informasi pribadi dari sumber lain."], "Redaksi informasi melindungi identitas peserta."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, rekan ingin memakai foto kartu identitasmu sebagai bukti keanggotaan di ruang publik. Apa keputusan terbaik?", ["Tawarkan verifikasi melalui cara resmi yang lebih terbatas.", "Unggah kartu identitas penuh.", "Minta semua anggota mengunggah kartu identitas."], "Verifikasi harus menggunakan kanal yang tepat dan data minimal."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, dokumen yang akan dibagikan memuat nomor kontak peserta. Apa keputusan terbaik?", ["Batasi akses dan hapus kontak yang tidak diperlukan.", "Unggah dokumen ke ruang publik.", "Salin nomor kontak ke komentar terbuka."], "Minimalkan data dan batasi akses sesuai kebutuhan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, sebuah foto kegiatan memperlihatkan alamat pada label paket di latar belakang. Apa keputusan terbaik?", ["Potong atau tutupi alamat sebelum unggah.", "Unggah foto tanpa memeriksa latar.", "Perbesar label agar terlihat jelas."], "Detail latar foto dapat mengungkap alamat pribadi."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, akun lama masih dapat diakses dari perangkat pinjaman. Apa keputusan terbaik?", ["Keluar dari akun dan periksa sesi aktif.", "Biarkan sesi aktif supaya praktis.", "Simpan kata sandi di perangkat pinjaman."], "Mengakhiri sesi mengurangi risiko akses tanpa izin."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, teman ingin meneruskan pesan pribadimu ke audiens lebih luas. Apa keputusan terbaik?", ["Sepakati bagian yang boleh dibagikan dan minta data sensitif dihapus.", "Izinkan semua pesan tanpa membaca ulang.", "Sebarkan pesan pribadi teman sebagai balasan."], "Persetujuan harus jelas dan sesuai dengan audiens."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, sebuah aplikasi meminta izin kontak yang tidak diperlukan untuk tugasnya. Apa keputusan terbaik?", ["Tolak izin dan periksa kebutuhan aplikasi.", "Berikan semua izin agar cepat selesai.", "Unggah daftar kontak secara manual."], "Akses hanya untuk data yang diperlukan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, foto teman akan dipakai sebagai gambar profil kelompok. Apa keputusan terbaik?", ["Minta persetujuan teman sebelum memakai foto.", "Gunakan foto karena sudah pernah dipublikasikan.", "Ambil foto dari akun privat tanpa izin."], "Foto yang dapat dilihat tidak otomatis bebas digunakan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, seseorang mengirim tautan formulir dengan permintaan data identitas berlebihan. Apa keputusan terbaik?", ["Konfirmasi kepada pengelola dan isi hanya data yang diperlukan.", "Isi semua data karena formulir tampak resmi.", "Bagikan formulir sebelum memeriksa sumber."], "Validasi tujuan dan minimalkan data yang diserahkan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu hendak mengunggah keluhan tentang anggota kelompok. Apa keputusan terbaik?", ["Bicarakan masalah secara privat dan tanpa menyebut identitas publik.", "Unggah tangkapan layar lengkap ke publik.", "Tambahkan nama dan kontak anggota pada keluhan."], "Keluhan dapat diselesaikan tanpa mempermalukan orang."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu mendapat notifikasi masuk dari perangkat yang tidak dikenal. Apa keputusan terbaik?", ["Periksa melalui pengaturan resmi dan amankan akun.", "Balas notifikasi dengan mengirim kata sandi.", "Abaikan karena akun masih bisa dibuka."], "Periksa aktivitas masuk dan amankan sesi yang mencurigakan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, tautan penyimpanan awan untuk tugas sudah tidak perlu dibuka publik. Apa keputusan terbaik?", ["Cabut akses publik dan berikan akses hanya pada pihak yang membutuhkan.", "Biarkan tautan terbuka selamanya.", "Sebarkan ulang tautan ke grup umum."], "Pembatasan akses perlu diperbarui setelah kebutuhan berakhir."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, sebuah unggahan lama memuat informasi yang kini ingin kamu lindungi. Apa keputusan terbaik?", ["Ubah visibilitas atau hapus unggahan dan periksa salinan yang dapat dikendalikan.", "Menganggap penghapusan menjamin semua salinan hilang.", "Mengunggah ulang informasi agar lebih mudah dicari."], "Penghapusan membantu tetapi tidak menjamin semua salinan lenyap."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, teman meminta berbagi akun untuk mempercepat pekerjaan. Apa keputusan terbaik?", ["Gunakan fitur berbagi atau akun masing-masing dengan izin yang tepat.", "Kirim kata sandi melalui grup.", "Gunakan kata sandi yang sama untuk semua anggota."], "Akses individual mengurangi penyalahgunaan dan memudahkan pengelolaan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu ingin mengumumkan rencana perjalanan kelompok. Apa keputusan terbaik?", ["Bagikan detail seperlunya kepada peserta yang berwenang.", "Publikasikan lokasi dan jadwal pribadi semua peserta.", "Unggah foto tiket lengkap dengan kode pemesanan."], "Rencana perjalanan dan kode tiket dapat mengungkap data pribadi."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, ada komentar yang keliru tentang dirimu di ruang publik. Apa keputusan terbaik?", ["Klarifikasi dengan sopan tanpa membuka informasi sensitif.", "Balas dengan menyebarkan rahasia penulis komentar.", "Publikasikan seluruh percakapan pribadi tanpa pertimbangan."], "Klarifikasi proporsional melindungi reputasi dan privasi."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu menggunakan komputer umum untuk mengunggah tugas. Apa keputusan terbaik?", ["Keluar dari akun dan jangan simpan kata sandi.", "Aktifkan penyimpanan kata sandi.", "Tinggalkan tab akun terbuka."], "Perangkat umum memerlukan pengamanan sesi."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu akan mengisi profil komunitas dengan data tambahan opsional. Apa keputusan terbaik?", ["Isi hanya informasi yang relevan dengan keanggotaan.", "Isi alamat rumah lengkap untuk semua pengguna.", "Cantumkan nomor identitas pada bio."], "Data opsional tidak perlu diberikan jika tidak relevan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, peserta meminta foto dirinya dihapus dari unggahan kelompok. Apa keputusan terbaik?", ["Hormati permintaan dan periksa bagian lain yang dapat dihapus.", "Menolak hanya karena unggahan sudah populer.", "Unggah ulang foto dengan keterangan yang mengejek."], "Menghormati permintaan membantu menjaga kendali atas jejak digital."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, sebuah bot meminta menghubungkan akun pribadi untuk fungsi sederhana. Apa keputusan terbaik?", ["Periksa pengelola, izin, dan alternatif sebelum memberi akses.", "Berikan seluruh izin tanpa membaca.", "Kirim token akses ke komentar publik."], "Aplikasi pihak ketiga dapat memperoleh akses yang luas."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu akan membagikan tangkapan layar jadwal kegiatan. Apa keputusan terbaik?", ["Samarkan nama dan identitas yang tidak diperlukan.", "Tampilkan daftar peserta lengkap tanpa alasan.", "Tambahkan informasi pribadi dari sumber lain."], "Redaksi informasi melindungi identitas peserta."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, rekan ingin memakai foto kartu identitasmu sebagai bukti keanggotaan di ruang publik. Apa keputusan terbaik?", ["Tawarkan verifikasi melalui cara resmi yang lebih terbatas.", "Unggah kartu identitas penuh.", "Minta semua anggota mengunggah kartu identitas."], "Verifikasi harus menggunakan kanal yang tepat dan data minimal."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, dokumen yang akan dibagikan memuat nomor kontak peserta. Apa keputusan terbaik?", ["Batasi akses dan hapus kontak yang tidak diperlukan.", "Unggah dokumen ke ruang publik.", "Salin nomor kontak ke komentar terbuka."], "Minimalkan data dan batasi akses sesuai kebutuhan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, sebuah foto kegiatan memperlihatkan alamat pada label paket di latar belakang. Apa keputusan terbaik?", ["Potong atau tutupi alamat sebelum unggah.", "Unggah foto tanpa memeriksa latar.", "Perbesar label agar terlihat jelas."], "Detail latar foto dapat mengungkap alamat pribadi."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, akun lama masih dapat diakses dari perangkat pinjaman. Apa keputusan terbaik?", ["Keluar dari akun dan periksa sesi aktif.", "Biarkan sesi aktif supaya praktis.", "Simpan kata sandi di perangkat pinjaman."], "Mengakhiri sesi mengurangi risiko akses tanpa izin."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, teman ingin meneruskan pesan pribadimu ke audiens lebih luas. Apa keputusan terbaik?", ["Sepakati bagian yang boleh dibagikan dan minta data sensitif dihapus.", "Izinkan semua pesan tanpa membaca ulang.", "Sebarkan pesan pribadi teman sebagai balasan."], "Persetujuan harus jelas dan sesuai dengan audiens."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, sebuah aplikasi meminta izin kontak yang tidak diperlukan untuk tugasnya. Apa keputusan terbaik?", ["Tolak izin dan periksa kebutuhan aplikasi.", "Berikan semua izin agar cepat selesai.", "Unggah daftar kontak secara manual."], "Akses hanya untuk data yang diperlukan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, foto teman akan dipakai sebagai gambar profil kelompok. Apa keputusan terbaik?", ["Minta persetujuan teman sebelum memakai foto.", "Gunakan foto karena sudah pernah dipublikasikan.", "Ambil foto dari akun privat tanpa izin."], "Foto yang dapat dilihat tidak otomatis bebas digunakan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, seseorang mengirim tautan formulir dengan permintaan data identitas berlebihan. Apa keputusan terbaik?", ["Konfirmasi kepada pengelola dan isi hanya data yang diperlukan.", "Isi semua data karena formulir tampak resmi.", "Bagikan formulir sebelum memeriksa sumber."], "Validasi tujuan dan minimalkan data yang diserahkan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu hendak mengunggah keluhan tentang anggota kelompok. Apa keputusan terbaik?", ["Bicarakan masalah secara privat dan tanpa menyebut identitas publik.", "Unggah tangkapan layar lengkap ke publik.", "Tambahkan nama dan kontak anggota pada keluhan."], "Keluhan dapat diselesaikan tanpa mempermalukan orang."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu mendapat notifikasi masuk dari perangkat yang tidak dikenal. Apa keputusan terbaik?", ["Periksa melalui pengaturan resmi dan amankan akun.", "Balas notifikasi dengan mengirim kata sandi.", "Abaikan karena akun masih bisa dibuka."], "Periksa aktivitas masuk dan amankan sesi yang mencurigakan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, tautan penyimpanan awan untuk tugas sudah tidak perlu dibuka publik. Apa keputusan terbaik?", ["Cabut akses publik dan berikan akses hanya pada pihak yang membutuhkan.", "Biarkan tautan terbuka selamanya.", "Sebarkan ulang tautan ke grup umum."], "Pembatasan akses perlu diperbarui setelah kebutuhan berakhir."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, sebuah unggahan lama memuat informasi yang kini ingin kamu lindungi. Apa keputusan terbaik?", ["Ubah visibilitas atau hapus unggahan dan periksa salinan yang dapat dikendalikan.", "Menganggap penghapusan menjamin semua salinan hilang.", "Mengunggah ulang informasi agar lebih mudah dicari."], "Penghapusan membantu tetapi tidak menjamin semua salinan lenyap."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, teman meminta berbagi akun untuk mempercepat pekerjaan. Apa keputusan terbaik?", ["Gunakan fitur berbagi atau akun masing-masing dengan izin yang tepat.", "Kirim kata sandi melalui grup.", "Gunakan kata sandi yang sama untuk semua anggota."], "Akses individual mengurangi penyalahgunaan dan memudahkan pengelolaan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu ingin mengumumkan rencana perjalanan kelompok. Apa keputusan terbaik?", ["Bagikan detail seperlunya kepada peserta yang berwenang.", "Publikasikan lokasi dan jadwal pribadi semua peserta.", "Unggah foto tiket lengkap dengan kode pemesanan."], "Rencana perjalanan dan kode tiket dapat mengungkap data pribadi."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, ada komentar yang keliru tentang dirimu di ruang publik. Apa keputusan terbaik?", ["Klarifikasi dengan sopan tanpa membuka informasi sensitif.", "Balas dengan menyebarkan rahasia penulis komentar.", "Publikasikan seluruh percakapan pribadi tanpa pertimbangan."], "Klarifikasi proporsional melindungi reputasi dan privasi."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu menggunakan komputer umum untuk mengunggah tugas. Apa keputusan terbaik?", ["Keluar dari akun dan jangan simpan kata sandi.", "Aktifkan penyimpanan kata sandi.", "Tinggalkan tab akun terbuka."], "Perangkat umum memerlukan pengamanan sesi."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu akan mengisi profil komunitas dengan data tambahan opsional. Apa keputusan terbaik?", ["Isi hanya informasi yang relevan dengan keanggotaan.", "Isi alamat rumah lengkap untuk semua pengguna.", "Cantumkan nomor identitas pada bio."], "Data opsional tidak perlu diberikan jika tidak relevan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, peserta meminta foto dirinya dihapus dari unggahan kelompok. Apa keputusan terbaik?", ["Hormati permintaan dan periksa bagian lain yang dapat dihapus.", "Menolak hanya karena unggahan sudah populer.", "Unggah ulang foto dengan keterangan yang mengejek."], "Menghormati permintaan membantu menjaga kendali atas jejak digital."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, sebuah bot meminta menghubungkan akun pribadi untuk fungsi sederhana. Apa keputusan terbaik?", ["Periksa pengelola, izin, dan alternatif sebelum memberi akses.", "Berikan seluruh izin tanpa membaca.", "Kirim token akses ke komentar publik."], "Aplikasi pihak ketiga dapat memperoleh akses yang luas."]
+    ];
+
+    // =========================================================================
+    // STATE & DOM
+    // =========================================================================
+    const state = {
+      selectedLevel: "ALL",
+      selectedCount: "10",
+      soundOn: true,
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answered: false,
+      currentOptions: [],
+      history: [],
+      reviewFilter: "all"
+    };
+
+    const STORAGE_KEY = "literasi_digital_jejak_digital_v1";
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio API untuk efek suara ringan offline
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: parsed.bestScore || 0,
+          gamesPlayed: parsed.gamesPlayed || 0,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : []
+        };
+      } catch {
+        return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+      }
+    }
+
+    function saveSessionStats(newScore, newlyMasteredIndices) {
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      if (newScore > stats.bestScore) stats.bestScore = newScore;
+      const set = new Set(stats.mastered);
+      newlyMasteredIndices.forEach((idx) => set.add(idx));
+      stats.mastered = Array.from(set);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+      renderStats();
+    }
+
+    function renderStats() {
+      const stats = loadStats();
+      $("bestScoreText").textContent = stats.bestScore;
+      $("masteredText").textContent = `${stats.mastered.length} / ${BANK_SOAL.length}`;
+      $("gamesPlayedText").textContent = stats.gamesPlayed;
+    }
+
+    function initBankInfo() {
+      const counts = { SD: 0, SMP: 0, SMA: 0 };
+      BANK_SOAL.forEach(([lvl]) => { if (counts[lvl] !== undefined) counts[lvl]++; });
+      const total = BANK_SOAL.length;
+
+      $("bankBadges").innerHTML = `
+        <span class="pill">📚 Total: ${total} Kasus</span>
+        <span class="pill">🌱 SD: ${counts.SD}</span>
+        <span class="pill">🌿 SMP: ${counts.SMP}</span>
+        <span class="pill">🌳 SMA: ${counts.SMA}</span>
+      `;
+      $("cnt-ALL").textContent = `${total} kasus campuran`;
+      $("cnt-SD").textContent = `${counts.SD} kasus dasar`;
+      $("cnt-SMP").textContent = `${counts.SMP} kasus menengah`;
+      $("cnt-SMA").textContent = `${counts.SMA} kasus lanjutan`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      ["startScreen", "gameScreen", "resultScreen"].forEach((s) => {
+        $(s).classList.toggle("active", s === id);
+      });
+      $("homeBtn").style.display = id === "startScreen" ? "none" : "inline-block";
+    }
+
+    function startGame() {
+      const stats = loadStats();
+      const masteredSet = new Set([...stats.mastered,...MT.mastered().map(Number)]);
+
+      const filtered = BANK_SOAL
+        .map((q, origIdx) => ({ q, origIdx }))
+        .filter(({ q }) => state.selectedLevel === "ALL" || q[0] === state.selectedLevel);
+
+      // Prioritaskan kasus yang belum pernah dikuasai siswa
+      const unmastered = shuffle(filtered.filter((item) => !masteredSet.has(item.origIdx)));
+      const alreadyMastered = shuffle(filtered.filter((item) => masteredSet.has(item.origIdx)));
+      const orderedPool = [...unmastered, ...alreadyMastered];
+
+      const limit = state.selectedCount === "MAX"
+        ? orderedPool.length
+        : Math.min(Number(state.selectedCount), orderedPool.length);
+
+      state.deck = orderedPool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen("gameScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const { q } = state.deck[state.index];
+      const [level, scenarioText, options] = q;
+      const total = state.deck.length;
+      state.answered = false;
+
+      $("hudProgress").textContent = `${state.index + 1} / ${total}`;
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${(state.index / total) * 100}%`;
+
+      const lvlTag = $("qLevelTag");
+      lvlTag.textContent = `Jenjang ${level}`;
+      lvlTag.className = `level-tag level-${level}`;
+
+      $("qNumber").textContent = `Kasus #${state.index + 1}`;
+      $("qText").textContent = scenarioText;
+
+      // Acak posisi 3 keputusan (index 0 pada data asli adalah keputusan terbaik)
+      state.currentOptions = shuffle(
+        options.map((text, idx) => ({ text, isCorrect: idx === 0 }))
+      );
+
+      const keys = ["A", "B", "C"];
+      const list = $("decisionsList");
+      list.innerHTML = state.currentOptions.map((opt, idx) => `
+        <button class="decision-btn" data-idx="${idx}" type="button">
+          <span class="decision-key">${keys[idx]}</span>
+          <span class="decision-text">${opt.text}</span>
+        </button>
+      `).join("");
+
+      list.querySelectorAll(".decision-btn").forEach((btn) => {
+        btn.addEventListener("click", () => submitAnswer(Number(btn.dataset.idx)));
+      });
+
+      $("feedbackBox").className = "feedback-box";
+      $("nextWrap").classList.remove("show");
+      $("nextBtn").textContent = state.index === total - 1
+        ? "Lihat Hasil Akhir 🏆"
+        : "Lanjut Kasus Berikutnya ➜";
+    }
+
+    function submitAnswer(pickedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const { q, origIdx } = state.deck[state.index];
+      const [level, scenarioText, , reflection] = q;
+      const pickedOpt = state.currentOptions[pickedIdx];
+      const correctIdx = state.currentOptions.findIndex((o) => o.isCorrect);
+      const correctOpt = state.currentOptions[correctIdx];
+      const isRight = pickedOpt.isCorrect;
+
+      let gained = 0;
+      if (isRight) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = 10 + Math.min((state.streak - 1) * 2, 10);
+        state.score += gained;
+      } else {
+        state.streak = 0;
+      }
+
+      MT.record(String(origIdx),isRight,state.score);state.history.push({
+        origIdx,
+        level,
+        scenarioText,
+        userChoiceText: pickedOpt.text,
+        correctChoiceText: correctOpt.text,
+        reflection,
+        isRight
+      });
+
+      playTone(isRight);
+
+      const buttons = $("decisionsList").querySelectorAll(".decision-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === pickedIdx) {
+          btn.classList.add(isRight ? "picked-correct" : "picked-wrong");
+        } else if (!isRight && idx === correctIdx) {
+          btn.classList.add("reveal-right");
+        }
+      });
+
+      const keys = ["A", "B", "C"];
+      const fb = $("feedbackBox");
+      fb.className = `feedback-box show ${isRight ? "correct" : "wrong"}`;
+      $("feedbackHeadline").textContent = isRight
+        ? `🎉 Keputusan Tepat (${keys[pickedIdx]})! Jejak digital dan privasimu terlindungi.`
+        : `💡 Kurang tepat! Keputusan terbaik adalah opsi ${keys[correctIdx]}.`;
+      $("feedbackPoints").textContent = isRight ? `+${gained} poin` : "+0 poin";
+      $("feedbackDesc").textContent = reflection;
+
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextWrap").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.deck.length;
+      const wrong = total - state.correctCount;
+      const acc = Math.round((state.correctCount / total) * 100);
+      const newlyMastered = state.history.filter((h) => h.isRight).map((h) => h.origIdx);
+
+      saveSessionStats(state.score, newlyMastered);
+
+      let emoji = "🌱";
+      let title = "Perintis Jejak Digital";
+      let sub = "Langkah awal yang baik! Pelajari ulasan keputusan di bawah agar pengelolaan privasi dan reputasimu makin matang.";
+      if (acc >= 90) {
+        emoji = "🏆";
+        title = "Arsitek Jejak Digital Positif";
+        sub = "Luar biasa! Kamu mengambil keputusan paling bijak untuk menjaga privasi dan membangun reputasi masa depan.";
+      } else if (acc >= 75) {
+        emoji = "🔐";
+        title = "Penjaga Privasi & Reputasi Daring";
+        sub = "Hebat! Sebagian besar dilema jejak digital berhasil kamu selesaikan dengan keputusan yang aman dan etis.";
+      } else if (acc >= 55) {
+        emoji = "👣";
+        title = "Penjelajah Privasi Daring";
+        sub = "Cukup mantap! Terus berlatih agar seluruh 320 kasus jejak digital dan privasi dapat kamu kuasai.";
+      }
+
+      $("rankEmoji").textContent = emoji;
+      $("rankTitle").textContent = title;
+      $("rankSub").textContent = sub;
+      $("resScore").textContent = state.score;
+      $("resAcc").textContent = `${acc}%`;
+      $("resRatio").textContent = `${state.correctCount} / ${wrong}`;
+      $("resBestStreak").textContent = `🔥 ${state.bestStreak}`;
+
+      state.reviewFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderReview();
+      showScreen("resultScreen");
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isRight)
+        : state.history;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="review-item ok"><div class="review-q">🎯 Sempurna! Tidak ada keputusan keliru pada sesi ini.</div></div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => `
+        <div class="review-item ${item.isRight ? "ok" : "bad"}">
+          <div class="review-q">${idx + 1}. [${item.level}] ${item.scenarioText}</div>
+          <div class="review-meta">
+            ${item.isRight
+              ? `✅ <strong>Keputusanmu (Tepat):</strong> ${item.correctChoiceText}`
+              : `❌ <strong>Pilihanmu:</strong> ${item.userChoiceText}<br/>✅ <strong>Keputusan Terbaik:</strong> ${item.correctChoiceText}`
+            }
+          </div>
+          <div class="review-exp">💡 ${item.reflection}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("#levelOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.querySelectorAll("#countOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = btn.dataset.count;
+      });
+    });
+
+    $("startBtn").addEventListener("click", startGame);
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("replayBtn").addEventListener("click", startGame);
+    $("backMenuBtn").addEventListener("click", () => showScreen("startScreen"));
+    $("homeBtn").addEventListener("click", () => showScreen("startScreen"));
+
+    $("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggle").textContent = state.soundOn ? "🔊 Suara" : "🔇 Bisukan";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("gameScreen").classList.contains("active")) return;
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        if (key === "1" || key === "a") submitAnswer(0);
+        if (key === "2" || key === "b") submitAnswer(1);
+        if (key === "3" || key === "c") submitAnswer(2);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    initBankInfo();
+    renderStats();
+  
+const MT = (()=>{
+ const key='sln.mastery.v1.19'; let data={items:{},attempts:0,correct:0,best:0},available=true;
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&x.items)data=x;}catch(e){available=false;}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch(e){available=false;}};
+ const id=(l,x)=>l+':'+BANK[l].indexOf(x);
+ const wordId=(l,x)=>l+':'+BANK[l].findIndex(y=>y.w===x.w&&y.h===x.h);
+ const known=()=>(()=>{try{return (loadStats().mastered||[]).map(String)}catch(e){return []}})();
+ const levels=()=>[...new Set(BANK_SOAL.map(q=>q[0]))].map(l=>({name:({SD1:'SD 1–3',SD2:'SD 4–6',SMA:'SMA/SMK'})[l]||l,ids:BANK_SOAL.flatMap((q,i)=>q[0]===l?[String(i)]:[])}));
+ const ids=()=>levels().flatMap(x=>x.ids);
+ const mastered=()=>[...new Set([...known(),...Object.keys(data.items).filter(k=>data.items[k].ok)])].filter(k=>ids().includes(k));
+ const prioritize=(arr,keyFn)=>{const m=new Set(mastered());return arr.slice().sort((a,b)=>Number(m.has(keyFn(a)))-Number(m.has(keyFn(b))));};
+ function render(){const el=document.getElementById('sln-mastery-panel');if(!el)return;const all=ids(),m=new Set(mastered()),done=new Set([...m,...Object.keys(data.items)]);let count=all.filter(k=>done.has(k)).length;const pct=all.length?Math.round(m.size/all.length*100):0;el.querySelector('[data-metrics]').textContent=`Dikerjakan ${count}/${all.length} · Dikuasai ${m.size} (${pct}%) · Akurasi ${data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—'} · Rekor baru ${data.best}`;el.querySelector('progress').max=all.length||1;el.querySelector('progress').value=m.size;el.querySelector('[data-levels]').textContent=levels().map(l=>l.name+': '+l.ids.filter(k=>m.has(k)).length+'/'+l.ids.length).join(' · ');el.querySelector('[data-storage]').textContent=available?'Progres lokal; akurasi dihitung sejak pembaruan.':'Penyimpanan lokal tidak tersedia; progres hanya sementara.';}
+ function record(k,ok,score,skip=false){if(!ids().includes(k))return;const x=data.items[k]||{ok:false};x.ok=x.ok||!!ok;data.items[k]=x;if(!skip){data.attempts++;if(ok)data.correct++;}data.best=Math.max(data.best,Number(score)||0);save();render();}
+ const panel=document.createElement('section');panel.id='sln-mastery-panel';panel.setAttribute('aria-label','Progres pembelajaran');panel.innerHTML='<strong>Progres pembelajaran</strong><p data-metrics></p><progress value="0" max="1" aria-label="Penguasaan soal"></progress><p data-levels></p><small data-storage></small>';const host=document.querySelector('.app')||document.querySelector('main')||document.body;host.append(panel);queueMicrotask(render);
+ return {id,wordId,record,prioritize,mastered};
+})();
+</script>
+</body>
+</html>

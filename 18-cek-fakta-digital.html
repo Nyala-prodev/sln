@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek Fakta Digital — Anti-Hoaks &amp; Keamanan Siber (320 Kasus)</title>
+  <style>
+    :root {
+      --bg-1: #e0f2fe;
+      --bg-2: #f8fafc;
+      --bg-3: #fef3c7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0369a1;
+      --primary-dark: #0c4a6e;
+      --primary-light: #bae6fd;
+      --fact: #16a34a;
+      --fact-bg: #f0fdf4;
+      --fact-border: #86efac;
+      --hoax: #dc2626;
+      --hoax-bg: #fef2f2;
+      --hoax-border: #fca5a5;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(3, 105, 161, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(3, 105, 161, 0.16);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* START SCREEN */
+    .hero-box {
+      background: linear-gradient(135deg, #f0f9ff 0%, #fffbeb 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.24rem;
+      color: #0c4a6e;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .bank-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #0c4a6e;
+      border: 1px solid #7dd3fc;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 0 9px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #7dd3fc;
+      background: #f0f9ff;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.15);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .best-bar {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .best-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #0ea5e9 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(3, 105, 161, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #f0f9ff;
+    }
+
+    /* GAME SCREEN */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .hud-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hud-item strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0369a1, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .level-SD { background: #dcfce7; color: #166534; }
+    .level-SMP { background: #dbeafe; color: #1e40af; }
+    .level-SMA { background: #fef3c7; color: #92400e; }
+
+    .q-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .feed-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.11rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.52;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .q-prompt {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .binary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .verdict-btn {
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .verdict-btn .v-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .verdict-btn .v-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .verdict-btn .v-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .verdict-btn.fact-btn:hover:not(:disabled) {
+      border-color: var(--fact);
+      background: var(--fact-bg);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.16);
+    }
+
+    .verdict-btn.fact-btn .v-title {
+      color: #15803d;
+    }
+
+    .verdict-btn.hoax-btn:hover:not(:disabled) {
+      border-color: var(--hoax);
+      background: var(--hoax-bg);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.16);
+    }
+
+    .verdict-btn.hoax-btn .v-title {
+      color: #b91c1c;
+    }
+
+    .verdict-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+      transform: none;
+    }
+
+    .verdict-btn.picked-correct {
+      opacity: 1 !important;
+      border-color: var(--fact);
+      background: var(--fact-bg);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+    }
+
+    .verdict-btn.picked-wrong {
+      opacity: 1 !important;
+      border-color: var(--hoax);
+      background: var(--hoax-bg);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+    }
+
+    .verdict-btn.reveal-right {
+      opacity: 0.96 !important;
+      border-color: var(--fact);
+      border-style: dashed;
+      background: var(--fact-bg);
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-desc {
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* RESULT SCREEN */
+    .result-hero {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fffbeb 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rank-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    .rank-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .result-actions .primary-btn {
+      margin-top: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left-color: var(--fact); }
+    .review-item.bad { border-left-color: var(--hoax); }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hud, .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .q-text {
+        font-size: 1.02rem;
+      }
+      .binary-grid, .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* SLN Design System v1 — standalone visual layer */
+:root{--sln-accent:#6944b9;--sln-dark:#49318a;--sln-soft:#eee6ff;--sln-bg:#faf7ff;--sln-ink:#17243b;--sln-muted:#526178;--sln-line:#d9e2ef;--sln-shadow:0 5px 0 #dfe6ef,0 12px 28px #20304a0c;--primary:var(--sln-accent);--primary-dark:var(--sln-dark);--primary-light:var(--sln-soft);--primary-soft:var(--sln-soft);--text:var(--sln-ink);--text-muted:var(--sln-muted);--radius:20px;--border:var(--sln-line)}
+body{background:linear-gradient(145deg,var(--sln-soft),var(--sln-bg) 45%,#fff);color:var(--sln-ink);font-family:Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;min-width:0}
+button,input,select{font-family:inherit} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sln-accent);outline-offset:3px} button{touch-action:manipulation} 
+body{padding:20px 12px 36px}.app{max-width:880px;border:1px solid var(--sln-line);border-radius:20px;box-shadow:var(--sln-shadow)}.topbar{background:linear-gradient(125deg,var(--sln-dark),var(--sln-accent));padding:16px 20px}.brand h1{font-size:1.15rem;line-height:1.3}.brand-icon{border:1px solid #ffffff55;border-radius:12px}.brand p{font-size:.8rem}.screen{padding:22px}.hero-box{background:linear-gradient(125deg,var(--sln-soft),var(--sln-bg));border:1px solid var(--sln-line);border-radius:18px;position:relative;overflow:hidden}.hero-box h2{color:var(--sln-dark);font-size:1.4rem}.hero-box p{color:var(--sln-muted)}.pill{border-color:var(--sln-line);color:var(--sln-dark)}.choice-card{border-color:var(--sln-line);border-radius:14px;min-height:58px}.choice-card.selected{background:var(--sln-soft);border-color:var(--sln-accent);box-shadow:0 0 0 2px var(--sln-soft)}.primary-btn{background:var(--sln-accent);box-shadow:0 4px 0 var(--sln-dark);border-radius:14px;min-height:48px}.secondary-btn{border-color:var(--sln-line);min-height:44px}.hud-item,.stat-card,.best-bar{border-color:var(--sln-line);border-radius:14px;background:var(--sln-bg)}.progress-fill{background:var(--sln-accent)}.progress-wrap{background:var(--sln-soft)}.question-card{border-color:var(--sln-line);border-radius:18px;background:var(--sln-bg)}.q-text{color:var(--sln-ink);overflow-wrap:anywhere}.scenario-label,.feed-label,.topic-tag,.clue-label,.domino-label{background:var(--sln-soft);color:var(--sln-dark)}.option-btn,.decision-btn,.phenomenon-btn,.impact-btn,.verdict-btn{min-height:48px;border-radius:14px}.option-btn:not(:disabled),.decision-btn:not(:disabled),.phenomenon-btn:not(:disabled),.impact-btn:not(:disabled),.verdict-btn:not(:disabled){border-color:var(--sln-line)}.result-hero{border-radius:18px}.icon-btn{min-height:40px}.sln-emblem{width:80px;height:80px;float:right;margin:0 0 10px 12px;filter:drop-shadow(0 3px 0 #24304b15)}@media(max-width:550px){body{padding:10px 8px 24px}.screen{padding:15px}.topbar{padding:12px}.hero-box h2{font-size:1.15rem}.sln-emblem{width:58px;height:58px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-item{min-width:0}.options-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-card{min-width:0}.brand h1{font-size:1rem}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>#sln-mastery-panel{margin:16px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#17243b;font:14px/1.5 system-ui,sans-serif}#sln-mastery-panel p{margin:6px 0}#sln-mastery-panel progress{width:100%;height:12px;accent-color:var(--primary,#3356bd)}#sln-mastery-panel small{color:#475569}</style></head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🔎</div>
+        <div>
+          <h1>Cek Fakta Digital</h1>
+          <p>SLN Mini Games · Literasi Digital • Tangguh Anti-Hoaks &amp; Keamanan Siber</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" type="button" title="Suara">🔊 Suara</button>
+        <button id="homeBtn" class="icon-btn" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box"><svg class="sln-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="7" y="7" width="86" height="86" rx="24" fill="#6944b9"/><circle cx="81" cy="19" r="5" fill="#ffe18a"/><circle cx="44" cy="43" r="19" fill="none" stroke="white" stroke-width="6"/><path d="M58 57l17 17" stroke="#ffe18a" stroke-width="9" stroke-linecap="round"/></svg>
+        <h2>Periksa Sumbernya, Waspadai Jebakan Siber!</h2>
+        <p>Tidak semua pesan berantai, tautan hadiah, atau unggahan viral di internet dapat dipercaya. Uji ketelitianmu memeriksa pesan dan tautan berikut, lalu tentukan apakah termasuk <strong>✅ FAKTA / RESMI</strong> atau <strong>🚫 HOAKS / PENIPUAN</strong>!</p>
+        <div class="bank-badges" id="bankBadges"></div>
+      </div>
+
+      <div class="section-label">1. Pilih Jenjang</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="choice-card selected" data-level="ALL" type="button">
+          <strong>🌐 Semua Jenjang</strong>
+          <span id="cnt-ALL">320 kasus campuran</span>
+        </button>
+        <button class="choice-card" data-level="SD" type="button">
+          <strong>🌱 SD</strong>
+          <span id="cnt-SD">107 kasus dasar</span>
+        </button>
+        <button class="choice-card" data-level="SMP" type="button">
+          <strong>🌿 SMP</strong>
+          <span id="cnt-SMP">107 kasus menengah</span>
+        </button>
+        <button class="choice-card" data-level="SMA" type="button">
+          <strong>🌳 SMA</strong>
+          <span id="cnt-SMA">106 kasus lanjutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Pilih Jumlah Kasus per Sesi</div>
+      <div class="option-grid" id="countOptions">
+        <button class="choice-card selected" data-count="10" type="button">
+          <strong>⚡ 10 Kasus</strong>
+          <span>Main cepat (~2 menit)</span>
+        </button>
+        <button class="choice-card" data-count="20" type="button">
+          <strong>🎯 20 Kasus</strong>
+          <span>Latihan standar</span>
+        </button>
+        <button class="choice-card" data-count="35" type="button">
+          <strong>🔥 35 Kasus</strong>
+          <span>Tantangan penuh</span>
+        </button>
+        <button class="choice-card" data-count="MAX" type="button">
+          <strong>🏆 Semua Tersedia</strong>
+          <span>Mode maraton</span>
+        </button>
+      </div>
+
+      <div class="best-bar">
+        <span>🏅 Skor Tertinggi: <strong id="bestScoreText">0</strong></span>
+        <span>✅ Dikuasai: <strong id="masteredText">0 / 320</strong></span>
+        <span>📊 Sesi Selesai: <strong id="gamesPlayedText">0</strong></span>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">🔎 Mulai Cek Fakta Sekarang</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <small>Progres</small>
+          <strong id="hudProgress">1 / 10</strong>
+        </div>
+        <div class="hud-item">
+          <small>Skor</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Streak</small>
+          <strong id="hudStreak">🔥 0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Benar</small>
+          <strong id="hudCorrect">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span id="qLevelTag" class="level-tag level-SD">Jenjang SD</span>
+          <span id="qNumber" class="q-number">Kasus #1</span>
+        </div>
+        <div class="feed-label">📩 Pesan / Tautan / Kabar yang Beredar:</div>
+        <div id="qText" class="q-text">Memuat pesan digital...</div>
+        <div class="q-prompt">⬇️ Setelah dicek dengan cermat, informasi atau tautan ini termasuk apa?</div>
+      </div>
+
+      <div class="binary-grid">
+        <button id="btnFact" class="verdict-btn fact-btn" type="button">
+          <span class="v-icon">✅</span>
+          <span class="v-title">FAKTA / RESMI</span>
+          <span class="v-sub">Terverifikasi, sumber jelas &amp; aman</span>
+        </button>
+        <button id="btnHoax" class="verdict-btn hoax-btn" type="button">
+          <span class="v-icon">🚫</span>
+          <span class="v-title">HOAKS / PENIPUAN</span>
+          <span class="v-sub">Informasi palsu, phishing &amp; jebakan</span>
+        </button>
+      </div>
+
+      <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+        <div class="feedback-title">
+          <span id="feedbackHeadline"></span>
+          <span id="feedbackPoints"></span>
+        </div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="primary-btn" type="button">Lanjut Kasus Berikutnya ➜</button>
+      </div>
+
+      <div class="shortcut-hint">Pintasan keyboard: <strong>1 / A</strong> = Fakta / Resmi • <strong>2 / B</strong> = Hoaks / Penipuan • <strong>Enter / Spasi</strong> = Lanjut</div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankEmoji" class="rank-emoji">🔎</div>
+        <div id="rankTitle" class="rank-title">Detektif Cek Fakta Siber</div>
+        <div id="rankSub" class="rank-sub">Luar biasa! Kamu jeli menyaring informasi palsu dan jebakan keamanan siber.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <small>Skor Akhir</small>
+          <strong id="resScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Akurasi</small>
+          <strong id="resAcc">0%</strong>
+        </div>
+        <div class="stat-card">
+          <small>Benar / Salah</small>
+          <strong id="resRatio">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Streak Terbaik</small>
+          <strong id="resBestStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="replayBtn" class="primary-btn" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <button id="backMenuBtn" class="secondary-btn" type="button">⚙️ Ganti Pengaturan</button>
+      </div>
+
+      <div class="review-header">
+        <h3>📝 Ulasan Verifikasi &amp; Tips Keamanan Siber</h3>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Salah Saja</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL LENGKAP: 320 KASUS (107 SD + 107 SMP + 106 SMA)
+    // Format: [jenjang, pesanAtauTautan, isFakta (true = FAKTA/RESMI, false = HOAKS/PENIPUAN), refleksi]
+    // =========================================================================
+    const BANK_SOAL = [
+      // ==================== SD: 50 KASUS ====================
+      ["SD", "Pesan di obrolan game: 'Klik link hadiah-diamond-gratis99.xyz lalu ketik kata sandi akunmu untuk dapat 10.000 diamond gratis!'", false, "Tautan mencurigakan yang meminta kata sandi dengan iming-iming hadiah gratis adalah penipuan pencurian akun (phishing)."],
+      ["SD", "Pengumuman jadwal libur semester yang dibagikan langsung oleh wali kelas melalui grup resmi orang tua siswa dan papan pengumuman sekolah.", true, "Informasi resmi sekolah selalu disampaikan melalui saluran tepercaya seperti wali kelas atau surat edaran resmi sekolah."],
+      ["SD", "Pesan berantai: 'Sebarkan pesan ini ke 15 teman sekarang juga! Jika tidak disebar, HP kamu akan meledak malam ini!'", false, "Pesan ancaman berantai yang memaksa untuk diteruskan adalah ciri klasik hoaks; abaikan dan jangan diteruskan."],
+      ["SD", "Peringatan muncul tiba-tiba di layar browser: 'SELAMAT! Kamu pemenang iPhone terbaru, segera masukkan nomor kartu ATM orang tuamu!'", false, "Pop-up hadiah mendadak di browser adalah jebakan penipuan; segera tutup tab dan beri tahu orang tua."],
+      ["SD", "Artikel sains anak di situs pendidikan menjelaskan bahwa bumi berputar pada porosnya sehingga terjadi siang dan malam.", true, "Informasi ilmu pengetahuan dari situs pendidikan tepercaya dapat diverifikasi kebenarannya di buku pelajaran."],
+      ["SD", "Video singkat mengklaim bahwa meminum air garam satu gelas penuh setiap pagi membuat anak bisa terbang seperti pahlawan super.", false, "Klaim yang tidak masuk akal secara ilmiah dan berbahaya bagi kesehatan adalah informasi palsu."],
+      ["SD", "Situs resmi BMKG (bmkg.go.id) menginformasikan prakiraan cuaca hujan lebat disertai petir pada sore hari.", true, "BMKG adalah lembaga resmi pemerintah Indonesia yang bertugas menyampaikan informasi cuaca, iklim, dan gempa bumi."],
+      ["SD", "Seseorang di game online mengaku sebagai admin dan meminta kode OTP yang masuk ke SMS HP orang tua.", false, "Admin resmi tidak pernah meminta kode rahasia OTP; memberikan OTP dapat membuat akun atau saldo dibobol."],
+      ["SD", "Foto seekor kucing berwarna ungu terang dengan sayap kupu-kupu diklaim sebagai hewan asli yang baru ditemukan di kebun belakang rumah.", false, "Gambar hewan mustahil seperti kucing bersayap kupu-kupu adalah hasil rekayasa suntingan foto atau AI."],
+      ["SD", "Poster dari Kementerian Kesehatan di puskesmas mengingatkan anak-anak untuk mencuci tangan pakai sabun selama 20 detik sebelum makan.", true, "Imbauan kesehatan dari Kementerian Kesehatan atau puskesmas setempat adalah fakta kesehatan yang terpercaya."],
+      ["SD", "Kabar di grup chat: 'Mulai besok semua sekolah di Indonesia libur selama 2 tahun karena matahari akan berwarna hijau!'", false, "Kabar menghebohkan tanpa sumber resmi dengan alasan tidak masuk akal adalah hoaks yang dibuat untuk memancing kepanikan."],
+      ["SD", "Guru perpustakaan membagikan tautan ke situs buku digital resmi Kemendikdasmen (budi.kemendikdasmen.go.id) untuk membaca cerita anak.", true, "Domain berakhiran .go.id menandakan situs resmi instansi pemerintah Indonesia yang aman diakses."],
+      ["SD", "Pesan dari nomor tak dikenal: 'Halo Nak, ini teman ayahmu, tolong foto kartu identitas ayah dan kirim ke sini sekarang.'", false, "Orang asing yang meminta foto identitas keluarga melalui pesan singkat adalah penipuan; segera laporkan kepada orang tua."],
+      ["SD", "Berita di televisi nasional melaporkan bahwa hutan mangrove membantu melindungi pantai dari abrasi ombak laut.", true, "Peran akar mangrove menahan gelombang dan abrasi adalah fakta ilmiah yang didukung berbagai penelitian lingkungan."],
+      ["SD", "Iklan di permainan gratis bertuliskan: 'Download aplikasi ini untuk menambah kapasitas baterai HP menjadi 500%!'", false, "Kapasitas fisik baterai tidak bisa ditambah lewat aplikasi; iklan tersebut berisiko memasang program berbahaya."],
+      ["SD", "Orang tua memastikan alamat situs belajar anak diawali tanda gembok aman dan berasal dari lembaga pendidikan resmi.", true, "Memeriksa keaslian situs bersama orang tua sebelum mengunduh atau masuk akun adalah kebiasaan keamanan siber yang baik."],
+      ["SD", "Unggahan media sosial mengklaim bahwa makan permen karet akan membuat perut menempel selamanya selama 70 tahun.", false, "Mitos kesehatan lama di internet tidak benar; sistem pencernaan manusia tidak menempel karena permen karet."],
+      ["SD", "Pengumuman dari pihak sekolah bahwa kegiatan pramuka Sabtu ini ditunda karena cuaca hujan lebat, dikonfirmasi langsung oleh pembina.", true, "Konfirmasi langsung dari pihak yang berwenang seperti pembina atau guru memastikan informasi akurat."],
+      ["SD", "Tautan video dari teman bertuliskan: 'Lihat foto memalukanmu di link ini!' dengan alamat situs aneh yang meminta login akun.", false, "Tautan jebakan yang memancing rasa penasaran atau panik agar pengguna memasukkan akun adalah teknik phishing."],
+      ["SD", "Infografis dari perpustakaan daerah menyebutkan bahwa membaca buku secara rutin melatih daya ingat dan menambah kosakata.", true, "Manfaat membaca buku bagi perkembangan otak anak merupakan fakta yang terbukti secara ilmiah."],
+      ["SD", "Kabar berantai menyebutkan bahwa menaruh bawang putih di bawah bantal dapat mengisi penuh baterai HP tanpa charger.", false, "Klaim yang bertentangan dengan cara kerja teknologi dan sains adalah informasi palsu."],
+      ["SD", "Pesan dari akun resmi layanan pelanggan gim menyatakan bahwa pemain tidak boleh membagikan kata sandi kepada siapa pun.", true, "Peringatan keamanan dari platform resmi bertujuan melindungi pemain dari pencurian akun."],
+      ["SD", "Seseorang di kolom komentar menawarkan jasa 'Joki Naik Rank Gratis' dengan syarat meminta email dan kata sandi akun.", false, "Menyerahkan email dan kata sandi kepada orang lain membuat akun sangat mudah diambil alih dan dicuri."],
+      ["SD", "Buku ensiklopedia sains anak menjelaskan bahwa paus adalah mamalia laut yang bernapas menggunakan paru-paru.", true, "Paus menyusui anaknya dan menghirup udara melalui lubang napas di permukaan laut; ini fakta biologi."],
+      ["SD", "Pesan berantai: 'Jangan minum air putih setelah makan buah pisang karena langsung berubah menjadi racun mematikan!'", false, "Kabar bohong tentang kombinasi makanan wajar yang diklaim beracun sering beredar tanpa dasar medis."],
+      ["SD", "Wali kelas mengingatkan siswa agar menggunakan kata sandi kombinasi huruf dan angka yang tidak mudah ditebak.", true, "Kata sandi yang kuat dan unik melindungi akun belajar siswa dari akses tidak sah."],
+      ["SD", "Layar HP memunculkan tulisan berkedip merah: 'HP ANDA TERKENA 19 VIRUS! KLIK DI SINI UNTUK MEMBERSIHKAN!' saat membuka situs iklan.", false, "Peringatan virus palsu di halaman web (scareware) bertujuan menakut-nakuti pengguna agar mengunduh aplikasi berbahaya."],
+      ["SD", "Artikel berita anak menjelaskan bahwa sampah plastik membutuhkan waktu puluhan hingga ratusan tahun untuk terurai di alam.", true, "Lamanya waktu penguraian plastik di alam adalah fakta lingkungan yang mendorong kita mengurangi plastik sekali pakai."],
+      ["SD", "Video memperlihatkan seorang anak melompat dari atap rumah tanpa cedera dan mengajak penonton menirunya di rumah.", false, "Video aksi berbahaya sering memakai trik kamera dan sangat berisiko ditiru; jangan pernah melakukan tantangan berbahaya."],
+      ["SD", "Guru TIK mengajarkan bahwa tombol 'Logout' (Keluar) harus selalu ditekan setelah selesai memakai komputer sekolah.", true, "Melakukan logout di komputer bersama mencegah orang berikutnya membuka akun pribadi kita."],
+      ["SD", "Kabar di grup chat: 'Besok pagi pukul 09.00 akan terjadi gempa bumi berkekuatan besar tepat di depan sekolah kita!'", false, "Hingga kini belum ada teknologi di dunia yang bisa meramal waktu dan lokasi gempa bumi secara tepat; itu hoaks."],
+      ["SD", "Situs resmi PMI (Palang Merah Indonesia) membagikan panduan pertolongan pertama saat terjadi luka gores ringan.", true, "Panduan kesehatan dari organisasi kemanusiaan resmi seperti PMI dapat dipercaya sebagai rujukan edukasi."],
+      ["SD", "Pesan di media sosial: 'Ketik AMIN dan bagikan ke 20 grup agar rekening orang tuamu otomatis terisi uang jutaan rupiah!'", false, "Pesan yang menjanjikan uang otomatis hanya dengan mengetik komentar dan menyebarkan pesan adalah hoaks."],
+      ["SD", "Pustakawan menjelaskan bahwa membandingkan informasi dari dua sumber tepercaya membantu memastikan berita tidak keliru.", true, "Memeriksa lebih dari satu sumber tepercaya adalah kebiasaan dasar literasi informasi sejak usia sekolah dasar."],
+      ["SD", "Akun palsu memakai foto artis terkenal dan mengirim pesan: 'Aku sedang bagi-bagi uang, kirim pulsa dulu Rp50.000 untuk biaya kirim!'", false, "Penipuan berkedok artis memberi hadiah yang meminta transfer atau pulsa terlebih dahulu adalah modus penipuan umum."],
+      ["SD", "Infografis cuaca menjelaskan bahwa pelangi muncul karena cahaya matahari dibiaskan oleh titik-titik air hujan.", true, "Proses terbentuknya pelangi merupakan fakta sains optik yang dipelajari di sekolah dasar."],
+      ["SD", "Seseorang mengirim file bernama 'Game_Seru_Gratis.apk' lewat chat pribadi dan menyuruh segera menginstalnya tanpa izin orang tua.", false, "Memasang file aplikasi (.apk) dari sumber tidak dikenal di luar toko aplikasi resmi berisiko membawa virus atau pencuri data."],
+      ["SD", "Orang tua mengaktifkan fitur 'SafeSearch' dan kontrol orang tua pada peramban anak untuk menyaring situs berbahaya.", true, "Pengaturan keamanan peramban membantu melindungi anak dari konten berbahaya dan situs penipuan."],
+      ["SD", "Unggahan menyebutkan bahwa bulan terbuat dari keju raksasa yang dikirim ke langit oleh astronaut zaman dahulu.", false, "Bulan adalah satelit alami bumi yang tersusun dari batuan dan debu mineral, bukan makanan."],
+      ["SD", "Pengumuman lomba menggambar tingkat kabupaten mencantumkan alamat situs dinas pendidikan resmi dan kontak panitia yang jelas.", true, "Informasi lomba yang resmi selalu memiliki identitas penyelenggara jelas dan tidak meminta data rahasia seperti kata sandi."],
+      ["SD", "Kabar berantai menyatakan bahwa mengarahkan kamera HP ke matahari saat gerhana membuat HP meledak seketika.", false, "Mengarahkan kamera ke matahari dalam waktu lama dapat merusak sensor kamera, tetapi tidak membuat HP meledak seketika."],
+      ["SD", "Poster edukasi siber mengingatkan siswa untuk tidak membagikan nama lengkap sekolah, jadwal pulang, dan alamat rumah di profil publik.", true, "Menjaga kerahasiaan data lokasi dan jadwal harian melindungi keselamatan anak di dunia nyata."],
+      ["SD", "Pesan singkat berbunyi: 'Nomor HP kamu terpilih mendapat voucher belanja Rp5 juta, klik bit.ly/hadiah-palsu123 sekarang!'", false, "Tautan pendek mencurigakan yang menawarkan hadiah undian tanpa pernah ikut lomba adalah jebakan phishing."],
+      ["SD", "Guru IPA menjelaskan bahwa lebah berperan penting membantu penyerbukan tanaman berbunga di kebun dan hutan.", true, "Peran lebah sebagai penyerbuk utama tumbuhan berbunga adalah fakta biologi yang terbukti."],
+      ["SD", "Video mengklaim bahwa menaruh sendok logam di dalam kulkas bisa mengubah air keran menjadi emas murni.", false, "Klaim perubahan logam atau air menjadi emas secara instan adalah informasi bohong."],
+      ["SD", "Orang tua dan anak menyepakati aturan bahwa setiap unduhan aplikasi baru harus didiskusikan terlebih dahulu bersama orang tua.", true, "Komunikasi terbuka dengan orang tua mencegah anak terjebak aplikasi berbayar tersembunyi atau perangkat lunak berbahaya."],
+      ["SD", "Pesan di grup game: 'Ketik kata sandimu di chat ini dengan terbalik, nanti otomatis berubah menjadi bintang-bintang aman!'", false, "Trik lama pencurian akun: kata sandi tidak otomatis disensor di chat, sehingga pencuri langsung bisa membacanya."],
+      ["SD", "Situs resmi kebun binatang menginformasikan jam buka kunjungan serta aturan dilarang memberi makan satwa sembarangan.", true, "Situs resmi lembaga wisata edukasi memberikan informasi akurat demi keselamatan pengunjung dan satwa."],
+      ["SD", "Kabar viral mengklaim bahwa minum air es setelah olahraga langsung membekukan jantung manusia dalam satu menit.", false, "Minum air yang terlalu dingin saat tubuh sangat panas bisa membuat perut kurang nyaman, namun tidak membekukan jantung."],
+      ["SD", "Siswa bertanya kepada guru atau orang tua ketika menemukan berita internet yang terasa aneh atau menakutkan.", true, "Bertanya dan memverifikasi berita membingungkan kepada orang dewasa tepercaya adalah sikap cerdas melawan hoaks."],
+
+      // ==================== SMP: 50 KASUS ====================
+      ["SMP", "Tautan bantuan kuota belajar gratis beredar di grup chat dengan alamat 'https://kuota-kemdikbud-gratis2026.blogspot.com' dan meminta nomor HP serta kode OTP.", false, "Domain resmi pemerintah Indonesia selalu berakhiran '.go.id', bukan '.blogspot.com', dan tidak pernah meminta kode OTP."],
+      ["SMP", "Pengumuman pendaftaran Olimpiade Sains Nasional (OSN) diakses melalui laman resmi Pusat Prestasi Nasional berakhiran '.kemdikbud.go.id' atau '.kemendikdasmen.go.id'.", true, "Memeriksa akhiran domain resmi pemerintah (.go.id) adalah langkah utama memastikan keaslian informasi pendidikan."],
+      ["SMP", "Sebuah video banjir besar dibagikan dengan narasi 'Banjir melanda pusat kota pagi ini', namun saat dicek lewat pencarian gambar terbalik ternyata video tahun 2018 di negara lain.", false, "Menggunakan video lama di luar konteks waktu dan lokasi (false context) adalah modus hoaks visual yang sangat sering terjadi."],
+      ["SMP", "Pelajar melakukan pencarian gambar terbalik (reverse image search) untuk mengecek asal-usul foto viral sebelum membagikannya ke grup kelas.", true, "Reverse image search membantu melacak kapan dan di mana sebuah foto pertama kali dipublikasikan."],
+      ["SMP", "Email mengaku dari platform media sosial bertuliskan 'Akun Anda akan dihapus dalam 2 jam! Segera login di www.instagrarn-security-help.com'.", false, "Perhatikan penulisan domain palsu 'instagrarn' (huruf r dan n menggantikan m); ini teknik typosquatting untuk mencuri akun."],
+      ["SMP", "Mengaktifkan verifikasi dua langkah (2FA) pada akun WhatsApp dan email sehingga login baru tetap memerlukan kode keamanan tambahan.", true, "Autentikasi dua faktor melindungi akun tetap aman meskipun kata sandi sempat bocor atau ditebak orang lain."],
+      ["SMP", "Berita viral dengan judul huruf kapital penuh: 'GEGER!! ILMUWAN TEMUKAN OBAT PENYEMBUH SEMUA PENYAKIT DALAM 5 DETIK!!' tanpa mencantumkan nama jurnal atau lembaga riset.", false, "Judul sensasional berlebihan (clickbait) tanpa sumber ilmiah tepercaya adalah ciri khas disinformasi kesehatan."],
+      ["SMP", "Situs resmi Komdigi atau Mafindo (turnbackhoax.id) merilis klarifikasi bahwa kabar penculikan anak dengan mobil tertentu yang viral adalah hoaks berulang.", true, "Memeriksa kanal cek fakta tepercaya seperti TurnBackHoax atau CekFakta membantu memverifikasi isu yang meresahkan warga."],
+      ["SMP", "Seseorang mengirim file undangan pernikahan digital berformat 'Undangan_Resmi.apk' melalui WhatsApp dari nomor tidak dikenal.", false, "File berakhiran '.apk' bukanlah dokumen undangan, melainkan aplikasi Android yang dapat mencuri SMS OTP dan data perbankan."],
+      ["SMP", "Menolak menginstal file berekstensi '.apk' yang dikirim lewat pesan pribadi dan segera menghapus pesan mencurigakan tersebut.", true, "Aplikasi Android hanya aman diunduh dari toko aplikasi resmi seperti Google Play Store, bukan dari file chat."],
+      ["SMP", "Akun media sosial bercentang biru tiruan (menggunakan huruf tebal atau simbol mirip centang) membagikan tautan giveaway saldo dompet digital.", false, "Penipu kerap menempelkan stiker atau emoji mirip lencana terverifikasi pada foto profil untuk menipu pengguna yang kurang teliti."],
+      ["SMP", "Memeriksa tanggal publikasi artikel berita sebelum membagikannya agar tidak menyebarkan berita lama seolah-olah peristiwa baru.", true, "Mengecek tanggal terbit berita mencegah kesalahpahaman publik akibat daur ulang berita lama."],
+      ["SMP", "Kabar berantai mengklaim bahwa memasukkan PIN ATM secara terbalik saat dirampok akan otomatis memanggil polisi dan mengunci mesin ATM.", false, "Ini hoaks lama yang berbahaya; mesin ATM tidak memiliki fitur PIN terbalik dan hanya akan menolak transaksi."],
+      ["SMP", "Menggunakan pengelola kata sandi (password manager) atau membuat kata sandi berbeda untuk setiap akun penting seperti email, media sosial, dan gim.", true, "Jika satu layanan mengalami kebocoran data, akun-akun lainnya tetap aman karena menggunakan kata sandi yang berbeda."],
+      ["SMP", "Tautan survei berhadiah pulsa meminta pengguna mengisi nama lengkap, tanggal lahir, nama ibu kandung, dan nomor NIK.", false, "Data sensitif seperti NIK dan nama ibu kandung sering dipakai untuk verifikasi perbankan; jangan pernah diisi pada survei berhadiah."],
+      ["SMP", "Mengecek informasi kebencanaan gempa bumi dan peringatan dini tsunami melalui aplikasi atau akun resmi terverifikasi milik BMKG.", true, "Mengandalkan sumber otoritatif saat bencana mencegah kepanikan massal akibat rumor tidak bertanggung jawab."],
+      ["SMP", "Sebuah kutipan bijak kontroversial ditempelkan di samping foto tokoh terkenal tanpa mencantumkan sumber pidato atau buku aslinya.", false, "Mencatut foto tokoh terkenal untuk menyebarkan kutipan palsu (fabricated quote) adalah teknik manipulasi opini di media sosial."],
+      ["SMP", "Membaca seluruh isi berita hingga tuntas sebelum berkomentar atau membagikan, tidak hanya membaca judul utamanya saja.", true, "Banyak judul berita dibuat memancing rasa ingin tahu padahal isi beritanya menjelaskan konteks yang jauh berbeda."],
+      ["SMP", "Pesan mengatasnamakan kurir paket mengirim file 'Cek_Resi_Paket.pdf.apk' karena paket diklaim gagal dikirim ke alamat rumah.", false, "Ekstensi ganda '.pdf.apk' menyamarkan aplikasi berbahaya seolah-olah dokumen PDF; periksa selalu akhiran nama file sebenarnya."],
+      ["SMP", "Melacak status pengiriman paket hanya melalui situs atau aplikasi resmi jasa ekspedisi menggunakan nomor resi transaksi.", true, "Menggunakan kanal resmi aplikasi belanja atau ekspedisi menutup celah penipuan berkedok kurir paket."],
+      ["SMP", "Unggahan media sosial mengklaim bahwa sinyal menara 5G menyebarkan virus penyakit menular melalui gelombang radio.", false, "Gelombang radio telekomunikasi tidak dapat membawa atau menyebarkan virus biologis; ini hoaks yang telah dibantah para ilmuwan."],
+      ["SMP", "Memperbarui sistem operasi dan peramban (browser) ponsel secara berkala untuk menutup celah keamanan siber terbaru.", true, "Pembaruan perangkat lunak (software update) membawa tambalan keamanan penting untuk melindungi perangkat dari peretasan."],
+      ["SMP", "Seseorang di grup chat menawarkan investasi uang saku pelajar: 'Titip Rp100.000 hari ini, besok pagi cair Rp1.000.000 dijamin 100% tanpa risiko!'", false, "Janji keuntungan berlipat ganda dalam waktu singkat tanpa risiko adalah ciri utama penipuan investasi bodong (money game)."],
+      ["SMP", "Memahami bahwa keberadaan ikon gembok 'HTTPS' pada alamat web hanya menandakan koneksi terenkripsi, bukan jaminan bahwa situs tersebut bebas penipuan.", true, "Banyak situs phishing modern juga memakai sertifikat HTTPS gratis; keaslian nama domain tetap wajib diperiksa."],
+      ["SMP", "Kabar viral menyatakan bahwa pemerintah akan memungut pajak setiap kali warga mengirim pesan teks di aplikasi percakapan.", false, "Rumor pungutan biaya per pesan chat adalah hoaks berulang yang tidak pernah ada dalam kebijakan resmi."],
+      ["SMP", "Menghubungkan perangkat hanya ke jaringan Wi-Fi publik yang tepercaya dan menghindari membuka akun sensitif saat memakai Wi-Fi terbuka tanpa perlindungan.", true, "Jaringan Wi-Fi publik tanpa kata sandi rawan penyadapan lalu lintas data (man-in-the-middle)."],
+      ["SMP", "Potongan video wawancara seorang dokter dipotong hanya 5 detik sehingga maknanya berbalik seolah melarang vaksinasi.", false, "Pemotongan video di luar konteks (out-of-context editing) mengubah makna pernyataan narasumber secara menyesatkan."],
+      ["SMP", "Mencari video lengkap berdurasi utuh ketika menemukan potongan klip pendek yang memicu kemarahan atau kontroversi tajam.", true, "Melihat konteks penuh menyelamatkan kita dari reaksi emosional terhadap potongan konten manipulatif."],
+      ["SMP", "Pesan pribadi dari akun teman lama meminta pinjaman uang mendesak ke rekening atas nama orang lain karena ponselnya diklaim rusak.", false, "Modus pembajakan akun teman untuk meminjam uang sangat marak; selalu konfirmasi lewat telepon suara atau bertemu langsung."],
+      ["SMP", "Melakukan konfirmasi silang melalui panggilan telepon langsung jika ada kerabat atau teman yang mendadak meminjam uang lewat chat.", true, "Verifikasi jalur berbeda (out-of-band verification) efektif menggagalkan penipuan akun bajakan."],
+      ["SMP", "Infografis yang disebarkan tanpa nama penulis, tanpa tanggal, dan tanpa mencantumkan sumber data mengklaim 99% remaja mengalami penyakit langka akibat memakai headset.", false, "Statistik fantastis tanpa metodologi, lembaga riset, maupun sumber jelas merupakan misinformasi."],
+      ["SMP", "Menggunakan fitur 'Laporkan Hoaks' pada platform media sosial ketika menemukan unggahan berita palsu yang berpotensi merugikan masyarakat.", true, "Melaporkan disinformasi membantu tim pemeriksa fakta platform memberi label peringatan pada konten tersebut."],
+      ["SMP", "Situs web tiruan bank nasional memakai alamat 'https://klik-bca-verifikasi-data.com' dan meminta pengguna memasukkan nomor kartu serta PIN.", false, "Bank resmi tidak pernah meminta nasabah mengisi PIN atau kode OTP melalui tautan di pesan singkat maupun domain pihak ketiga."],
+      ["SMP", "Menyimpan alamat situs resmi layanan penting di fitur 'Bookmark' peramban agar tidak salah mengklik situs tiruan di mesin pencari.", true, "Mengakses situs penting lewat bookmark pribadi mencegah kesalahan masuk ke situs phishing."],
+      ["SMP", "Kabar berantai mengklaim bahwa memakan mi instan bersamaan dengan cokelat akan menghasilkan racun arsenik di dalam lambung.", false, "Klaim reaksi kimia mematikan dari makanan harian umum tersebut adalah hoaks yang telah dibantah ahli gizi dan BPOM."],
+      ["SMP", "Mengecek izin edar obat, kosmetik, dan makanan kemasan melalui situs atau aplikasi resmi BPOM (cekbpom.pom.go.id).", true, "Verifikasi nomor registrasi BPOM memastikan produk yang dikonsumsi aman dan terdaftar secara legal."],
+      ["SMP", "Tautan kuis kepribadian di media sosial meminta izin akses penuh terhadap daftar kontak, email pribadi, dan pengelolaan profil akun.", false, "Kuis hiburan tidak membutuhkan izin akses kontak maupun pengelolaan akun; segera tolak izin aplikasi yang berlebihan."],
+      ["SMP", "Meninjau dan mencabut izin akses aplikasi pihak ketiga yang sudah tidak terpakai pada pengaturan keamanan akun Google atau media sosial.", true, "Membersihkan izin aplikasi pihak ketiga mengurangi risiko kebocoran data pribadi."],
+      ["SMP", "Video eksperimen memperlihatkan baterai HP yang ditusuk paku menyala terang tanpa bahaya dan mengajak penonton mencobanya di kamar.", false, "Menusuk baterai litium-ion dapat memicu ledakan api dan gas beracun seketika; konten berbahaya seperti ini wajib dihindari."],
+      ["SMP", "Memeriksa apakah sebuah berita juga dilaporkan oleh beberapa media arus utama yang terdaftar resmi di Dewan Pers.", true, "Triangulasi informasi lintas media kredibel meningkatkan akurasi pemahaman terhadap suatu peristiwa."],
+      ["SMP", "Pesan email mengklaim pengguna mendapat warisan jutaan dolar dari bangsawan luar negeri dan meminta biaya administrasi awal.", false, "Penipuan warisan atau hadiah luar negeri dengan biaya transfer di muka (advance-fee scam) adalah modus penipuan klasik."],
+      ["SMP", "Menonaktifkan fitur unduh otomatis (auto-download) file media dari nomor asing pada pengaturan aplikasi pesan instan.", true, "Mencegah unduhan otomatis file asing melindungi perangkat dari file berbahaya yang dikirim secara acak."],
+      ["SMP", "Sebuah akun anonim menyebarkan foto surat edaran sekolah dengan jenis huruf berbeda-beda dan banyak kesalahan ketik mencolok.", false, "Inkonsistensi tata letak, jenis huruf, dan banyak salah ketik pada surat edaran sering menjadi tanda dokumen palsu hasil suntingan."],
+      ["SMP", "Menghubungi tata usaha atau saluran komunikasi resmi sekolah untuk memastikan keabsahan surat edaran yang beredar di grup warga.", true, "Konfirmasi langsung ke instansi penerbit adalah cara paling pasti memverifikasi keaslian dokumen."],
+      ["SMP", "Unggahan viral mengklaim bahwa mematikan data seluler saat tidur membuat otak berhenti bekerja karena kehilangan sinyal internet.", false, "Tubuh dan otak manusia tidak bergantung pada sinyal seluler; mematikan notifikasi saat tidur justru meningkatkan kualitas istirahat."],
+      ["SMP", "Membedakan antara artikel opini/kolom sudut pandang pribadi dengan laporan berita berbasis fakta liputan jurnalistik.", true, "Mengenali jenis tulisan membantu pembaca tidak mencampuradukkan pendapat pribadi penulis dengan fakta objektif."],
+      ["SMP", "Seseorang menawarkan kode aktivasi gratis untuk membuka semua fitur berbayar gim dengan menjalankan skrip tidak dikenal di komputer.", false, "Skrip dan program bajakan (crack/cheat) kerap disisipi malware pencuri kata sandi dan perusak file (ransomware)."],
+      ["SMP", "Melakukan pencadangan (backup) data tugas sekolah penting secara berkala ke penyimpanan awan terpercaya atau media penyimpanan cadangan.", true, "Backup rutin melindungi data penting agar tetap aman apabila perangkat rusak atau terkena serangan siber."],
+      ["SMP", "Kabar di grup chat menyatakan bahwa melihat gerhana matahari langsung dengan mata telanjang aman sepenuhnya asalkan memakai kacamata hitam biasa.", false, "Kacamata hitam biasa tidak menyaring radiasi inframerah dan ultraviolet matahari; melihat gerhana tanpa filter khusus merusak retina."],
+      ["SMP", "Menahan diri selama 10 detik untuk berpikir kritis sebelum menekan tombol 'Teruskan' (Forward) pada pesan viral yang memicu emosi kuat.", true, "Jeda berpikir sejenak memutus refleks impulsif yang sering dimanfaatkan penyebar hoaks."],
+
+      // ==================== SMA: 50 KASUS ====================
+      ["SMA", "Sebuah panggilan video memperlihatkan wajah dan suara kerabat meminta transfer dana darurat, namun gerakan bibirnya tampak sedikit patah-patah dan ia menolak menjawab pertanyaan pribadi spesifik.", false, "Penipuan kloning suara dan wajah berbasis AI (deepfake scam) dapat digagalkan dengan mengajukan pertanyaan verifikasi rahasia keluarga."],
+      ["SMA", "Menerapkan metode 'Lateral Reading' dengan membuka tab baru untuk mencari kredibilitas organisasi penerbit dan rekam jejak penulis sebelum mempercayai klaim sebuah situs.", true, "Pemeriksa fakta profesional mengevaluasi sumber dari luar situs tersebut (lateral reading), bukan sekadar melihat tampilan situsnya."],
+      ["SMA", "Tautan masuk akun universitas dikirim melalui email dengan alamat 'https://portal-akademik.univ-negeri.ac.id.login-verifikasi.xyz'.", false, "Domain utama tautan tersebut adalah 'login-verifikasi.xyz', sedangkan 'univ-negeri.ac.id' hanyalah subdomain pengecoh untuk phishing."],
+      ["SMA", "Membaca struktur URL dari kanan ke kiri sebelum tanda garis miring pertama untuk mengidentifikasi nama domain root yang sebenarnya.", true, "Memahami anatomi URL (subdomain vs root domain) mencegah tertipu tautan phishing canggih."],
+      ["SMA", "Sebuah grafik statistik viral menunjukkan lonjakan tajam angka kriminalitas, namun sumbu vertikal (Y) dimulai dari angka 98,5% hingga 99,0% tanpa label sumber data.", false, "Manipulasi skala sumbu grafik (truncated y-axis) menciptakan ilusi visual perubahan drastis yang menyesatkan pembaca."],
+      ["SMA", "Memeriksa rentang sumbu grafik, ukuran sampel, dan sumber data primer saat mengevaluasi infografis statistik di media sosial.", true, "Literasi data melindungi pelajar dari kesimpulan keliru akibat penyajian grafik yang bias atau selektif."],
+      ["SMA", "Tawaran lowongan kerja paruh waktu untuk lulusan SMA menjanjikan gaji Rp8 juta/bulan hanya dengan menyukai video, lalu meminta deposit uang untuk 'membuka level tugas berikutnya'.", false, "Penipuan tugas daring (task scam) memancing korban dengan komisi kecil di awal lalu menguras uang melalui skema deposit berjenjang."],
+      ["SMA", "Memverifikasi legalitas lembaga keuangan atau tawaran investasi melalui kanal resmi Otoritas Jasa Keuangan (OJK) di Kontak 157 sebelum bertransaksi.", true, "Prinsip '2L' OJK (Legal dan Logis) membantu masyarakat menghindari jerat penipuan finansial digital."],
+      ["SMA", "Sebuah akun bot terkoordinasi mengunggah narasi identik secara serentak dalam hitungan detik untuk menciptakan kesan bahwa suatu isu didukung mayoritas publik.", false, "Astroturfing menggunakan jaringan akun otomatis untuk merekayasa konsensus palsu dan memanipulasi algoritma tren media sosial."],
+      ["SMA", "Mengenali tanda-tanda jaringan bot seperti pola unggahan seragam dalam waktu bersamaan, akun baru tanpa interaksi organik, dan pengulangan tagar mekanis.", true, "Memahami cara kerja algoritma dan koordinasi bot menjaga kemandirian berpikir dari manipulasi opini massa."],
+      ["SMA", "Email pemberitahuan menyatakan akun penyimpanan awan penuh dan menyertakan tombol 'Perbesar Kapasitas Gratis' yang mengarah ke formulir permintaan kredensial login.", false, "Spear phishing memanfaatkan urgensi penyimpanan penuh atau tenggat waktu agar pengguna menyerahkan kata sandi tanpa berpikir panjang."],
+      ["SMA", "Menggunakan kunci sandi (Passkey) atau autentikator berbasis aplikasi dibanding SMS OTP untuk mengamankan akun utama dari risiko SIM swapping.", true, "Passkey dan aplikasi autentikator jauh lebih tahan terhadap phishing dan pembajakan nomor telepon dibanding kode OTP via SMS."],
+      ["SMA", "Sebuah artikel mengklaim '9 dari 10 dokter menyetujui suplemen X' namun hasil penelitian yang dikutip ternyata hanya menguji 10 responden tanpa kelompok kontrol.", false, "Penggunaan sampel yang sangat kecil dan ketiadaan kelompok pembanding tidak valid secara metodologi ilmiah."],
+      ["SMA", "Membedakan antara korelasi (dua kejadian muncul bersamaan) dan kausalitas (satu kejadian terbukti menyebabkan kejadian lain) dalam membaca berita sains.", true, "Banyak judul berita sensasional menyalahartikan korelasi kebetulan sebagai hubungan sebab-akibat yang pasti."],
+      ["SMA", "Seseorang menemukan flashdisk tergeletak di area parkir sekolah atau kampus lalu langsung mencolokkannya ke laptop pribadi untuk melihat isinya.", false, "Teknik 'USB drop attack' memanfaatkan rasa ingin tahu korban agar menyambungkan perangkat penyimpan berisi malware otomatis."],
+      ["SMA", "Menyerahkan perangkat penyimpanan asing yang ditemukan di ruang publik kepada petugas keamanan atau tim IT tanpa menghubungkannya ke perangkat pribadi.", true, "Tidak menyambungkan media penyimpanan tak dikenal mencegah infeksi malware melalui celah perangkat keras."],
+      ["SMA", "Gambar satelit perubahan garis pantai ditampilkan dengan narasi bencana terkini, padahal metadata EXIF dan arsip satelit menunjukkan lokasi di benua lain 10 tahun lalu.", false, "Penelusuran arsip citra satelit dan verifikasi geolokasi membongkar manipulasi lokasi dan waktu pada klaim lingkungan."],
+      ["SMA", "Melakukan verifikasi geolokasi dengan mencocokkan bentuk bangunan, rambu jalan, dan bayangan matahari pada foto viral sebelum menyimpulkan lokasi peristiwa.", true, "Teknik investigasi sumber terbuka (OSINT) dasar dapat dilakukan pelajar untuk memverifikasi keaslian foto kejadian."],
+      ["SMA", "Situs web berita tiruan menggunakan nama mirip media nasional kredibel dan memuat artikel fitnah tanpa susunan redaksi maupun alamat kantor yang jelas.", false, "Situs kloning media (imposter news site) mendompleng reputasi media tepercaya untuk menyebarkan disinformasi."],
+      ["SMA", "Memeriksa halaman 'Tentang Kami', susunan redaksi, dan status verifikasi perusahaan pers di situs Dewan Pers (dewanpers.or.id).", true, "Media jurnalistik profesional tunduk pada Kode Etik Jurnalistik dan memiliki mekanisme hak jawab serta koreksi."],
+      ["SMA", "Pesan mengatasnamakan panitia beasiswa bergengsi meminta peserta mentransfer 'biaya materai dan pencairan dana' ke rekening pribadi agar beasiswa segera cair.", false, "Penyelenggara beasiswa resmi tidak pernah memungut biaya pencairan dana melalui rekening pribadi; itu modus penipuan."],
+      ["SMA", "Mengonfirmasi seluruh pengumuman beasiswa atau seleksi perguruan tinggi hanya melalui portal resmi penyelenggara dan saluran humas terverifikasi.", true, "Disiplin memverifikasi prosedur administratif melindungi pelajar dan orang tua dari penipuan bermodus pendidikan."],
+      ["SMA", "Sebuah konten media sosial menampilkan kutipan satu kalimat dari laporan ilmiah setebal 200 halaman untuk menyimpulkan hal yang bertentangan dengan ringkasan penelitian tersebut.", false, "Mengambil kutipan di luar konteks (cherry-picking) mendistorsi temuan ilmiah untuk mendukung agenda tertentu."],
+      ["SMA", "Membaca bagian abstrak dan kesimpulan makalah ilmiah asli apabila ingin memastikan akurasi klaim kesehatan atau lingkungan yang viral.", true, "Merujuk langsung ke sumber primer ilmiah mencegah distorsi informasi yang sering terjadi saat berita disederhanakan berlebihan."],
+      ["SMA", "Aplikasi pembersih memori atau senter gratis di ponsel meminta izin akses membaca seluruh SMS, daftar panggilan, dan aksesibilitas layar (Accessibility Service).", false, "Izin Accessibility Service yang disalahgunakan memungkinkan aplikasi berbahaya membaca layar perbankan dan mengendalikan ponsel dari jarak jauh."],
+      ["SMA", "Menerapkan prinsip hak akses minimal (principle of least privilege) dengan hanya memberi izin aplikasi sesuai fungsi utamanya.", true, "Aplikasi kalkulator atau senter tidak membutuhkan akses ke kontak, lokasi, maupun SMS pengguna."],
+      ["SMA", "Sebuah video pidato pejabat publik terlihat sangat mulus namun pencahayaan pada wajah tidak selaras dengan latar belakang dan tidak ada media arus utama yang meliputnya.", false, "Kombinasi analisis artefak visual AI dan ketiadaan liputan independen menjadi indikator kuat rekayasa deepfake."],
+      ["SMA", "Memahami bahwa ruang gema algoritma (echo chamber) membuat media sosial terus menyajikan konten yang sesuai keyakinan kita sehingga bias konfirmasi menguat.", true, "Menyadari bias konfirmasi mendorong pelajar aktif mencari perspektif berimbang dari beragam sumber kredibel."],
+      ["SMA", "Seseorang membagikan kode QR (QRIS/tautan) yang ditempel menimpa kode QR asli di tempat umum untuk mengarahkan pengguna ke situs pembayaran palsu.", false, "Penipuan berbasis kode QR (quishing) menyisipkan tautan berbahaya di balik kode pindai; periksa selalu URL tujuan dan nama penerima."],
+      ["SMA", "Memeriksa pratinjau alamat URL dan identitas penerima transaksi sebelum menyetujui pembayaran atau masuk akun melalui pemindaian kode QR.", true, "Verifikasi tujuan tautan sebelum mengklik adalah kebiasaan wajib saat memindai kode QR di ruang publik."],
+      ["SMA", "Unggahan viral menyebarkan klaim bahwa menghapus riwayat browser dan memakai mode penyamaran (Incognito) membuat aktivitas internet 100% anonim dan tak terlacak siapa pun.", false, "Mode Incognito hanya mencegah penyimpanan riwayat di perangkat lokal, tetapi penyedia internet, situs web, dan administrator jaringan tetap dapat mencatat lalu lintas."],
+      ["SMA", "Memahami batas perlindungan mode penyamaran (Incognito) sehingga tetap menjaga etika dan keamanan data saat menggunakan perangkat bersama.", true, "Pemahaman teknis yang akurat mencegah rasa aman semu (false sense of security) di ruang digital."],
+      ["SMA", "Pesan email mengaku dari layanan pengiriman ekspres internasional meminta pembayaran bea cukai kecil melalui kartu kredit pada situs yang baru didaftarkan kemarin.", false, "Domain yang baru berumur beberapa hari (newly registered domain) dengan permintaan data kartu pembayaran adalah indikator kuat situs penipuan."],
+      ["SMA", "Menggunakan pemblokir pelacak iklan berbahaya (ad-blocker terpercaya) dan peramban aman untuk mencegah serangan malvertising saat berselancar.", true, "Iklan berbahaya (malvertising) dapat menyisipkan tautan phishing di situs web populer sekalipun."],
+      ["SMA", "Sebuah narasi konspirasi menolak seluruh konsensus ribuan ilmuwan iklim dunia hanya berdasarkan satu unggahan blog anonim tanpa tinjauan sejawat (peer-review).", false, "Bukti ilmiah dibangun melalui proses uji ulang dan tinjauan sejawat yang ketat, bukan klaim tunggal tanpa verifikasi."],
+      ["SMA", "Menilai bobot bukti ilmiah berdasarkan konsensus penelitian teruji sejawat (peer-reviewed studies) daripada testimoni anekdotal tunggal.", true, "Literasi sains membekali pelajar kemampuan membedakan bukti empiris yang kuat dari opini anekdotal."],
+      ["SMA", "Pelaku kejahatan siber menghubungi korban melalui telepon mengaku dari instansi penegak hukum dan mengancam penangkapan kecuali korban mentransfer 'uang jaminan' segera.", false, "Penipuan berujung kepanikan (scare & authority scam) menggunakan ancaman hukum palsu agar korban tidak sempat berkonsultasi dengan keluarga."],
+      ["SMA", "Menutup telepon dari penelepon yang mengaku aparat atau bank lalu menghubungi nomor pusat layanan resmi instansi tersebut secara mandiri.", true, "Memutus panggilan mencurigakan dan menelepon balik ke nomor resmi yang tercantum di situs lembaga mematahkan manipulasi penipu."],
+      ["SMA", "Seseorang mengunggah foto tiket pesawat (boarding pass) beserta kode batang (barcode) ke story media sosial sebelum berangkat liburan.", false, "Kode batang pada boarding pass menyimpan kode pemesanan yang dapat dipakai pihak tak bertanggung jawab untuk mengakses data perjalanan hingga mengubah jadwal penerbangan."],
+      ["SMA", "Menyembunyikan dokumen perjalanan, kartu identitas, tiket ber-barcode, dan bukti transaksi dari unggahan media sosial publik.", true, "Melindungi informasi sensitif pada dokumen fisik mencegah penyalahgunaan data pribadi di dunia maya."],
+      ["SMA", "Sebuah unggahan memicu kemarahan publik dengan menyebarkan berita tragis, sementara di bagian paling bawah terdapat tautan ke situs belanja atau judi daring.", false, "Rage-baiting (umpan kemarahan) sengaja mengeksploitasi emosi pembaca demi menarik klik ke situs komersial atau berbahaya."],
+      ["SMA", "Mengenali pola konten pemicu emosi ekstrem (rage-bait) dan menahan diri untuk tidak ikut berkomentar atau membagikan sebelum memverifikasi faktanya.", true, "Ketenangan emosional adalah pertahanan psikologis terbaik menghadapi rekayasa perhatian di media sosial."],
+      ["SMA", "Perusahaan meminta kandidat pelamar kerja mengunduh perangkat lunak konferensi video khusus dari situs tidak dikenal untuk wawancara daring.", false, "Modus wawancara kerja palsu kerap menyisipkan pencuri informasi (infostealer) di dalam installer aplikasi rapat tiruan."],
+      ["SMA", "Memastikan aplikasi rapat daring diunduh langsung dari situs resmi pengembang dan memeriksa keaslian domain email perekrut perusahaan.", true, "Verifikasi saluran rekrutmen resmi melindungi pencari kerja muda dari pencurian identitas dan malware."],
+      ["SMA", "Sebuah utas media sosial menggabungkan tiga fakta benar namun menyusunnya sedemikian rupa sehingga menghasilkan kesimpulan fitnah yang keliru (malinformasi).", false, "Malinformasi menyusun potongan fakta yang terpisah dari konteks aslinya untuk merugikan reputasi seseorang atau kelompok."],
+      ["SMA", "Memeriksa apakah fakta-fakta dalam sebuah narasi disajikan secara utuh dan proporsional, bukan dipilah untuk menyesatkan.", true, "Ketajaman analisis konteks menjaga objektivitas berpikir di tengah banjir informasi digital."],
+      ["SMA", "Menggunakan jaringan privat virtual (VPN) gratis dari pengembang tidak dikenal yang mencatat seluruh riwayat penjelajahan dan menjual data pengguna.", false, "VPN gratis yang tidak terpercaya justru dapat menyadap lalu lintas data pengguna; pilih layanan bereputasi jelas bila diperlukan."],
+      ["SMA", "Menerapkan kebiasaan penguncian layar otomatis, enkripsi perangkat, dan pencadangan rutin sebagai standar dasar keamanan perangkat pribadi.", true, "Keamanan perangkat fisik dan digital berjalan beriringan untuk melindungi seluruh data pribadi."],
+      ["SMA", "Sebuah kabar hoaks sudah terlanjur dibagikan di grup keluarga; pengirim memilih diam saja karena malu mengakui kekeliruannya.", false, "Membiarkan hoaks tetap beredar membuat anggota keluarga lain terus mempercayai dan meneruskannya."],
+      ["SMA", "Berani mengirim ralat dan tautan klarifikasi cek fakta secara sopan di grup yang sama apabila sempat keliru membagikan informasi tidak akurat.", true, "Integritas digital tercermin dari kerendahan hati untuk mengoreksi kesalahan demi menjaga kebenaran bersama."],
+      // Tambahan bank soal: variasi konteks pembelajaran
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, panduan resmi layanan menyatakan bahwa kode verifikasi tidak boleh diberikan kepada orang lain.", true, "Kode verifikasi merupakan rahasia autentikasi."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, pesan anonim menyatakan bahwa kode verifikasi harus dikirim agar akun tidak diblokir.", false, "Desakan membagikan kode verifikasi merupakan tanda penipuan."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, pengelola sekolah mengonfirmasi jadwal kegiatan melalui kanal resmi dan surat yang cocok.", true, "Konfirmasi dari sumber primer membantu memeriksa jadwal."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, tangkapan layar tanpa sumber mengaku jadwal sekolah berubah karena penerus pesan mendapat hadiah.", false, "Tangkapan layar tanpa sumber tidak membuktikan perubahan jadwal, terlebih disertai iming-iming hadiah."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, panduan keamanan menjelaskan bahwa pembaruan aplikasi resmi dapat memperbaiki celah keamanan.", true, "Pembaruan resmi dapat memuat perbaikan keamanan."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, pesan asing mengklaim pembaruan keamanan hanya bisa dilakukan dengan mengirim kata sandi lewat chat.", false, "Kata sandi tidak diperlukan untuk dikirim lewat chat demi pembaruan."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, pengumuman unduhan materi dikonfirmasi oleh pengajar melalui akun yang telah dikenal.", true, "Identitas pengirim dan kanal yang sah dapat diperiksa."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, akun tiruan pengajar mengirim berkas hadiah dan meminta menonaktifkan perlindungan perangkat.", false, "Permintaan mematikan perlindungan untuk membuka hadiah adalah tanda bahaya."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, panduan privasi menjelaskan bahwa izin aplikasi dapat dibatasi sesuai kebutuhan.", true, "Izin sebaiknya relevan dengan fungsi aplikasi."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, iklan mengklaim semua aplikasi wajib diberi akses mikrofon agar internet lebih cepat.", false, "Akses mikrofon tidak otomatis meningkatkan kecepatan internet."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, informasi lomba diverifikasi melalui pengumuman penyelenggara yang sesuai dengan kontak resmi.", true, "Informasi kegiatan dapat diperiksa pada penyelenggara."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, poster lomba palsu mengaku hadiah dijamin jika peserta mengirim PIN dompet digital.", false, "PIN dompet digital tidak boleh diserahkan untuk menerima hadiah."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, panduan keamanan menyebut bahwa tautan dengan HTTPS saja belum menjamin situs dapat dipercaya.", true, "HTTPS melindungi koneksi, bukan menjamin kejujuran situs."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, pesan promosi mengklaim semua situs bergembok pasti bebas penipuan.", false, "Situs penipuan juga dapat menggunakan HTTPS."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, penjelasan literasi media menyatakan bahwa foto lama dapat disebarkan ulang dengan keterangan baru.", true, "Tanggal unggah berbeda dari waktu pengambilan gambar."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, pesan berantai mengklaim tanggal unggah membuktikan tanggal kejadian pada semua foto.", false, "Foto dapat diunggah ulang sehingga tanggal unggah bukan bukti waktu kejadian."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, panduan akun menjelaskan bahwa kata sandi unik mengurangi dampak kebocoran satu layanan.", true, "Kata sandi unik membatasi dampak penggunaan ulang kredensial."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, pesan anonim mengklaim satu kata sandi untuk semua akun mencegah peretasan.", false, "Penggunaan kata sandi yang sama justru memperluas risiko."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, panduan literasi media menjelaskan bahwa gambar buatan AI dapat menyerupai foto nyata.", true, "Tampilan realistis tidak membuktikan asal gambar."],
+      ["SD", "Dalam latihan simulasi di grup tugas kelas, unggahan mengklaim gambar yang terlihat realistis pasti merupakan bukti kejadian nyata.", false, "Gambar sintetis dapat tampak realistis; periksa konteks dan sumber."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, panduan resmi layanan menyatakan bahwa kode verifikasi tidak boleh diberikan kepada orang lain.", true, "Kode verifikasi merupakan rahasia autentikasi."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, pesan anonim menyatakan bahwa kode verifikasi harus dikirim agar akun tidak diblokir.", false, "Desakan membagikan kode verifikasi merupakan tanda penipuan."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, pengelola sekolah mengonfirmasi jadwal kegiatan melalui kanal resmi dan surat yang cocok.", true, "Konfirmasi dari sumber primer membantu memeriksa jadwal."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, tangkapan layar tanpa sumber mengaku jadwal sekolah berubah karena penerus pesan mendapat hadiah.", false, "Tangkapan layar tanpa sumber tidak membuktikan perubahan jadwal, terlebih disertai iming-iming hadiah."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, panduan keamanan menjelaskan bahwa pembaruan aplikasi resmi dapat memperbaiki celah keamanan.", true, "Pembaruan resmi dapat memuat perbaikan keamanan."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, pesan asing mengklaim pembaruan keamanan hanya bisa dilakukan dengan mengirim kata sandi lewat chat.", false, "Kata sandi tidak diperlukan untuk dikirim lewat chat demi pembaruan."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, pengumuman unduhan materi dikonfirmasi oleh pengajar melalui akun yang telah dikenal.", true, "Identitas pengirim dan kanal yang sah dapat diperiksa."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, akun tiruan pengajar mengirim berkas hadiah dan meminta menonaktifkan perlindungan perangkat.", false, "Permintaan mematikan perlindungan untuk membuka hadiah adalah tanda bahaya."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, panduan privasi menjelaskan bahwa izin aplikasi dapat dibatasi sesuai kebutuhan.", true, "Izin sebaiknya relevan dengan fungsi aplikasi."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, iklan mengklaim semua aplikasi wajib diberi akses mikrofon agar internet lebih cepat.", false, "Akses mikrofon tidak otomatis meningkatkan kecepatan internet."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, informasi lomba diverifikasi melalui pengumuman penyelenggara yang sesuai dengan kontak resmi.", true, "Informasi kegiatan dapat diperiksa pada penyelenggara."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, poster lomba palsu mengaku hadiah dijamin jika peserta mengirim PIN dompet digital.", false, "PIN dompet digital tidak boleh diserahkan untuk menerima hadiah."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, panduan keamanan menyebut bahwa tautan dengan HTTPS saja belum menjamin situs dapat dipercaya.", true, "HTTPS melindungi koneksi, bukan menjamin kejujuran situs."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, pesan promosi mengklaim semua situs bergembok pasti bebas penipuan.", false, "Situs penipuan juga dapat menggunakan HTTPS."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, penjelasan literasi media menyatakan bahwa foto lama dapat disebarkan ulang dengan keterangan baru.", true, "Tanggal unggah berbeda dari waktu pengambilan gambar."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, pesan berantai mengklaim tanggal unggah membuktikan tanggal kejadian pada semua foto.", false, "Foto dapat diunggah ulang sehingga tanggal unggah bukan bukti waktu kejadian."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, panduan akun menjelaskan bahwa kata sandi unik mengurangi dampak kebocoran satu layanan.", true, "Kata sandi unik membatasi dampak penggunaan ulang kredensial."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, pesan anonim mengklaim satu kata sandi untuk semua akun mencegah peretasan.", false, "Penggunaan kata sandi yang sama justru memperluas risiko."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, panduan literasi media menjelaskan bahwa gambar buatan AI dapat menyerupai foto nyata.", true, "Tampilan realistis tidak membuktikan asal gambar."],
+      ["SD", "Dalam latihan simulasi di ruang obrolan permainan anak, unggahan mengklaim gambar yang terlihat realistis pasti merupakan bukti kejadian nyata.", false, "Gambar sintetis dapat tampak realistis; periksa konteks dan sumber."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, panduan resmi layanan menyatakan bahwa kode verifikasi tidak boleh diberikan kepada orang lain.", true, "Kode verifikasi merupakan rahasia autentikasi."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, pesan anonim menyatakan bahwa kode verifikasi harus dikirim agar akun tidak diblokir.", false, "Desakan membagikan kode verifikasi merupakan tanda penipuan."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, pengelola sekolah mengonfirmasi jadwal kegiatan melalui kanal resmi dan surat yang cocok.", true, "Konfirmasi dari sumber primer membantu memeriksa jadwal."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, tangkapan layar tanpa sumber mengaku jadwal sekolah berubah karena penerus pesan mendapat hadiah.", false, "Tangkapan layar tanpa sumber tidak membuktikan perubahan jadwal, terlebih disertai iming-iming hadiah."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, panduan keamanan menjelaskan bahwa pembaruan aplikasi resmi dapat memperbaiki celah keamanan.", true, "Pembaruan resmi dapat memuat perbaikan keamanan."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, pesan asing mengklaim pembaruan keamanan hanya bisa dilakukan dengan mengirim kata sandi lewat chat.", false, "Kata sandi tidak diperlukan untuk dikirim lewat chat demi pembaruan."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, pengumuman unduhan materi dikonfirmasi oleh pengajar melalui akun yang telah dikenal.", true, "Identitas pengirim dan kanal yang sah dapat diperiksa."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, akun tiruan pengajar mengirim berkas hadiah dan meminta menonaktifkan perlindungan perangkat.", false, "Permintaan mematikan perlindungan untuk membuka hadiah adalah tanda bahaya."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, panduan privasi menjelaskan bahwa izin aplikasi dapat dibatasi sesuai kebutuhan.", true, "Izin sebaiknya relevan dengan fungsi aplikasi."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, iklan mengklaim semua aplikasi wajib diberi akses mikrofon agar internet lebih cepat.", false, "Akses mikrofon tidak otomatis meningkatkan kecepatan internet."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, informasi lomba diverifikasi melalui pengumuman penyelenggara yang sesuai dengan kontak resmi.", true, "Informasi kegiatan dapat diperiksa pada penyelenggara."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, poster lomba palsu mengaku hadiah dijamin jika peserta mengirim PIN dompet digital.", false, "PIN dompet digital tidak boleh diserahkan untuk menerima hadiah."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, panduan keamanan menyebut bahwa tautan dengan HTTPS saja belum menjamin situs dapat dipercaya.", true, "HTTPS melindungi koneksi, bukan menjamin kejujuran situs."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, pesan promosi mengklaim semua situs bergembok pasti bebas penipuan.", false, "Situs penipuan juga dapat menggunakan HTTPS."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, penjelasan literasi media menyatakan bahwa foto lama dapat disebarkan ulang dengan keterangan baru.", true, "Tanggal unggah berbeda dari waktu pengambilan gambar."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, pesan berantai mengklaim tanggal unggah membuktikan tanggal kejadian pada semua foto.", false, "Foto dapat diunggah ulang sehingga tanggal unggah bukan bukti waktu kejadian."],
+      ["SD", "Dalam latihan simulasi di kelas video bersama guru, panduan akun menjelaskan bahwa kata sandi unik mengurangi dampak kebocoran satu layanan.", true, "Kata sandi unik membatasi dampak penggunaan ulang kredensial."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, panduan resmi layanan menyatakan bahwa kode verifikasi tidak boleh diberikan kepada orang lain.", true, "Kode verifikasi merupakan rahasia autentikasi."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, pesan anonim menyatakan bahwa kode verifikasi harus dikirim agar akun tidak diblokir.", false, "Desakan membagikan kode verifikasi merupakan tanda penipuan."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, pengelola sekolah mengonfirmasi jadwal kegiatan melalui kanal resmi dan surat yang cocok.", true, "Konfirmasi dari sumber primer membantu memeriksa jadwal."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, tangkapan layar tanpa sumber mengaku jadwal sekolah berubah karena penerus pesan mendapat hadiah.", false, "Tangkapan layar tanpa sumber tidak membuktikan perubahan jadwal, terlebih disertai iming-iming hadiah."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, panduan keamanan menjelaskan bahwa pembaruan aplikasi resmi dapat memperbaiki celah keamanan.", true, "Pembaruan resmi dapat memuat perbaikan keamanan."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, pesan asing mengklaim pembaruan keamanan hanya bisa dilakukan dengan mengirim kata sandi lewat chat.", false, "Kata sandi tidak diperlukan untuk dikirim lewat chat demi pembaruan."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, pengumuman unduhan materi dikonfirmasi oleh pengajar melalui akun yang telah dikenal.", true, "Identitas pengirim dan kanal yang sah dapat diperiksa."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, akun tiruan pengajar mengirim berkas hadiah dan meminta menonaktifkan perlindungan perangkat.", false, "Permintaan mematikan perlindungan untuk membuka hadiah adalah tanda bahaya."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, panduan privasi menjelaskan bahwa izin aplikasi dapat dibatasi sesuai kebutuhan.", true, "Izin sebaiknya relevan dengan fungsi aplikasi."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, iklan mengklaim semua aplikasi wajib diberi akses mikrofon agar internet lebih cepat.", false, "Akses mikrofon tidak otomatis meningkatkan kecepatan internet."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, informasi lomba diverifikasi melalui pengumuman penyelenggara yang sesuai dengan kontak resmi.", true, "Informasi kegiatan dapat diperiksa pada penyelenggara."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, poster lomba palsu mengaku hadiah dijamin jika peserta mengirim PIN dompet digital.", false, "PIN dompet digital tidak boleh diserahkan untuk menerima hadiah."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, panduan keamanan menyebut bahwa tautan dengan HTTPS saja belum menjamin situs dapat dipercaya.", true, "HTTPS melindungi koneksi, bukan menjamin kejujuran situs."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, pesan promosi mengklaim semua situs bergembok pasti bebas penipuan.", false, "Situs penipuan juga dapat menggunakan HTTPS."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, penjelasan literasi media menyatakan bahwa foto lama dapat disebarkan ulang dengan keterangan baru.", true, "Tanggal unggah berbeda dari waktu pengambilan gambar."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, pesan berantai mengklaim tanggal unggah membuktikan tanggal kejadian pada semua foto.", false, "Foto dapat diunggah ulang sehingga tanggal unggah bukan bukti waktu kejadian."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, panduan akun menjelaskan bahwa kata sandi unik mengurangi dampak kebocoran satu layanan.", true, "Kata sandi unik membatasi dampak penggunaan ulang kredensial."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, pesan anonim mengklaim satu kata sandi untuk semua akun mencegah peretasan.", false, "Penggunaan kata sandi yang sama justru memperluas risiko."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, panduan literasi media menjelaskan bahwa gambar buatan AI dapat menyerupai foto nyata.", true, "Tampilan realistis tidak membuktikan asal gambar."],
+      ["SMP", "Dalam latihan simulasi di grup proyek antarkelas, unggahan mengklaim gambar yang terlihat realistis pasti merupakan bukti kejadian nyata.", false, "Gambar sintetis dapat tampak realistis; periksa konteks dan sumber."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, panduan resmi layanan menyatakan bahwa kode verifikasi tidak boleh diberikan kepada orang lain.", true, "Kode verifikasi merupakan rahasia autentikasi."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, pesan anonim menyatakan bahwa kode verifikasi harus dikirim agar akun tidak diblokir.", false, "Desakan membagikan kode verifikasi merupakan tanda penipuan."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, pengelola sekolah mengonfirmasi jadwal kegiatan melalui kanal resmi dan surat yang cocok.", true, "Konfirmasi dari sumber primer membantu memeriksa jadwal."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, tangkapan layar tanpa sumber mengaku jadwal sekolah berubah karena penerus pesan mendapat hadiah.", false, "Tangkapan layar tanpa sumber tidak membuktikan perubahan jadwal, terlebih disertai iming-iming hadiah."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, panduan keamanan menjelaskan bahwa pembaruan aplikasi resmi dapat memperbaiki celah keamanan.", true, "Pembaruan resmi dapat memuat perbaikan keamanan."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, pesan asing mengklaim pembaruan keamanan hanya bisa dilakukan dengan mengirim kata sandi lewat chat.", false, "Kata sandi tidak diperlukan untuk dikirim lewat chat demi pembaruan."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, pengumuman unduhan materi dikonfirmasi oleh pengajar melalui akun yang telah dikenal.", true, "Identitas pengirim dan kanal yang sah dapat diperiksa."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, akun tiruan pengajar mengirim berkas hadiah dan meminta menonaktifkan perlindungan perangkat.", false, "Permintaan mematikan perlindungan untuk membuka hadiah adalah tanda bahaya."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, panduan privasi menjelaskan bahwa izin aplikasi dapat dibatasi sesuai kebutuhan.", true, "Izin sebaiknya relevan dengan fungsi aplikasi."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, iklan mengklaim semua aplikasi wajib diberi akses mikrofon agar internet lebih cepat.", false, "Akses mikrofon tidak otomatis meningkatkan kecepatan internet."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, informasi lomba diverifikasi melalui pengumuman penyelenggara yang sesuai dengan kontak resmi.", true, "Informasi kegiatan dapat diperiksa pada penyelenggara."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, poster lomba palsu mengaku hadiah dijamin jika peserta mengirim PIN dompet digital.", false, "PIN dompet digital tidak boleh diserahkan untuk menerima hadiah."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, panduan keamanan menyebut bahwa tautan dengan HTTPS saja belum menjamin situs dapat dipercaya.", true, "HTTPS melindungi koneksi, bukan menjamin kejujuran situs."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, pesan promosi mengklaim semua situs bergembok pasti bebas penipuan.", false, "Situs penipuan juga dapat menggunakan HTTPS."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, penjelasan literasi media menyatakan bahwa foto lama dapat disebarkan ulang dengan keterangan baru.", true, "Tanggal unggah berbeda dari waktu pengambilan gambar."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, pesan berantai mengklaim tanggal unggah membuktikan tanggal kejadian pada semua foto.", false, "Foto dapat diunggah ulang sehingga tanggal unggah bukan bukti waktu kejadian."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, panduan akun menjelaskan bahwa kata sandi unik mengurangi dampak kebocoran satu layanan.", true, "Kata sandi unik membatasi dampak penggunaan ulang kredensial."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, pesan anonim mengklaim satu kata sandi untuk semua akun mencegah peretasan.", false, "Penggunaan kata sandi yang sama justru memperluas risiko."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, panduan literasi media menjelaskan bahwa gambar buatan AI dapat menyerupai foto nyata.", true, "Tampilan realistis tidak membuktikan asal gambar."],
+      ["SMP", "Dalam latihan simulasi di forum komunitas hobi sekolah, unggahan mengklaim gambar yang terlihat realistis pasti merupakan bukti kejadian nyata.", false, "Gambar sintetis dapat tampak realistis; periksa konteks dan sumber."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, panduan resmi layanan menyatakan bahwa kode verifikasi tidak boleh diberikan kepada orang lain.", true, "Kode verifikasi merupakan rahasia autentikasi."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, pesan anonim menyatakan bahwa kode verifikasi harus dikirim agar akun tidak diblokir.", false, "Desakan membagikan kode verifikasi merupakan tanda penipuan."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, pengelola sekolah mengonfirmasi jadwal kegiatan melalui kanal resmi dan surat yang cocok.", true, "Konfirmasi dari sumber primer membantu memeriksa jadwal."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, tangkapan layar tanpa sumber mengaku jadwal sekolah berubah karena penerus pesan mendapat hadiah.", false, "Tangkapan layar tanpa sumber tidak membuktikan perubahan jadwal, terlebih disertai iming-iming hadiah."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, panduan keamanan menjelaskan bahwa pembaruan aplikasi resmi dapat memperbaiki celah keamanan.", true, "Pembaruan resmi dapat memuat perbaikan keamanan."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, pesan asing mengklaim pembaruan keamanan hanya bisa dilakukan dengan mengirim kata sandi lewat chat.", false, "Kata sandi tidak diperlukan untuk dikirim lewat chat demi pembaruan."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, pengumuman unduhan materi dikonfirmasi oleh pengajar melalui akun yang telah dikenal.", true, "Identitas pengirim dan kanal yang sah dapat diperiksa."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, akun tiruan pengajar mengirim berkas hadiah dan meminta menonaktifkan perlindungan perangkat.", false, "Permintaan mematikan perlindungan untuk membuka hadiah adalah tanda bahaya."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, panduan privasi menjelaskan bahwa izin aplikasi dapat dibatasi sesuai kebutuhan.", true, "Izin sebaiknya relevan dengan fungsi aplikasi."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, iklan mengklaim semua aplikasi wajib diberi akses mikrofon agar internet lebih cepat.", false, "Akses mikrofon tidak otomatis meningkatkan kecepatan internet."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, informasi lomba diverifikasi melalui pengumuman penyelenggara yang sesuai dengan kontak resmi.", true, "Informasi kegiatan dapat diperiksa pada penyelenggara."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, poster lomba palsu mengaku hadiah dijamin jika peserta mengirim PIN dompet digital.", false, "PIN dompet digital tidak boleh diserahkan untuk menerima hadiah."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, panduan keamanan menyebut bahwa tautan dengan HTTPS saja belum menjamin situs dapat dipercaya.", true, "HTTPS melindungi koneksi, bukan menjamin kejujuran situs."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, pesan promosi mengklaim semua situs bergembok pasti bebas penipuan.", false, "Situs penipuan juga dapat menggunakan HTTPS."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, penjelasan literasi media menyatakan bahwa foto lama dapat disebarkan ulang dengan keterangan baru.", true, "Tanggal unggah berbeda dari waktu pengambilan gambar."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, pesan berantai mengklaim tanggal unggah membuktikan tanggal kejadian pada semua foto.", false, "Foto dapat diunggah ulang sehingga tanggal unggah bukan bukti waktu kejadian."],
+      ["SMP", "Dalam latihan simulasi di ruang diskusi organisasi siswa, panduan akun menjelaskan bahwa kata sandi unik mengurangi dampak kebocoran satu layanan.", true, "Kata sandi unik membatasi dampak penggunaan ulang kredensial."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, panduan resmi layanan menyatakan bahwa kode verifikasi tidak boleh diberikan kepada orang lain.", true, "Kode verifikasi merupakan rahasia autentikasi."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, pesan anonim menyatakan bahwa kode verifikasi harus dikirim agar akun tidak diblokir.", false, "Desakan membagikan kode verifikasi merupakan tanda penipuan."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, pengelola sekolah mengonfirmasi jadwal kegiatan melalui kanal resmi dan surat yang cocok.", true, "Konfirmasi dari sumber primer membantu memeriksa jadwal."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, tangkapan layar tanpa sumber mengaku jadwal sekolah berubah karena penerus pesan mendapat hadiah.", false, "Tangkapan layar tanpa sumber tidak membuktikan perubahan jadwal, terlebih disertai iming-iming hadiah."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, panduan keamanan menjelaskan bahwa pembaruan aplikasi resmi dapat memperbaiki celah keamanan.", true, "Pembaruan resmi dapat memuat perbaikan keamanan."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, pesan asing mengklaim pembaruan keamanan hanya bisa dilakukan dengan mengirim kata sandi lewat chat.", false, "Kata sandi tidak diperlukan untuk dikirim lewat chat demi pembaruan."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, pengumuman unduhan materi dikonfirmasi oleh pengajar melalui akun yang telah dikenal.", true, "Identitas pengirim dan kanal yang sah dapat diperiksa."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, akun tiruan pengajar mengirim berkas hadiah dan meminta menonaktifkan perlindungan perangkat.", false, "Permintaan mematikan perlindungan untuk membuka hadiah adalah tanda bahaya."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, panduan privasi menjelaskan bahwa izin aplikasi dapat dibatasi sesuai kebutuhan.", true, "Izin sebaiknya relevan dengan fungsi aplikasi."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, iklan mengklaim semua aplikasi wajib diberi akses mikrofon agar internet lebih cepat.", false, "Akses mikrofon tidak otomatis meningkatkan kecepatan internet."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, informasi lomba diverifikasi melalui pengumuman penyelenggara yang sesuai dengan kontak resmi.", true, "Informasi kegiatan dapat diperiksa pada penyelenggara."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, poster lomba palsu mengaku hadiah dijamin jika peserta mengirim PIN dompet digital.", false, "PIN dompet digital tidak boleh diserahkan untuk menerima hadiah."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, panduan keamanan menyebut bahwa tautan dengan HTTPS saja belum menjamin situs dapat dipercaya.", true, "HTTPS melindungi koneksi, bukan menjamin kejujuran situs."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, pesan promosi mengklaim semua situs bergembok pasti bebas penipuan.", false, "Situs penipuan juga dapat menggunakan HTTPS."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, penjelasan literasi media menyatakan bahwa foto lama dapat disebarkan ulang dengan keterangan baru.", true, "Tanggal unggah berbeda dari waktu pengambilan gambar."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, pesan berantai mengklaim tanggal unggah membuktikan tanggal kejadian pada semua foto.", false, "Foto dapat diunggah ulang sehingga tanggal unggah bukan bukti waktu kejadian."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, panduan akun menjelaskan bahwa kata sandi unik mengurangi dampak kebocoran satu layanan.", true, "Kata sandi unik membatasi dampak penggunaan ulang kredensial."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, pesan anonim mengklaim satu kata sandi untuk semua akun mencegah peretasan.", false, "Penggunaan kata sandi yang sama justru memperluas risiko."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, panduan literasi media menjelaskan bahwa gambar buatan AI dapat menyerupai foto nyata.", true, "Tampilan realistis tidak membuktikan asal gambar."],
+      ["SMA", "Dalam latihan simulasi di kanal panitia acara sekolah, unggahan mengklaim gambar yang terlihat realistis pasti merupakan bukti kejadian nyata.", false, "Gambar sintetis dapat tampak realistis; periksa konteks dan sumber."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, panduan resmi layanan menyatakan bahwa kode verifikasi tidak boleh diberikan kepada orang lain.", true, "Kode verifikasi merupakan rahasia autentikasi."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, pesan anonim menyatakan bahwa kode verifikasi harus dikirim agar akun tidak diblokir.", false, "Desakan membagikan kode verifikasi merupakan tanda penipuan."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, pengelola sekolah mengonfirmasi jadwal kegiatan melalui kanal resmi dan surat yang cocok.", true, "Konfirmasi dari sumber primer membantu memeriksa jadwal."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, tangkapan layar tanpa sumber mengaku jadwal sekolah berubah karena penerus pesan mendapat hadiah.", false, "Tangkapan layar tanpa sumber tidak membuktikan perubahan jadwal, terlebih disertai iming-iming hadiah."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, panduan keamanan menjelaskan bahwa pembaruan aplikasi resmi dapat memperbaiki celah keamanan.", true, "Pembaruan resmi dapat memuat perbaikan keamanan."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, pesan asing mengklaim pembaruan keamanan hanya bisa dilakukan dengan mengirim kata sandi lewat chat.", false, "Kata sandi tidak diperlukan untuk dikirim lewat chat demi pembaruan."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, pengumuman unduhan materi dikonfirmasi oleh pengajar melalui akun yang telah dikenal.", true, "Identitas pengirim dan kanal yang sah dapat diperiksa."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, akun tiruan pengajar mengirim berkas hadiah dan meminta menonaktifkan perlindungan perangkat.", false, "Permintaan mematikan perlindungan untuk membuka hadiah adalah tanda bahaya."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, panduan privasi menjelaskan bahwa izin aplikasi dapat dibatasi sesuai kebutuhan.", true, "Izin sebaiknya relevan dengan fungsi aplikasi."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, iklan mengklaim semua aplikasi wajib diberi akses mikrofon agar internet lebih cepat.", false, "Akses mikrofon tidak otomatis meningkatkan kecepatan internet."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, informasi lomba diverifikasi melalui pengumuman penyelenggara yang sesuai dengan kontak resmi.", true, "Informasi kegiatan dapat diperiksa pada penyelenggara."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, poster lomba palsu mengaku hadiah dijamin jika peserta mengirim PIN dompet digital.", false, "PIN dompet digital tidak boleh diserahkan untuk menerima hadiah."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, panduan keamanan menyebut bahwa tautan dengan HTTPS saja belum menjamin situs dapat dipercaya.", true, "HTTPS melindungi koneksi, bukan menjamin kejujuran situs."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, pesan promosi mengklaim semua situs bergembok pasti bebas penipuan.", false, "Situs penipuan juga dapat menggunakan HTTPS."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, penjelasan literasi media menyatakan bahwa foto lama dapat disebarkan ulang dengan keterangan baru.", true, "Tanggal unggah berbeda dari waktu pengambilan gambar."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, pesan berantai mengklaim tanggal unggah membuktikan tanggal kejadian pada semua foto.", false, "Foto dapat diunggah ulang sehingga tanggal unggah bukan bukti waktu kejadian."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, panduan akun menjelaskan bahwa kata sandi unik mengurangi dampak kebocoran satu layanan.", true, "Kata sandi unik membatasi dampak penggunaan ulang kredensial."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, pesan anonim mengklaim satu kata sandi untuk semua akun mencegah peretasan.", false, "Penggunaan kata sandi yang sama justru memperluas risiko."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, panduan literasi media menjelaskan bahwa gambar buatan AI dapat menyerupai foto nyata.", true, "Tampilan realistis tidak membuktikan asal gambar."],
+      ["SMA", "Dalam latihan simulasi di forum tim lomba antarsekolah, unggahan mengklaim gambar yang terlihat realistis pasti merupakan bukti kejadian nyata.", false, "Gambar sintetis dapat tampak realistis; periksa konteks dan sumber."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, panduan resmi layanan menyatakan bahwa kode verifikasi tidak boleh diberikan kepada orang lain.", true, "Kode verifikasi merupakan rahasia autentikasi."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, pesan anonim menyatakan bahwa kode verifikasi harus dikirim agar akun tidak diblokir.", false, "Desakan membagikan kode verifikasi merupakan tanda penipuan."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, pengelola sekolah mengonfirmasi jadwal kegiatan melalui kanal resmi dan surat yang cocok.", true, "Konfirmasi dari sumber primer membantu memeriksa jadwal."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, tangkapan layar tanpa sumber mengaku jadwal sekolah berubah karena penerus pesan mendapat hadiah.", false, "Tangkapan layar tanpa sumber tidak membuktikan perubahan jadwal, terlebih disertai iming-iming hadiah."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, panduan keamanan menjelaskan bahwa pembaruan aplikasi resmi dapat memperbaiki celah keamanan.", true, "Pembaruan resmi dapat memuat perbaikan keamanan."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, pesan asing mengklaim pembaruan keamanan hanya bisa dilakukan dengan mengirim kata sandi lewat chat.", false, "Kata sandi tidak diperlukan untuk dikirim lewat chat demi pembaruan."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, pengumuman unduhan materi dikonfirmasi oleh pengajar melalui akun yang telah dikenal.", true, "Identitas pengirim dan kanal yang sah dapat diperiksa."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, akun tiruan pengajar mengirim berkas hadiah dan meminta menonaktifkan perlindungan perangkat.", false, "Permintaan mematikan perlindungan untuk membuka hadiah adalah tanda bahaya."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, panduan privasi menjelaskan bahwa izin aplikasi dapat dibatasi sesuai kebutuhan.", true, "Izin sebaiknya relevan dengan fungsi aplikasi."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, iklan mengklaim semua aplikasi wajib diberi akses mikrofon agar internet lebih cepat.", false, "Akses mikrofon tidak otomatis meningkatkan kecepatan internet."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, informasi lomba diverifikasi melalui pengumuman penyelenggara yang sesuai dengan kontak resmi.", true, "Informasi kegiatan dapat diperiksa pada penyelenggara."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, poster lomba palsu mengaku hadiah dijamin jika peserta mengirim PIN dompet digital.", false, "PIN dompet digital tidak boleh diserahkan untuk menerima hadiah."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, panduan keamanan menyebut bahwa tautan dengan HTTPS saja belum menjamin situs dapat dipercaya.", true, "HTTPS melindungi koneksi, bukan menjamin kejujuran situs."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, pesan promosi mengklaim semua situs bergembok pasti bebas penipuan.", false, "Situs penipuan juga dapat menggunakan HTTPS."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, penjelasan literasi media menyatakan bahwa foto lama dapat disebarkan ulang dengan keterangan baru.", true, "Tanggal unggah berbeda dari waktu pengambilan gambar."],
+      ["SMA", "Dalam latihan simulasi di ruang kolaborasi proyek sukarela, pesan berantai mengklaim tanggal unggah membuktikan tanggal kejadian pada semua foto.", false, "Foto dapat diunggah ulang sehingga tanggal unggah bukan bukti waktu kejadian."]
+    ];
+
+    // =========================================================================
+    // STATE & DOM
+    // =========================================================================
+    const state = {
+      selectedLevel: "ALL",
+      selectedCount: "10",
+      soundOn: true,
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answered: false,
+      history: [],
+      reviewFilter: "all"
+    };
+
+    const STORAGE_KEY = "literasi_digital_cek_fakta_v1";
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio API untuk efek suara ringan offline
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: parsed.bestScore || 0,
+          gamesPlayed: parsed.gamesPlayed || 0,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : []
+        };
+      } catch {
+        return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+      }
+    }
+
+    function saveSessionStats(newScore, newlyMasteredIndices) {
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      if (newScore > stats.bestScore) stats.bestScore = newScore;
+      const set = new Set(stats.mastered);
+      newlyMasteredIndices.forEach((idx) => set.add(idx));
+      stats.mastered = Array.from(set);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+      renderStats();
+    }
+
+    function renderStats() {
+      const stats = loadStats();
+      $("bestScoreText").textContent = stats.bestScore;
+      $("masteredText").textContent = `${stats.mastered.length} / ${BANK_SOAL.length}`;
+      $("gamesPlayedText").textContent = stats.gamesPlayed;
+    }
+
+    function initBankInfo() {
+      const counts = { SD: 0, SMP: 0, SMA: 0 };
+      BANK_SOAL.forEach(([lvl]) => { if (counts[lvl] !== undefined) counts[lvl]++; });
+      const total = BANK_SOAL.length;
+
+      $("bankBadges").innerHTML = `
+        <span class="pill">📚 Total: ${total} Kasus</span>
+        <span class="pill">🌱 SD: ${counts.SD}</span>
+        <span class="pill">🌿 SMP: ${counts.SMP}</span>
+        <span class="pill">🌳 SMA: ${counts.SMA}</span>
+      `;
+      $("cnt-ALL").textContent = `${total} kasus campuran`;
+      $("cnt-SD").textContent = `${counts.SD} kasus dasar`;
+      $("cnt-SMP").textContent = `${counts.SMP} kasus menengah`;
+      $("cnt-SMA").textContent = `${counts.SMA} kasus lanjutan`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      ["startScreen", "gameScreen", "resultScreen"].forEach((s) => {
+        $(s).classList.toggle("active", s === id);
+      });
+      $("homeBtn").style.display = id === "startScreen" ? "none" : "inline-block";
+    }
+
+    function startGame() {
+      const stats = loadStats();
+      const masteredSet = new Set([...stats.mastered,...MT.mastered().map(Number)]);
+
+      const filtered = BANK_SOAL
+        .map((q, origIdx) => ({ q, origIdx }))
+        .filter(({ q }) => state.selectedLevel === "ALL" || q[0] === state.selectedLevel);
+
+      // Prioritaskan kasus yang belum pernah dikuasai siswa
+      const unmastered = shuffle(filtered.filter((item) => !masteredSet.has(item.origIdx)));
+      const alreadyMastered = shuffle(filtered.filter((item) => masteredSet.has(item.origIdx)));
+      const orderedPool = [...unmastered, ...alreadyMastered];
+
+      const limit = state.selectedCount === "MAX"
+        ? orderedPool.length
+        : Math.min(Number(state.selectedCount), orderedPool.length);
+
+      state.deck = orderedPool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen("gameScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const { q } = state.deck[state.index];
+      const [level, messageText] = q;
+      const total = state.deck.length;
+      state.answered = false;
+
+      $("hudProgress").textContent = `${state.index + 1} / ${total}`;
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${(state.index / total) * 100}%`;
+
+      const lvlTag = $("qLevelTag");
+      lvlTag.textContent = `Jenjang ${level}`;
+      lvlTag.className = `level-tag level-${level}`;
+
+      $("qNumber").textContent = `Kasus #${state.index + 1}`;
+      $("qText").textContent = messageText;
+
+      $("btnFact").disabled = false;
+      $("btnHoax").disabled = false;
+      $("btnFact").className = "verdict-btn fact-btn";
+      $("btnHoax").className = "verdict-btn hoax-btn";
+
+      $("feedbackBox").className = "feedback-box";
+      $("nextWrap").classList.remove("show");
+      $("nextBtn").textContent = state.index === total - 1
+        ? "Lihat Hasil Akhir 🏆"
+        : "Lanjut Kasus Berikutnya ➜";
+    }
+
+    function submitAnswer(userChoseFact) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const { q, origIdx } = state.deck[state.index];
+      const [level, messageText, actualIsFact, reflection] = q;
+      const isRight = userChoseFact === actualIsFact;
+
+      let gained = 0;
+      if (isRight) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = 10 + Math.min((state.streak - 1) * 2, 10);
+        state.score += gained;
+      } else {
+        state.streak = 0;
+      }
+
+      MT.record(String(origIdx),isRight,state.score);state.history.push({
+        origIdx,
+        level,
+        messageText,
+        userChoseFact,
+        actualIsFact,
+        reflection,
+        isRight
+      });
+
+      playTone(isRight);
+
+      const btnFact = $("btnFact");
+      const btnHoax = $("btnHoax");
+      btnFact.disabled = true;
+      btnHoax.disabled = true;
+
+      const pickedBtn = userChoseFact ? btnFact : btnHoax;
+      const rightBtn = actualIsFact ? btnFact : btnHoax;
+
+      pickedBtn.classList.add(isRight ? "picked-correct" : "picked-wrong");
+      if (!isRight) {
+        rightBtn.classList.add("reveal-right");
+      }
+
+      const labelStatus = actualIsFact ? "✅ FAKTA / RESMI" : "🚫 HOAKS / PENIPUAN";
+      const fb = $("feedbackBox");
+      fb.className = `feedback-box show ${isRight ? "correct" : "wrong"}`;
+      $("feedbackHeadline").textContent = isRight
+        ? `🎉 Tepat! Kasus ini termasuk ${labelStatus}.`
+        : `💡 Kurang tepat! Kasus ini sebenarnya ${labelStatus}.`;
+      $("feedbackPoints").textContent = isRight ? `+${gained} poin` : "+0 poin";
+      $("feedbackDesc").textContent = reflection;
+
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextWrap").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.deck.length;
+      const wrong = total - state.correctCount;
+      const acc = Math.round((state.correctCount / total) * 100);
+      const newlyMastered = state.history.filter((h) => h.isRight).map((h) => h.origIdx);
+
+      saveSessionStats(state.score, newlyMastered);
+
+      let emoji = "🌱";
+      let title = "Penjelajah Informasi Digital";
+      let sub = "Langkah awal yang bagus! Pelajari catatan cek fakta di bawah agar insting anti-hoaksmu makin tajam.";
+      if (acc >= 90) {
+        emoji = "🏆";
+        title = "Master Cek Fakta & Keamanan Siber";
+        sub = "Luar biasa! Kamu sangat teliti memeriksa domain, sumber informasi, dan jebakan rekayasa sosial.";
+      } else if (acc >= 75) {
+        emoji = "🔎";
+        title = "Detektif Cek Fakta Siber";
+        sub = "Hebat! Sebagian besar informasi resmi dan jebakan hoaks berhasil kamu bedakan dengan tepat.";
+      } else if (acc >= 55) {
+        emoji = "🛡️";
+        title = "Penyaring Informasi Kritis";
+        sub = "Cukup mantap! Terus berlatih agar seluruh 320 studi kasus anti-hoaks dapat kamu kuasai.";
+      }
+
+      $("rankEmoji").textContent = emoji;
+      $("rankTitle").textContent = title;
+      $("rankSub").textContent = sub;
+      $("resScore").textContent = state.score;
+      $("resAcc").textContent = `${acc}%`;
+      $("resRatio").textContent = `${state.correctCount} / ${wrong}`;
+      $("resBestStreak").textContent = `🔥 ${state.bestStreak}`;
+
+      state.reviewFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderReview();
+      showScreen("resultScreen");
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isRight)
+        : state.history;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="review-item ok"><div class="review-q">🎯 Sempurna! Tidak ada jawaban salah pada sesi ini.</div></div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => {
+        const rightLabel = item.actualIsFact ? "✅ FAKTA / RESMI" : "🚫 HOAKS / PENIPUAN";
+        const userLabel = item.userChoseFact ? "✅ FAKTA / RESMI" : "🚫 HOAKS / PENIPUAN";
+        return `
+          <div class="review-item ${item.isRight ? "ok" : "bad"}">
+            <div class="review-q">${idx + 1}. [${item.level}] ${item.messageText}</div>
+            <div class="review-meta">
+              ${item.isRight
+                ? `✅ <strong>Verifikasi Tepat:</strong> ${rightLabel}`
+                : `❌ <strong>Pilihanmu:</strong> ${userLabel} • ✅ <strong>Seharusnya:</strong> ${rightLabel}`
+              }
+            </div>
+            <div class="review-exp">💡 ${item.reflection}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("#levelOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.querySelectorAll("#countOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = btn.dataset.count;
+      });
+    });
+
+    $("startBtn").addEventListener("click", startGame);
+    $("btnFact").addEventListener("click", () => submitAnswer(true));
+    $("btnHoax").addEventListener("click", () => submitAnswer(false));
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("replayBtn").addEventListener("click", startGame);
+    $("backMenuBtn").addEventListener("click", () => showScreen("startScreen"));
+    $("homeBtn").addEventListener("click", () => showScreen("startScreen"));
+
+    $("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggle").textContent = state.soundOn ? "🔊 Suara" : "🔇 Bisukan";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("gameScreen").classList.contains("active")) return;
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        if (key === "1" || key === "a") submitAnswer(true);
+        if (key === "2" || key === "b") submitAnswer(false);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    initBankInfo();
+    renderStats();
+  
+const MT = (()=>{
+ const key='sln.mastery.v1.18'; let data={items:{},attempts:0,correct:0,best:0},available=true;
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&x.items)data=x;}catch(e){available=false;}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch(e){available=false;}};
+ const id=(l,x)=>l+':'+BANK[l].indexOf(x);
+ const wordId=(l,x)=>l+':'+BANK[l].findIndex(y=>y.w===x.w&&y.h===x.h);
+ const known=()=>(()=>{try{return (loadStats().mastered||[]).map(String)}catch(e){return []}})();
+ const levels=()=>[...new Set(BANK_SOAL.map(q=>q[0]))].map(l=>({name:({SD1:'SD 1–3',SD2:'SD 4–6',SMA:'SMA/SMK'})[l]||l,ids:BANK_SOAL.flatMap((q,i)=>q[0]===l?[String(i)]:[])}));
+ const ids=()=>levels().flatMap(x=>x.ids);
+ const mastered=()=>[...new Set([...known(),...Object.keys(data.items).filter(k=>data.items[k].ok)])].filter(k=>ids().includes(k));
+ const prioritize=(arr,keyFn)=>{const m=new Set(mastered());return arr.slice().sort((a,b)=>Number(m.has(keyFn(a)))-Number(m.has(keyFn(b))));};
+ function render(){const el=document.getElementById('sln-mastery-panel');if(!el)return;const all=ids(),m=new Set(mastered()),done=new Set([...m,...Object.keys(data.items)]);let count=all.filter(k=>done.has(k)).length;const pct=all.length?Math.round(m.size/all.length*100):0;el.querySelector('[data-metrics]').textContent=`Dikerjakan ${count}/${all.length} · Dikuasai ${m.size} (${pct}%) · Akurasi ${data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—'} · Rekor baru ${data.best}`;el.querySelector('progress').max=all.length||1;el.querySelector('progress').value=m.size;el.querySelector('[data-levels]').textContent=levels().map(l=>l.name+': '+l.ids.filter(k=>m.has(k)).length+'/'+l.ids.length).join(' · ');el.querySelector('[data-storage]').textContent=available?'Progres lokal; akurasi dihitung sejak pembaruan.':'Penyimpanan lokal tidak tersedia; progres hanya sementara.';}
+ function record(k,ok,score,skip=false){if(!ids().includes(k))return;const x=data.items[k]||{ok:false};x.ok=x.ok||!!ok;data.items[k]=x;if(!skip){data.attempts++;if(ok)data.correct++;}data.best=Math.max(data.best,Number(score)||0);save();render();}
+ const panel=document.createElement('section');panel.id='sln-mastery-panel';panel.setAttribute('aria-label','Progres pembelajaran');panel.innerHTML='<strong>Progres pembelajaran</strong><p data-metrics></p><progress value="0" max="1" aria-label="Penguasaan soal"></progress><p data-levels></p><small data-storage></small>';const host=document.querySelector('.app')||document.querySelector('main')||document.body;host.append(panel);queueMicrotask(render);
+ return {id,wordId,record,prioritize,mastered};
+})();
+</script>
+</body>
+</html>

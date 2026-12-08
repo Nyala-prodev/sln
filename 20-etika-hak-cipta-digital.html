@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etika &amp; Hak Cipta Digital — Kreatif &amp; Berintegritas (320 Kasus)</title>
+  <style>
+    :root {
+      --bg-1: #f3e8ff;
+      --bg-2: #f8fafc;
+      --bg-3: #fef3c7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #6d28d9;
+      --primary-dark: #4c1d95;
+      --primary-light: #ddd6fe;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(109, 40, 217, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(109, 40, 217, 0.16);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #3b0764 0%, #6d28d9 55%, #7c3aed 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* START SCREEN */
+    .hero-box {
+      background: linear-gradient(135deg, #faf5ff 0%, #fffbeb 100%);
+      border: 1px solid #ddd6fe;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.24rem;
+      color: #4c1d95;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .bank-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 0 9px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #c4b5fd;
+      background: #faf5ff;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #faf5ff;
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .best-bar {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .best-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #faf5ff;
+    }
+
+    /* GAME SCREEN */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .hud-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hud-item strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6d28d9, #a78bfa);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .level-SD { background: #dcfce7; color: #166534; }
+    .level-SMP { background: #dbeafe; color: #1e40af; }
+    .level-SMA { background: #fef3c7; color: #92400e; }
+
+    .q-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .scenario-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #5b21b6;
+      background: #ede9fe;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.11rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.52;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #7c3aed;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .q-prompt {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* 3 ATTITUDE CARDS */
+    .decisions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .decision-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .decision-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #faf5ff;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(109, 40, 217, 0.12);
+    }
+
+    .decision-key {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #6d28d9;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .decision-btn:hover:not(:disabled) .decision-key {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .decision-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    .decision-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+    }
+
+    .decision-btn.picked-correct {
+      opacity: 1 !important;
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .decision-btn.picked-correct .decision-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .decision-btn.picked-wrong {
+      opacity: 1 !important;
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    .decision-btn.picked-wrong .decision-key {
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    .decision-btn.reveal-right {
+      opacity: 0.98 !important;
+      border-color: var(--ok);
+      border-style: dashed;
+      background: var(--ok-bg);
+    }
+
+    .decision-btn.reveal-right .decision-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-desc {
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* RESULT SCREEN */
+    .result-hero {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #faf5ff 0%, #fffbeb 100%);
+      border: 1px solid #ddd6fe;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rank-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #4c1d95;
+    }
+
+    .rank-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .result-actions .primary-btn {
+      margin-top: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left-color: var(--ok); }
+    .review-item.bad { border-left-color: var(--bad); }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hud, .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .q-text {
+        font-size: 1.02rem;
+      }
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* SLN Design System v1 — standalone visual layer */
+:root{--sln-accent:#6944b9;--sln-dark:#49318a;--sln-soft:#eee6ff;--sln-bg:#faf7ff;--sln-ink:#17243b;--sln-muted:#526178;--sln-line:#d9e2ef;--sln-shadow:0 5px 0 #dfe6ef,0 12px 28px #20304a0c;--primary:var(--sln-accent);--primary-dark:var(--sln-dark);--primary-light:var(--sln-soft);--primary-soft:var(--sln-soft);--text:var(--sln-ink);--text-muted:var(--sln-muted);--radius:20px;--border:var(--sln-line)}
+body{background:linear-gradient(145deg,var(--sln-soft),var(--sln-bg) 45%,#fff);color:var(--sln-ink);font-family:Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;min-width:0}
+button,input,select{font-family:inherit} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sln-accent);outline-offset:3px} button{touch-action:manipulation} 
+body{padding:20px 12px 36px}.app{max-width:880px;border:1px solid var(--sln-line);border-radius:20px;box-shadow:var(--sln-shadow)}.topbar{background:linear-gradient(125deg,var(--sln-dark),var(--sln-accent));padding:16px 20px}.brand h1{font-size:1.15rem;line-height:1.3}.brand-icon{border:1px solid #ffffff55;border-radius:12px}.brand p{font-size:.8rem}.screen{padding:22px}.hero-box{background:linear-gradient(125deg,var(--sln-soft),var(--sln-bg));border:1px solid var(--sln-line);border-radius:18px;position:relative;overflow:hidden}.hero-box h2{color:var(--sln-dark);font-size:1.4rem}.hero-box p{color:var(--sln-muted)}.pill{border-color:var(--sln-line);color:var(--sln-dark)}.choice-card{border-color:var(--sln-line);border-radius:14px;min-height:58px}.choice-card.selected{background:var(--sln-soft);border-color:var(--sln-accent);box-shadow:0 0 0 2px var(--sln-soft)}.primary-btn{background:var(--sln-accent);box-shadow:0 4px 0 var(--sln-dark);border-radius:14px;min-height:48px}.secondary-btn{border-color:var(--sln-line);min-height:44px}.hud-item,.stat-card,.best-bar{border-color:var(--sln-line);border-radius:14px;background:var(--sln-bg)}.progress-fill{background:var(--sln-accent)}.progress-wrap{background:var(--sln-soft)}.question-card{border-color:var(--sln-line);border-radius:18px;background:var(--sln-bg)}.q-text{color:var(--sln-ink);overflow-wrap:anywhere}.scenario-label,.feed-label,.topic-tag,.clue-label,.domino-label{background:var(--sln-soft);color:var(--sln-dark)}.option-btn,.decision-btn,.phenomenon-btn,.impact-btn,.verdict-btn{min-height:48px;border-radius:14px}.option-btn:not(:disabled),.decision-btn:not(:disabled),.phenomenon-btn:not(:disabled),.impact-btn:not(:disabled),.verdict-btn:not(:disabled){border-color:var(--sln-line)}.result-hero{border-radius:18px}.icon-btn{min-height:40px}.sln-emblem{width:80px;height:80px;float:right;margin:0 0 10px 12px;filter:drop-shadow(0 3px 0 #24304b15)}@media(max-width:550px){body{padding:10px 8px 24px}.screen{padding:15px}.topbar{padding:12px}.hero-box h2{font-size:1.15rem}.sln-emblem{width:58px;height:58px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-item{min-width:0}.options-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-card{min-width:0}.brand h1{font-size:1rem}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>#sln-mastery-panel{margin:16px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#17243b;font:14px/1.5 system-ui,sans-serif}#sln-mastery-panel p{margin:6px 0}#sln-mastery-panel progress{width:100%;height:12px;accent-color:var(--primary,#3356bd)}#sln-mastery-panel small{color:#475569}</style></head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">©️</div>
+        <div>
+          <h1>Etika &amp; Hak Cipta Digital</h1>
+          <p>SLN Mini Games · Literasi Digital • Berkarya Jujur, Menghargai Kekayaan Intelektual</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" type="button" title="Suara">🔊 Suara</button>
+        <button id="homeBtn" class="icon-btn" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box"><svg class="sln-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="7" y="7" width="86" height="86" rx="24" fill="#6944b9"/><circle cx="81" cy="19" r="5" fill="#ffe18a"/><circle cx="50" cy="50" r="27" fill="none" stroke="white" stroke-width="5"/><path d="M61 39a15 15 0 1 0 0 22" fill="none" stroke="#ffe18a" stroke-width="6" stroke-linecap="round"/></svg>
+        <h2>Hargai Karya Pencipta, Tumbuhkan Kreativitas Orisinal!</h2>
+        <p>Setiap tulisan, gambar, lagu, video, dan kode program di ruang digital lahir dari pikiran dan kerja keras penciptanya. Analisis situasi kreatif berikut, lalu pilih <strong>1 dari 3 sikap paling berintegritas</strong>!</p>
+        <div class="bank-badges" id="bankBadges"></div>
+      </div>
+
+      <div class="section-label">1. Pilih Jenjang</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="choice-card selected" data-level="ALL" type="button">
+          <strong>🌐 Semua Jenjang</strong>
+          <span id="cnt-ALL">320 kasus campuran</span>
+        </button>
+        <button class="choice-card" data-level="SD" type="button">
+          <strong>🌱 SD</strong>
+          <span id="cnt-SD">107 kasus dasar</span>
+        </button>
+        <button class="choice-card" data-level="SMP" type="button">
+          <strong>🌿 SMP</strong>
+          <span id="cnt-SMP">107 kasus menengah</span>
+        </button>
+        <button class="choice-card" data-level="SMA" type="button">
+          <strong>🌳 SMA</strong>
+          <span id="cnt-SMA">106 kasus lanjutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Pilih Jumlah Kasus per Sesi</div>
+      <div class="option-grid" id="countOptions">
+        <button class="choice-card selected" data-count="10" type="button">
+          <strong>⚡ 10 Kasus</strong>
+          <span>Main cepat (~3 menit)</span>
+        </button>
+        <button class="choice-card" data-count="20" type="button">
+          <strong>🎯 20 Kasus</strong>
+          <span>Latihan standar</span>
+        </button>
+        <button class="choice-card" data-count="35" type="button">
+          <strong>🔥 35 Kasus</strong>
+          <span>Tantangan penuh</span>
+        </button>
+        <button class="choice-card" data-count="MAX" type="button">
+          <strong>🏆 Semua Tersedia</strong>
+          <span>Mode maraton</span>
+        </button>
+      </div>
+
+      <div class="best-bar">
+        <span>🏅 Skor Tertinggi: <strong id="bestScoreText">0</strong></span>
+        <span>✅ Dikuasai: <strong id="masteredText">0 / 320</strong></span>
+        <span>📊 Sesi Selesai: <strong id="gamesPlayedText">0</strong></span>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">©️ Mulai Misi Kreator Beretika</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <small>Progres</small>
+          <strong id="hudProgress">1 / 10</strong>
+        </div>
+        <div class="hud-item">
+          <small>Skor</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Streak</small>
+          <strong id="hudStreak">🔥 0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Benar</small>
+          <strong id="hudCorrect">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span id="qLevelTag" class="level-tag level-SD">Jenjang SD</span>
+          <span id="qNumber" class="q-number">Kasus #1</span>
+        </div>
+        <div class="scenario-label">🎨 Situasi Etika &amp; Hak Cipta Kreatif:</div>
+        <div id="qText" class="q-text">Memuat kasus etika kreatif...</div>
+        <div class="q-prompt">⬇️ Pilih 1 dari 3 sikap terbaik di bawah ini:</div>
+      </div>
+
+      <div id="decisionsList" class="decisions-list"></div>
+
+      <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+        <div class="feedback-title">
+          <span id="feedbackHeadline"></span>
+          <span id="feedbackPoints"></span>
+        </div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="primary-btn" type="button">Lanjut Kasus Berikutnya ➜</button>
+      </div>
+
+      <div class="shortcut-hint">Pintasan keyboard: <strong>1 / A</strong>, <strong>2 / B</strong>, <strong>3 / C</strong> = Pilih Sikap • <strong>Enter / Spasi</strong> = Lanjut</div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankEmoji" class="rank-emoji">©️</div>
+        <div id="rankTitle" class="rank-title">Duta Integritas &amp; Hak Cipta Kreatif</div>
+        <div id="rankSub" class="rank-sub">Luar biasa! Kamu menjunjung tinggi kejujuran berkarya, atribusi sumber, dan hak kekayaan intelektual.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <small>Skor Akhir</small>
+          <strong id="resScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Akurasi</small>
+          <strong id="resAcc">0%</strong>
+        </div>
+        <div class="stat-card">
+          <small>Benar / Salah</small>
+          <strong id="resRatio">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Streak Terbaik</small>
+          <strong id="resBestStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="replayBtn" class="primary-btn" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <button id="backMenuBtn" class="secondary-btn" type="button">⚙️ Ganti Pengaturan</button>
+      </div>
+
+      <div class="review-header">
+        <h3>📝 Ulasan Sikap &amp; Refleksi Hak Cipta</h3>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Salah Saja</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL LENGKAP: 320 KASUS (107 SD + 107 SMP + 106 SMA)
+    // Format: [jenjang, situasi, [sikapTerbaik, pengecoh1, pengecoh2], refleksi]
+    // Catatan: Opsi ke-0 selalu sikap terbaik; saat ditampilkan urutannya diacak otomatis.
+    // =========================================================================
+    const BANK_SOAL = [
+      // ==================== SD: 50 KASUS ====================
+      ["SD", "Kamu mengambil gambar hewan langka dari internet untuk ditempel pada tugas kliping IPA.", [
+        "Mencantumkan nama pembuat gambar dan alamat situs tempat gambar tersebut diambil.",
+        "Mengaku bahwa gambar tersebut hasil foto kamera sendiri di kebun binatang.",
+        "Menghapus nama fotografer pada gambar agar kliping terlihat lebih bersih."
+      ], "Mencantumkan sumber gambar menunjukkan kejujuran dan rasa hormat kepada pembuat gambar."],
+      ["SD", "Teman sekelas membuat cerita pendek yang sangat seru, lalu kamu diminta guru menulis cerita pendekmu sendiri.", [
+        "Menulis cerita dari imajinasi sendiri dengan jujur meskipun sederhana.",
+        "Menyalin seluruh cerita teman lalu mengganti nama tokoh utamanya saja.",
+        "Mengambil cerita dari internet dan menuliskan namamu sebagai pengarang."
+      ], "Karya buatan sendiri jauh lebih membanggakan daripada menyalin karya orang lain."],
+      ["SD", "Kamu ingin memainkan permainan komputer berbayar dan melihat tautan unduhan bajakan gratis di forum internet.", [
+        "Memilih memainkan permainan gratis resmi atau meminta izin orang tua membeli versi asli.",
+        "Mengunduh versi bajakan karena tidak perlu membayar kepada pembuat game.",
+        "Membagikan file game bajakan tersebut ke seluruh teman sekelas."
+      ], "Menggunakan permainan asli menghargai kerja keras pembuat game sekaligus melindungi komputer dari virus."],
+      ["SD", "Kamu membuat video pembacaan puisi untuk tugas Bahasa Indonesia.", [
+        "Menyebutkan judul puisi serta nama penyair asli yang menciptakannya di awal atau akhir video.",
+        "Mengaku bahwa puisi terkenal tersebut adalah karanganmu sendiri.",
+        "Tidak menyebutkan nama pengarang karena mengira semua puisi boleh diakui bebas."
+      ], "Menyebutkan nama pengarang asli adalah bentuk penghargaan atas karya sastra."],
+      ["SD", "Saat membuat video tugas kelompok, kamu ingin menambahkan musik latar yang ceria.", [
+        "Memilih musik bebas royalti yang diizinkan untuk dipakai dan menuliskan judul lagu serta penciptanya.",
+        "Mengambil lagu penyanyi terkenal tanpa izin untuk dijual dalam video komersial.",
+        "Memotong nama penyanyi dari lagu agar tidak ketahuan memakai karya orang lain."
+      ], "Musik bebas lisensi dengan pencantuman kredit menjaga video tetap aman dari pelanggaran hak cipta."],
+      ["SD", "Kamu melihat lambang huruf C di dalam lingkaran (©) pada sudut bawah sebuah buku cerita digital.", [
+        "Memahami bahwa tanda tersebut menunjukkan buku memiliki hak cipta dan tidak boleh digandakan sembarangan.",
+        "Mengira tanda itu berarti buku boleh dicetak dan dijual kembali oleh siapa saja.",
+        "Menghapus tanda tersebut supaya buku terlihat seperti milik pribadi."
+      ], "Simbol hak cipta (©) menandakan karya dilindungi hukum dan penciptanya memiliki hak atas karya tersebut."],
+      ["SD", "Teman mengirim gambar pemandangan hasil karyanya di grup belajar, lalu ada yang menyarankanmu mengikutkannya ke lomba menggambar atas namamu.", [
+        "Menolak tegas dan menyarankan teman pemilik asli gambar tersebut yang mendaftar lomba.",
+        "Mengikuti saran itu asalkan hadiah lombanya nanti dibagi dua.",
+        "Mengubah sedikit warna langitnya lalu mengakuinya sebagai gambar buatan sendiri."
+      ], "Mengakui karya orang lain sebagai buatan sendiri adalah tindakan tidak jujur dan melanggar hak cipta."],
+      ["SD", "Kamu mencari penjelasan tentang proses terjadinya hujan di ensiklopedia daring untuk tugas sekolah.", [
+        "Membaca penjelasannya dengan cermat, menulis ulang dengan kalimat sendiri, lalu mencatat sumber bukunya.",
+        "Menyalin seluruh paragraf dari internet persis kata demi kata tanpa menyebut sumber.",
+        "Mengaku bahwa penjelasan ilmiah tersebut adalah hasil temuanmu sendiri."
+      ], "Merangkum dengan bahasa sendiri dan mencatat sumber melatih pemahaman sekaligus kejujuran akademik."],
+      ["SD", "Teman mengajakmu merekam film di dalam bioskop memakai kamera ponsel untuk dibagikan ke grup chat.", [
+        "Menolak ajakan tersebut karena merekam dan menyebarkan film bioskop melanggar hak cipta.",
+        "Merekam bagian serunya saja selama 15 menit untuk dikirim ke teman.",
+        "Merekam seluruh film agar bisa ditonton ulang gratis di rumah."
+      ], "Pembajakan film di bioskop merugikan ribuan pekerja seni dan melanggar hukum hak cipta."],
+      ["SD", "Kamu dan teman sebangku bekerja sama membuat komik pendek tentang hemat energi.", [
+        "Menuliskan nama kalian berdua sebagai pembuat komik pada halaman sampul.",
+        "Hanya menuliskan namamu sendiri karena kamu yang menyimpan file komiknya.",
+        "Mengunggah komik ke internet tanpa menyebut peran teman yang ikut menggambar."
+      ], "Mencantumkan nama seluruh anggota pembuat karya mencerminkan keadilan dan kerja sama yang baik."],
+      ["SD", "Kamu menemukan buku elektronik (e-book) cerita anak dari situs resmi perpustakaan digital sekolah.", [
+        "Membacanya dengan tertib melalui aplikasi resmi tanpa menggandakan atau menjual file tersebut.",
+        "Mencetak puluhan salinan buku tersebut untuk dijual kepada teman-teman.",
+        "Mengunggah ulang file buku ke situs berbagi bebas tanpa izin penerbit."
+      ], "Mengakses buku melalui jalur resmi mendukung penulis dan penerbit terus menghasilkan bacaan bermutu."],
+      ["SD", "Kamu memotret kupu-kupu di taman sekolah menggunakan kamera sendiri untuk sampul laporan IPA.", [
+        "Menggunakan foto hasil jepretan sendiri dengan bangga dan menuliskan keterangan fotografernya.",
+        "Mengambil foto profesional dari internet tanpa izin karena terlihat lebih tajam.",
+        "Menempelkan nama sendiri pada foto milik kakak tanpa meminta izin."
+      ], "Karya foto jepretan sendiri bebas dari masalah pelanggaran hak cipta orang lain."],
+      ["SD", "Saat bermain game daring, seorang pemain menawarkan kode pembobol aplikasi berbayar (crack) secara gratis.", [
+        "Menolak tawaran tersebut karena memakai aplikasi bajakan tidak jujur dan berbahaya bagi perangkat.",
+        "Langsung memasang kode pembobol supaya mendapat item mahal tanpa membeli.",
+        "Membagikan kode pembobol tersebut di forum obrolan game."
+      ], "Software bajakan tidak hanya merugikan pengembang, tetapi juga sering disisipi program perusak perangkat."],
+      ["SD", "Kamu ingin mengutip satu kalimat pepatah indah dari sebuah buku dongeng untuk hiasan dinding kelas.", [
+        "Menuliskan kalimat tersebut di dalam tanda kutip dan mencantumkan nama pengarang serta judul bukunya.",
+        "Menuliskannya seolah-olah kalimat tersebut kamu ciptakan sendiri.",
+        "Mengubah sedikit kata-katanya lalu mengaku sebagai pencipta pepatah itu."
+      ], "Tanda kutip dan penyebutan nama pengarang adalah cara sopan mengutip karya tulisan."],
+      ["SD", "Kamu melihat teman menghapus tanda nama kecil (watermark) pembuat gambar di sudut ilustrasi yang diunduh dari internet.", [
+        "Mengingatkan teman dengan sopan agar tidak menghapus tanda nama pembuat karya.",
+        "Ikut membantu menghapus tanda nama pembuat gambar agar terlihat rapi.",
+        "Mengganti tanda nama pembuat asli dengan namamu sendiri."
+      ], "Watermark adalah identitas pembuat karya yang harus dihormati dan tidak boleh dihapus."],
+      ["SD", "Guru meminta siswa membuat kartu ucapan digital Hari Ibu menggunakan aplikasi menggambar.", [
+        "Menggambar bunga dan hiasan kartu secara kreatif buatan sendiri.",
+        "Mengunduh kartu jadi dari internet lalu menghapus nama pembuatnya.",
+        "Menyalin kartu milik teman yang duduk di sebelahmu."
+      ], "Berkarya dari imajinasi sendiri melatih keterampilan kreatif sejak dini."],
+      ["SD", "Kamu menemukan video animasi sains yang sangat bagus di YouTube dan ingin menunjukkannya kepada teman.", [
+        "Membagikan tautan video asli dari kanal kreatornya agar pencipta video mendapat dukungan penayangan.",
+        "Mengunduh video lalu mengunggah ulang ke akunmu sendiri tanpa menyebut pembuatnya.",
+        "Memotong logo kanal pembuat video sebelum membagikannya."
+      ], "Membagikan tautan resmi menghargai usaha kreator yang membuat konten edukasi."],
+      ["SD", "Kakakmu memotret pemandangan gunung yang sangat indah dan kamu ingin memakainya untuk tugas presentasi.", [
+        "Meminta izin kepada kakak terlebih dahulu dan menulis keterangan 'Foto: Koleksi Kakak'.",
+        "Mengambil file foto dari komputer kakak diam-diam tanpa memberi tahu.",
+        "Mengaku di depan kelas bahwa kamu sendiri yang memotret gunung tersebut."
+      ], "Meminta izin dan memberi kredit berlaku bahkan kepada anggota keluarga sendiri."],
+      ["SD", "Kamu melihat gambar karakter pahlawan super terkenal dan berniat mencetaknya pada stiker untuk dijual di sekolah.", [
+        "Tidak memperjualbelikan gambar karakter berhak cipta tanpa izin pemiliknya, dan memilih menggambar karakter ciptaan sendiri.",
+        "Mencetak dan menjual stiker karakter terkenal karena banyak teman menyukainya.",
+        "Mengubah warna bajunya sedikit lalu menjualnya secara daring."
+      ], "Karakter komik dan kartun dilindungi hak cipta sehingga tidak boleh dijual tanpa lisensi resmi."],
+      ["SD", "Teman lupa menuliskan namanya pada tugas poster digital yang ia kumpulkan di folder bersama kelas.", [
+        "Memberi tahu teman tersebut agar segera menambahkan namanya pada hasil karyanya.",
+        "Menuliskan namamu pada poster milik teman tersebut.",
+        "Menghapus file poster teman supaya karyamu terlihat paling bagus."
+      ], "Membantu teman melindungi pengakuan atas karyanya adalah sikap sportif dan terpuji."],
+      ["SD", "Kamu ingin menonton film animasi keluarga yang baru dirilis secara daring.", [
+        "Menonton melalui layanan streaming resmi bersama keluarga.",
+        "Mencari tautan film bajakan di situs ilegal penuh iklan mencurigakan.",
+        "Meminta teman mengirimi rekaman layar film tersebut lewat pesan singkat."
+      ], "Menonton lewat jalur resmi mendukung para animator dan pembuat film terus berkarya."],
+      ["SD", "Saat berlatih tarian daerah untuk pentas seni sekolah, kamu merekam latihan dan mengunggahnya ke majalah dinding digital.", [
+        "Mencantumkan nama tarian, daerah asal, serta nama pelatih atau koreografer tarian.",
+        "Mengaku bahwa gerakan tari tradisional tersebut kamu ciptakan sendiri semalam.",
+        "Tidak memberi keterangan apa pun tentang asal budaya tarian tersebut."
+      ], "Menyebutkan asal daerah dan pencipta tari menghormati warisan budaya serta koreografer."],
+      ["SD", "Kamu menemukan situs gambar anak bertuliskan 'Gratis untuk keperluan belajar di sekolah'.", [
+        "Menggunakannya khusus untuk tugas sekolah dan tetap mencantumkan sumber situsnya.",
+        "Mengunduh seluruh gambar lalu menjualnya sebagai buku mewarnai.",
+        "Mengklaim gambar-gambar tersebut sebagai ciptaanmu sendiri."
+      ], "Mematuhi batas izin penggunaan ('untuk belajar') menunjukkan kedisiplinan terhadap aturan hak cipta."],
+      ["SD", "Teman sekelompokmu kesulitan menggambar ilustrasi untuk poster, sedangkan kamu pandai menggambar.", [
+        "Bekerja sama dengan membagi tugas adil dan mencantumkan nama seluruh anggota kelompok di poster.",
+        "Menggambar semuanya sendiri lalu mencoret nama teman dari kelompok.",
+        "Menyuruh teman menyalin gambar dari buku pelajaran tanpa izin."
+      ], "Kolaborasi yang adil menghargai kontribusi setiap anggota tim."],
+      ["SD", "Kamu menyalin pantun jenaka dari buku kumpulan pantun untuk dibacakan di acara kelas.", [
+        "Menyebutkan judul buku kumpulan pantun yang menjadi sumber bacaanmu.",
+        "Mengaku bahwa pantun tersebut baru saja kamu karang sendiri.",
+        "Menghapus halaman sampul buku agar teman tidak tahu sumbernya."
+      ], "Kejujuran menyebutkan sumber bacaan membangun kepercayaan teman dan guru."],
+      ["SD", "Sebuah aplikasi belajar bahasa asing memiliki versi gratis dan versi berbayar resmi.", [
+        "Menggunakan fitur gratis resmi atau berdiskusi dengan orang tua jika membutuhkan fitur berbayar.",
+        "Mencari file aplikasi bajakan yang sudah dimodifikasi di internet.",
+        "Menggunakan akun berbayar milik orang lain tanpa izin pemiliknya."
+      ], "Memakai aplikasi legal menjaga keamanan perangkat sekaligus menghargai pengembang aplikasi."],
+      ["SD", "Kamu membuat kerajinan miniatur rumah dari kardus bekas dan memotretnya untuk pameran daring kelas.", [
+        "Mengunggah foto karya sendiri dengan penjelasan proses pembuatannya.",
+        "Mengunduh foto miniatur mewah dari internet dan mengakuinya sebagai karyamu.",
+        "Mengambil foto karya kelas sebelah untuk dikumpulkan sebagai tugasmu."
+      ], "Proses kreatif yang jujur membuat kita benar-benar belajar dan berkembang."],
+      ["SD", "Di grup obrolan kelas, ada teman membagikan file PDF buku pelajaran hasil pemindaian ilegal.", [
+        "Menggunakan buku resmi yang dibagikan sekolah atau mengunduh dari situs resmi Kemendikdasmen.",
+        "Meneruskan file PDF bajakan tersebut ke puluhan grup lainnya.",
+        "Mencetak file bajakan itu untuk diperjualbelikan."
+      ], "Pemerintah menyediakan buku teks digital resmi secara gratis pada laman yang sah dan aman."],
+      ["SD", "Kamu menemukan ilustrasi lucu di internet tanpa tercantum nama pembuatnya.", [
+        "Mencantumkan alamat tautan halaman web tempat gambar ditemukan sebagai sumber referensi.",
+        "Mengaku sebagai pembuat ilustrasi karena tidak ada nama yang tertera.",
+        "Menggunakannya untuk sampul barang dagangan."
+      ], "Meskipun nama pencipta tidak terlihat, mencantumkan tautan sumber tetap merupakan bentuk kejujuran atribusi."],
+      ["SD", "Teman meminta menyalin jawaban PR matematika milikmu lima menit sebelum bel masuk.", [
+        "Menolak memberikan jawaban untuk disalin mentah-mentah dan menawarkan membantu menjelaskan caranya.",
+        "Memberikan buku PR untuk disalin persis sama oleh seluruh kelas.",
+        "Menjual jawaban PR tersebut kepada teman yang belum selesai."
+      ], "Membantu teman memahami cara mengerjakan jauh lebih bermanfaat daripada membiarkannya menyalin."],
+      ["SD", "Kamu menciptakan lagu anak sederhana bersama teman-teman saat ekstrakurikuler musik.", [
+        "Mencatat nama semua teman yang ikut menyusun lirik dan melodi lagu.",
+        "Mendaftarkan lagu tersebut hanya atas namamu seorang diri.",
+        "Menyalin melodi lagu terkenal lalu mengakuinya sebagai ciptaan baru."
+      ], "Karya cipta bersama layak mencantumkan seluruh pencipta yang berkontribusi."],
+      ["SD", "Saat mencari bahan tugas sejarah pahlawan nasional, kamu membaca tiga artikel berbeda.", [
+        "Menggabungkan pemahamanmu menjadi tulisan baru dengan bahasamu sendiri serta menulis daftar sumbernya.",
+        "Menyalin satu artikel penuh tanpa mengubah satu kata pun.",
+        "Menghapus nama penulis artikel asli dari daftar bacaan."
+      ], "Menulis ulang dengan kalimat sendiri melatih kemampuan literasi baca-tulis yang sehat."],
+      ["SD", "Kamu melihat teman memuji gambarmu, lalu bertanya bolehkah ia memakai gambarmu untuk sampul buku catatannya.", [
+        "Merasa senang atas apresiasinya dan memberi izin dengan ramah asalkan tetap mencantumkan namamu.",
+        "Memarahinya karena berani bertanya tentang gambarmu.",
+        "Menyuruhnya menghapus namamu dari gambar tersebut."
+      ], "Pencipta karya memiliki hak untuk memberi izin penggunaan karyanya kepada orang lain secara baik-baik."],
+      ["SD", "Kamu mengunduh gambar templat jadwal pelajaran gratis dari situs edukasi anak.", [
+        "Mengisi jadwal pelajaranmu sendiri dan menggunakannya untuk keperluan belajar pribadi.",
+        "Menghapus alamat situs pembuat templat lalu menjualnya ke toko alat tulis.",
+        "Mengaku sebagai perancang templat jadwal tersebut."
+      ], "Templat gratis untuk penggunaan pribadi dimanfaatkan secara bijak sesuai tujuan pembuatnya."],
+      ["SD", "Adikmu tidak sengaja mencoret-coret buku gambar teman yang dipinjam.", [
+        "Meminta maaf dengan tulus kepada teman dan mengganti buku gambar tersebut.",
+        "Menyembunyikan buku gambar yang rusak agar tidak ketahuan.",
+        "Menyalahkan teman karena meminjamkan bukunya."
+      ], "Menghargai benda dan karya orang lain mencakup tanggung jawab saat meminjamnya."],
+      ["SD", "Kamu ingin membuat video tutorial melipat origami sederhana.", [
+        "Menyebutkan buku atau pencipta pola origami jika pola tersebut berasal dari karya orang lain.",
+        "Mengklaim semua bentuk lipatan origami klasik sebagai penemuan barumu.",
+        "Mengambil video orang lain lalu mengisi suara ulang tanpa izin."
+      ], "Menghargai pencipta pola seni lipat menjaga kejujuran dalam berbagi tutorial."],
+      ["SD", "Di perpustakaan digital sekolah, kamu melihat aturan 'Dilarang menyebarluaskan tangkapan layar isi buku berhak cipta'.", [
+        "Mematuhi aturan perpustakaan dengan membaca langsung di aplikasi tanpa menyebarkan tangkapan layar isinya.",
+        "Memotret seluruh halaman buku satu per satu lalu mengunggahnya ke media sosial.",
+        "Membagikan akun perpustakaan sekolah kepada orang luar sekolah."
+      ], "Mematuhi aturan lisensi perpustakaan digital menjaga keberlanjutan layanan baca bagi seluruh siswa."],
+      ["SD", "Kamu melihat karya puisi temanmu diunggah oleh akun lain tanpa mencantumkan namanya.", [
+        "Memberi tahu teman dan guru agar dapat mengajukan laporan pengakuan karya asli.",
+        "Ikut menyebarkan unggahan palsu tersebut.",
+        "Menertawakan teman karena karyanya diambil orang."
+      ], "Peduli terhadap hak cipta karya teman menumbuhkan lingkungan kreatif yang saling melindungi."],
+      ["SD", "Saat membuat presentasi kelompok tentang tata surya, kamu memakai foto planet dari situs resmi NASA.", [
+        "Mencantumkan keterangan sumber 'Sumber gambar: NASA' di bawah foto planet.",
+        "Menulis 'Foto diambil sendiri menggunakan teleskop mainan'.",
+        "Menghapus seluruh keterangan sumber gambar dari slide."
+      ], "Mencantumkan sumber lembaga ilmiah seperti NASA meningkatkan kepercayaan dan etika karya presentasi."],
+      ["SD", "Teman mengajakmu membuat stiker WhatsApp menggunakan gambar ilustrasi karya seniman lokal tanpa izin.", [
+        "Mengajak teman menggambar stiker lucu buatan kalian sendiri atau memakai paket stiker resmi dari ilustratornya.",
+        "Tetap membuat dan menyebarkan stiker dari karya seniman tanpa izin.",
+        "Menjual paket stiker hasil ambil gambar seniman lokal tersebut."
+      ], "Membuat ilustrasi sendiri atau mendukung stiker resmi membantu ilustrator lokal terus berkarya."],
+      ["SD", "Kamu diminta guru membuat poster ajakan hemat air bersih.", [
+        "Merancang pesan dan gambar postermu sendiri dengan ide orisinal.",
+        "Mengunduh poster pemenang lomba tahun lalu dan mengganti tulisannya sedikit.",
+        "Mengumpulkan poster milik kakak kelas tanpa izin."
+      ], "Ide orisinal melatih daya cipta dan rasa percaya diri atas kemampuan sendiri."],
+      ["SD", "Kamu menemukan cerita rakyat Nusantara di situs Kementerian Pendidikan.", [
+        "Membacanya dan menceritakan kembali dengan bahasamu sendiri sambil menyebut asal daerah cerita rakyat tersebut.",
+        "Mengaku bahwa cerita rakyat legendaris itu adalah karanganmu baru kemarin.",
+        "Menjual salinan teks dari situs pemerintah tersebut."
+      ], "Mengenal dan menyebutkan asal daerah cerita rakyat turut melestarikan kekayaan budaya bangsa."],
+      ["SD", "Kamu meminjam file foto kegiatan pramuka dari pembina untuk laporan kegiatan.", [
+        "Menuliskan keterangan 'Dokumentasi Pramuka Sekolah' pada laporan.",
+        "Menjual foto kegiatan tersebut kepada pihak luar.",
+        "Mengedit wajah teman menjadi lucu tanpa izin sebelum ditempel di laporan."
+      ], "Dokumentasi kegiatan sekolah digunakan secara tertib dengan tetap mencantumkan sumber dokumentasi."],
+      ["SD", "Sebuah lomba menulis cerita anak mensyaratkan 'Karya asli dan belum pernah dipublikasikan'.", [
+        "Menulis cerita baru khusus untuk lomba tersebut tanpa menyalin dari mana pun.",
+        "Mengirimkan cerita milik teman lama yang belum pernah ikut lomba.",
+        "Menyalin cerita dari majalah anak terbitan lama."
+      ], "Mematuhi syarat orisinalitas lomba menjunjung tinggi sportivitas dan kejujuran."],
+      ["SD", "Kamu melihat teman kebingungan cara menuliskan sumber gambar pada tugas kliping.", [
+        "Membantunya menunjukkan cara menuliskan nama pembuat gambar dan alamat situsnya dengan rapi.",
+        "Menyarankannya tidak usah menulis sumber sama sekali agar cepat selesai.",
+        "Menyuruhnya menulis nama palsu pada bagian sumber gambar."
+      ], "Berbagi pengetahuan tentang etika atribusi membantu teman terbiasa berkarya jujur."],
+      ["SD", "Kamu menggunakan aplikasi pengolah kata gratis bawaan komputer sekolah untuk mengetik karangan.", [
+        "Mengetik karangan buatan sendiri dengan rapi dan menyimpan file di folder tugasmu.",
+        "Membuka file karangan milik siswa kelas lain lalu menyalin isinya.",
+        "Mengubah nama pemilik pada file tugas teman."
+      ], "Menghargai file karya orang lain di komputer bersama adalah bagian dari etika digital."],
+      ["SD", "Mengapa menjiplak karya orang lain (plagiarisme) tidak baik dilakukan oleh pelajar?", [
+        "Karena melanggar kejujuran, merugikan pencipta asli, dan membuat kita tidak melatih kemampuan berpikir sendiri.",
+        "Karena komputer akan langsung rusak jika kita menyalin teks.",
+        "Karena semua tulisan di internet memang dilarang untuk dibaca."
+      ], "Kejujuran akademik adalah fondasi utama pembentukan karakter pelajar yang berintegritas."],
+      ["SD", "Kamu ingin menggunakan rekaman suara kicau burung dari internet untuk latar drama audio sekolah.", [
+        "Mencari rekaman suara berlisensi bebas pakai untuk pendidikan dan mencatat sumbernya.",
+        "Mengambil audio dari film berhak cipta untuk dijual kembali.",
+        "Mengaku bahwa rekaman suara tersebut direkam sendiri di hutan."
+      ], "Penggunaan aset audio berlisensi tepat menjaga karya drama sekolah tetap etis."],
+      ["SD", "Setelah menyelesaikan proyek buku cerita bergambar kelompok, apa sikap terbaik?", [
+        "Merayakan keberhasilan bersama dan mencantumkan seluruh nama penulis serta ilustrator di sampul.",
+        "Menyembunyikan nama anggota kelompok yang menggambar paling sedikit.",
+        "Mengunggah karya kelompok ke lomba individu atas nama satu orang."
+      ], "Pengakuan adil mempererat kekompakan dan rasa saling menghargai dalam berkarya."],
+      ["SD", "Bagaimana ciri kreator cilik yang beretika di dunia digital?", [
+        "Selalu jujur membuat karya sendiri, meminta izin sebelum memakai karya orang lain, dan mencantumkan sumber.",
+        "Mengambil gambar, lagu, dan cerita siapa saja tanpa pernah menyebut pembuatnya.",
+        "Mengunduh aplikasi dan film bajakan sebanyak-banyaknya."
+      ], "Kebiasaan jujur dan menghargai karya sesama menjadi bekal berharga bagi generasi kreatif."],
+
+      // ==================== SMP: 50 KASUS ====================
+      ["SMP", "Kamu membuat video dokumenter untuk tugas IPS dan menemukan musik latar berlisensi Creative Commons Attribution (CC BY).", [
+        "Menggunakan musik tersebut dalam video dan menuliskan nama pencipta, judul lagu, serta jenis lisensi CC BY pada bagian kredit.",
+        "Menggunakannya tanpa mencantumkan nama pencipta karena berstatus Creative Commons.",
+        "Mengklaim lagu berlisensi CC BY tersebut sebagai komposisi musik buatanmu sendiri."
+      ], "Lisensi CC BY memperbolehkan penggunaan karya secara bebas dengan syarat wajib mencantumkan atribusi pencipta asli."],
+      ["SMP", "Sebuah ilustrasi vektor di internet memiliki label lisensi CC BY-NC (Attribution-NonCommercial).", [
+        "Memanfaatkannya untuk poster tugas sekolah yang bersifat non-komersial sambil mencantumkan atribusi pencipta.",
+        "Mencetak ilustrasi tersebut pada kaus untuk dijual dalam bazar komersial tanpa izin pencipta.",
+        "Menghapus informasi lisensi CC BY-NC agar dapat digunakan untuk iklan berbayar."
+      ], "Kode 'NC' (NonCommercial) melarang pemanfaatan karya untuk tujuan mencari keuntungan komersial tanpa izin khusus."],
+      ["SMP", "Dalam menyusun karya ilmiah remaja, kamu menyalin tiga paragraf dari jurnal daring lalu hanya mengganti beberapa kata menggunakan sinonim tanpa menyebut sumber.", [
+        "Menyadari bahwa parafrase tanpa sitasi tetap termasuk plagiarisme, lalu menulis ulang gagasan dengan kalimat sendiri disertai sitasi dan daftar pustaka.",
+        "Melanjutkannya karena mengganti beberapa kata sinonim sudah cukup menghapus unsur plagiarisme.",
+        "Menghapus daftar pustaka agar tulisan terlihat murni hasil pemikiran sendiri."
+      ], "Mengambil struktur gagasan penulis lain tanpa mencantumkan sitasi sumber tetap tergolong plagiarisme akademik."],
+      ["SMP", "Teman menawarkan tautan pengunduhan perangkat lunak penyunting video berbayar yang telah di-crack agar tidak perlu membeli lisensi.", [
+        "Menolak perangkat lunak bajakan dan memilih aplikasi penyunting video gratis legal atau versi edukasi resmi.",
+        "Menginstal versi crack tersebut karena menganggap pembajakan software hal biasa di kalangan pelajar.",
+        "Membagikan installer bajakan tersebut ke seluruh anggota klub multimedia sekolah."
+      ], "Perangkat lunak bajakan melanggar hukum hak cipta dan sangat sering disisipi malware pencuri data."],
+      ["SMP", "Kamu menggunakan layanan AI generatif untuk membantu bertukar ide kerangka esai mata pelajaran Bahasa Indonesia.", [
+        "Memakai AI sebatas untuk inspirasi garis besar awal, lalu melakukan riset dan menulis seluruh isi esai dengan pemikiran sendiri.",
+        "Menyalin mentah seluruh hasil teks buatan AI dan mengumpulkannya sebagai tulisan murni buatanmu.",
+        "Meminta AI mengarang kutipan tokoh fiktif agar esai terlihat ilmiah."
+      ], "Penggunaan AI yang etis menempatkan pelajar sebagai pemikir utama, bukan sekadar penyalin output mesin."],
+      ["SMP", "Apa perbedaan utama antara karya berstatus Public Domain (Domain Publik) dengan karya berhak cipta aktif?", [
+        "Karya Public Domain telah habis masa perlindungan hak ciptanya atau dilepas bebas oleh pencipta sehingga boleh digunakan tanpa izin berbayar.",
+        "Karya Public Domain hanya boleh dibaca oleh pegawai pemerintahan.",
+        "Semua unggahan yang tampil di halaman depan media sosial otomatis menjadi Public Domain."
+      ], "Memahami status Domain Publik membantu pelajar memanfaatkan arsip sastra, musik klasik, dan citra ilmiah secara legal."],
+      ["SMP", "Sebuah foto arsitektur berlisensi CC BY-ND (Attribution-NoDerivatives) ingin kamu pakai dalam brosur kegiatan sekolah.", [
+        "Menampilkan foto tersebut secara utuh tanpa memotong, memberi filter ekstrem, atau mengubah bentuknya, disertai atribusi pencipta.",
+        "Memotong sebagian bangunan dan menempelkan elemen gambar lain di atas foto tersebut.",
+        "Mengubah warna foto menjadi ilustrasi kartun baru tanpa izin pencipta."
+      ], "Kode 'ND' (NoDerivatives) melarang distribusi karya yang telah dimodifikasi atau diadaptasi dari bentuk aslinya."],
+      ["SMP", "Kamu membuat kanal ulasan buku dan film pelajar di YouTube dan ingin menampilkan cuplikan adegan film yang sedang dibahas.", [
+        "Menampilkan potongan cuplikan singkat secara proporsional disertai narasi kritik dan analisis orisinal sendiri (prinsip fair use).",
+        "Mengunggah seluruh film berdurasi dua jam secara utuh dengan judul 'Ulasan Film'.",
+        "Mengunggah 80% adegan utama film tanpa komentar analisis apa pun."
+      ], "Penggunaan wajar (fair use) mensyaratkan sifat transformatif untuk kritik/edukasi dan tidak menggantikan pasar karya asli."],
+      ["SMP", "Kamu mempublikasikan ilustrasi digital buatanmu di media sosial, lalu menemukan sebuah toko daring memakainya untuk desain sampul buku catatan tanpa izin.", [
+        "Mengumpulkan bukti file master ber-metadata dan tangkapan layar pelanggaran, lalu menghubungi pihak toko atau mengajukan laporan pelanggaran hak cipta.",
+        "Membiarkannya saja karena mengira kreator pelajar tidak memiliki hak cipta atas karyanya.",
+        "Meretas akun toko daring tersebut untuk menghapus unggahannya."
+      ], "Hak cipta melekat otomatis sejak karya diwujudkan dalam bentuk nyata, termasuk bagi kreator usia pelajar."],
+      ["SMP", "Dalam menyusun presentasi kelompok mata pelajaran Geografi, kamu mengambil grafik data kependudukan dari situs Badan Pusat Statistik (BPS).", [
+        "Mencantumkan keterangan 'Sumber: Badan Pusat Statistik (BPS), tahun publikasi' tepat di bawah grafik.",
+        "Menghapus logo dan nama BPS agar grafik terlihat seperti hasil survei kelompokmu.",
+        "Mengubah angka pada grafik supaya sesuai dengan dugaan awal kelompok."
+      ], "Atribusi sumber data resmi menjaga akurasi ilmiah dan transparansi informasi dalam presentasi."],
+      ["SMP", "Sebuah paket huruf (font) yang diunduh dari situs desain mencantumkan lisensi 'Free for Personal Use Only'.", [
+        "Menggunakan font tersebut khusus untuk tugas pribadi dan memilih font berlisensi bebas komersial (seperti SIL Open Font License) untuk produk jualan.",
+        "Menggunakan font tersebut untuk mencetak kemasan produk makanan yang dijual di sekolah.",
+        "Menjual kembali file font tersebut kepada teman-teman desain."
+      ], "Lisensi font memiliki ketentuan komersial yang ketat; font open-source seperti Google Fonts aman untuk berbagai proyek."],
+      ["SMP", "Apa kewajiban utama pengguna apabila mengadaptasi karya yang berlisensi CC BY-SA (Attribution-ShareAlike)?", [
+        "Mencantumkan atribusi pencipta asli dan membagikan hasil karya adaptasinya di bawah lisensi yang sama (CC BY-SA).",
+        "Mengunci hak cipta hasil adaptasi agar tidak boleh digunakan orang lain lagi.",
+        "Menghapus nama pencipta asli karena karya sudah dimodifikasi lebih dari separuh."
+      ], "Ketentuan 'ShareAlike' menjaga agar karya turunan tetap terbuka bagi komunitas dengan syarat lisensi yang identik."],
+      ["SMP", "Kamu menonton pertunjukan teater atau konser musik berbayar bersama teman dan ingin membagikannya ke media sosial.", [
+        "Hanya mengambil foto kenangan di area lobi yang diizinkan, dan tidak merekam maupun menyiarkan langsung jalannya pertunjukan tanpa izin.",
+        "Melakukan siaran langsung (live streaming) seluruh pertunjukan dari kursi penonton.",
+        "Merekam seluruh konser lalu mengunggahnya ke kanal video pribadi."
+      ], "Pertunjukan seni berbayar dilindungi hak cipta dan hak terkait penyelenggara maupun penampil."],
+      ["SMP", "Kamu membuat gim edukasi sederhana menggunakan perangkat lunak pemrograman dan memakai efek suara dari situs freesound.org.", [
+        "Memeriksa lisensi setiap berkas audio yang diunduh dan menyertakan daftar kredit pembuat efek suara pada menu 'Kredit' gim.",
+        "Mengunduh semua suara tanpa melihat lisensi dan menuliskan 'Semua audio dibuat sendiri'.",
+        "Menjual gim tersebut tanpa mematuhi syarat atribusi pada aset audio yang dipakai."
+      ], "Halaman kredit di dalam gim atau aplikasi adalah tempat ideal untuk memberikan atribusi aset pihak ketiga."],
+      ["SMP", "Teman sekelas meminta file dokumen laporan praktikum IPA milikmu karena ia belum sempat mengerjakan dan ingin mengganti namanya saja.", [
+        "Menolak memberikan file untuk disalin dan menawarkan berdiskusi menjelaskan langkah analisis data praktikum.",
+        "Mengirimkan file dokumen mentah agar teman tinggal mengganti nama dan nomor absen.",
+        "Meminta bayaran uang jajan sebagai imbalan menyalin laporanmu."
+      ], "Menolak perjokian maupun penyalinan tugas menjaga integritas akademik kedua belah pihak."],
+      ["SMP", "Kamu menemukan artikel edukasi berbahasa Inggris yang sangat bermanfaat dan ingin menerjemahkannya untuk diterbitkan di blog sekolah.", [
+        "Menghubungi penulis asli melalui email untuk meminta izin penerjemahan dan mencantumkan tautan artikel aslinya.",
+        "Langsung menerjemahkannya secara otomatis dan menuliskan namamu sebagai penulis tunggal artikel.",
+        "Mengubah judul dan nama tokoh dalam artikel terjemahan agar tidak dikenali."
+      ], "Penerjemahan dan publikasi ulang karya tulis memerlukan persetujuan pemegang hak cipta asli."],
+      ["SMP", "Mengapa dalam hukum hak cipta dikenal perbedaan antara Hak Ekonomi dan Hak Moral pencipta?", [
+        "Hak Ekonomi mengatur manfaat finansial dari eksploitasi karya, sedangkan Hak Moral melindungi pengakuan nama pencipta serta keutuhan karya.",
+        "Hak Ekonomi hanya berlaku di luar negeri, sedangkan Hak Moral hanya berlaku di sekolah.",
+        "Hak Ekonomi berlaku selamanya, sedangkan Hak Moral hilang begitu karya diunggah ke internet."
+      ], "Hak moral melekat abadi pada pencipta sehingga nama pencipta tetap wajib dihormati meski hak ekonomi dialihkan."],
+      ["SMP", "Saat mencari gambar di mesin pencari Google untuk keperluan materi publikasi OSIS, cara paling tepat menyaring gambar legal adalah...", [
+        "Mengklik menu 'Alat (Tools) -> Hak Penggunaan (Usage Rights) -> Lisensi Creative Commons' lalu tetap memeriksa situs sumber aslinya.",
+        "Mengambil gambar pertama yang muncul di bagian atas tanpa memeriksa pemiliknya.",
+        "Mengambil gambar bertanda air situs stok foto berbayar lalu memotong bagian tanda airnya."
+      ], "Filter lisensi pada mesin pencari membantu menemukan karya berlisensi terbuka, namun verifikasi pada laman asli tetap wajib dilakukan."],
+      ["SMP", "Dalam tugas pemrograman dasar, kamu menemukan potongan fungsi kode penyelesaian masalah di forum daring.", [
+        "Mempelajari logika kode tersebut, menuliskannya ulang sesuai kebutuhan programmu, dan menyertakan komentar sumber referensi.",
+        "Menyalin seluruh kode tugas milik teman sebangku tanpa memahami cara kerjanya.",
+        "Menghapus komentar lisensi pengembang asli di bagian atas berkas kode."
+      ], "Mencantumkan referensi kode menunjukkan profesionalisme dan kejujuran dalam pengembangan perangkat lunak."],
+      ["SMP", "Seorang teman mengedit lagu penyanyi terkenal menjadi versi dipercepat (sped-up) lalu mengunggahnya untuk dimonetisasi di platform video.", [
+        "Menjelaskan bahwa memodifikasi tempo atau nada rekaman berhak cipta tanpa izin tetap melanggar hak cipta dan hak terkait.",
+        "Mendukungnya karena mempercepat lagu 10% otomatis menciptakan karya cipta baru yang bebas hak cipta.",
+        "Ikut mengunggah ulang versi lagu tersebut di berbagai akun lain."
+      ], "Karya turunan atau aransemen ulang dari lagu berhak cipta memerlukan izin dari pencipta dan produser fonogram."],
+      ["SMP", "Kamu ingin membagikan modul ringkasan pelajaran buatanmu sendiri agar bebas dipakai siswa lain untuk belajar, namun tidak untuk diperjualbelikan.", [
+        "Mencantumkan lisensi Creative Commons Attribution-NonCommercial (CC BY-NC) pada halaman depan modul.",
+        "Membiarkannya tanpa keterangan apa pun sehingga orang bingung apakah boleh dibagikan.",
+        "Mencantumkan larangan membaca bagi seluruh siswa."
+      ], "Lisensi Creative Commons memudahkan pencipta menentukan sendiri aturan berbagi yang diinginkan secara jelas."],
+      ["SMP", "Kamu memotret kegiatan lomba 17 Agustus di lingkungan sekolah dan temanmu ingin memakainya untuk artikel mading digital.", [
+        "Memberikan izin penggunaan foto dengan senang hati disertai pencantuman nama fotografer pada keterangan gambar.",
+        "Melarang teman menyebut namamu karena malu mengakui karya sendiri.",
+        "Meminta teman mengaku bahwa ia sendiri yang memotretnya."
+      ], "Membiasakan pencantuman kredit foto di lingkungan sekolah menumbuhkan budaya apresiasi karya sejak remaja."],
+      ["SMP", "Apa yang dimaksud dengan 'plagiarisme diri' (self-plagiarism) yang perlu dihindari pelajar?", [
+        "Mengumpulkan kembali karya tulis atau tugas lama yang sama persis untuk penilaian mata pelajaran lain tanpa persetujuan guru.",
+        "Mengutip buku catatan pribadi untuk belajar menghadapi ujian.",
+        "Memperbaiki draf tulisan sendiri sebelum tenggat waktu pengumpulan."
+      ], "Setiap tugas akademik baru menuntut proses pengerjaan dan pengembangan baru yang jujur."],
+      ["SMP", "Kamu membuat siniar (podcast) bertema kesehatan remaja bersama kelompok ekstrakurikuler penyiaran.", [
+        "Menggunakan musik pembuka dari pustaka audio bebas royalti resmi dan mencantumkan kredit musisinya di deskripsi episode.",
+        "Memakai potongan lagu pop tangga lagu teratas tanpa izin lisensi.",
+        "Membacakan utuh seluruh isi buku berhak cipta dari halaman pertama hingga terakhir sebagai isi podcast."
+      ], "Pustaka audio bebas royalti seperti YouTube Audio Library atau Free Music Archive menyediakan musik legal untuk kreator."],
+      ["SMP", "Sebuah akun di grup chat membagikan tautan Google Drive berisi ratusan film bioskop bajakan.", [
+        "Tidak mengunduh maupun menyebarkan tautan tersebut karena pembajakan melanggar hak cipta dan rawan disisipi malware.",
+        "Mengunduh semua filmnya dan menjualnya dalam bentuk flashdisk kepada teman.",
+        "Meneruskan tautan pembajakan ke seluruh grup keluarga."
+      ], "Memutus rantai distribusi konten bajakan merupakan tanggung jawab warga digital yang taat hukum."],
+      ["SMP", "Kamu merancang maskot ilustrasi untuk tim olahraga sekolah dan menyimpan seluruh file sketsa awal serta file berlapis (PSD/SVG).", [
+        "Menyimpan arsip proses pembuatan karya secara rapi sebagai bukti autentik orisinalitas apabila kelak terjadi klaim kepemilikan.",
+        "Menghapus seluruh file mentah proyek setelah gambar selesai diekspor.",
+        "Menyerahkan file mentah kepada orang asing di internet tanpa kesepakatan."
+      ], "Dokumentasi proses kreatif (work-in-progress) menjadi bukti kuat pembuktian pencipta asli suatu karya."],
+      ["SMP", "Kamu menemukan sebuah gambar kutipan motivasi yang mencantumkan nama tokoh terkenal, padahal tokoh tersebut tidak pernah mengucapkannya.", [
+        "Memverifikasi keaslian kutipan melalui sumber buku atau arsip terpercaya sebelum menggunakannya dalam karya tulis.",
+        "Tetap memakai kutipan palsu tersebut karena kalimatnya terdengar keren.",
+        "Mengganti nama tokohnya dengan nama guru di sekolah."
+      ], "Ketelitian memeriksa atribusi kutipan menjaga integritas intelektual tulisanmu."],
+      ["SMP", "Untuk menggantikan penggunaan aplikasi pengolah kata dan desain bajakan di komputer rumah, alternatif legal terbaik adalah...", [
+        "Menggunakan perangkat lunak open-source resmi seperti LibreOffice, GIMP, atau Inkscape serta akun edukasi resmi sekolah.",
+        "Menggunakan aktivator ilegal (KMS/patch) agar aplikasi berbayar terlihat asli.",
+        "Meminjam nomor seri bajakan yang beredar di kolom komentar video."
+      ], "Ekosistem perangkat lunak open-source menyediakan perangkat produktivitas lengkap secara legal dan gratis."],
+      ["SMP", "Dalam menyusun video karya kelompok, salah satu anggota mengusulkan menghapus bagian kredit penutup (ending credits) supaya durasi video lebih pendek.", [
+        "Mempertahankan daftar kredit penutup secara lengkap agar seluruh anggota tim dan sumber aset mendapat pengakuan yang layak.",
+        "Menghapus nama anggota yang bertugas mencari referensi karena dianggap tidak penting.",
+        "Hanya menampilkan nama ketua kelompok di bagian akhir video."
+      ], "Daftar kredit penutup adalah wujud penghormatan profesional terhadap seluruh pihak yang terlibat dalam produksi karya."],
+      ["SMP", "Kamu mengikuti lomba desain poster digital tingkat provinsi dengan tema anti-perundungan.", [
+        "Merancang ilustrasi dan tipografi secara orisinal menggunakan aplikasi desain tanpa menjiplak karya pemenang lomba sebelumnya.",
+        "Mengambil poster pemenang dari negara lain lalu menerjemahkan teksnya ke bahasa Indonesia.",
+        "Mengumpulkan karya buatan kakakmu yang berprofesi sebagai desainer grafis."
+      ], "Kejujuran dalam kompetisi mengasah kemampuan kreatif sejati dan membangun reputasi yang terhormat."],
+      ["SMP", "Seorang ilustrator lokal membuka pesanan gambar komisi (commission) dan membuatkan ilustrasi karakter khusus untuk foto profilmu.", [
+        "Mematuhi ketentuan kesepakatan penggunaan gambar tersebut (misalnya hanya untuk profil pribadi, bukan dicetak untuk dijual).",
+        "Mencetak ilustrasi komisi tersebut pada kaus dan menjualnya tanpa izin ilustrator.",
+        "Menghapus tanda tangan ilustrator dan mengakuinya sebagai gambar buatanmu."
+      ], "Membeli jasa ilustrasi komisi tidak otomatis mengalihkan hak eksploitasi komersial kecuali disepakati secara tertulis."],
+      ["SMP", "Kamu melihat soal ujian tengah semester dari sekolah lain diperjualbelikan secara ilegal di media sosial.", [
+        "Menolak membeli maupun menyebarkannya karena naskah soal ujian adalah dokumen rahasia lembaga pendidikan.",
+        "Membelinya lalu membagikannya ke grup kelas sebagai bahan latihan.",
+        "Mengunggah ulang soal bocoran tersebut ke akun media sosialmu."
+      ], "Menjaga kerahasiaan dokumen evaluasi pendidikan menjunjung tinggi keadilan dan kejujuran belajar."],
+      ["SMP", "Apa tujuan utama fotografer menempatkan tanda air (watermark) semi-transparan pada foto portofolio di situs webnya?", [
+        "Untuk menandai kepemilikan karya dan mencegah penggunaan komersial tanpa izin sebelum pembeli memperoleh lisensi resmi.",
+        "Untuk merusak keindahan foto agar tidak ada yang mau melihatnya.",
+        "Untuk membuat ukuran file foto menjadi sepuluh kali lebih besar."
+      ], "Watermark melindungi identitas kreator di ruang publik digital yang mudah disalin."],
+      ["SMP", "Kamu ingin mengutip unggahan edukatif dari seorang penulis di media sosial ke dalam artikel majalah dinding sekolah.", [
+        "Mencantumkan nama lengkap atau akun penulis asli serta tanggal unggahan secara akurat tanpa mengubah makna kalimatnya.",
+        "Menyalin isi unggahan tersebut dan menerbitkannya seolah-olah tulisan redaksi sekolah.",
+        "Memotong sebagian kalimat sehingga maknanya bertolak belakang dengan maksud penulis."
+      ], "Mengutip secara utuh dan menyebut penulis asli menjaga etika jurnalistik pelajar."],
+      ["SMP", "Kamu menemukan paket stiker digital karya komikus independen Indonesia di toko aplikasi resmi.", [
+        "Mengunduh atau membelinya melalui kanal resmi tersebut untuk mendukung keberlangsungan karya komikus lokal.",
+        "Mencari file gambar stiker curian dari forum tidak resmi agar tidak perlu mendukung kreator.",
+        "Mengedit ulang gambar stiker komikus tersebut dan menerbitkannya atas namamu."
+      ], "Dukungan langsung melalui jalur resmi memajukan industri kreatif dalam negeri."],
+      ["SMP", "Sebuah video kompilasi hanya menggabungkan puluhan potongan video lucu milik kreator lain tanpa izin maupun narasi tambahan.", [
+        "Memahami bahwa kompilasi ulang tanpa izin dan tanpa nilai tambah transformatif melanggar hak cipta pemilik video asli.",
+        "Menganggap video kompilasi otomatis aman dari hak cipta karena menggabungkan banyak sumber.",
+        "Menghapus logo pembuat asli di tiap klip agar video lolos pemeriksaan."
+      ], "Mengambil karya orang lain secara utuh atau potongan signifikan tanpa transformasi bermakna bukan termasuk fair use."],
+      ["SMP", "Kamu mengelola akun Instagram resmi majalah dinding atau OSIS sekolah.", [
+        "Memastikan setiap foto, ilustrasi, font, dan musik dalam unggahan memiliki izin sah serta mencantumkan kredit kreator.",
+        "Mengambil foto dan lagu bebas dari internet tanpa memeriksa lisensi karena akun organisasi sekolah.",
+        "Mengunggah ulang karya siswa tanpa mencantumkan nama dan kelas pembuatnya."
+      ], "Organisasi sekolah menjadi teladan penerapan etika hak cipta di lingkungan pelajar."],
+      ["SMP", "Saat membaca artikel ilmiah populer, kamu menemukan istilah 'Hak Terkait' (Related Rights) di samping Hak Cipta.", [
+        "Memahami bahwa Hak Terkait melindungi pelaku pertunjukan (penyanyi/aktor), produser rekaman suara, dan lembaga penyiaran.",
+        "Mengira Hak Terkait hanya berlaku untuk pencipta mesin pabrik.",
+        "Menganggap penyanyi atau musisi tidak memiliki hak atas rekaman suaranya."
+      ], "Dalam sebuah lagu, pencipta lagu memegang Hak Cipta, sedangkan penyanyi dan produser rekaman memegang Hak Terkait."],
+      ["SMP", "Kamu diminta membuat rangkuman biografi tokoh penemu teknologi dari berbagai sumber daring.", [
+        "Membandingkan fakta dari beberapa sumber tepercaya, menulisnya dengan gaya bahasa sendiri, dan mencantumkan daftar referensi.",
+        "Menyalin langsung satu halaman penuh dari ensiklopedia daring tanpa tanda kutip maupun referensi.",
+        "Mengarang tahun kelahiran dan penemuan tokoh agar tulisan terlihat lebih panjang."
+      ], "Sintesis informasi dari beragam referensi melatih kemampuan berpikir kritis dan menulis ilmiah."],
+      ["SMP", "Temanmu merasa kecewa karena karyanya dinilai kurang bagus oleh sebagian pengguna internet setelah diunggah.", [
+        "Memberinya semangat untuk terus berlatih mengembangkan gaya orisinalnya dan membantu menyaring kritik yang membangun.",
+        "Menyarankannya menjiplak karya kreator terkenal supaya cepat mendapat pujian.",
+        "Ikut mengejek karyanya di kolom komentar."
+      ], "Proses bertumbuh menjadi kreator mandiri membutuhkan dukungan positif dan ketekunan berlatih."],
+      ["SMP", "Kamu menemukan karya sastra klasik Indonesia yang pengarangnya telah wafat lebih dari 70 tahun yang lalu.", [
+        "Dapat mementaskannya dalam drama sekolah secara bebas royalti dengan tetap menghormati keutuhan cerita dan menyebut nama pengarang.",
+        "Boleh mengaku sebagai pengarang asli kisah klasik tersebut karena pengarangnya sudah tiada.",
+        "Mengubah akhir cerita secara merusak sambil tetap memakai nama pengarang asli."
+      ], "Meski masa perlindungan hak ekonomi berakhir 70 tahun setelah pencipta wafat, hak moral pengakuan nama pengarang tetap dihormati."],
+      ["SMP", "Kamu membuat aplikasi kalkulator gizi sederhana dalam klub koding sekolah.", [
+        "Menggunakan ikon antarmuka dari pustaka open-source resmi dan mencantumkan atribusi pada halaman informasi aplikasi.",
+        "Mengambil ikon berhak cipta dari aplikasi komersial lain tanpa izin.",
+        "Menyalin seluruh kode aplikasi teman dan mengganti warna tombolnya saja."
+      ], "Kepatuhan terhadap lisensi aset perangkat lunak adalah kebiasaan wajib bagi pengembang muda."],
+      ["SMP", "Seseorang menawarkan jasa 'menambah ribuan pengikut dan tayangan palsu' untuk akun karya kreatifmu.", [
+        "Menolak dan fokus membangun audiens secara organik melalui karya orisinal yang bermanfaat.",
+        "Membeli tayangan palsu agar terlihat populer meskipun tanpa karya nyata.",
+        "Mengunggah ulang karya viral orang lain demi mengejar jumlah pengikut."
+      ], "Reputasi kreatif yang tahan lama dibangun dari kualitas karya asli, bukan angka rekayasa."],
+      ["SMP", "Saat berdiskusi kelompok daring, seorang teman membagikan tautan artikel tanpa menyebut penulisnya.", [
+        "Membuka tautan tersebut untuk memeriksa penulis dan penerbit aslinya sebelum mengutipnya ke dalam laporan kelompok.",
+        "Mengutip isi tautan tersebut dengan menuliskan nama anggota kelompok sebagai penulisnya.",
+        "Mengabaikan pemeriksaan sumber asal selama isi tulisannya terlihat bagus."
+      ], "Verifikasi sumber asli mencegah kesalahan atribusi dalam kerja kelompok."],
+      ["SMP", "Kamu ingin menggunakan foto gedung bersejarah di kotamu dari situs Wikimedia Commons.", [
+        "Memeriksa kotak keterangan lisensi dan penulis pada halaman berkas Wikimedia Commons lalu menyalin format atribusi yang diminta.",
+        "Menganggap semua berkas di Wikimedia Commons tidak memerlukan pencantuman nama fotografer.",
+        "Menjual foto tersebut tanpa memeriksa apakah lisensinya memperbolehkan penggunaan komersial."
+      ], "Wikimedia Commons menyediakan informasi lisensi spesifik pada setiap berkas sehingga mudah dipatuhi."],
+      ["SMP", "Mengapa pencipta karya digital dianjurkan mencantumkan informasi lisensi (seperti © atau Creative Commons) pada karyanya?", [
+        "Agar publik mengetahui dengan jelas status perlindungan karya serta syarat sah apabila ingin menggunakan atau membagikannya.",
+        "Agar karya tidak bisa dibuka di komputer mana pun.",
+        "Agar pencipta tidak perlu bertanggung jawab jika karyanya menjiplak orang lain."
+      ], "Keterangan lisensi yang jelas mencegah kesalahpahaman antara pencipta dan pengguna karya."],
+      ["SMP", "Kamu mendapati teman menyalin gambar ilustrasi dari komik daring lalu menghapus nama komikusnya untuk tugas seni budaya.", [
+        "Menjelaskan dengan baik bahwa tugas seni budaya menilai proses berkarya sendiri dan menyarankan ia menggambar versinya sendiri.",
+        "Memujinya karena berhasil menghilangkan jejak pembuat asli dengan rapi.",
+        "Meminta dibuatkan hal yang sama untuk tugasmu."
+      ], "Saling mengingatkan dalam kebaikan membantu teman memahami nilai kejujuran dalam berkarya."],
+      ["SMP", "Dalam menyusun video profil sekolah, timmu merekam wawancara dengan beberapa guru dan siswa.", [
+        "Meminta persetujuan narasumber sebelum merekam serta menayangkan pernyataan mereka sesuai konteks wawancara.",
+        "Memotong kalimat wawancara guru sehingga terdengar mengucapkan hal yang tidak pernah dimaksudkan.",
+        "Merekam pembicaraan pribadi guru di ruang istirahat secara diam-diam."
+      ], "Etika produksi media menghormati persetujuan narasumber dan keutuhan makna pernyataan."],
+      ["SMP", "Bagaimana wujud penghargaan nyata seorang pelajar SMP terhadap ekosistem kreatif digital?", [
+        "Memproduksi karya orisinal, memberi atribusi akurat pada setiap referensi, mematuhi lisensi, dan menolak pembajakan.",
+        "Mengunduh semua konten gratis dari sumber ilegal selama tidak ketahuan.",
+        "Menggunakan karya orang lain secara bebas asalkan tidak untuk dijual."
+      ], "Integritas dalam menghargai hak cipta membentuk karakter warga digital yang beradab dan bertanggung jawab."],
+
+      // ==================== SMA: 50 KASUS ====================
+      ["SMA", "Kamu menggunakan model AI generatif teks saat menyusun karya tulis ilmiah untuk kompetisi nasional.", [
+        "Menggunakan AI sebatas untuk curah pendapat awal dan pemeriksaan tata bahasa, melakukan riset serta analisis secara mandiri, dan mengungkapkan penggunaan AI secara transparan sesuai aturan lomba.",
+        "Memerintahkan AI menulis seluruh bab pembahasan beserta daftar pustaka tanpa verifikasi sumber primer.",
+        "Menyembunyikan penggunaan AI padahal panitia mewajibkan deklarasi alat bantu generatif."
+      ], "Transparansi penggunaan AI serta penguasaan substansi oleh penulis menjaga integritas akademik karya ilmiah."],
+      ["SMA", "Menurut Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta di Indonesia, kapan perlindungan hak cipta suatu karya mulai berlaku?", [
+        "Secara otomatis sejak ciptaan diwujudkan dalam bentuk nyata tanpa wajib didaftarkan terlebih dahulu, meskipun pencatatan ciptaan berguna sebagai bukti awal.",
+        "Baru berlaku setelah pencipta membayar biaya pendaftaran dan menunggu sertifikat terbit selama lima tahun.",
+        "Hanya berlaku apabila karya tersebut sudah dicetak oleh penerbit besar."
+      ], "Prinsip perlindungan deklaratif memberikan perlindungan otomatis begitu ide diwujudkan dalam bentuk nyata."],
+      ["SMA", "Kamu mengembangkan proyek perangkat lunak di GitHub dan ingin mengizinkan siapa saja memakai, memodifikasi, dan mendistribusikan ulang kode tersebut (termasuk secara komersial) asalkan menyertakan pemberitahuan hak cipta.", [
+        "Menambahkan berkas 'LICENSE' berisi lisensi open-source permisif seperti MIT License atau Apache License 2.0.",
+        "Tidak menyertakan berkas lisensi apa pun karena mengira kode publik otomatis bebas tanpa syarat.",
+        "Melarang siapa pun membaca kode di repositori publik."
+      ], "Lisensi MIT dan Apache 2.0 memberikan kepastian hukum bagi pengembang lain untuk berkolaborasi secara terbuka."],
+      ["SMA", "Dalam proyek aplikasi sekolah, timmu mengintegrasikan pustaka kode pihak ketiga yang berlisensi GNU General Public License (GPLv3) dan berniat mendistribusikan aplikasi tersebut.", [
+        "Mematuhi ketentuan copyleft GPLv3 dengan turut membuka kode sumber karya turunan di bawah lisensi GPL yang kompatibel.",
+        "Menutup kode sumber aplikasi dan menjualnya secara tertutup tanpa menyertakan kode sumber sesuai ketentuan GPL.",
+        "Menghapus berkas lisensi GPL dari direktori pustaka agar tidak terdeteksi."
+      ], "Lisensi copyleft memastikan bahwa perangkat lunak bebas tetap bebas pada seluruh karya turunannya."],
+      ["SMA", "Kamu membuat ilustrasi menggunakan platform AI generatif dan ingin mendaftarkannya sebagai karya cipta tunggal manusia atau memakainya untuk proyek komersial.", [
+        "Memeriksa syarat layanan platform AI terkait hak penggunaan komersial serta memahami regulasi bahwa output murni mesin tanpa sentuhan kreatif manusia signifikan memiliki batasan perlindungan hak cipta.",
+        "Mengklaim gambar tersebut dilukis manual dengan kuas dan kanvas.",
+        "Menggunakan prompt untuk meniru persis gaya dan karakter berhak cipta milik studio film tertentu untuk dijual."
+      ], "Literasi hukum AI menuntut pemahaman atas syarat lisensi platform serta batas perlindungan karya berbasis AI."],
+      ["SMA", "Sebuah perusahaan rintisan menggunakan desain poster portofolio yang kamu unggah di Behance untuk kampanye iklan komersial mereka tanpa izin maupun atribusi.", [
+        "Mengumpulkan bukti autentik (file sumber ber-metadata, bukti unggahan awal, tangkapan layar iklan pelanggar) dan mengirimkan surat pemberitahuan pelanggaran/somasi atau takedown notice.",
+        "Meretas situs web perusahaan tersebut untuk menghapus gambar poster.",
+        "Membiarkannya karena menganggap karya pelajar SMA belum dilindungi UU Hak Cipta."
+      ], "Dokumentasi bukti waktu pembuatan dan saluran hukum formal melindungi hak ekonomi dan moral kreator muda."],
+      ["SMA", "Saat menyusun tinjauan pustaka karya ilmiah remaja, kamu merujuk pada sepuluh artikel jurnal internasional.", [
+        "Melakukan sintesis kritis lintas sumber menggunakan sitasi standar (APA/IEEE), memparafrase secara menyeluruh, dan memeriksa kemiripan teks sebelum pengumpulan.",
+        "Menyalin blok paragraf dari jurnal berbahasa Inggris lalu menerjemahkannya mentah-mentah tanpa sitasi.",
+        "Mencantumkan puluhan jurnal di daftar pustaka yang sebenarnya tidak pernah dibaca maupun dikutip dalam teks."
+      ], "Sitasi yang akurat dan sintesis orisinal mencegah plagiarisme maupun fabrikasi referensi."],
+      ["SMA", "Kamu menerima tawaran pekerjaan lepas (freelance) membuat identitas visual dan logo untuk sebuah UMKM lokal.", [
+        "Menyusun perjanjian kerja tertulis sederhana yang mengatur ruang lingkup revisi, honorarium, serta ketentuan pengalihan atau lisensi hak ekonomi desain.",
+        "Mengerjakan tanpa kesepakatan apa pun lalu menyerahkan seluruh file master sebelum pembayaran maupun kejelasan hak pakai.",
+        "Menggunakan elemen logo siap pakai dari situs stok gratis yang melarang pendaftaran merek dagang."
+      ], "Perjanjian tertulis melindungi kreator dan klien dari sengketa kepemilikan serta ruang lingkup penggunaan desain."],
+      ["SMA", "Kamu memanfaatkan dataset terbuka dari portal Satu Data Indonesia untuk melatih model pembelajaran mesin (machine learning) proyek riset siswa.", [
+        "Mematuhi ketentuan lisensi data terbuka, menjaga privasi apabila terdapat data sensitif, dan mencantumkan sitasi sumber dataset dalam makalah.",
+        "Mengaku bahwa seluruh data lapangan tersebut dikumpulkan sendiri secara manual.",
+        "Menjual ulang salinan dataset pemerintah tersebut secara eksklusif."
+      ], "Atribusi dataset merupakan standar keterulangan riset (reproducibility) dalam ilmu data modern."],
+      ["SMA", "Panitia pentas seni SMA yang menjual tiket masuk berbayar ingin memutar dan membawakan lagu-lagu populer secara komersial.", [
+        "Mengurus perizinan dan kewajiban royalti melalui Lembaga Manajemen Kolektif Nasional (LMKN) atau menggunakan musik berlisensi resmi sesuai ketentuan.",
+        "Memutar musik secara komersial tanpa izin karena merasa acara pelajar otomatis bebas royalti.",
+        "Mengunduh file MP3 dari situs konverter ilegal untuk diputar pada acara bertiket."
+      ], "Penggunaan musik pada acara komersial bertiket tunduk pada aturan lisensi dan distribusi royalti melalui LMKN."],
+      ["SMA", "Memahami perbedaan fundamental antara Hak Cipta (Copyright), Merek Dagang (Trademark), dan Paten dalam sistem Kekayaan Intelektual:", [
+        "Hak Cipta melindungi ekspresi karya seni/sastra/ilmu pengetahuan, Merek melindungi tanda pembeda barang/jasa, dan Paten melindungi invensi di bidang teknologi.",
+        "Ketiganya memiliki fungsi yang sama persis dan dapat digunakan bergantian untuk mendaftarkan lagu.",
+        "Hak Cipta melindungi ide mentah di pikiran, sedangkan Paten melindungi puisi dan novel."
+      ], "Memahami kategori Kekayaan Intelektual membantu pelajar memilih bentuk perlindungan yang tepat bagi inovasinya."],
+      ["SMA", "Seorang teman berpendapat bahwa 'semua gambar yang muncul di hasil pencarian Google Images bebas dipakai karena sudah tersedia di ruang publik internet'.", [
+        "Meluruskan kekeliruan tersebut dengan menjelaskan bahwa mesin pencari hanya mengindeks situs web, sementara hak cipta tetap melekat pada pemilik masing-masing karya.",
+        "Setuju sepenuhnya karena semua yang tampil gratis di layar browser otomatis berstatus Domain Publik.",
+        "Menyarankannya memotong tanda air situs stok foto agar gambar benar-benar aman."
+      ], "Ketersediaan akses publik (publicly accessible) tidak sama dengan status bebas hak cipta (public domain)."],
+      ["SMA", "Kanal YouTube edukasi milikmu menerima klaim hak cipta otomatis (Content ID) pada musik latar yang sebenarnya telah kamu beli lisensi sahnya.", [
+        "Mengajukan sanggahan resmi (dispute) melalui sistem platform dengan melampirkan sertifikat atau bukti transaksi lisensi musik tersebut.",
+        "Langsung menghapus seluruh video tanpa memeriksa dokumen bukti lisensi yang kamu miliki.",
+        "Membuat akun baru untuk mengunggah ulang video yang sama berulang kali."
+      ], "Dokumen bukti lisensi memungkinkan kreator memulihkan hak monetisasi dan status video secara sah."],
+      ["SMA", "Kamu membuat video esai analisis sinematografi yang membahas teknik pencahayaan dalam tiga film terkenal.", [
+        "Menampilkan cuplikan singkat relevan secukupnya sebagai ilustrasi analisis kritis, mencantumkan kredit film, dan menyajikan narasi analisis orisinal yang dominan.",
+        "Menyisipkan adegan film berdurasi 30 menit tanpa narasi analisis apa pun.",
+        "Menghapus judul film dan nama sutradara agar tidak terdeteksi algoritma."
+      ], "Pemanfaatan klip secara terbatas dan transformatif untuk kritik atau edukasi selaras dengan doktrin penggunaan wajar."],
+      ["SMA", "Dalam tim publikasi majalah digital SMA, beberapa anggota masih memakai perangkat lunak desain grafis dan penyunting video bajakan di laptop pribadi.", [
+        "Mendorong peralihan ke lisensi edukasi resmi institusi atau perangkat lunak sumber terbuka profesional (seperti Blender, Krita, Inkscape, DaVinci Resolve versi gratis).",
+        "Membiarkan penggunaan perangkat lunak bajakan selama hasil desainnya terlihat bagus.",
+        "Mengunggah tautan unduhan software crack di grup tim publikasi."
+      ], "Pemanfaatan lisensi edukasi dan software gratis profesional menjaga legalitas produksi media sekolah sekaligus keamanan siber."],
+      ["SMA", "Kamu menggunakan ikon dan ilustrasi dari platform freemium untuk infografis publikasi media sosial.", [
+        "Mematuhi ketentuan lisensi gratis dengan mencantumkan teks atribusi di area yang terbaca jelas, atau menggunakan paket berbayar bila tanpa atribusi.",
+        "Menghapus baris kredit atribusi karena dirasa mengganggu estetika tata letak infografis.",
+        "Mengaku sebagai ilustrator seluruh ikon yang diambil dari platform tersebut."
+      ], "Kepatuhan terhadap syarat atribusi freemium menghormati model bisnis para desainer aset digital."],
+      ["SMA", "Kamu membangun proyek aplikasi web yang merangkum berita teknologi dari berbagai portal media daring.", [
+        "Menampilkan ringkasan singkat orisinal disertai nama media sumber dan tautan langsung menuju artikel asli agar trafik tetap mengalir ke penerbit.",
+        "Menyalin penuh seluruh isi artikel berita dari awal hingga akhir agar pembaca tidak perlu membuka situs media aslinya.",
+        "Menghapus nama jurnalis dan media penerbit berita."
+      ], "Agregasi berita yang beretika menghormati hak ekonomi penerbit pers dan karya jurnalistik."],
+      ["SMA", "Sebuah karya fotografi atau kode program dirilis oleh penciptanya di bawah lisensi 'CC0 1.0 Universal'. Apa maknanya?", [
+        "Pencipta secara sukarela melepaskan seluruh hak cipta ke domain publik seluas yang diizinkan hukum sehingga karya bebas dipakai, diubah, dan dikomersialkan tanpa syarat atribusi wajib.",
+        "Karya tersebut dilarang keras untuk diunduh maupun dilihat oleh siapa pun.",
+        "Karya hanya boleh digunakan setelah membayar royalti tahunan."
+      ], "CC0 (No Rights Reserved) memudahkan kontribusi karya bebas hambatan ke ekosistem pengetahuan terbuka."],
+      ["SMA", "Timmu mengikuti lomba inovasi aplikasi 48 jam (hackathon) tingkat nasional.", [
+        "Membangun prototipe selama periode lomba secara orisinal, mendeklarasikan seluruh pustaka/API pihak ketiga yang digunakan, dan mematuhi kode etik kompetisi.",
+        "Mengumpulkan proyek lama yang sudah selesai beberapa bulan lalu tanpa memberi tahu juri.",
+        "Menyalin kode repositori peserta lain secara diam-diam."
+      ], "Kejujuran deklarasi komponen kode menjunjung tinggi sportivitas dalam ajang inovasi teknologi."],
+      ["SMA", "Seseorang membagikan akses folder berisi ratusan rekaman video kursus bimbingan belajar berbayar secara ilegal di grup belajar.", [
+        "Menolak mengunduh maupun menyebarkan materi kursus bajakan tersebut serta memanfaatkan sumber belajar terbuka resmi yang legal.",
+        "Mengunduh seluruh video berbayar tersebut dan menjual aksesnya dengan harga murah.",
+        "Meneruskan tautan pembajakan ke seluruh grup angkatan."
+      ], "Materi pembelajaran berbayar merupakan karya intelektual pengajar yang dilindungi hak cipta."],
+      ["SMA", "Untuk tugas film dokumenter sejarah lokal, kamu mewawancarai tokoh masyarakat dan menampilkan dokumentasi seni tradisi setempat.", [
+        "Memperoleh persetujuan rilis tertulis dari narasumber serta menghormati nilai budaya dan status Ekspresi Budaya Tradisional (EBT) masyarakat setempat.",
+        "Merekam narasumber tanpa izin dan mengedit pernyataannya di luar konteks wawancara.",
+        "Mengklaim motif dan lagu adat daerah sebagai ciptaan baru tim produksi."
+      ], "UU Hak Cipta melindungi Ekspresi Budaya Tradisional yang dipegang negara dan komunitas asal agar tidak diklaim sepihak."],
+      ["SMA", "Dalam makalah ilmiah, kamu mengutip pemikiran filsuf klasik dari buku edisi terjemahan bahasa Indonesia.", [
+        "Mencantumkan baik nama pengarang asli maupun nama penerjemah buku pada sitasi dan daftar pustaka.",
+        "Hanya mencantumkan namamu sendiri karena kamu yang mengetik ulang kutipannya.",
+        "Mengabaikan nama penerjemah karena dianggap tidak memiliki hak atas buku terjemahan."
+      ], "Karya terjemahan dilindungi sebagai karya turunan tersendiri sehingga nama penerjemah wajib dicantumkan."],
+      ["SMA", "Kamu mendapati desain kaus buatanmu dijual tanpa izin oleh penjual anonim di sebuah lokapasar (marketplace) daring.", [
+        "Mendokumentasikan bukti kepemilikan desain asli dan tautan produk pelanggar, lalu mengajukan laporan pelanggaran HKI melalui portal perlindungan merek/hak cipta lokapasar tersebut.",
+        "Membuat akun palsu untuk membeli produk tersebut lalu memberi ulasan fitnah.",
+        "Mengunggah identitas pribadi penjual ke media sosial untuk memicu persekusi."
+      ], "Platform lokapasar memiliki mekanisme resmi penghapusan produk pelanggar hak cipta (IPR takedown)."],
+      ["SMA", "Kamu membuat siniar (podcast) ulasan buku non-fiksi populer dan ingin membagikan nilai buku tersebut kepada pendengar.", [
+        "Membahas kerangka gagasan utama dengan kata-kata sendiri, mengutip bagian singkat seperlunya, dan mengajak pendengar membeli buku aslinya.",
+        "Membacakan seluruh bab buku secara utuh dari halaman pertama hingga akhir sebagai seri episode.",
+        "Membagikan file PDF bajakan buku tersebut di deskripsi podcast."
+      ], "Ulasan kritis yang mendorong pembaca membeli karya asli memberikan manfaat timbal balik bagi penulis dan penerbit."],
+      ["SMA", "Kamu menyisipkan peta lokasi penelitian dalam laporan geografi menggunakan data dari OpenStreetMap.", [
+        "Mencantumkan atribusi wajib '© Kontributor OpenStreetMap' sesuai ketentuan lisensi Open Database License (ODbL).",
+        "Menghapus tulisan atribusi di sudut peta agar terlihat seperti peta buatan sendiri.",
+        "Mengklaim data pemetaan jalan tersebut dipetakan sendiri dari nol."
+      ], "OpenStreetMap bersifat terbuka dengan syarat wajib mencantumkan kredit kepada komunitas kontributornya."],
+      ["SMA", "Di media sosial beredar iklan jasa 'pembuatan karya tulis ilmiah dan makalah lomba siap menang' dengan bayaran tertentu.", [
+        "Menolak praktik perjokian karya akademik karena merupakan pelanggaran berat integritas intelektual yang merusak masa depan pelajar.",
+        "Memakai jasa joki asalkan topik tulisannya berasal dari ide awalmu.",
+        "Membuka jasa joki tugas bagi adik kelas untuk menambah uang saku."
+      ], "Karya ilmiah menuntut autentisitas proses berpikir peneliti; perjokian merupakan bentuk kecurangan akademik."],
+      ["SMA", "Orkestra sekolah ingin mementaskan komposisi musik kontemporer karya komponis Indonesia yang masih aktif berkarya.", [
+        "Menghubungi pihak penerbit musik atau pemegang hak cipta komposisi tersebut untuk memperoleh izin pementasan dan partitur resmi.",
+        "Menggandakan partitur berhak cipta secara ilegal dan mementaskannya tanpa izin.",
+        "Mengubah bagian melodi utama komposisi tanpa izin pencipta."
+      ], "Menghormati prosedur lisensi partitur dan hak pertunjukan mendukung keberlangsungan karya komponis nasional."],
+      ["SMA", "Kamu bersama tiga rekan musisi menciptakan dan merekam lagu orisinal untuk dirilis di platform streaming digital.", [
+        "Menyusun lembar kesepakatan pembagian hak cipta (split sheet) tertulis yang mencatat persentase kontribusi lirik, melodi, dan aransemen tiap anggota.",
+        "Mendaftarkan seluruh hak cipta hanya atas nama satu anggota tanpa kesepakatan bersama.",
+        "Memakai sampel rekaman lagu artis lain tanpa izin untuk bagian chorus."
+      ], "Split sheet tertulis mencegah sengketa pembagian royalti dan pengakuan kredit di kemudian hari."],
+      ["SMA", "Dalam hukum hak cipta di Indonesia, berapa lama jangka waktu perlindungan hak ekonomi atas ciptaan berupa buku, lagu, dan karya seni rupa pada umumnya?", [
+        "Berlaku selama hidup pencipta dan terus berlangsung selama 70 tahun setelah pencipta meninggal dunia.",
+        "Hanya berlaku selama 1 tahun sejak karya pertama kali diunggah ke internet.",
+        "Berlaku selamanya tanpa batas waktu hingga ribuan tahun."
+      ], "Memahami durasi perlindungan hak cipta (seumur hidup pencipta + 70 tahun) membantu menentukan kapan karya memasuki Domain Publik."],
+      ["SMA", "Narasumber seminar teknologi di sekolahmu membagikan file presentasi (slide) kepada panitia.", [
+        "Meminta izin eksplisit kepada narasumber sebelum mengunggah salinan slide presentasi tersebut ke portal publik sekolah.",
+        "Langsung mengunggah slide narasumber ke situs berbagi dokumen publik tanpa konfirmasi.",
+        "Menghapus nama narasumber dari slide dan memakainya untuk presentasi pribadimu."
+      ], "Materi presentasi narasumber merupakan karya intelektual yang publikasi ulangnya memerlukan persetujuan pembuatnya."],
+      ["SMA", "Kamu menggunakan fitur penyuntingan AI (generative fill) untuk memodifikasi secara drastis foto karya seorang fotografer jurnalistik lalu mempublikasikannya ulang dengan kredit fotografer tersebut.", [
+        "Tidak mempublikasikan hasil manipulasi AI tersebut tanpa izin karena mengubah keutuhan karya dan dapat melanggar hak moral fotografer.",
+        "Tetap mengunggahnya karena mencantumkan nama fotografer sudah membenarkan segala perubahan isi foto.",
+        "Menghapus nama fotografer agar terlihat sebagai foto murni buatan AI."
+      ], "Hak moral melindungi pencipta dari distorsi atau modifikasi karya yang dapat merugikan kehormatan maupun akurasi karyanya."],
+      ["SMA", "Kamu menyusun modul ringkasan persiapan ujian dan ingin membagikannya sebagai Sumber Belajar Terbuka (Open Educational Resources / OER) bagi pelajar di daerah 3T.", [
+        "Menerbitkan modul di bawah lisensi CC BY atau CC BY-SA sehingga guru dan siswa lain bebas mengadaptasinya secara legal untuk pendidikan.",
+        "Mengunci file dengan kata sandi rahasia namun mengunggahnya ke portal terbuka.",
+        "Menyalin seluruh isi buku penerbit komersial ke dalam modul OER tanpa izin."
+      ], "OER memperluas pemerataan akses pendidikan berkualitas dengan tetap mematuhi kerangka hukum hak cipta."],
+      ["SMA", "Setelah menerbitkan artikel analisis sains di blog pelajar, kamu menyadari terdapat kekeliruan penulisan nama peneliti yang dikutip.", [
+        "Segera memperbaiki atribusi nama peneliti dan menambahkan catatan ralat yang transparan di bagian bawah artikel.",
+        "Membiarkan kesalahan tersebut karena menganggap pembaca tidak akan memeriksa referensi.",
+        "Menghapus nama peneliti tersebut sepenuhnya dari artikel."
+      ], "Akuntabilitas dan keterbukaan melakukan koreksi mencerminkan etika kepenulisan ilmiah yang matang."],
+      ["SMA", "Dalam membangun aplikasi web tugas akhir sekolah, timmu menggunakan pustaka ikon open-source berlisensi MIT.", [
+        "Menyertakan pemberitahuan hak cipta dan atribusi pustaka ikon pada halaman 'Tentang Aplikasi / Lisensi Pihak Ketiga'.",
+        "Mengklaim bahwa seluruh ratusan ikon tersebut digambar satu per satu oleh anggota tim.",
+        "Menjual pustaka ikon tersebut secara terpisah sebagai karya tim."
+      ], "Halaman atribusi pustaka open-source merupakan praktik standar industri perangkat lunak profesional."],
+      ["SMA", "Sebuah komunitas lingkungan nirlaba meminta izin menggunakan foto hutan mangrove jepretanmu untuk poster kampanye edukasi publik.", [
+        "Memberikan izin tertulis yang merinci ruang lingkup penggunaan non-komersial, jangka waktu, serta kewajiban pencantuman nama fotografer.",
+        "Menyerahkan foto tanpa kejelasan izin sehingga menimbulkan salah paham di kemudian hari.",
+        "Meminta komunitas tersebut mengaku bahwa foto diambil oleh anggota mereka."
+      ], "Izin penggunaan tertulis (license grant) memperjelas hak dan kewajiban antara kreator dan organisasi pengguna karya."],
+      ["SMA", "Manakah praktik parafrase yang benar dan etis dalam penulisan karya tulis akademik?", [
+        "Memahami inti gagasan sumber, menuliskannya kembali dengan struktur kalimat dan kosakata sendiri secara menyeluruh, serta tetap mencantumkan sitasi sumber.",
+        "Mengganti setiap kata ketiga dengan sinonim dari kamus tanpa mencantumkan sitasi sumber.",
+        "Menyalin langsung satu halaman penuh tanpa tanda petik namun mencantumkan sumber di daftar pustaka saja."
+      ], "Parafrase yang sah mengubah bentuk ungkapan secara menyeluruh sambil tetap menghormati pemilik gagasan melalui sitasi."],
+      ["SMA", "Kamu memanfaatkan rekaman pidato bersejarah dari Arsip Nasional Republik Indonesia (ANRI) untuk proyek dokumenter pelajar.", [
+        "Mematuhi ketentuan penggunaan arsip publik dan mencantumkan kredit lembaga arsip penyimpan dokumen pada video.",
+        "Mengklaim rekaman arsip bersejarah tersebut sebagai koleksi pribadi keluarga.",
+        "Mengedit suara pidato untuk menyebarkan kutipan palsu yang tidak pernah diucapkan."
+      ], "Kredit terhadap lembaga arsip menjaga kejelasan asal-usul dokumen sejarah dalam karya dokumenter."],
+      ["SMA", "Di media sosial sering muncul akun pengumpul konten (aggregator) yang menyalin utuh utas (thread) edukatif penulis lain tanpa tautan sumber demi mengejar interaksi.", [
+        "Memilih menggunakan fitur resmi 'Bagikan Ulang (Repost/Quote)' atau menulis ulasan singkat yang menautkan langsung ke tulisan asli penulis.",
+        "Ikut menyalin teks utas penulis lain dan menerbitkannya sebagai unggahan baru atas namamu.",
+        "Menghapus bagian akhir utas yang berisi identitas penulis asli."
+      ], "Menggunakan fitur berbagi resmi menjaga keterhubungan karya dengan kreator aslinya."],
+      ["SMA", "Timmu mengembangkan gim indie sederhana yang memadukan kode pemrograman, ilustrasi karakter, dan musik latar.", [
+        "Melakukan audit lisensi seluruh aset sejak tahap pra-produksi agar tidak ada konflik lisensi saat gim dipublikasikan.",
+        "Memasukkan aset musik dan gambar acak dari internet terlebih dahulu tanpa memeriksa hak ciptanya.",
+        "Menggunakan logo merek dagang komersial terkenal di dalam gim tanpa izin."
+      ], "Audit lisensi aset (asset clearance) sejak awal mencegah penarikan aplikasi dari toko digital di kemudian hari."],
+      ["SMA", "Karya kelompokmu didiskualifikasi dari sebuah lomba desain karena salah satu anggota diam-diam menyalin ilustrasi desainer lain.", [
+        "Menerima keputusan juri dengan sportif, melakukan evaluasi jujur di internal tim, dan berkomitmen menjaga orisinalitas penuh pada proyek berikutnya.",
+        "Menyerang panitia lomba di media sosial karena merasa penyalinan sebagian karya seharusnya dimaklumi.",
+        "Menyalahkan juri karena terlalu teliti memeriksa keaslian karya."
+      ], "Menghormati keputusan juri dan belajar dari kesalahan membangun integritas profesional jangka panjang."],
+      ["SMA", "Kamu memotret karya instalasi seni kontemporer di dalam museum seni modern yang melarang reproduksi komersial karya seniman yang masih hidup.", [
+        "Menggunakan foto tersebut hanya untuk dokumentasi belajar pribadi dengan menyebut nama seniman, dan tidak mencetaknya untuk produk komersial.",
+        "Mencetak foto lukisan museum tersebut pada tas belanja untuk dijual secara daring.",
+        "Mengaku sebagai pelukis karya seni instalasi tersebut di media sosial."
+      ], "Menghormati aturan hak cipta seniman dan kebijakan museum melindungi hak kekayaan intelektual perupa."],
+      ["SMA", "Apa risiko utama ketika seorang kreator atau pelajar mengabaikan literasi hak cipta dan etika digital di era ekonomi kreatif?", [
+        "Dapat menghadapi penghapusan konten, sanksi diskualifikasi akademik, rusaknya reputasi profesional, hingga tuntutan hukum perdata maupun pidana.",
+        "Tidak ada risiko apa pun selama karya diunggah menggunakan koneksi internet pribadi.",
+        "Akun media sosial otomatis mendapat lencana verifikasi biru."
+      ], "Kepatuhan pada hak cipta melindungi reputasi, karier kreatif, dan keamanan hukum kreator."],
+      ["SMA", "Kamu menemukan kesalahan atribusi pada poster kampanye organisasi pelajar yang sudah terlanjur dicetak terbatas.", [
+        "Menambahkan stiker koreksi atribusi secara rapi dan menerbitkan ralat kredit resmi pada versi publikasi digitalnya.",
+        "Membiarkannya tanpa pengakuan kredit kepada pembuat foto asli.",
+        "Menutupi bagian kredit dengan spidol hitam."
+      ], "Upaya perbaikan kredit yang tulus menunjukkan penghargaan nyata terhadap hak moral pencipta."],
+      ["SMA", "Saat menggunakan perangkat lunak AI untuk menghasilkan potongan kode pemrograman dalam proyek tim, praktik terbaik adalah...", [
+        "Meninjau, menguji keamanan, memahami setiap baris kode yang dihasilkan, dan memastikan tidak menyalin potongan kode berlisensi terbatas tanpa kepatuhan.",
+        "Menempelkan ratusan baris kode hasil AI ke produksi tanpa membaca maupun mengujinya.",
+        "Menghapus seluruh catatan lisensi pada pustaka yang dipanggil oleh kode tersebut."
+      ], "Pengembang tetap bertanggung jawab penuh atas kualitas, keamanan, dan kepatuhan lisensi kode yang diterapkannya."],
+      ["SMA", "Kamu merancang pameran virtual karya seni siswa SMA di akhir tahun ajaran.", [
+        "Mencantumkan nama lengkap siswa pencipta, judul karya, media yang digunakan, tahun pembuatan, serta pemberitahuan hak cipta pada setiap karya.",
+        "Menampilkan seluruh karya siswa secara anonim tanpa nama pembuatnya.",
+        "Membuka opsi unduh resolusi tinggi tanpa izin para siswa pencipta."
+      ], "Katalog pameran yang mencantumkan identitas lengkap pencipta menghargai martabat tiap siswa sebagai kreator."],
+      ["SMA", "Seseorang menawarkan untuk 'mendaftarkan hak cipta atas nama pribadi' terhadap aplikasi yang sebenarnya dikembangkan bersama seluruh tim proyek sekolah.", [
+        "Menolak pendaftaran sepihak dan memastikan pencatatan ciptaan mencantumkan seluruh pencipta yang berkontribusi sesuai proporsi sebenarnya.",
+        "Setuju mendaftarkan atas nama satu orang saja agar proses administrasi lebih cepat.",
+        "Mencantumkan nama orang lain yang tidak ikut mengerjakan proyek."
+      ], "Kejujuran pencantuman para pencipta menjaga keadilan hak moral dan hak ekonomi seluruh anggota tim."],
+      ["SMA", "Mengapa etika atribusi tetap penting meskipun seseorang menggunakan karya berlisensi terbuka atau karya teman sendiri?", [
+        "Karena atribusi mengakui jejak kontribusi intelektual pencipta, membangun budaya saling menghargai, dan menjaga transparansi sumber karya.",
+        "Karena tanpa atribusi file gambar tidak dapat dibuka di ponsel.",
+        "Karena atribusi hanya diperlukan jika karya tersebut mendapat lebih dari satu juta tayangan."
+      ], "Atribusi adalah fondasi peradaban ilmu pengetahuan dan kreativitas yang menghargai kerja keras sesama."],
+      ["SMA", "Kamu ingin membangun portofolio kreatif daring yang dipercaya oleh kampus maupun industri kreatif.", [
+        "Menampilkan proses berpikir kreatif dari sketsa/draf hingga hasil akhir, memisahkan karya tunggal dari kolaborasi tim, dan mencantumkan kredit yang akurat.",
+        "Memasukkan karya orang lain ke dalam portofolio tanpa keterangan agar terlihat serba bisa.",
+        "Menyalin studi kasus desain orang lain dan mengganti logo kliennya saja."
+      ], "Transparansi proses dan kejujuran peran dalam portofolio menjadi indikator utama profesionalisme."],
+      ["SMA", "Bagaimana sikap terbaik generasi muda Indonesia dalam menyongsong ekosistem ekonomi kreatif dan perkembangan AI di masa depan?", [
+        "Menjadikan teknologi dan AI sebagai alat bantu memperluas daya cipta manusia sambil tetap menjunjung orisinalitas, kejujuran atribusi, persetujuan pencipta, dan penghormatan hak kekayaan intelektual.",
+        "Mengandalkan sepenuhnya generasi otomatis tanpa melatih keterampilan berpikir kritis maupun menghargai pencipta asli.",
+        "Menganggap perlindungan hak cipta sebagai penghambat kemajuan sehingga boleh dilanggar kapan saja."
+      ], "Keseimbangan antara inovasi teknologi dan integritas etika melahirkan generasi kreator yang unggul dan bermartabat."],
+      // Tambahan bank soal: variasi konteks pembelajaran
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu ingin memasukkan ilustrasi dari situs luar ke materi kelompok. Apa keputusan terbaik?", ["Periksa izin pemakaian dan cantumkan kredit sesuai ketentuan.", "Ambil karena muncul di hasil pencarian.", "Hapus nama pembuat agar terlihat asli."], "Ketersediaan di internet tidak otomatis memberikan izin penggunaan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, tim menemukan musik berlisensi yang hanya mengizinkan penggunaan nonkomersial. Apa keputusan terbaik?", ["Gunakan sesuai batas lisensi atau cari izin lain bila diperlukan.", "Anggap semua penggunaan diperbolehkan asal menyebut judul.", "Jual musik tersebut sebagai karya tim."], "Lisensi dapat membatasi tujuan penggunaan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, seorang anggota menghasilkan gambar dengan AI untuk tugas yang melarang AI. Apa keputusan terbaik?", ["Ikuti aturan tugas dan buat alternatif yang diizinkan.", "Sembunyikan penggunaan AI dari pengajar.", "Klaim gambar tersebut dibuat manual."], "Transparansi dan kepatuhan terhadap aturan menjaga integritas."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu hendak mengutip paragraf dari artikel untuk laporan. Apa keputusan terbaik?", ["Kutip seperlunya dengan sumber yang jelas dan ikuti aturan tugas.", "Salin seluruh artikel tanpa sumber.", "Ubah beberapa kata lalu klaim sebagai tulisan sendiri."], "Kutipan dan parafrasa membutuhkan atribusi yang sesuai."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, rekan mengusulkan memakai ikon yang tidak memiliki keterangan lisensi. Apa keputusan terbaik?", ["Cari ikon dengan izin jelas atau minta persetujuan pemilik.", "Anggap ikon bebas dipakai karena kecil.", "Hilangkan tanda pembuat agar tidak terlihat."], "Ketidakjelasan izin bukan berarti karya bebas digunakan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kelompok ingin memodifikasi gambar dengan lisensi yang tidak mengizinkan karya turunan. Apa keputusan terbaik?", ["Cari izin tambahan atau pilih gambar lain.", "Ubah warna lalu abaikan lisensi.", "Nyatakan semua hasil modifikasi otomatis bebas."], "Ketentuan lisensi dapat melarang distribusi karya turunan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu mendapat templat yang memperbolehkan penggunaan dengan kredit. Apa keputusan terbaik?", ["Pertahankan kredit yang diwajibkan.", "Hapus kredit untuk membuat tampilan bersih.", "Jual templat sebagai hasil rancangan sendiri."], "Kewajiban atribusi perlu dihormati."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, anggota tim menyumbang ilustrasi untuk publikasi kelompok. Apa keputusan terbaik?", ["Sepakati izin penggunaan dan kredit bersama pembuat.", "Gunakan untuk proyek lain tanpa kesepakatan.", "Cantumkan hanya nama ketua sebagai pembuat."], "Kontribusi karya perlu diakui dan penggunaan disepakati."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu menemukan video berbayar yang disalin tanpa izin di sebuah forum. Apa keputusan terbaik?", ["Gunakan akses resmi atau alternatif yang sah.", "Teruskan salinan ke seluruh anggota.", "Unggah ulang dengan nama sendiri."], "Akses resmi menghormati pembuat dan ketentuan penggunaan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, sebuah sumber ditulis ulang menggunakan kalimatmu sendiri. Apa keputusan terbaik?", ["Cantumkan sumber gagasan dan periksa ketepatan isi.", "Hapus sumber karena kata-katanya berbeda.", "Tambahkan nama penulis fiktif."], "Parafrasa tetap memerlukan pengakuan atas gagasan sumber."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu ingin memakai logo organisasi lain dalam poster yang bisa menimbulkan kesan dukungan. Apa keputusan terbaik?", ["Minta izin dan hindari kesan dukungan yang tidak benar.", "Tempel logo agar poster dianggap resmi.", "Ubah sedikit logo dan klaim dukungan resmi."], "Penggunaan identitas visual tidak boleh menyesatkan mengenai afiliasi."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kelompok akan mengunggah dokumentasi pertunjukan karya pihak lain. Apa keputusan terbaik?", ["Periksa izin dokumentasi dan publikasi sebelum membagikan.", "Anggap tiket masuk berarti izin publikasi penuh.", "Jual rekaman tanpa memeriksa izin."], "Izin menghadiri acara tidak otomatis mencakup distribusi rekaman."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, sebuah lisensi mengharuskan karya turunan dibagikan dengan ketentuan serupa. Apa keputusan terbaik?", ["Periksa dan patuhi kewajiban lisensi sebelum mendistribusikan.", "Hapus keterangan lisensi setelah mengubah karya.", "Klaim bahwa perubahan kecil menghapus kewajiban."], "Sebagian lisensi menetapkan syarat untuk distribusi karya turunan."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu menemukan kesalahan pada kredit sebuah karya yang sudah dipublikasikan. Apa keputusan terbaik?", ["Perbaiki kredit dan beri keterangan koreksi bila perlu.", "Biarkan kesalahan agar tidak merepotkan.", "Hapus semua nama pembuat."], "Koreksi atribusi menjaga kejujuran publikasi."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, teman menawarkan tugas lama untuk diserahkan sebagai tugas baru milikmu. Apa keputusan terbaik?", ["Gunakan hanya sebagai referensi yang diizinkan dan kerjakan sendiri.", "Ganti nama pada tugas lalu serahkan.", "Salin jawaban dan sembunyikan sumber."], "Integritas akademik membutuhkan pekerjaan yang jujur."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, tim hendak memakai foto dari koleksi yang dinyatakan domain publik. Apa keputusan terbaik?", ["Periksa status sumber dan batas lain seperti privasi sebelum memakai.", "Klaim semua foto di situs tersebut pasti domain publik.", "Abaikan hak privasi orang dalam foto."], "Status hak cipta tidak otomatis menghapus pertimbangan privasi."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu ingin memakai kutipan yang dihasilkan AI sebagai sumber faktual. Apa keputusan terbaik?", ["Periksa sumber asli dan jangan mengarang rujukan.", "Cantumkan rujukan yang tidak pernah diperiksa.", "Anggap AI selalu menghasilkan kutipan asli."], "AI dapat menghasilkan rujukan keliru sehingga sumber harus diverifikasi."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, seseorang meminta salinan kode berlisensi untuk dimasukkan ke proyek kelompok. Apa keputusan terbaik?", ["Baca syarat lisensi dan pertahankan pemberitahuan yang diwajibkan.", "Hapus seluruh informasi lisensi.", "Klaim kode tersebut ditulis dari awal oleh tim."], "Lisensi perangkat lunak dapat mewajibkan pemberitahuan dan ketentuan tertentu."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kamu akan memakai karya teman sebagai bahan latihan dengan izin terbatas. Apa keputusan terbaik?", ["Hormati batas penggunaan yang disepakati.", "Publikasikan karya ke luar kelompok tanpa izin baru.", "Alihkan kredit karya kepada diri sendiri."], "Izin untuk latihan belum tentu mencakup publikasi."],
+      ["SD", "Dalam kegiatan di grup tugas kelas, kelompok akan menerbitkan materi yang terdiri dari karya beberapa pembuat. Apa keputusan terbaik?", ["Catat asal, lisensi, dan kredit setiap aset sebelum publikasi.", "Berikan satu kredit umum tanpa memeriksa ketentuan.", "Anggap semua aset memiliki lisensi yang sama."], "Dokumentasi aset membantu memenuhi ketentuan masing-masing karya."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu ingin memasukkan ilustrasi dari situs luar ke materi kelompok. Apa keputusan terbaik?", ["Periksa izin pemakaian dan cantumkan kredit sesuai ketentuan.", "Ambil karena muncul di hasil pencarian.", "Hapus nama pembuat agar terlihat asli."], "Ketersediaan di internet tidak otomatis memberikan izin penggunaan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, tim menemukan musik berlisensi yang hanya mengizinkan penggunaan nonkomersial. Apa keputusan terbaik?", ["Gunakan sesuai batas lisensi atau cari izin lain bila diperlukan.", "Anggap semua penggunaan diperbolehkan asal menyebut judul.", "Jual musik tersebut sebagai karya tim."], "Lisensi dapat membatasi tujuan penggunaan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, seorang anggota menghasilkan gambar dengan AI untuk tugas yang melarang AI. Apa keputusan terbaik?", ["Ikuti aturan tugas dan buat alternatif yang diizinkan.", "Sembunyikan penggunaan AI dari pengajar.", "Klaim gambar tersebut dibuat manual."], "Transparansi dan kepatuhan terhadap aturan menjaga integritas."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu hendak mengutip paragraf dari artikel untuk laporan. Apa keputusan terbaik?", ["Kutip seperlunya dengan sumber yang jelas dan ikuti aturan tugas.", "Salin seluruh artikel tanpa sumber.", "Ubah beberapa kata lalu klaim sebagai tulisan sendiri."], "Kutipan dan parafrasa membutuhkan atribusi yang sesuai."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, rekan mengusulkan memakai ikon yang tidak memiliki keterangan lisensi. Apa keputusan terbaik?", ["Cari ikon dengan izin jelas atau minta persetujuan pemilik.", "Anggap ikon bebas dipakai karena kecil.", "Hilangkan tanda pembuat agar tidak terlihat."], "Ketidakjelasan izin bukan berarti karya bebas digunakan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kelompok ingin memodifikasi gambar dengan lisensi yang tidak mengizinkan karya turunan. Apa keputusan terbaik?", ["Cari izin tambahan atau pilih gambar lain.", "Ubah warna lalu abaikan lisensi.", "Nyatakan semua hasil modifikasi otomatis bebas."], "Ketentuan lisensi dapat melarang distribusi karya turunan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu mendapat templat yang memperbolehkan penggunaan dengan kredit. Apa keputusan terbaik?", ["Pertahankan kredit yang diwajibkan.", "Hapus kredit untuk membuat tampilan bersih.", "Jual templat sebagai hasil rancangan sendiri."], "Kewajiban atribusi perlu dihormati."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, anggota tim menyumbang ilustrasi untuk publikasi kelompok. Apa keputusan terbaik?", ["Sepakati izin penggunaan dan kredit bersama pembuat.", "Gunakan untuk proyek lain tanpa kesepakatan.", "Cantumkan hanya nama ketua sebagai pembuat."], "Kontribusi karya perlu diakui dan penggunaan disepakati."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu menemukan video berbayar yang disalin tanpa izin di sebuah forum. Apa keputusan terbaik?", ["Gunakan akses resmi atau alternatif yang sah.", "Teruskan salinan ke seluruh anggota.", "Unggah ulang dengan nama sendiri."], "Akses resmi menghormati pembuat dan ketentuan penggunaan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, sebuah sumber ditulis ulang menggunakan kalimatmu sendiri. Apa keputusan terbaik?", ["Cantumkan sumber gagasan dan periksa ketepatan isi.", "Hapus sumber karena kata-katanya berbeda.", "Tambahkan nama penulis fiktif."], "Parafrasa tetap memerlukan pengakuan atas gagasan sumber."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu ingin memakai logo organisasi lain dalam poster yang bisa menimbulkan kesan dukungan. Apa keputusan terbaik?", ["Minta izin dan hindari kesan dukungan yang tidak benar.", "Tempel logo agar poster dianggap resmi.", "Ubah sedikit logo dan klaim dukungan resmi."], "Penggunaan identitas visual tidak boleh menyesatkan mengenai afiliasi."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kelompok akan mengunggah dokumentasi pertunjukan karya pihak lain. Apa keputusan terbaik?", ["Periksa izin dokumentasi dan publikasi sebelum membagikan.", "Anggap tiket masuk berarti izin publikasi penuh.", "Jual rekaman tanpa memeriksa izin."], "Izin menghadiri acara tidak otomatis mencakup distribusi rekaman."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, sebuah lisensi mengharuskan karya turunan dibagikan dengan ketentuan serupa. Apa keputusan terbaik?", ["Periksa dan patuhi kewajiban lisensi sebelum mendistribusikan.", "Hapus keterangan lisensi setelah mengubah karya.", "Klaim bahwa perubahan kecil menghapus kewajiban."], "Sebagian lisensi menetapkan syarat untuk distribusi karya turunan."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu menemukan kesalahan pada kredit sebuah karya yang sudah dipublikasikan. Apa keputusan terbaik?", ["Perbaiki kredit dan beri keterangan koreksi bila perlu.", "Biarkan kesalahan agar tidak merepotkan.", "Hapus semua nama pembuat."], "Koreksi atribusi menjaga kejujuran publikasi."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, teman menawarkan tugas lama untuk diserahkan sebagai tugas baru milikmu. Apa keputusan terbaik?", ["Gunakan hanya sebagai referensi yang diizinkan dan kerjakan sendiri.", "Ganti nama pada tugas lalu serahkan.", "Salin jawaban dan sembunyikan sumber."], "Integritas akademik membutuhkan pekerjaan yang jujur."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, tim hendak memakai foto dari koleksi yang dinyatakan domain publik. Apa keputusan terbaik?", ["Periksa status sumber dan batas lain seperti privasi sebelum memakai.", "Klaim semua foto di situs tersebut pasti domain publik.", "Abaikan hak privasi orang dalam foto."], "Status hak cipta tidak otomatis menghapus pertimbangan privasi."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu ingin memakai kutipan yang dihasilkan AI sebagai sumber faktual. Apa keputusan terbaik?", ["Periksa sumber asli dan jangan mengarang rujukan.", "Cantumkan rujukan yang tidak pernah diperiksa.", "Anggap AI selalu menghasilkan kutipan asli."], "AI dapat menghasilkan rujukan keliru sehingga sumber harus diverifikasi."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, seseorang meminta salinan kode berlisensi untuk dimasukkan ke proyek kelompok. Apa keputusan terbaik?", ["Baca syarat lisensi dan pertahankan pemberitahuan yang diwajibkan.", "Hapus seluruh informasi lisensi.", "Klaim kode tersebut ditulis dari awal oleh tim."], "Lisensi perangkat lunak dapat mewajibkan pemberitahuan dan ketentuan tertentu."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kamu akan memakai karya teman sebagai bahan latihan dengan izin terbatas. Apa keputusan terbaik?", ["Hormati batas penggunaan yang disepakati.", "Publikasikan karya ke luar kelompok tanpa izin baru.", "Alihkan kredit karya kepada diri sendiri."], "Izin untuk latihan belum tentu mencakup publikasi."],
+      ["SD", "Dalam kegiatan di ruang obrolan permainan anak, kelompok akan menerbitkan materi yang terdiri dari karya beberapa pembuat. Apa keputusan terbaik?", ["Catat asal, lisensi, dan kredit setiap aset sebelum publikasi.", "Berikan satu kredit umum tanpa memeriksa ketentuan.", "Anggap semua aset memiliki lisensi yang sama."], "Dokumentasi aset membantu memenuhi ketentuan masing-masing karya."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu ingin memasukkan ilustrasi dari situs luar ke materi kelompok. Apa keputusan terbaik?", ["Periksa izin pemakaian dan cantumkan kredit sesuai ketentuan.", "Ambil karena muncul di hasil pencarian.", "Hapus nama pembuat agar terlihat asli."], "Ketersediaan di internet tidak otomatis memberikan izin penggunaan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, tim menemukan musik berlisensi yang hanya mengizinkan penggunaan nonkomersial. Apa keputusan terbaik?", ["Gunakan sesuai batas lisensi atau cari izin lain bila diperlukan.", "Anggap semua penggunaan diperbolehkan asal menyebut judul.", "Jual musik tersebut sebagai karya tim."], "Lisensi dapat membatasi tujuan penggunaan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, seorang anggota menghasilkan gambar dengan AI untuk tugas yang melarang AI. Apa keputusan terbaik?", ["Ikuti aturan tugas dan buat alternatif yang diizinkan.", "Sembunyikan penggunaan AI dari pengajar.", "Klaim gambar tersebut dibuat manual."], "Transparansi dan kepatuhan terhadap aturan menjaga integritas."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu hendak mengutip paragraf dari artikel untuk laporan. Apa keputusan terbaik?", ["Kutip seperlunya dengan sumber yang jelas dan ikuti aturan tugas.", "Salin seluruh artikel tanpa sumber.", "Ubah beberapa kata lalu klaim sebagai tulisan sendiri."], "Kutipan dan parafrasa membutuhkan atribusi yang sesuai."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, rekan mengusulkan memakai ikon yang tidak memiliki keterangan lisensi. Apa keputusan terbaik?", ["Cari ikon dengan izin jelas atau minta persetujuan pemilik.", "Anggap ikon bebas dipakai karena kecil.", "Hilangkan tanda pembuat agar tidak terlihat."], "Ketidakjelasan izin bukan berarti karya bebas digunakan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kelompok ingin memodifikasi gambar dengan lisensi yang tidak mengizinkan karya turunan. Apa keputusan terbaik?", ["Cari izin tambahan atau pilih gambar lain.", "Ubah warna lalu abaikan lisensi.", "Nyatakan semua hasil modifikasi otomatis bebas."], "Ketentuan lisensi dapat melarang distribusi karya turunan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu mendapat templat yang memperbolehkan penggunaan dengan kredit. Apa keputusan terbaik?", ["Pertahankan kredit yang diwajibkan.", "Hapus kredit untuk membuat tampilan bersih.", "Jual templat sebagai hasil rancangan sendiri."], "Kewajiban atribusi perlu dihormati."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, anggota tim menyumbang ilustrasi untuk publikasi kelompok. Apa keputusan terbaik?", ["Sepakati izin penggunaan dan kredit bersama pembuat.", "Gunakan untuk proyek lain tanpa kesepakatan.", "Cantumkan hanya nama ketua sebagai pembuat."], "Kontribusi karya perlu diakui dan penggunaan disepakati."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu menemukan video berbayar yang disalin tanpa izin di sebuah forum. Apa keputusan terbaik?", ["Gunakan akses resmi atau alternatif yang sah.", "Teruskan salinan ke seluruh anggota.", "Unggah ulang dengan nama sendiri."], "Akses resmi menghormati pembuat dan ketentuan penggunaan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, sebuah sumber ditulis ulang menggunakan kalimatmu sendiri. Apa keputusan terbaik?", ["Cantumkan sumber gagasan dan periksa ketepatan isi.", "Hapus sumber karena kata-katanya berbeda.", "Tambahkan nama penulis fiktif."], "Parafrasa tetap memerlukan pengakuan atas gagasan sumber."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu ingin memakai logo organisasi lain dalam poster yang bisa menimbulkan kesan dukungan. Apa keputusan terbaik?", ["Minta izin dan hindari kesan dukungan yang tidak benar.", "Tempel logo agar poster dianggap resmi.", "Ubah sedikit logo dan klaim dukungan resmi."], "Penggunaan identitas visual tidak boleh menyesatkan mengenai afiliasi."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kelompok akan mengunggah dokumentasi pertunjukan karya pihak lain. Apa keputusan terbaik?", ["Periksa izin dokumentasi dan publikasi sebelum membagikan.", "Anggap tiket masuk berarti izin publikasi penuh.", "Jual rekaman tanpa memeriksa izin."], "Izin menghadiri acara tidak otomatis mencakup distribusi rekaman."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, sebuah lisensi mengharuskan karya turunan dibagikan dengan ketentuan serupa. Apa keputusan terbaik?", ["Periksa dan patuhi kewajiban lisensi sebelum mendistribusikan.", "Hapus keterangan lisensi setelah mengubah karya.", "Klaim bahwa perubahan kecil menghapus kewajiban."], "Sebagian lisensi menetapkan syarat untuk distribusi karya turunan."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu menemukan kesalahan pada kredit sebuah karya yang sudah dipublikasikan. Apa keputusan terbaik?", ["Perbaiki kredit dan beri keterangan koreksi bila perlu.", "Biarkan kesalahan agar tidak merepotkan.", "Hapus semua nama pembuat."], "Koreksi atribusi menjaga kejujuran publikasi."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, teman menawarkan tugas lama untuk diserahkan sebagai tugas baru milikmu. Apa keputusan terbaik?", ["Gunakan hanya sebagai referensi yang diizinkan dan kerjakan sendiri.", "Ganti nama pada tugas lalu serahkan.", "Salin jawaban dan sembunyikan sumber."], "Integritas akademik membutuhkan pekerjaan yang jujur."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, tim hendak memakai foto dari koleksi yang dinyatakan domain publik. Apa keputusan terbaik?", ["Periksa status sumber dan batas lain seperti privasi sebelum memakai.", "Klaim semua foto di situs tersebut pasti domain publik.", "Abaikan hak privasi orang dalam foto."], "Status hak cipta tidak otomatis menghapus pertimbangan privasi."],
+      ["SD", "Dalam kegiatan di kelas video bersama guru, kamu ingin memakai kutipan yang dihasilkan AI sebagai sumber faktual. Apa keputusan terbaik?", ["Periksa sumber asli dan jangan mengarang rujukan.", "Cantumkan rujukan yang tidak pernah diperiksa.", "Anggap AI selalu menghasilkan kutipan asli."], "AI dapat menghasilkan rujukan keliru sehingga sumber harus diverifikasi."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu ingin memasukkan ilustrasi dari situs luar ke materi kelompok. Apa keputusan terbaik?", ["Periksa izin pemakaian dan cantumkan kredit sesuai ketentuan.", "Ambil karena muncul di hasil pencarian.", "Hapus nama pembuat agar terlihat asli."], "Ketersediaan di internet tidak otomatis memberikan izin penggunaan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, tim menemukan musik berlisensi yang hanya mengizinkan penggunaan nonkomersial. Apa keputusan terbaik?", ["Gunakan sesuai batas lisensi atau cari izin lain bila diperlukan.", "Anggap semua penggunaan diperbolehkan asal menyebut judul.", "Jual musik tersebut sebagai karya tim."], "Lisensi dapat membatasi tujuan penggunaan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, seorang anggota menghasilkan gambar dengan AI untuk tugas yang melarang AI. Apa keputusan terbaik?", ["Ikuti aturan tugas dan buat alternatif yang diizinkan.", "Sembunyikan penggunaan AI dari pengajar.", "Klaim gambar tersebut dibuat manual."], "Transparansi dan kepatuhan terhadap aturan menjaga integritas."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu hendak mengutip paragraf dari artikel untuk laporan. Apa keputusan terbaik?", ["Kutip seperlunya dengan sumber yang jelas dan ikuti aturan tugas.", "Salin seluruh artikel tanpa sumber.", "Ubah beberapa kata lalu klaim sebagai tulisan sendiri."], "Kutipan dan parafrasa membutuhkan atribusi yang sesuai."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, rekan mengusulkan memakai ikon yang tidak memiliki keterangan lisensi. Apa keputusan terbaik?", ["Cari ikon dengan izin jelas atau minta persetujuan pemilik.", "Anggap ikon bebas dipakai karena kecil.", "Hilangkan tanda pembuat agar tidak terlihat."], "Ketidakjelasan izin bukan berarti karya bebas digunakan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kelompok ingin memodifikasi gambar dengan lisensi yang tidak mengizinkan karya turunan. Apa keputusan terbaik?", ["Cari izin tambahan atau pilih gambar lain.", "Ubah warna lalu abaikan lisensi.", "Nyatakan semua hasil modifikasi otomatis bebas."], "Ketentuan lisensi dapat melarang distribusi karya turunan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu mendapat templat yang memperbolehkan penggunaan dengan kredit. Apa keputusan terbaik?", ["Pertahankan kredit yang diwajibkan.", "Hapus kredit untuk membuat tampilan bersih.", "Jual templat sebagai hasil rancangan sendiri."], "Kewajiban atribusi perlu dihormati."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, anggota tim menyumbang ilustrasi untuk publikasi kelompok. Apa keputusan terbaik?", ["Sepakati izin penggunaan dan kredit bersama pembuat.", "Gunakan untuk proyek lain tanpa kesepakatan.", "Cantumkan hanya nama ketua sebagai pembuat."], "Kontribusi karya perlu diakui dan penggunaan disepakati."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu menemukan video berbayar yang disalin tanpa izin di sebuah forum. Apa keputusan terbaik?", ["Gunakan akses resmi atau alternatif yang sah.", "Teruskan salinan ke seluruh anggota.", "Unggah ulang dengan nama sendiri."], "Akses resmi menghormati pembuat dan ketentuan penggunaan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, sebuah sumber ditulis ulang menggunakan kalimatmu sendiri. Apa keputusan terbaik?", ["Cantumkan sumber gagasan dan periksa ketepatan isi.", "Hapus sumber karena kata-katanya berbeda.", "Tambahkan nama penulis fiktif."], "Parafrasa tetap memerlukan pengakuan atas gagasan sumber."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu ingin memakai logo organisasi lain dalam poster yang bisa menimbulkan kesan dukungan. Apa keputusan terbaik?", ["Minta izin dan hindari kesan dukungan yang tidak benar.", "Tempel logo agar poster dianggap resmi.", "Ubah sedikit logo dan klaim dukungan resmi."], "Penggunaan identitas visual tidak boleh menyesatkan mengenai afiliasi."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kelompok akan mengunggah dokumentasi pertunjukan karya pihak lain. Apa keputusan terbaik?", ["Periksa izin dokumentasi dan publikasi sebelum membagikan.", "Anggap tiket masuk berarti izin publikasi penuh.", "Jual rekaman tanpa memeriksa izin."], "Izin menghadiri acara tidak otomatis mencakup distribusi rekaman."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, sebuah lisensi mengharuskan karya turunan dibagikan dengan ketentuan serupa. Apa keputusan terbaik?", ["Periksa dan patuhi kewajiban lisensi sebelum mendistribusikan.", "Hapus keterangan lisensi setelah mengubah karya.", "Klaim bahwa perubahan kecil menghapus kewajiban."], "Sebagian lisensi menetapkan syarat untuk distribusi karya turunan."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu menemukan kesalahan pada kredit sebuah karya yang sudah dipublikasikan. Apa keputusan terbaik?", ["Perbaiki kredit dan beri keterangan koreksi bila perlu.", "Biarkan kesalahan agar tidak merepotkan.", "Hapus semua nama pembuat."], "Koreksi atribusi menjaga kejujuran publikasi."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, teman menawarkan tugas lama untuk diserahkan sebagai tugas baru milikmu. Apa keputusan terbaik?", ["Gunakan hanya sebagai referensi yang diizinkan dan kerjakan sendiri.", "Ganti nama pada tugas lalu serahkan.", "Salin jawaban dan sembunyikan sumber."], "Integritas akademik membutuhkan pekerjaan yang jujur."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, tim hendak memakai foto dari koleksi yang dinyatakan domain publik. Apa keputusan terbaik?", ["Periksa status sumber dan batas lain seperti privasi sebelum memakai.", "Klaim semua foto di situs tersebut pasti domain publik.", "Abaikan hak privasi orang dalam foto."], "Status hak cipta tidak otomatis menghapus pertimbangan privasi."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu ingin memakai kutipan yang dihasilkan AI sebagai sumber faktual. Apa keputusan terbaik?", ["Periksa sumber asli dan jangan mengarang rujukan.", "Cantumkan rujukan yang tidak pernah diperiksa.", "Anggap AI selalu menghasilkan kutipan asli."], "AI dapat menghasilkan rujukan keliru sehingga sumber harus diverifikasi."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, seseorang meminta salinan kode berlisensi untuk dimasukkan ke proyek kelompok. Apa keputusan terbaik?", ["Baca syarat lisensi dan pertahankan pemberitahuan yang diwajibkan.", "Hapus seluruh informasi lisensi.", "Klaim kode tersebut ditulis dari awal oleh tim."], "Lisensi perangkat lunak dapat mewajibkan pemberitahuan dan ketentuan tertentu."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kamu akan memakai karya teman sebagai bahan latihan dengan izin terbatas. Apa keputusan terbaik?", ["Hormati batas penggunaan yang disepakati.", "Publikasikan karya ke luar kelompok tanpa izin baru.", "Alihkan kredit karya kepada diri sendiri."], "Izin untuk latihan belum tentu mencakup publikasi."],
+      ["SMP", "Dalam kegiatan di grup proyek antarkelas, kelompok akan menerbitkan materi yang terdiri dari karya beberapa pembuat. Apa keputusan terbaik?", ["Catat asal, lisensi, dan kredit setiap aset sebelum publikasi.", "Berikan satu kredit umum tanpa memeriksa ketentuan.", "Anggap semua aset memiliki lisensi yang sama."], "Dokumentasi aset membantu memenuhi ketentuan masing-masing karya."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu ingin memasukkan ilustrasi dari situs luar ke materi kelompok. Apa keputusan terbaik?", ["Periksa izin pemakaian dan cantumkan kredit sesuai ketentuan.", "Ambil karena muncul di hasil pencarian.", "Hapus nama pembuat agar terlihat asli."], "Ketersediaan di internet tidak otomatis memberikan izin penggunaan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, tim menemukan musik berlisensi yang hanya mengizinkan penggunaan nonkomersial. Apa keputusan terbaik?", ["Gunakan sesuai batas lisensi atau cari izin lain bila diperlukan.", "Anggap semua penggunaan diperbolehkan asal menyebut judul.", "Jual musik tersebut sebagai karya tim."], "Lisensi dapat membatasi tujuan penggunaan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, seorang anggota menghasilkan gambar dengan AI untuk tugas yang melarang AI. Apa keputusan terbaik?", ["Ikuti aturan tugas dan buat alternatif yang diizinkan.", "Sembunyikan penggunaan AI dari pengajar.", "Klaim gambar tersebut dibuat manual."], "Transparansi dan kepatuhan terhadap aturan menjaga integritas."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu hendak mengutip paragraf dari artikel untuk laporan. Apa keputusan terbaik?", ["Kutip seperlunya dengan sumber yang jelas dan ikuti aturan tugas.", "Salin seluruh artikel tanpa sumber.", "Ubah beberapa kata lalu klaim sebagai tulisan sendiri."], "Kutipan dan parafrasa membutuhkan atribusi yang sesuai."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, rekan mengusulkan memakai ikon yang tidak memiliki keterangan lisensi. Apa keputusan terbaik?", ["Cari ikon dengan izin jelas atau minta persetujuan pemilik.", "Anggap ikon bebas dipakai karena kecil.", "Hilangkan tanda pembuat agar tidak terlihat."], "Ketidakjelasan izin bukan berarti karya bebas digunakan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kelompok ingin memodifikasi gambar dengan lisensi yang tidak mengizinkan karya turunan. Apa keputusan terbaik?", ["Cari izin tambahan atau pilih gambar lain.", "Ubah warna lalu abaikan lisensi.", "Nyatakan semua hasil modifikasi otomatis bebas."], "Ketentuan lisensi dapat melarang distribusi karya turunan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu mendapat templat yang memperbolehkan penggunaan dengan kredit. Apa keputusan terbaik?", ["Pertahankan kredit yang diwajibkan.", "Hapus kredit untuk membuat tampilan bersih.", "Jual templat sebagai hasil rancangan sendiri."], "Kewajiban atribusi perlu dihormati."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, anggota tim menyumbang ilustrasi untuk publikasi kelompok. Apa keputusan terbaik?", ["Sepakati izin penggunaan dan kredit bersama pembuat.", "Gunakan untuk proyek lain tanpa kesepakatan.", "Cantumkan hanya nama ketua sebagai pembuat."], "Kontribusi karya perlu diakui dan penggunaan disepakati."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu menemukan video berbayar yang disalin tanpa izin di sebuah forum. Apa keputusan terbaik?", ["Gunakan akses resmi atau alternatif yang sah.", "Teruskan salinan ke seluruh anggota.", "Unggah ulang dengan nama sendiri."], "Akses resmi menghormati pembuat dan ketentuan penggunaan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, sebuah sumber ditulis ulang menggunakan kalimatmu sendiri. Apa keputusan terbaik?", ["Cantumkan sumber gagasan dan periksa ketepatan isi.", "Hapus sumber karena kata-katanya berbeda.", "Tambahkan nama penulis fiktif."], "Parafrasa tetap memerlukan pengakuan atas gagasan sumber."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu ingin memakai logo organisasi lain dalam poster yang bisa menimbulkan kesan dukungan. Apa keputusan terbaik?", ["Minta izin dan hindari kesan dukungan yang tidak benar.", "Tempel logo agar poster dianggap resmi.", "Ubah sedikit logo dan klaim dukungan resmi."], "Penggunaan identitas visual tidak boleh menyesatkan mengenai afiliasi."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kelompok akan mengunggah dokumentasi pertunjukan karya pihak lain. Apa keputusan terbaik?", ["Periksa izin dokumentasi dan publikasi sebelum membagikan.", "Anggap tiket masuk berarti izin publikasi penuh.", "Jual rekaman tanpa memeriksa izin."], "Izin menghadiri acara tidak otomatis mencakup distribusi rekaman."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, sebuah lisensi mengharuskan karya turunan dibagikan dengan ketentuan serupa. Apa keputusan terbaik?", ["Periksa dan patuhi kewajiban lisensi sebelum mendistribusikan.", "Hapus keterangan lisensi setelah mengubah karya.", "Klaim bahwa perubahan kecil menghapus kewajiban."], "Sebagian lisensi menetapkan syarat untuk distribusi karya turunan."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu menemukan kesalahan pada kredit sebuah karya yang sudah dipublikasikan. Apa keputusan terbaik?", ["Perbaiki kredit dan beri keterangan koreksi bila perlu.", "Biarkan kesalahan agar tidak merepotkan.", "Hapus semua nama pembuat."], "Koreksi atribusi menjaga kejujuran publikasi."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, teman menawarkan tugas lama untuk diserahkan sebagai tugas baru milikmu. Apa keputusan terbaik?", ["Gunakan hanya sebagai referensi yang diizinkan dan kerjakan sendiri.", "Ganti nama pada tugas lalu serahkan.", "Salin jawaban dan sembunyikan sumber."], "Integritas akademik membutuhkan pekerjaan yang jujur."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, tim hendak memakai foto dari koleksi yang dinyatakan domain publik. Apa keputusan terbaik?", ["Periksa status sumber dan batas lain seperti privasi sebelum memakai.", "Klaim semua foto di situs tersebut pasti domain publik.", "Abaikan hak privasi orang dalam foto."], "Status hak cipta tidak otomatis menghapus pertimbangan privasi."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu ingin memakai kutipan yang dihasilkan AI sebagai sumber faktual. Apa keputusan terbaik?", ["Periksa sumber asli dan jangan mengarang rujukan.", "Cantumkan rujukan yang tidak pernah diperiksa.", "Anggap AI selalu menghasilkan kutipan asli."], "AI dapat menghasilkan rujukan keliru sehingga sumber harus diverifikasi."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, seseorang meminta salinan kode berlisensi untuk dimasukkan ke proyek kelompok. Apa keputusan terbaik?", ["Baca syarat lisensi dan pertahankan pemberitahuan yang diwajibkan.", "Hapus seluruh informasi lisensi.", "Klaim kode tersebut ditulis dari awal oleh tim."], "Lisensi perangkat lunak dapat mewajibkan pemberitahuan dan ketentuan tertentu."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kamu akan memakai karya teman sebagai bahan latihan dengan izin terbatas. Apa keputusan terbaik?", ["Hormati batas penggunaan yang disepakati.", "Publikasikan karya ke luar kelompok tanpa izin baru.", "Alihkan kredit karya kepada diri sendiri."], "Izin untuk latihan belum tentu mencakup publikasi."],
+      ["SMP", "Dalam kegiatan di forum komunitas hobi sekolah, kelompok akan menerbitkan materi yang terdiri dari karya beberapa pembuat. Apa keputusan terbaik?", ["Catat asal, lisensi, dan kredit setiap aset sebelum publikasi.", "Berikan satu kredit umum tanpa memeriksa ketentuan.", "Anggap semua aset memiliki lisensi yang sama."], "Dokumentasi aset membantu memenuhi ketentuan masing-masing karya."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu ingin memasukkan ilustrasi dari situs luar ke materi kelompok. Apa keputusan terbaik?", ["Periksa izin pemakaian dan cantumkan kredit sesuai ketentuan.", "Ambil karena muncul di hasil pencarian.", "Hapus nama pembuat agar terlihat asli."], "Ketersediaan di internet tidak otomatis memberikan izin penggunaan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, tim menemukan musik berlisensi yang hanya mengizinkan penggunaan nonkomersial. Apa keputusan terbaik?", ["Gunakan sesuai batas lisensi atau cari izin lain bila diperlukan.", "Anggap semua penggunaan diperbolehkan asal menyebut judul.", "Jual musik tersebut sebagai karya tim."], "Lisensi dapat membatasi tujuan penggunaan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, seorang anggota menghasilkan gambar dengan AI untuk tugas yang melarang AI. Apa keputusan terbaik?", ["Ikuti aturan tugas dan buat alternatif yang diizinkan.", "Sembunyikan penggunaan AI dari pengajar.", "Klaim gambar tersebut dibuat manual."], "Transparansi dan kepatuhan terhadap aturan menjaga integritas."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu hendak mengutip paragraf dari artikel untuk laporan. Apa keputusan terbaik?", ["Kutip seperlunya dengan sumber yang jelas dan ikuti aturan tugas.", "Salin seluruh artikel tanpa sumber.", "Ubah beberapa kata lalu klaim sebagai tulisan sendiri."], "Kutipan dan parafrasa membutuhkan atribusi yang sesuai."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, rekan mengusulkan memakai ikon yang tidak memiliki keterangan lisensi. Apa keputusan terbaik?", ["Cari ikon dengan izin jelas atau minta persetujuan pemilik.", "Anggap ikon bebas dipakai karena kecil.", "Hilangkan tanda pembuat agar tidak terlihat."], "Ketidakjelasan izin bukan berarti karya bebas digunakan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kelompok ingin memodifikasi gambar dengan lisensi yang tidak mengizinkan karya turunan. Apa keputusan terbaik?", ["Cari izin tambahan atau pilih gambar lain.", "Ubah warna lalu abaikan lisensi.", "Nyatakan semua hasil modifikasi otomatis bebas."], "Ketentuan lisensi dapat melarang distribusi karya turunan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu mendapat templat yang memperbolehkan penggunaan dengan kredit. Apa keputusan terbaik?", ["Pertahankan kredit yang diwajibkan.", "Hapus kredit untuk membuat tampilan bersih.", "Jual templat sebagai hasil rancangan sendiri."], "Kewajiban atribusi perlu dihormati."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, anggota tim menyumbang ilustrasi untuk publikasi kelompok. Apa keputusan terbaik?", ["Sepakati izin penggunaan dan kredit bersama pembuat.", "Gunakan untuk proyek lain tanpa kesepakatan.", "Cantumkan hanya nama ketua sebagai pembuat."], "Kontribusi karya perlu diakui dan penggunaan disepakati."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu menemukan video berbayar yang disalin tanpa izin di sebuah forum. Apa keputusan terbaik?", ["Gunakan akses resmi atau alternatif yang sah.", "Teruskan salinan ke seluruh anggota.", "Unggah ulang dengan nama sendiri."], "Akses resmi menghormati pembuat dan ketentuan penggunaan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, sebuah sumber ditulis ulang menggunakan kalimatmu sendiri. Apa keputusan terbaik?", ["Cantumkan sumber gagasan dan periksa ketepatan isi.", "Hapus sumber karena kata-katanya berbeda.", "Tambahkan nama penulis fiktif."], "Parafrasa tetap memerlukan pengakuan atas gagasan sumber."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu ingin memakai logo organisasi lain dalam poster yang bisa menimbulkan kesan dukungan. Apa keputusan terbaik?", ["Minta izin dan hindari kesan dukungan yang tidak benar.", "Tempel logo agar poster dianggap resmi.", "Ubah sedikit logo dan klaim dukungan resmi."], "Penggunaan identitas visual tidak boleh menyesatkan mengenai afiliasi."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kelompok akan mengunggah dokumentasi pertunjukan karya pihak lain. Apa keputusan terbaik?", ["Periksa izin dokumentasi dan publikasi sebelum membagikan.", "Anggap tiket masuk berarti izin publikasi penuh.", "Jual rekaman tanpa memeriksa izin."], "Izin menghadiri acara tidak otomatis mencakup distribusi rekaman."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, sebuah lisensi mengharuskan karya turunan dibagikan dengan ketentuan serupa. Apa keputusan terbaik?", ["Periksa dan patuhi kewajiban lisensi sebelum mendistribusikan.", "Hapus keterangan lisensi setelah mengubah karya.", "Klaim bahwa perubahan kecil menghapus kewajiban."], "Sebagian lisensi menetapkan syarat untuk distribusi karya turunan."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu menemukan kesalahan pada kredit sebuah karya yang sudah dipublikasikan. Apa keputusan terbaik?", ["Perbaiki kredit dan beri keterangan koreksi bila perlu.", "Biarkan kesalahan agar tidak merepotkan.", "Hapus semua nama pembuat."], "Koreksi atribusi menjaga kejujuran publikasi."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, teman menawarkan tugas lama untuk diserahkan sebagai tugas baru milikmu. Apa keputusan terbaik?", ["Gunakan hanya sebagai referensi yang diizinkan dan kerjakan sendiri.", "Ganti nama pada tugas lalu serahkan.", "Salin jawaban dan sembunyikan sumber."], "Integritas akademik membutuhkan pekerjaan yang jujur."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, tim hendak memakai foto dari koleksi yang dinyatakan domain publik. Apa keputusan terbaik?", ["Periksa status sumber dan batas lain seperti privasi sebelum memakai.", "Klaim semua foto di situs tersebut pasti domain publik.", "Abaikan hak privasi orang dalam foto."], "Status hak cipta tidak otomatis menghapus pertimbangan privasi."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, kamu ingin memakai kutipan yang dihasilkan AI sebagai sumber faktual. Apa keputusan terbaik?", ["Periksa sumber asli dan jangan mengarang rujukan.", "Cantumkan rujukan yang tidak pernah diperiksa.", "Anggap AI selalu menghasilkan kutipan asli."], "AI dapat menghasilkan rujukan keliru sehingga sumber harus diverifikasi."],
+      ["SMP", "Dalam kegiatan di ruang diskusi organisasi siswa, seseorang meminta salinan kode berlisensi untuk dimasukkan ke proyek kelompok. Apa keputusan terbaik?", ["Baca syarat lisensi dan pertahankan pemberitahuan yang diwajibkan.", "Hapus seluruh informasi lisensi.", "Klaim kode tersebut ditulis dari awal oleh tim."], "Lisensi perangkat lunak dapat mewajibkan pemberitahuan dan ketentuan tertentu."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu ingin memasukkan ilustrasi dari situs luar ke materi kelompok. Apa keputusan terbaik?", ["Periksa izin pemakaian dan cantumkan kredit sesuai ketentuan.", "Ambil karena muncul di hasil pencarian.", "Hapus nama pembuat agar terlihat asli."], "Ketersediaan di internet tidak otomatis memberikan izin penggunaan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, tim menemukan musik berlisensi yang hanya mengizinkan penggunaan nonkomersial. Apa keputusan terbaik?", ["Gunakan sesuai batas lisensi atau cari izin lain bila diperlukan.", "Anggap semua penggunaan diperbolehkan asal menyebut judul.", "Jual musik tersebut sebagai karya tim."], "Lisensi dapat membatasi tujuan penggunaan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, seorang anggota menghasilkan gambar dengan AI untuk tugas yang melarang AI. Apa keputusan terbaik?", ["Ikuti aturan tugas dan buat alternatif yang diizinkan.", "Sembunyikan penggunaan AI dari pengajar.", "Klaim gambar tersebut dibuat manual."], "Transparansi dan kepatuhan terhadap aturan menjaga integritas."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu hendak mengutip paragraf dari artikel untuk laporan. Apa keputusan terbaik?", ["Kutip seperlunya dengan sumber yang jelas dan ikuti aturan tugas.", "Salin seluruh artikel tanpa sumber.", "Ubah beberapa kata lalu klaim sebagai tulisan sendiri."], "Kutipan dan parafrasa membutuhkan atribusi yang sesuai."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, rekan mengusulkan memakai ikon yang tidak memiliki keterangan lisensi. Apa keputusan terbaik?", ["Cari ikon dengan izin jelas atau minta persetujuan pemilik.", "Anggap ikon bebas dipakai karena kecil.", "Hilangkan tanda pembuat agar tidak terlihat."], "Ketidakjelasan izin bukan berarti karya bebas digunakan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kelompok ingin memodifikasi gambar dengan lisensi yang tidak mengizinkan karya turunan. Apa keputusan terbaik?", ["Cari izin tambahan atau pilih gambar lain.", "Ubah warna lalu abaikan lisensi.", "Nyatakan semua hasil modifikasi otomatis bebas."], "Ketentuan lisensi dapat melarang distribusi karya turunan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu mendapat templat yang memperbolehkan penggunaan dengan kredit. Apa keputusan terbaik?", ["Pertahankan kredit yang diwajibkan.", "Hapus kredit untuk membuat tampilan bersih.", "Jual templat sebagai hasil rancangan sendiri."], "Kewajiban atribusi perlu dihormati."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, anggota tim menyumbang ilustrasi untuk publikasi kelompok. Apa keputusan terbaik?", ["Sepakati izin penggunaan dan kredit bersama pembuat.", "Gunakan untuk proyek lain tanpa kesepakatan.", "Cantumkan hanya nama ketua sebagai pembuat."], "Kontribusi karya perlu diakui dan penggunaan disepakati."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu menemukan video berbayar yang disalin tanpa izin di sebuah forum. Apa keputusan terbaik?", ["Gunakan akses resmi atau alternatif yang sah.", "Teruskan salinan ke seluruh anggota.", "Unggah ulang dengan nama sendiri."], "Akses resmi menghormati pembuat dan ketentuan penggunaan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, sebuah sumber ditulis ulang menggunakan kalimatmu sendiri. Apa keputusan terbaik?", ["Cantumkan sumber gagasan dan periksa ketepatan isi.", "Hapus sumber karena kata-katanya berbeda.", "Tambahkan nama penulis fiktif."], "Parafrasa tetap memerlukan pengakuan atas gagasan sumber."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu ingin memakai logo organisasi lain dalam poster yang bisa menimbulkan kesan dukungan. Apa keputusan terbaik?", ["Minta izin dan hindari kesan dukungan yang tidak benar.", "Tempel logo agar poster dianggap resmi.", "Ubah sedikit logo dan klaim dukungan resmi."], "Penggunaan identitas visual tidak boleh menyesatkan mengenai afiliasi."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kelompok akan mengunggah dokumentasi pertunjukan karya pihak lain. Apa keputusan terbaik?", ["Periksa izin dokumentasi dan publikasi sebelum membagikan.", "Anggap tiket masuk berarti izin publikasi penuh.", "Jual rekaman tanpa memeriksa izin."], "Izin menghadiri acara tidak otomatis mencakup distribusi rekaman."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, sebuah lisensi mengharuskan karya turunan dibagikan dengan ketentuan serupa. Apa keputusan terbaik?", ["Periksa dan patuhi kewajiban lisensi sebelum mendistribusikan.", "Hapus keterangan lisensi setelah mengubah karya.", "Klaim bahwa perubahan kecil menghapus kewajiban."], "Sebagian lisensi menetapkan syarat untuk distribusi karya turunan."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu menemukan kesalahan pada kredit sebuah karya yang sudah dipublikasikan. Apa keputusan terbaik?", ["Perbaiki kredit dan beri keterangan koreksi bila perlu.", "Biarkan kesalahan agar tidak merepotkan.", "Hapus semua nama pembuat."], "Koreksi atribusi menjaga kejujuran publikasi."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, teman menawarkan tugas lama untuk diserahkan sebagai tugas baru milikmu. Apa keputusan terbaik?", ["Gunakan hanya sebagai referensi yang diizinkan dan kerjakan sendiri.", "Ganti nama pada tugas lalu serahkan.", "Salin jawaban dan sembunyikan sumber."], "Integritas akademik membutuhkan pekerjaan yang jujur."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, tim hendak memakai foto dari koleksi yang dinyatakan domain publik. Apa keputusan terbaik?", ["Periksa status sumber dan batas lain seperti privasi sebelum memakai.", "Klaim semua foto di situs tersebut pasti domain publik.", "Abaikan hak privasi orang dalam foto."], "Status hak cipta tidak otomatis menghapus pertimbangan privasi."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu ingin memakai kutipan yang dihasilkan AI sebagai sumber faktual. Apa keputusan terbaik?", ["Periksa sumber asli dan jangan mengarang rujukan.", "Cantumkan rujukan yang tidak pernah diperiksa.", "Anggap AI selalu menghasilkan kutipan asli."], "AI dapat menghasilkan rujukan keliru sehingga sumber harus diverifikasi."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, seseorang meminta salinan kode berlisensi untuk dimasukkan ke proyek kelompok. Apa keputusan terbaik?", ["Baca syarat lisensi dan pertahankan pemberitahuan yang diwajibkan.", "Hapus seluruh informasi lisensi.", "Klaim kode tersebut ditulis dari awal oleh tim."], "Lisensi perangkat lunak dapat mewajibkan pemberitahuan dan ketentuan tertentu."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kamu akan memakai karya teman sebagai bahan latihan dengan izin terbatas. Apa keputusan terbaik?", ["Hormati batas penggunaan yang disepakati.", "Publikasikan karya ke luar kelompok tanpa izin baru.", "Alihkan kredit karya kepada diri sendiri."], "Izin untuk latihan belum tentu mencakup publikasi."],
+      ["SMA", "Dalam kegiatan di kanal panitia acara sekolah, kelompok akan menerbitkan materi yang terdiri dari karya beberapa pembuat. Apa keputusan terbaik?", ["Catat asal, lisensi, dan kredit setiap aset sebelum publikasi.", "Berikan satu kredit umum tanpa memeriksa ketentuan.", "Anggap semua aset memiliki lisensi yang sama."], "Dokumentasi aset membantu memenuhi ketentuan masing-masing karya."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu ingin memasukkan ilustrasi dari situs luar ke materi kelompok. Apa keputusan terbaik?", ["Periksa izin pemakaian dan cantumkan kredit sesuai ketentuan.", "Ambil karena muncul di hasil pencarian.", "Hapus nama pembuat agar terlihat asli."], "Ketersediaan di internet tidak otomatis memberikan izin penggunaan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, tim menemukan musik berlisensi yang hanya mengizinkan penggunaan nonkomersial. Apa keputusan terbaik?", ["Gunakan sesuai batas lisensi atau cari izin lain bila diperlukan.", "Anggap semua penggunaan diperbolehkan asal menyebut judul.", "Jual musik tersebut sebagai karya tim."], "Lisensi dapat membatasi tujuan penggunaan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, seorang anggota menghasilkan gambar dengan AI untuk tugas yang melarang AI. Apa keputusan terbaik?", ["Ikuti aturan tugas dan buat alternatif yang diizinkan.", "Sembunyikan penggunaan AI dari pengajar.", "Klaim gambar tersebut dibuat manual."], "Transparansi dan kepatuhan terhadap aturan menjaga integritas."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu hendak mengutip paragraf dari artikel untuk laporan. Apa keputusan terbaik?", ["Kutip seperlunya dengan sumber yang jelas dan ikuti aturan tugas.", "Salin seluruh artikel tanpa sumber.", "Ubah beberapa kata lalu klaim sebagai tulisan sendiri."], "Kutipan dan parafrasa membutuhkan atribusi yang sesuai."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, rekan mengusulkan memakai ikon yang tidak memiliki keterangan lisensi. Apa keputusan terbaik?", ["Cari ikon dengan izin jelas atau minta persetujuan pemilik.", "Anggap ikon bebas dipakai karena kecil.", "Hilangkan tanda pembuat agar tidak terlihat."], "Ketidakjelasan izin bukan berarti karya bebas digunakan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kelompok ingin memodifikasi gambar dengan lisensi yang tidak mengizinkan karya turunan. Apa keputusan terbaik?", ["Cari izin tambahan atau pilih gambar lain.", "Ubah warna lalu abaikan lisensi.", "Nyatakan semua hasil modifikasi otomatis bebas."], "Ketentuan lisensi dapat melarang distribusi karya turunan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu mendapat templat yang memperbolehkan penggunaan dengan kredit. Apa keputusan terbaik?", ["Pertahankan kredit yang diwajibkan.", "Hapus kredit untuk membuat tampilan bersih.", "Jual templat sebagai hasil rancangan sendiri."], "Kewajiban atribusi perlu dihormati."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, anggota tim menyumbang ilustrasi untuk publikasi kelompok. Apa keputusan terbaik?", ["Sepakati izin penggunaan dan kredit bersama pembuat.", "Gunakan untuk proyek lain tanpa kesepakatan.", "Cantumkan hanya nama ketua sebagai pembuat."], "Kontribusi karya perlu diakui dan penggunaan disepakati."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu menemukan video berbayar yang disalin tanpa izin di sebuah forum. Apa keputusan terbaik?", ["Gunakan akses resmi atau alternatif yang sah.", "Teruskan salinan ke seluruh anggota.", "Unggah ulang dengan nama sendiri."], "Akses resmi menghormati pembuat dan ketentuan penggunaan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, sebuah sumber ditulis ulang menggunakan kalimatmu sendiri. Apa keputusan terbaik?", ["Cantumkan sumber gagasan dan periksa ketepatan isi.", "Hapus sumber karena kata-katanya berbeda.", "Tambahkan nama penulis fiktif."], "Parafrasa tetap memerlukan pengakuan atas gagasan sumber."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu ingin memakai logo organisasi lain dalam poster yang bisa menimbulkan kesan dukungan. Apa keputusan terbaik?", ["Minta izin dan hindari kesan dukungan yang tidak benar.", "Tempel logo agar poster dianggap resmi.", "Ubah sedikit logo dan klaim dukungan resmi."], "Penggunaan identitas visual tidak boleh menyesatkan mengenai afiliasi."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kelompok akan mengunggah dokumentasi pertunjukan karya pihak lain. Apa keputusan terbaik?", ["Periksa izin dokumentasi dan publikasi sebelum membagikan.", "Anggap tiket masuk berarti izin publikasi penuh.", "Jual rekaman tanpa memeriksa izin."], "Izin menghadiri acara tidak otomatis mencakup distribusi rekaman."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, sebuah lisensi mengharuskan karya turunan dibagikan dengan ketentuan serupa. Apa keputusan terbaik?", ["Periksa dan patuhi kewajiban lisensi sebelum mendistribusikan.", "Hapus keterangan lisensi setelah mengubah karya.", "Klaim bahwa perubahan kecil menghapus kewajiban."], "Sebagian lisensi menetapkan syarat untuk distribusi karya turunan."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu menemukan kesalahan pada kredit sebuah karya yang sudah dipublikasikan. Apa keputusan terbaik?", ["Perbaiki kredit dan beri keterangan koreksi bila perlu.", "Biarkan kesalahan agar tidak merepotkan.", "Hapus semua nama pembuat."], "Koreksi atribusi menjaga kejujuran publikasi."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, teman menawarkan tugas lama untuk diserahkan sebagai tugas baru milikmu. Apa keputusan terbaik?", ["Gunakan hanya sebagai referensi yang diizinkan dan kerjakan sendiri.", "Ganti nama pada tugas lalu serahkan.", "Salin jawaban dan sembunyikan sumber."], "Integritas akademik membutuhkan pekerjaan yang jujur."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, tim hendak memakai foto dari koleksi yang dinyatakan domain publik. Apa keputusan terbaik?", ["Periksa status sumber dan batas lain seperti privasi sebelum memakai.", "Klaim semua foto di situs tersebut pasti domain publik.", "Abaikan hak privasi orang dalam foto."], "Status hak cipta tidak otomatis menghapus pertimbangan privasi."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu ingin memakai kutipan yang dihasilkan AI sebagai sumber faktual. Apa keputusan terbaik?", ["Periksa sumber asli dan jangan mengarang rujukan.", "Cantumkan rujukan yang tidak pernah diperiksa.", "Anggap AI selalu menghasilkan kutipan asli."], "AI dapat menghasilkan rujukan keliru sehingga sumber harus diverifikasi."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, seseorang meminta salinan kode berlisensi untuk dimasukkan ke proyek kelompok. Apa keputusan terbaik?", ["Baca syarat lisensi dan pertahankan pemberitahuan yang diwajibkan.", "Hapus seluruh informasi lisensi.", "Klaim kode tersebut ditulis dari awal oleh tim."], "Lisensi perangkat lunak dapat mewajibkan pemberitahuan dan ketentuan tertentu."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kamu akan memakai karya teman sebagai bahan latihan dengan izin terbatas. Apa keputusan terbaik?", ["Hormati batas penggunaan yang disepakati.", "Publikasikan karya ke luar kelompok tanpa izin baru.", "Alihkan kredit karya kepada diri sendiri."], "Izin untuk latihan belum tentu mencakup publikasi."],
+      ["SMA", "Dalam kegiatan di forum tim lomba antarsekolah, kelompok akan menerbitkan materi yang terdiri dari karya beberapa pembuat. Apa keputusan terbaik?", ["Catat asal, lisensi, dan kredit setiap aset sebelum publikasi.", "Berikan satu kredit umum tanpa memeriksa ketentuan.", "Anggap semua aset memiliki lisensi yang sama."], "Dokumentasi aset membantu memenuhi ketentuan masing-masing karya."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu ingin memasukkan ilustrasi dari situs luar ke materi kelompok. Apa keputusan terbaik?", ["Periksa izin pemakaian dan cantumkan kredit sesuai ketentuan.", "Ambil karena muncul di hasil pencarian.", "Hapus nama pembuat agar terlihat asli."], "Ketersediaan di internet tidak otomatis memberikan izin penggunaan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, tim menemukan musik berlisensi yang hanya mengizinkan penggunaan nonkomersial. Apa keputusan terbaik?", ["Gunakan sesuai batas lisensi atau cari izin lain bila diperlukan.", "Anggap semua penggunaan diperbolehkan asal menyebut judul.", "Jual musik tersebut sebagai karya tim."], "Lisensi dapat membatasi tujuan penggunaan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, seorang anggota menghasilkan gambar dengan AI untuk tugas yang melarang AI. Apa keputusan terbaik?", ["Ikuti aturan tugas dan buat alternatif yang diizinkan.", "Sembunyikan penggunaan AI dari pengajar.", "Klaim gambar tersebut dibuat manual."], "Transparansi dan kepatuhan terhadap aturan menjaga integritas."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu hendak mengutip paragraf dari artikel untuk laporan. Apa keputusan terbaik?", ["Kutip seperlunya dengan sumber yang jelas dan ikuti aturan tugas.", "Salin seluruh artikel tanpa sumber.", "Ubah beberapa kata lalu klaim sebagai tulisan sendiri."], "Kutipan dan parafrasa membutuhkan atribusi yang sesuai."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, rekan mengusulkan memakai ikon yang tidak memiliki keterangan lisensi. Apa keputusan terbaik?", ["Cari ikon dengan izin jelas atau minta persetujuan pemilik.", "Anggap ikon bebas dipakai karena kecil.", "Hilangkan tanda pembuat agar tidak terlihat."], "Ketidakjelasan izin bukan berarti karya bebas digunakan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kelompok ingin memodifikasi gambar dengan lisensi yang tidak mengizinkan karya turunan. Apa keputusan terbaik?", ["Cari izin tambahan atau pilih gambar lain.", "Ubah warna lalu abaikan lisensi.", "Nyatakan semua hasil modifikasi otomatis bebas."], "Ketentuan lisensi dapat melarang distribusi karya turunan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu mendapat templat yang memperbolehkan penggunaan dengan kredit. Apa keputusan terbaik?", ["Pertahankan kredit yang diwajibkan.", "Hapus kredit untuk membuat tampilan bersih.", "Jual templat sebagai hasil rancangan sendiri."], "Kewajiban atribusi perlu dihormati."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, anggota tim menyumbang ilustrasi untuk publikasi kelompok. Apa keputusan terbaik?", ["Sepakati izin penggunaan dan kredit bersama pembuat.", "Gunakan untuk proyek lain tanpa kesepakatan.", "Cantumkan hanya nama ketua sebagai pembuat."], "Kontribusi karya perlu diakui dan penggunaan disepakati."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu menemukan video berbayar yang disalin tanpa izin di sebuah forum. Apa keputusan terbaik?", ["Gunakan akses resmi atau alternatif yang sah.", "Teruskan salinan ke seluruh anggota.", "Unggah ulang dengan nama sendiri."], "Akses resmi menghormati pembuat dan ketentuan penggunaan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, sebuah sumber ditulis ulang menggunakan kalimatmu sendiri. Apa keputusan terbaik?", ["Cantumkan sumber gagasan dan periksa ketepatan isi.", "Hapus sumber karena kata-katanya berbeda.", "Tambahkan nama penulis fiktif."], "Parafrasa tetap memerlukan pengakuan atas gagasan sumber."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu ingin memakai logo organisasi lain dalam poster yang bisa menimbulkan kesan dukungan. Apa keputusan terbaik?", ["Minta izin dan hindari kesan dukungan yang tidak benar.", "Tempel logo agar poster dianggap resmi.", "Ubah sedikit logo dan klaim dukungan resmi."], "Penggunaan identitas visual tidak boleh menyesatkan mengenai afiliasi."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kelompok akan mengunggah dokumentasi pertunjukan karya pihak lain. Apa keputusan terbaik?", ["Periksa izin dokumentasi dan publikasi sebelum membagikan.", "Anggap tiket masuk berarti izin publikasi penuh.", "Jual rekaman tanpa memeriksa izin."], "Izin menghadiri acara tidak otomatis mencakup distribusi rekaman."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, sebuah lisensi mengharuskan karya turunan dibagikan dengan ketentuan serupa. Apa keputusan terbaik?", ["Periksa dan patuhi kewajiban lisensi sebelum mendistribusikan.", "Hapus keterangan lisensi setelah mengubah karya.", "Klaim bahwa perubahan kecil menghapus kewajiban."], "Sebagian lisensi menetapkan syarat untuk distribusi karya turunan."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu menemukan kesalahan pada kredit sebuah karya yang sudah dipublikasikan. Apa keputusan terbaik?", ["Perbaiki kredit dan beri keterangan koreksi bila perlu.", "Biarkan kesalahan agar tidak merepotkan.", "Hapus semua nama pembuat."], "Koreksi atribusi menjaga kejujuran publikasi."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, teman menawarkan tugas lama untuk diserahkan sebagai tugas baru milikmu. Apa keputusan terbaik?", ["Gunakan hanya sebagai referensi yang diizinkan dan kerjakan sendiri.", "Ganti nama pada tugas lalu serahkan.", "Salin jawaban dan sembunyikan sumber."], "Integritas akademik membutuhkan pekerjaan yang jujur."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, tim hendak memakai foto dari koleksi yang dinyatakan domain publik. Apa keputusan terbaik?", ["Periksa status sumber dan batas lain seperti privasi sebelum memakai.", "Klaim semua foto di situs tersebut pasti domain publik.", "Abaikan hak privasi orang dalam foto."], "Status hak cipta tidak otomatis menghapus pertimbangan privasi."],
+      ["SMA", "Dalam kegiatan di ruang kolaborasi proyek sukarela, kamu ingin memakai kutipan yang dihasilkan AI sebagai sumber faktual. Apa keputusan terbaik?", ["Periksa sumber asli dan jangan mengarang rujukan.", "Cantumkan rujukan yang tidak pernah diperiksa.", "Anggap AI selalu menghasilkan kutipan asli."], "AI dapat menghasilkan rujukan keliru sehingga sumber harus diverifikasi."]
+    ];
+
+    // =========================================================================
+    // STATE & DOM
+    // =========================================================================
+    const state = {
+      selectedLevel: "ALL",
+      selectedCount: "10",
+      soundOn: true,
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answered: false,
+      currentOptions: [],
+      history: [],
+      reviewFilter: "all"
+    };
+
+    const STORAGE_KEY = "literasi_digital_etika_hak_cipta_v1";
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio API untuk efek suara ringan offline
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: parsed.bestScore || 0,
+          gamesPlayed: parsed.gamesPlayed || 0,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : []
+        };
+      } catch {
+        return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+      }
+    }
+
+    function saveSessionStats(newScore, newlyMasteredIndices) {
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      if (newScore > stats.bestScore) stats.bestScore = newScore;
+      const set = new Set(stats.mastered);
+      newlyMasteredIndices.forEach((idx) => set.add(idx));
+      stats.mastered = Array.from(set);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+      renderStats();
+    }
+
+    function renderStats() {
+      const stats = loadStats();
+      $("bestScoreText").textContent = stats.bestScore;
+      $("masteredText").textContent = `${stats.mastered.length} / ${BANK_SOAL.length}`;
+      $("gamesPlayedText").textContent = stats.gamesPlayed;
+    }
+
+    function initBankInfo() {
+      const counts = { SD: 0, SMP: 0, SMA: 0 };
+      BANK_SOAL.forEach(([lvl]) => { if (counts[lvl] !== undefined) counts[lvl]++; });
+      const total = BANK_SOAL.length;
+
+      $("bankBadges").innerHTML = `
+        <span class="pill">📚 Total: ${total} Kasus</span>
+        <span class="pill">🌱 SD: ${counts.SD}</span>
+        <span class="pill">🌿 SMP: ${counts.SMP}</span>
+        <span class="pill">🌳 SMA: ${counts.SMA}</span>
+      `;
+      $("cnt-ALL").textContent = `${total} kasus campuran`;
+      $("cnt-SD").textContent = `${counts.SD} kasus dasar`;
+      $("cnt-SMP").textContent = `${counts.SMP} kasus menengah`;
+      $("cnt-SMA").textContent = `${counts.SMA} kasus lanjutan`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      ["startScreen", "gameScreen", "resultScreen"].forEach((s) => {
+        $(s).classList.toggle("active", s === id);
+      });
+      $("homeBtn").style.display = id === "startScreen" ? "none" : "inline-block";
+    }
+
+    function startGame() {
+      const stats = loadStats();
+      const masteredSet = new Set([...stats.mastered,...MT.mastered().map(Number)]);
+
+      const filtered = BANK_SOAL
+        .map((q, origIdx) => ({ q, origIdx }))
+        .filter(({ q }) => state.selectedLevel === "ALL" || q[0] === state.selectedLevel);
+
+      // Prioritaskan kasus yang belum pernah dikuasai siswa
+      const unmastered = shuffle(filtered.filter((item) => !masteredSet.has(item.origIdx)));
+      const alreadyMastered = shuffle(filtered.filter((item) => masteredSet.has(item.origIdx)));
+      const orderedPool = [...unmastered, ...alreadyMastered];
+
+      const limit = state.selectedCount === "MAX"
+        ? orderedPool.length
+        : Math.min(Number(state.selectedCount), orderedPool.length);
+
+      state.deck = orderedPool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen("gameScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const { q } = state.deck[state.index];
+      const [level, scenarioText, options] = q;
+      const total = state.deck.length;
+      state.answered = false;
+
+      $("hudProgress").textContent = `${state.index + 1} / ${total}`;
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${(state.index / total) * 100}%`;
+
+      const lvlTag = $("qLevelTag");
+      lvlTag.textContent = `Jenjang ${level}`;
+      lvlTag.className = `level-tag level-${level}`;
+
+      $("qNumber").textContent = `Kasus #${state.index + 1}`;
+      $("qText").textContent = scenarioText;
+
+      // Acak posisi 3 sikap (index 0 pada data asli adalah sikap terbaik)
+      state.currentOptions = shuffle(
+        options.map((text, idx) => ({ text, isCorrect: idx === 0 }))
+      );
+
+      const keys = ["A", "B", "C"];
+      const list = $("decisionsList");
+      list.innerHTML = state.currentOptions.map((opt, idx) => `
+        <button class="decision-btn" data-idx="${idx}" type="button">
+          <span class="decision-key">${keys[idx]}</span>
+          <span class="decision-text">${opt.text}</span>
+        </button>
+      `).join("");
+
+      list.querySelectorAll(".decision-btn").forEach((btn) => {
+        btn.addEventListener("click", () => submitAnswer(Number(btn.dataset.idx)));
+      });
+
+      $("feedbackBox").className = "feedback-box";
+      $("nextWrap").classList.remove("show");
+      $("nextBtn").textContent = state.index === total - 1
+        ? "Lihat Hasil Akhir 🏆"
+        : "Lanjut Kasus Berikutnya ➜";
+    }
+
+    function submitAnswer(pickedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const { q, origIdx } = state.deck[state.index];
+      const [level, scenarioText, , reflection] = q;
+      const pickedOpt = state.currentOptions[pickedIdx];
+      const correctIdx = state.currentOptions.findIndex((o) => o.isCorrect);
+      const correctOpt = state.currentOptions[correctIdx];
+      const isRight = pickedOpt.isCorrect;
+
+      let gained = 0;
+      if (isRight) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = 10 + Math.min((state.streak - 1) * 2, 10);
+        state.score += gained;
+      } else {
+        state.streak = 0;
+      }
+
+      MT.record(String(origIdx),isRight,state.score);state.history.push({
+        origIdx,
+        level,
+        scenarioText,
+        userChoiceText: pickedOpt.text,
+        correctChoiceText: correctOpt.text,
+        reflection,
+        isRight
+      });
+
+      playTone(isRight);
+
+      const buttons = $("decisionsList").querySelectorAll(".decision-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === pickedIdx) {
+          btn.classList.add(isRight ? "picked-correct" : "picked-wrong");
+        } else if (!isRight && idx === correctIdx) {
+          btn.classList.add("reveal-right");
+        }
+      });
+
+      const keys = ["A", "B", "C"];
+      const fb = $("feedbackBox");
+      fb.className = `feedback-box show ${isRight ? "correct" : "wrong"}`;
+      $("feedbackHeadline").textContent = isRight
+        ? `🎉 Sikap Tepat (${keys[pickedIdx]})! Kamu menjunjung tinggi etika & hak cipta kreatif.`
+        : `💡 Kurang tepat! Sikap terbaik adalah opsi ${keys[correctIdx]}.`;
+      $("feedbackPoints").textContent = isRight ? `+${gained} poin` : "+0 poin";
+      $("feedbackDesc").textContent = reflection;
+
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextWrap").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.deck.length;
+      const wrong = total - state.correctCount;
+      const acc = Math.round((state.correctCount / total) * 100);
+      const newlyMastered = state.history.filter((h) => h.isRight).map((h) => h.origIdx);
+
+      saveSessionStats(state.score, newlyMastered);
+
+      let emoji = "🌱";
+      let title = "Kreator Muda Berintegritas";
+      let sub = "Langkah awal yang baik! Pelajari ulasan sikap di bawah agar pemahamanmu tentang hak cipta dan atribusi makin kuat.";
+      if (acc >= 90) {
+        emoji = "🏆";
+        title = "Duta Integritas & Hak Cipta Kreatif";
+        sub = "Luar biasa! Kamu sangat memahami orisinalitas karya, lisensi kreatif, sitasi jujur, dan perlindungan kekayaan intelektual.";
+      } else if (acc >= 75) {
+        emoji = "©️";
+        title = "Pelindung Karya & Etika Digital";
+        sub = "Hebat! Sebagian besar dilema hak cipta dan etika berkarya berhasil kamu sikapi dengan penuh integritas.";
+      } else if (acc >= 55) {
+        emoji = "🎨";
+        title = "Penjelajah Etika Kreatif";
+        sub = "Cukup mantap! Terus berlatih agar seluruh 320 studi kasus etika dan hak cipta digital dapat kamu kuasai.";
+      }
+
+      $("rankEmoji").textContent = emoji;
+      $("rankTitle").textContent = title;
+      $("rankSub").textContent = sub;
+      $("resScore").textContent = state.score;
+      $("resAcc").textContent = `${acc}%`;
+      $("resRatio").textContent = `${state.correctCount} / ${wrong}`;
+      $("resBestStreak").textContent = `🔥 ${state.bestStreak}`;
+
+      state.reviewFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderReview();
+      showScreen("resultScreen");
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isRight)
+        : state.history;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="review-item ok"><div class="review-q">🎯 Sempurna! Tidak ada sikap keliru pada sesi ini.</div></div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => `
+        <div class="review-item ${item.isRight ? "ok" : "bad"}">
+          <div class="review-q">${idx + 1}. [${item.level}] ${item.scenarioText}</div>
+          <div class="review-meta">
+            ${item.isRight
+              ? `✅ <strong>Sikapmu (Tepat):</strong> ${item.correctChoiceText}`
+              : `❌ <strong>Pilihanmu:</strong> ${item.userChoiceText}<br/>✅ <strong>Sikap Terbaik:</strong> ${item.correctChoiceText}`
+            }
+          </div>
+          <div class="review-exp">💡 ${item.reflection}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("#levelOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.querySelectorAll("#countOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = btn.dataset.count;
+      });
+    });
+
+    $("startBtn").addEventListener("click", startGame);
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("replayBtn").addEventListener("click", startGame);
+    $("backMenuBtn").addEventListener("click", () => showScreen("startScreen"));
+    $("homeBtn").addEventListener("click", () => showScreen("startScreen"));
+
+    $("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggle").textContent = state.soundOn ? "🔊 Suara" : "🔇 Bisukan";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("gameScreen").classList.contains("active")) return;
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        if (key === "1" || key === "a") submitAnswer(0);
+        if (key === "2" || key === "b") submitAnswer(1);
+        if (key === "3" || key === "c") submitAnswer(2);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    initBankInfo();
+    renderStats();
+  
+const MT = (()=>{
+ const key='sln.mastery.v1.20'; let data={items:{},attempts:0,correct:0,best:0},available=true;
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&x.items)data=x;}catch(e){available=false;}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch(e){available=false;}};
+ const id=(l,x)=>l+':'+BANK[l].indexOf(x);
+ const wordId=(l,x)=>l+':'+BANK[l].findIndex(y=>y.w===x.w&&y.h===x.h);
+ const known=()=>(()=>{try{return (loadStats().mastered||[]).map(String)}catch(e){return []}})();
+ const levels=()=>[...new Set(BANK_SOAL.map(q=>q[0]))].map(l=>({name:({SD1:'SD 1–3',SD2:'SD 4–6',SMA:'SMA/SMK'})[l]||l,ids:BANK_SOAL.flatMap((q,i)=>q[0]===l?[String(i)]:[])}));
+ const ids=()=>levels().flatMap(x=>x.ids);
+ const mastered=()=>[...new Set([...known(),...Object.keys(data.items).filter(k=>data.items[k].ok)])].filter(k=>ids().includes(k));
+ const prioritize=(arr,keyFn)=>{const m=new Set(mastered());return arr.slice().sort((a,b)=>Number(m.has(keyFn(a)))-Number(m.has(keyFn(b))));};
+ function render(){const el=document.getElementById('sln-mastery-panel');if(!el)return;const all=ids(),m=new Set(mastered()),done=new Set([...m,...Object.keys(data.items)]);let count=all.filter(k=>done.has(k)).length;const pct=all.length?Math.round(m.size/all.length*100):0;el.querySelector('[data-metrics]').textContent=`Dikerjakan ${count}/${all.length} · Dikuasai ${m.size} (${pct}%) · Akurasi ${data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—'} · Rekor baru ${data.best}`;el.querySelector('progress').max=all.length||1;el.querySelector('progress').value=m.size;el.querySelector('[data-levels]').textContent=levels().map(l=>l.name+': '+l.ids.filter(k=>m.has(k)).length+'/'+l.ids.length).join(' · ');el.querySelector('[data-storage]').textContent=available?'Progres lokal; akurasi dihitung sejak pembaruan.':'Penyimpanan lokal tidak tersedia; progres hanya sementara.';}
+ function record(k,ok,score,skip=false){if(!ids().includes(k))return;const x=data.items[k]||{ok:false};x.ok=x.ok||!!ok;data.items[k]=x;if(!skip){data.attempts++;if(ok)data.correct++;}data.best=Math.max(data.best,Number(score)||0);save();render();}
+ const panel=document.createElement('section');panel.id='sln-mastery-panel';panel.setAttribute('aria-label','Progres pembelajaran');panel.innerHTML='<strong>Progres pembelajaran</strong><p data-metrics></p><progress value="0" max="1" aria-label="Penguasaan soal"></progress><p data-levels></p><small data-storage></small>';const host=document.querySelector('.app')||document.querySelector('main')||document.body;host.append(panel);queueMicrotask(render);
+ return {id,wordId,record,prioritize,mastered};
+})();
+</script>
+</body>
+</html>
