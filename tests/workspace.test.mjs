@@ -16,6 +16,7 @@ test("index loads every declared local stylesheet and script", () => {
 
   assert.ok(resources.includes("materials-ui.js"));
   assert.ok(resources.includes("content/sains.js"));
+  assert.match(html, /id="materials-root"/);
   resources.forEach((resource) => {
     assert.ok(fs.existsSync(path.join(root, resource)), `Missing local resource: ${resource}`);
   });
