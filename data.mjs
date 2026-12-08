@@ -63,6 +63,11 @@ const SECTIONS = Object.freeze([
     description: "Panduan bagi guru untuk mempersiapkan, melaksanakan, dan melaporkan proyek literasi.",
   },
   {
+    id: "fasilitas-ketentuan",
+    label: "Fasilitas dan Ketentuan Program",
+    description: "Perbandingan fasilitas Paket Dasar, Lengkap, dan Optimal serta ketentuan pemanfaatannya.",
+  },
+  {
     id: "kelas",
     label: "Kelas",
     description: "Urutan belajar yang disarankan, deskripsi kelas, dan akses langsung ke Nyalaakademi.",
@@ -75,12 +80,7 @@ const SECTIONS = Object.freeze([
   {
     id: "pengumpulan-proyek",
     label: "Pengumpulan Proyek",
-    description: "Ruang untuk petunjuk pengumpulan, format berkas, dan status kiriman proyek.",
-  },
-  {
-    id: "fasilitas-ketentuan",
-    label: "Fasilitas dan Ketentuan Program",
-    description: "Perbandingan fasilitas Paket Dasar, Lengkap, dan Optimal serta ketentuan pemanfaatannya.",
+    description: "Panduan lima langkah mengunggah proyek melalui dashboard Nyalanesia.",
   },
   {
     id: "tools-implementasi",
