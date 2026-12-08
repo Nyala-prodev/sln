@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rantai Kehidupan — Eco Warrior (320 Soal)</title>
+  <style>
+    :root {
+      --bg-1: #dcfce7;
+      --bg-2: #f0fdf4;
+      --bg-3: #fef9c3;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --primary-light: #bbf7d0;
+      --accent: #0284c7;
+      --ok: #16a34a;
+      --bad: #dc2626;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(21, 128, 61, 0.13);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(21, 128, 61, 0.16);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 60%, #22c55e 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* START SCREEN */
+    .hero-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #fefce8 100%);
+      border: 1px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.24rem;
+      color: #14532d;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .bank-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 0 9px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #f0fdf4;
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .best-bar {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .best-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #22c55e 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #f0fdf4;
+    }
+
+    /* GAME SCREEN */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .hud-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hud-item strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #15803d, #4ade80);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .level-SD { background: #dcfce7; color: #166534; }
+    .level-SMP { background: #dbeafe; color: #1e40af; }
+    .level-SMA { background: #fef3c7; color: #92400e; }
+
+    .q-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .domino-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 1.13rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    .domino-arrow {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .impact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .impact-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .impact-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0fdf4;
+      transform: translateX(3px);
+    }
+
+    .impact-badge {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .impact-btn:hover:not(:disabled) .impact-badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .impact-text {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .impact-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+    }
+
+    .impact-btn.picked-correct {
+      opacity: 1 !important;
+      border-color: var(--ok);
+      background: #f0fdf4;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .impact-btn.picked-correct .impact-badge {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .impact-btn.picked-wrong {
+      opacity: 1 !important;
+      border-color: var(--bad);
+      background: #fef2f2;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    .impact-btn.picked-wrong .impact-badge {
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    .impact-btn.reveal-right {
+      opacity: 0.95 !important;
+      border-color: var(--ok);
+      border-style: dashed;
+      background: #f0fdf4;
+    }
+
+    .impact-btn.reveal-right .impact-badge {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-desc {
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* RESULT SCREEN */
+    .result-hero {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #f0fdf4 0%, #fefce8 100%);
+      border: 1px solid #bbf7d0;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rank-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #14532d;
+    }
+
+    .rank-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .result-actions .primary-btn {
+      margin-top: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left-color: var(--ok); }
+    .review-item.bad { border-left-color: var(--bad); }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hud, .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .q-text {
+        font-size: 1.03rem;
+      }
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* SLN Design System v1 — standalone visual layer */
+:root{--sln-accent:#167447;--sln-dark:#105332;--sln-soft:#e0f5e6;--sln-bg:#f4fcf6;--sln-ink:#17243b;--sln-muted:#526178;--sln-line:#d9e2ef;--sln-shadow:0 5px 0 #dfe6ef,0 12px 28px #20304a0c;--primary:var(--sln-accent);--primary-dark:var(--sln-dark);--primary-light:var(--sln-soft);--primary-soft:var(--sln-soft);--text:var(--sln-ink);--text-muted:var(--sln-muted);--radius:20px;--border:var(--sln-line)}
+body{background:linear-gradient(145deg,var(--sln-soft),var(--sln-bg) 45%,#fff);color:var(--sln-ink);font-family:Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;min-width:0}
+button,input,select{font-family:inherit} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sln-accent);outline-offset:3px} button{touch-action:manipulation} 
+body{padding:20px 12px 36px}.app{max-width:880px;border:1px solid var(--sln-line);border-radius:20px;box-shadow:var(--sln-shadow)}.topbar{background:linear-gradient(125deg,var(--sln-dark),var(--sln-accent));padding:16px 20px}.brand h1{font-size:1.15rem;line-height:1.3}.brand-icon{border:1px solid #ffffff55;border-radius:12px}.brand p{font-size:.8rem}.screen{padding:22px}.hero-box{background:linear-gradient(125deg,var(--sln-soft),var(--sln-bg));border:1px solid var(--sln-line);border-radius:18px;position:relative;overflow:hidden}.hero-box h2{color:var(--sln-dark);font-size:1.4rem}.hero-box p{color:var(--sln-muted)}.pill{border-color:var(--sln-line);color:var(--sln-dark)}.choice-card{border-color:var(--sln-line);border-radius:14px;min-height:58px}.choice-card.selected{background:var(--sln-soft);border-color:var(--sln-accent);box-shadow:0 0 0 2px var(--sln-soft)}.primary-btn{background:var(--sln-accent);box-shadow:0 4px 0 var(--sln-dark);border-radius:14px;min-height:48px}.secondary-btn{border-color:var(--sln-line);min-height:44px}.hud-item,.stat-card,.best-bar{border-color:var(--sln-line);border-radius:14px;background:var(--sln-bg)}.progress-fill{background:var(--sln-accent)}.progress-wrap{background:var(--sln-soft)}.question-card{border-color:var(--sln-line);border-radius:18px;background:var(--sln-bg)}.q-text{color:var(--sln-ink);overflow-wrap:anywhere}.scenario-label,.feed-label,.topic-tag,.clue-label,.domino-label{background:var(--sln-soft);color:var(--sln-dark)}.option-btn,.decision-btn,.phenomenon-btn,.impact-btn,.verdict-btn{min-height:48px;border-radius:14px}.option-btn:not(:disabled),.decision-btn:not(:disabled),.phenomenon-btn:not(:disabled),.impact-btn:not(:disabled),.verdict-btn:not(:disabled){border-color:var(--sln-line)}.result-hero{border-radius:18px}.icon-btn{min-height:40px}.sln-emblem{width:80px;height:80px;float:right;margin:0 0 10px 12px;filter:drop-shadow(0 3px 0 #24304b15)}@media(max-width:550px){body{padding:10px 8px 24px}.screen{padding:15px}.topbar{padding:12px}.hero-box h2{font-size:1.15rem}.sln-emblem{width:58px;height:58px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-item{min-width:0}.options-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-card{min-width:0}.brand h1{font-size:1rem}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>#sln-mastery-panel{margin:16px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#17243b;font:14px/1.5 system-ui,sans-serif}#sln-mastery-panel p{margin:6px 0}#sln-mastery-panel progress{width:100%;height:12px;accent-color:var(--primary,#3356bd)}#sln-mastery-panel small{color:#475569}</style></head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🕸️</div>
+        <div>
+          <h1>Rantai Kehidupan</h1>
+          <p>SLN Mini Games · Literasi Sains • Efek Domino Ekosistem</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" type="button" title="Suara">🔊 Suara</button>
+        <button id="homeBtn" class="icon-btn" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box"><svg class="sln-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="7" y="7" width="86" height="86" rx="24" fill="#167447"/><circle cx="81" cy="19" r="5" fill="#ffe18a"/><path d="M27 62l21-20 25 18M48 42V25" stroke="white" stroke-width="5" fill="none"/><g fill="#ffe18a"><circle cx="27" cy="62" r="9"/><circle cx="48" cy="42" r="9"/><circle cx="73" cy="60" r="9"/><circle cx="48" cy="25" r="7"/></g></svg>
+        <h2>Lacak Efek Domino Tindakan Kita di Alam!</h2>
+        <p>Di alam, tidak ada tindakan yang berdiri sendiri. Pilih <strong>1 dari 3 dampak rantai kehidupan</strong> yang paling tepat terjadi akibat kebiasaan manusia atau perubahan ekosistem berikut.</p>
+        <div class="bank-badges" id="bankBadges"></div>
+      </div>
+
+      <div class="section-label">1. Pilih Jenjang</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="choice-card selected" data-level="ALL" type="button">
+          <strong>🌍 Semua Jenjang</strong>
+          <span id="cnt-ALL">320 skenario campuran</span>
+        </button>
+        <button class="choice-card" data-level="SD" type="button">
+          <strong>🌱 SD</strong>
+          <span id="cnt-SD">107 skenario dasar</span>
+        </button>
+        <button class="choice-card" data-level="SMP" type="button">
+          <strong>🌿 SMP</strong>
+          <span id="cnt-SMP">107 skenario menengah</span>
+        </button>
+        <button class="choice-card" data-level="SMA" type="button">
+          <strong>🌳 SMA</strong>
+          <span id="cnt-SMA">106 skenario lanjutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Pilih Jumlah Skenario per Sesi</div>
+      <div class="option-grid" id="countOptions">
+        <button class="choice-card selected" data-count="10" type="button">
+          <strong>⚡ 10 Skenario</strong>
+          <span>Main cepat (~2 menit)</span>
+        </button>
+        <button class="choice-card" data-count="20" type="button">
+          <strong>🎯 20 Skenario</strong>
+          <span>Latihan standar</span>
+        </button>
+        <button class="choice-card" data-count="35" type="button">
+          <strong>🔥 35 Skenario</strong>
+          <span>Tantangan penuh</span>
+        </button>
+        <button class="choice-card" data-count="MAX" type="button">
+          <strong>🏆 Semua Tersedia</strong>
+          <span>Mode maraton</span>
+        </button>
+      </div>
+
+      <div class="best-bar">
+        <span>🏅 Skor Tertinggi: <strong id="bestScoreText">0</strong></span>
+        <span>✅ Dikuasai: <strong id="masteredText">0 / 320</strong></span>
+        <span>📊 Sesi Selesai: <strong id="gamesPlayedText">0</strong></span>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">🚀 Mulai Misi Ekosistem</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <small>Progres</small>
+          <strong id="hudProgress">1 / 10</strong>
+        </div>
+        <div class="hud-item">
+          <small>Skor</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Streak</small>
+          <strong id="hudStreak">🔥 0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Benar</small>
+          <strong id="hudCorrect">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span id="qLevelTag" class="level-tag level-SD">Jenjang SD</span>
+          <span id="qNumber" class="q-number">Skenario #1</span>
+        </div>
+        <div class="domino-label">⚡ Pemicu / Tindakan:</div>
+        <div id="qText" class="q-text">Memuat skenario...</div>
+        <div class="domino-arrow">⬇️ Apa dampak rantai kehidupan yang paling tepat terjadi?</div>
+      </div>
+
+      <div class="impact-list" id="impactList">
+        <button id="optBtn0" class="impact-btn" type="button">
+          <span class="impact-badge">A</span>
+          <span class="impact-text" id="optText0">Opsi A</span>
+        </button>
+        <button id="optBtn1" class="impact-btn" type="button">
+          <span class="impact-badge">B</span>
+          <span class="impact-text" id="optText1">Opsi B</span>
+        </button>
+        <button id="optBtn2" class="impact-btn" type="button">
+          <span class="impact-badge">C</span>
+          <span class="impact-text" id="optText2">Opsi C</span>
+        </button>
+      </div>
+
+      <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+        <div class="feedback-title">
+          <span id="feedbackHeadline"></span>
+          <span id="feedbackPoints"></span>
+        </div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="primary-btn" type="button">Lanjut Skenario Berikutnya ➜</button>
+      </div>
+
+      <div class="shortcut-hint">Pintasan keyboard: <strong>1 / 2 / 3</strong> atau <strong>A / B / C</strong> = Pilih Dampak • <strong>Enter / Spasi</strong> = Lanjut</div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankEmoji" class="rank-emoji">🌟</div>
+        <div id="rankTitle" class="rank-title">Penjaga Rantai Kehidupan</div>
+        <div id="rankSub" class="rank-sub">Luar biasa! Kamu memahami keterkaitan setiap makhluk hidup dan tindakan kita.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <small>Skor Akhir</small>
+          <strong id="resScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Akurasi</small>
+          <strong id="resAcc">0%</strong>
+        </div>
+        <div class="stat-card">
+          <small>Benar / Salah</small>
+          <strong id="resRatio">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Streak Terbaik</small>
+          <strong id="resBestStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="replayBtn" class="primary-btn" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <button id="backMenuBtn" class="secondary-btn" type="button">⚙️ Ganti Pengaturan</button>
+      </div>
+
+      <div class="review-header">
+        <h3>📝 Ulasan Efek Domino & Refleksi</h3>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Salah Saja</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL: 320 entri; SD: 107, SMP: 107, SMA: 106. Soal lama dipertahankan; soal baru di akhir.
+    // Format: [jenjang, skenario, [opsi0, opsi1, opsi2], indexBenar, refleksi]
+    // Catatan: Urutan opsi 0,1,2 diacak otomatis tiap tampil agar tidak hafalan posisi.
+    // =========================================================================
+    const BANK_SOAL = [
+      // ==================== SD: 105 SKENARIO ====================
+      ["SD", "Minyak goreng bekas (jelantah) dituang langsung ke lubang wastafel cuci piring.", [
+        "Minyak membeku menyumbat pipa dan menutup permukaan air sungai sehingga ikan sulit bernapas",
+        "Minyak berubah menjadi makanan bergizi yang membuat ikan sungai tumbuh sangat besar",
+        "Air selokan menjadi lebih jernih karena minyak mengikat semua lumpur di dasar sungai"
+      ], 0, "Satu liter minyak jelantah dapat mencemari ribuan liter air; kumpulkan dalam botol bekas untuk disetor ke pengepul."],
+      ["SD", "Warga rutin membuang bungkus plastik dan botol bekas ke selokan depan rumah.", [
+        "Aliran air hujan tersumbat sampah sehingga air meluap menjadi banjir dan sampah terbawa ke laut",
+        "Sampah plastik akan larut menjadi air bersih sebelum sampai ke muara sungai",
+        "Ikan-ikan kecil memakai botol plastik sebagai rumah permanen yang aman"
+      ], 0, "Banjir sering berawal dari sampah kecil yang dianggap sepele di selokan sekitar rumah kita."],
+      ["SD", "Semua katak di sawah ditangkap besar-besaran hingga jumlahnya hampir habis.", [
+        "Populasi serangga hama padi dan nyamuk melonjak tajam karena pemangsa alaminya hilang",
+        "Tanaman padi tumbuh dua kali lebih cepat karena tidak ada katak yang melompat",
+        "Air sawah menjadi lebih manis dan tidak lagi membutuhkan sinar matahari"
+      ], 0, "Katak adalah sahabat petani yang memakan puluhan serangga hama setiap malam."],
+      ["SD", "Banyak pohon peneduh di sekitar sekolah ditebang tanpa ditanam kembali.", [
+        "Udara sekitar sekolah menjadi lebih panas, berdebu, dan burung kehilangan tempat bersarang",
+        "Curah hujan di halaman sekolah meningkat drastis sepanjang musim kemarau",
+        "Tanah halaman menjadi lebih lembap dan kaya oksigen karena terkena panas langsung"
+      ], 0, "Pohon berfungsi seperti payung raksasa dan pabrik oksigen alami bagi lingkungan sekolah."],
+      ["SD", "Anak-anak menanam bunga warna-warni di halaman rumah dan taman sekolah.", [
+        "Lebah dan kupu-kupu datang membantu penyerbukan sehingga tanaman lebih mudah berbuah",
+        "Semua cacing tanah akan pergi menjauh karena tidak menyukai aroma bunga",
+        "Tanah di sekitar pot mengeras menjadi batu dalam waktu satu minggu"
+      ], 0, "Menanam tanaman berbunga menjaga kelestarian serangga penyerbuk yang menopang pangan kita."],
+      ["SD", "Kantong plastik bening terbawa angin dari pantai masuk ke perairan laut.", [
+        "Penyu laut mengira plastik itu ubur-ubur, lalu memakannya hingga tersumbat pencernaannya",
+        "Plastik bening berubah menjadi rumput laut segar dalam waktu dua hari",
+        "Air laut menjadi lebih asin dan hangat sehingga terumbu karang cepat membesar"
+      ], 0, "Mengurangi kantong plastik sekali pakai saat berwisata langsung menyelamatkan nyawa penyu dan biota laut."],
+      ["SD", "Sisa nasi, kulit buah, dan daun kering diolah menjadi pupuk kompos di rumah.", [
+        "Sampah rumah tangga berkurang drastis dan tanah kebun menjadi gembur serta subur",
+        "Tanah kebun menjadi beracun sehingga semua akar tanaman layu",
+        "Tumpukan sampah di truk pengangkut bertambah dua kali lipat lebih berat"
+      ], 0, "Mengompos mengubah sisa dapur yang semula bau menjadi nutrisi terbaik bagi tanaman."],
+      ["SD", "Baterai bekas mainan dibuang sembarangan ke tanah kebun belakang rumah.", [
+        "Zat kimia berbahaya dari baterai merembes ke tanah dan mencemari air sumur warga",
+        "Baterai memberi tenaga listrik agar tanaman cabai tumbuh menyala di malam hari",
+        "Cacing tanah memakan baterai sehingga tubuhnya menjadi lebih kuat"
+      ], 0, "Baterai termasuk limbah berbahaya (B3); simpan terpisah dan serahkan ke titik pengumpulan e-waste."],
+      ["SD", "Keluarga membiasakan mematikan lampu dan alat elektronik saat tidak digunakan.", [
+        "Pemakaian batu bara di pembangkit listrik berkurang sehingga udara lebih bersih dari asap",
+        "Kabel listrik di dinding menjadi cepat dingin dan tidak bisa mengalirkan arus lagi",
+        "Lampu di rumah menjadi redup selamanya karena jarang dinyalakan"
+      ], 0, "Hemat listrik di rumah adalah cara termudah seorang Eco Warrior mengurangi polusi udara."],
+      ["SD", "Seseorang membakar tumpukan sampah plastik dan ban bekas di sore hari.", [
+        "Asap beracun terhirup warga sekitar, memicu sesak napas, dan mengotori udara",
+        "Asap plastik berubah menjadi awan hujan yang menyuburkan kebun sayur",
+        "Abu pembakaran plastik langsung berubah menjadi pupuk organik super"
+      ], 0, "Jangan pernah membakar sampah plastik; pilah dan salurkan ke bank sampah atau pendaur ulang."],
+      ["SD", "Ular sawah diburu hingga punah karena dianggap menakutkan oleh warga.", [
+        "Populasi tikus sawah meledak tidak terkendali dan memakan habis tanaman padi petani",
+        "Burung pipit berubah menjadi pemakan tikus sehingga panen padi meningkat",
+        "Air irigasi sawah mengalir lebih deras tanpa hambatan"
+      ], 0, "Setiap hewan punya peran penting; hilangnya ular sawah membuat hama tikus merajalela."],
+      ["SD", "Seluruh halaman rumah ditutup semen dan beton tanpa menyisakan tanah atau rumput.", [
+        "Air hujan tidak bisa meresap ke tanah sehingga mudah terjadi genangan dan cadangan air berkurang",
+        "Air hujan langsung tersimpan bersih di bawah lapisan semen beton",
+        "Suhu teras rumah menjadi jauh lebih sejuk dibanding halaman berumput"
+      ], 0, "Menyisakan area tanah berumput atau membuat lubang biopori membantu bumi menyimpan air hujan."],
+      ["SD", " Siswa membawa botol minum isi ulang (tumbler) dan kotak bekal sendiri setiap hari.", [
+        "Tumpukan sampah plastik dan styrofoam di kantin sekolah berkurang sangat banyak",
+        "Air minum di dalam tumbler berubah rasa menjadi pahit karena dipakai berulang",
+        "Petugas kebersihan sekolah kehilangan pekerjaan karena tidak ada sampah sama sekali"
+      ], 0, "Satu kebiasaan membawa tumbler mencegah ratusan botol plastik sekali pakai menumpuk tiap tahun."],
+      ["SD", "Air bekas cucian deterjen dalam jumlah banyak dialirkan langsung ke kolam ikan.", [
+        "Busa kimia merusak insang ikan dan membuat ikan lemas hingga mati kekurangan oksigen",
+        "Sisik ikan menjadi lebih bersih mengilap dan ikan berenang lebih lincah",
+        "Tumbuhan air tumbuh subur menghasilkan buah yang manis"
+      ], 0, "Gunakan sabun dan deterjen secukupnya agar perairan sekitar tetap ramah bagi ikan."],
+      ["SD", "Burung-burung pemakan buah di taman kota dilindungi dan tidak ditembaki.", [
+        "Biji buah tersebar secara alami ke berbagai tempat sehingga pohon-pohon baru tumbuh",
+        "Semua pohon di taman berhenti berbuah karena dimakan burung",
+        "Udara kota menjadi bising sehingga tanaman tidak bisa berfotosintesis"
+      ], 0, "Burung adalah penanam pohon alami yang membantu menghijaukan kota tanpa biaya."],
+      ["SD", "Keran air dibiarkan mengalir deras selama 5 menit setiap kali menggosok gigi.", [
+        "Puluhan liter air bersih terbuang sia-sia setiap hari sehingga cadangan air menipis",
+        "Pipa air rumah menjadi lebih bersih dan bebas dari lumut",
+        "Air yang terbuang langsung kembali bersih ke dalam tangki air rumah"
+      ], 0, "Gunakan gelas kumur atau tutup keran saat menyikat gigi untuk menghemat air bersih."],
+      ["SD", "Nelayan menggunakan bahan peledak (bom ikan) di area terumbu karang.", [
+        "Terumbu karang hancur berkeping-keping sehingga ikan kecil kehilangan rumah dan makanan",
+        "Terumbu karang tumbuh makin cepat karena terkena getaran ledakan",
+        "Air laut menjadi lebih jernih dan dipenuhi ikan besar keesokan harinya"
+      ], 0, "Terumbu karang butuh puluhan tahun untuk tumbuh; merusaknya berarti menghancurkan masa depan ikan laut."],
+      ["SD", "Kertas buku tulis yang masih kosong di bagian belakang dibuang begitu saja.", [
+        "Permintaan bubur kayu meningkat sehingga lebih banyak pohon di hutan harus ditebang",
+        "Kertas bekas tersebut otomatis tumbuh menjadi bibit pohon baru di tempat sampah",
+        "Hutan menjadi lebih lebat karena pabrik kertas menanam lebih banyak plastik"
+      ], 0, "Gunakan buku tulis sampai halaman terakhir atau jadikan kertas coretan matematika."],
+      ["SD", "Cacing tanah dibiarkan hidup subur di dalam pot dan bedengan kebun sayur.", [
+        "Terowongan kecil buatan cacing melancarkan udara dan air masuk ke akar tanaman",
+        "Cacing tanah memakan habis semua batang pohon hingga tumbang",
+        "Tanah pot berubah menjadi pasir kering yang tidak bisa ditanami"
+      ], 0, "Keberadaan cacing tanah adalah tanda bahwa tanah di kebun kita sehat dan kaya bahan organik."],
+      ["SD", "Orang-orang melepaskan ratusan balon gas warna-warni ke langit saat acara perayaan.", [
+        "Balon yang pecah di ketinggian jatuh ke laut dan hutan lalu tertelan hewan liar",
+        "Balon terbang sampai ke luar angkasa dan tidak pernah kembali ke bumi",
+        "Karet balon berubah menjadi makanan lezat bagi burung elang"
+      ], 0, "Ganti pelepasan balon dengan menanam pohon bersama atau menggunakan dekorasi kain pakai ulang."],
+      ["SD", "Makanan yang diambil di piring sering tidak dihabiskan dan dibuang ke tempat sampah.", [
+        "Energi air dan tenaga petani terbuang percuma, sementara sampah membusuk menimbulkan bau dan gas",
+        "Sisa makanan di tong sampah otomatis dikirim ke hewan ternak yang kelaparan",
+        "Piring menjadi lebih awet karena tidak terlalu sering dicuci bersih"
+      ], 0, "Ambil porsi secukupnya; menghargai makanan berarti menghargai bumi dan kerja keras petani."],
+      ["SD", "Pohon-pohon bakau (mangrove) di tepi pantai dijaga dan ditanam kembali oleh warga.", [
+        "Ombak besar tertahan akar bakau sehingga pantai tidak terkikis dan kepiting punya rumah",
+        "Air laut berubah menjadi air tawar yang bisa langsung diminum tanpa dimasak",
+        "Pasir pantai hilang seluruhnya karena diserap oleh akar pohon bakau"
+      ], 0, "Hutan mangrove adalah benteng alami pesisir sekaligus tempat asuhan ikan dan kepiting."],
+      ["SD", "Seseorang membuang pecahan botol kaca tanpa dibungkus ke tempat sampah terbuka.", [
+        "Petugas kebersihan dan hewan liar yang mencari makan berisiko terluka parah",
+        "Pecahan kaca akan meleleh terkena sinar matahari pagi dan menyatu dengan tanah",
+        "Kaca pecah membantu menyuburkan rumput liar di sekitar tong sampah"
+      ], 0, "Bungkus pecahan kaca dengan kardus tebal dan beri tanda agar tidak melukai siapa pun."],
+      ["SD", "Lampu kamar mandi dan teras tetap dibiarkan menyala terang sepanjang siang hari.", [
+        "Energi listrik terbuang percuma dan tagihan listrik keluarga membengkak",
+        "Sinar lampu siang hari membantu tanaman di teras berfotosintesis lebih cepat",
+        "Bola lampu menjadi lebih awet jika tidak pernah dimatikan sama sekali"
+      ], 0, "Biasakan mengecek saklar lampu setiap pagi saat matahari sudah menerangi rumah."],
+      ["SD", "Keluarga memilih berjalan kaki atau naik sepeda saat belanja ke warung dekat rumah.", [
+        "Asap knalpot berkurang, udara kampung lebih segar, dan tubuh anggota keluarga lebih sehat",
+        "Jalanan menjadi lebih macet karena sepeda berjalan lebih lambat dari mobil",
+        "Ban sepeda merusak aspal jalan lebih parah daripada truk bermuatan berat"
+      ], 0, "Mengurangi perjalanan kendaraan bermotor jarak pendek langsung memangkas polusi udara lokal."],
+      ["SD", "Pengunjung kebun binatang melemparkan bungkus makanan plastik ke kandang satwa.", [
+        "Satwa dapat menelan plastik tersebut hingga sakit parah atau mengalami penyumbatan perut",
+        "Satwa memakai plastik itu sebagai selimut hangat di malam hari",
+        "Petugas kebun binatang lebih mudah membersihkan kandang yang penuh plastik"
+      ], 0, "Hormati satwa dengan tidak memberi makan sembarangan dan selalu membuang sampah pada tempatnya."],
+      ["SD", "Warga membuat lubang resapan biopori di halaman rumah dan gang kampung.", [
+        "Air hujan cepat meresap ke tanah sehingga genangan banjir berkurang dan tanah tetap lembap",
+        "Lubang biopori menyebabkan rumah menjadi miring dan ambles ke bawah",
+        "Air di dalam sumur warga berubah warna menjadi hitam pekat"
+      ], 0, "Biopori adalah lubang kecil berjuta manfaat untuk mencegah banjir sekaligus membuat kompos."],
+      ["SD", "Tisu basah dibuang ke dalam lubang kloset kamar mandi setelah dipakai.", [
+        "Serat plastik pada tisu basah tidak hancur sehingga menyumbat pipa saluran pembuangan",
+        "Tisu basah larut seketika seperti gula di dalam air dingin",
+        "Air di saluran pembuangan menjadi harum dan bebas dari kuman"
+      ], 0, "Tisu basah mengandung serat sintetis; buanglah ke tempat sampah residu, bukan ke kloset."],
+      ["SD", "Petani menggunakan burung hantu (Tyto alba) untuk menjaga area persawahan.", [
+        "Tikus sawah berkurang secara alami tanpa perlu menebar racun kimia berbahaya",
+        "Burung hantu memakan semua bulir padi yang sudah menguning di sawah",
+        "Katak dan ikan di sawah ikut punah karena dimangsa burung hantu"
+      ], 0, "Memanfaatkan musuh alami hama menjaga keseimbangan ekosistem sawah tetap sehat."],
+      ["SD", "Pakaian dan mainan yang sudah tidak dipakai tapi masih bagus disimpan menumpuk hingga rusak.", [
+        "Manfaat barang terbuang percuma, padahal jika disumbangkan bisa mengurangi produksi barang baru",
+        "Mainan lama di lemari akan berubah menjadi mainan model terbaru secara otomatis",
+        "Menumpuk barang di kamar membuat udara kamar menjadi lebih kaya oksigen"
+      ], 0, "Berbagi barang layak pakai memperpanjang umur benda dan meringankan beban bumi."],
+      ["SD", "Sampah puntung rokok dibuang sembarangan di taman bermain anak.", [
+        "Zat beracun nikotin dan serat plastiknya mencemari tanah serta berbahaya jika tertelan balita",
+        "Puntung rokok cepat terurai menjadi pupuk bunga mawar dalam sehari",
+        "Burung gereja memakai puntung rokok sebagai makanan bergizi untuk anaknya"
+      ], 0, "Filter rokok terbuat dari serat plastik dan menyimpan racun berbahaya bagi lingkungan."],
+      ["SD", "Air bekas bilasan terakhir cucian baju dipakai untuk mengepel teras atau menyiram halaman.", [
+        "Pemakaian air bersih berkurang sehingga cadangan air sumur atau PDAM lebih awet",
+        "Lantai teras menjadi licin selamanya dan tidak bisa kering",
+        "Tanah halaman menjadi keracunan logam berat dari air bilasan terakhir"
+      ], 0, "Memakai ulang air yang masih cukup bersih (reuse) adalah kebiasaan cerdas hemat air."],
+      ["SD", "Pohon-pohon besar di lereng bukit ditebang habis untuk membuka lahan tanpa terasering.", [
+        "Akar penahan tanah hilang sehingga saat hujan lebat mudah terjadi tanah longsor dan banjir bandang",
+        "Air hujan mengalir lebih jernih dan tenang menuju desa di bawah bukit",
+        "Tanah lereng bukit menjadi lebih keras dan subur untuk semua tanaman"
+      ], 0, "Akar pepohonan mengikat tanah dan menyerap air hujan seperti spons raksasa."],
+      ["SD", "Siswa memilih jajan makanan tradisional yang dibungkus daun pisang dibanding plastik berlapis.", [
+        "Bungkus daun pisang mudah terurai menjadi tanah subur tanpa meninggalkan sampah plastik",
+        "Daun pisang membuat makanan menjadi beracun jika dibiarkan lebih dari 10 menit",
+        "Sampah daun pisang membutuhkan waktu 500 tahun untuk membusuk di tanah"
+      ], 0, "Kemasan alami Nusantara seperti daun pisang dan daun jati sangat ramah bagi bumi."],
+      ["SD", "Kipas angin dibiarkan berputar kencang di dalam kamar yang kosong seharian.", [
+        "Energi listrik terbuang percuma karena kipas tidak mendinginkan ruangan kosong",
+        "Suhu kamar turun menjadi sedingin kulkas sehingga AC tidak perlu dinyalakan",
+        "Kipas angin menghasilkan oksigen segar selama berputar di kamar kosong"
+      ], 0, "Kipas angin hanya menggerakkan udara agar kulit terasa sejuk; matikan saat keluar kamar."],
+      ["SD", "Sampah kaleng minuman dan botol plastik dipilah bersih lalu disetor ke bank sampah.", [
+        "Sampah bernilai ekonomi untuk didaur ulang dan gunungan sampah di TPA berkurang",
+        "Bank sampah membuang kembali semua kaleng tersebut ke dasar laut",
+        "Kaleng aluminium berubah menjadi sampah beracun jika dipisahkan dari sisa nasi"
+      ], 0, "Memilah sampah sejak dari rumah adalah kunci agar proses daur ulang berhasil."],
+      ["SD", "Menyiram tanaman dilakukan pada pagi hari sebelum matahari terik menyengat.", [
+        "Air sempat meresap ke akar tanaman dan tidak cepat menguap sia-sia ke udara",
+        "Daun tanaman terbakar sinar matahari pagi karena terkena tetesan air",
+        "Akar tanaman membusuk karena disiram sebelum matahari terbit"
+      ], 0, "Menyiram pagi atau sore hari membuat tanaman lebih segar dan menghemat pemakaian air."],
+      ["SD", "Orang-orang membuang sisa cat tembok dan tiner ke selokan saat merenovasi rumah.", [
+        "Bahan kimia cat meracuni ikan di sungai serta mencemari sumber air tanah warga",
+        "Air sungai berubah warna menjadi indah dan menyehatkan bagi tanaman air",
+        "Tiner membantu melarutkan sampah plastik di selokan hingga bersih"
+      ], 0, "Sisa cat dan pelarut kimia adalah limbah B3 yang harus ditutup rapat dan dikelola khusus."],
+      ["SD", "Lampu taman menggunakan tenaga surya kecil yang mengisi daya di siang hari.", [
+        "Taman tetap terang di malam hari tanpa menyedot listrik dari pembangkit fosil",
+        "Panel surya menyerap seluruh cahaya matahari sehingga tanaman di taman layu",
+        "Lampu tenaga surya hanya bisa menyala saat hujan turun deras"
+      ], 0, "Memanfaatkan cahaya matahari untuk penerangan luar rumah adalah langkah hemat energi."],
+      ["SD", "Kupu-kupu dan capung di kebun dibiarkan hidup bebas tanpa ditangkap untuk mainan.", [
+        "Kupu-kupu membantu penyerbukan bunga dan capung membantu memangsa nyamuk",
+        "Capung merusak daun sayuran sehingga kebun gagal panen",
+        "Kupu-kupu menyebarkan penyakit berbahaya ke tanaman buah"
+      ], 0, "Mengamati serangga di alam bebas jauh lebih menyenangkan daripada mengurungnya hingga mati."],
+      ["SD", "Buku cerita dan majalah anak yang sudah selesai dibaca ditukar dengan teman sekelas.", [
+        "Semua anak bisa membaca banyak cerita baru tanpa perlu membeli dan mencetak buku baru terus-menerus",
+        "Kertas buku cepat hancur jika dibaca oleh lebih dari dua orang",
+        "Pabrik kertas berhenti menanam pohon karena anak-anak bertukar buku"
+      ], 0, "Berbagi buku melatih kepedulian sosial sekaligus menghemat sumber daya hutan."],
+      ["SD", "Seseorang membuang permen karet bekas kunyah di trotoar jalan.", [
+        "Burung-burung kecil mengiranya makanan dan bisa tersedak atau paruhnya lengket",
+        "Permen karet larut ke dalam aspal dan membuat jalan lebih kuat",
+        "Semut membawa permen karet untuk dijadikan pupuk tanaman kota"
+      ], 0, "Bungkus permen karet dengan kertas kecil lalu buang ke tempat sampah."],
+      ["SD", "Keluarga membuka jendela rumah lebar-lebar di pagi hari agar udara segar masuk.", [
+        "Sirkulasi udara alami membuat rumah sejuk sehingga pemakaian kipas atau AC berkurang",
+        "Udara pagi membawa debu beracun yang merusak semua perabot rumah",
+        "Suhu di dalam rumah naik drastis dibanding menutup semua jendela"
+      ], 0, "Udara segar dan cahaya matahari pagi membuat rumah sehat sekaligus hemat listrik."],
+      ["SD", "Sampah plastik di pantai dikumpulkan bersama saat kegiatan kerja bakti akhir pekan.", [
+        "Biota pantai seperti kepiting dan penyu terlindungi dari jeratan dan racun sampah plastik",
+        "Pasir pantai hilang terbawa bersama sampah yang dikumpulkan warga",
+        "Ombak laut menjadi lebih besar karena tidak ada sampah yang menahannya"
+      ], 0, "Aksi bersih pantai menjaga keindahan alam sekaligus keselamatan hewan laut."],
+      ["SD", "Menulis coretan berhitung di bagian belakang kertas kalender bekas yang masih putih.", [
+        "Penggunaan kertas baru berkurang sehingga ikut menghemat air dan kayu bahan kertas",
+        "Tulisan pensil di kalender bekas tidak bisa terbaca sama sekali",
+        "Kertas kalender bekas berbahaya jika disentuh setiap hari"
+      ], 0, "Memanfaatkan kertas bekas satu sisi adalah kebiasaan hemat sumber daya sejak dini."],
+      ["SD", "Saluran got di depan rumah dibersihkan rutin dari endapan lumpur dan daun menumpuk.", [
+        "Air hujan mengalir lancar sehingga tidak menggenang menjadi sarang nyamuk demam berdarah",
+        "Air di saluran got mengering total sehingga tanaman di sekitar rumah mati",
+        "Nyamuk berkembang biak lebih cepat di air yang mengalir deras"
+      ], 0, "Got yang bersih mencegah banjir sekaligus melindungi keluarga dari penyakit."],
+      ["SD", "Kulkas di rumah diisi secukupnya dengan jarak antar makanan dan pintu ditutup rapat.", [
+        "Udara dingin bersirkulasi lancar sehingga mesin kulkas awet dan konsumsi listrik hemat",
+        "Makanan di dalam kulkas cepat basi jika tidak ditumpuk rapat-rapat",
+        "Kulkas bekerja lebih berat jika di dalamnya masih ada ruang kosong"
+      ], 0, "Menata isi kulkas dan tidak sering membuka pintunya menghemat energi listrik rumah."],
+      ["SD", "Anak-anak menggunakan saputangan kain saat pilek atau berkeringat setelah olahraga.", [
+        "Sampah tisu sekali pakai berkurang banyak karena saputangan bisa dicuci dan dipakai ulang",
+        "Saputangan kain membutuhkan lebih banyak pohon daripada tisu kertas",
+        "Mencuci saputangan kain mencemari laut lebih parah daripada membuang tisu"
+      ], 0, "Kembali memakai saputangan kain adalah langkah kecil yang sangat ramah lingkungan."],
+      ["SD", "Memetik semua bunga dan daun tanaman di taman sekolah untuk dibuat mainan masak-masakan.", [
+        "Tanaman kehilangan daun tempat membuat makanan sehingga layu dan taman menjadi gersang",
+        "Tanaman tumbuh dua kali lebih rimbun karena semua daunnya dipetik habis",
+        "Bunga yang dipetik akan tumbuh kembali dalam waktu lima menit"
+      ], 0, "Gunakan daun kering yang sudah gugur di tanah jika ingin bermain atau membuat kerajinan."],
+      ["SD", "Menyalakan keran air dengan aliran sedang saat mencuci tangan dengan sabun.", [
+        "Tangan tetap bersih dari kuman sekaligus menghemat banyak air bersih setiap hari",
+        "Kuman hanya bisa hilang jika keran dibuka sekencang-kencangnya",
+        "Air mengalir pelan membuat sabun tidak bisa menghasilkan busa"
+      ], 0, "Kebersihan tangan ditentukan oleh gosokan sabun selama 20 detik, bukan derasnya keran."],
+      ["SD", "Warga menanam tanaman obat dan sayuran seperti cabai serta kangkung di pekarangan.", [
+        "Keluarga mendapat pangan segar sehat sekaligus mengurangi emisi pengiriman makanan",
+        "Tanaman sayur menyerap semua oksigen sehingga udara rumah menjadi pengap",
+        "Halaman rumah menjadi sarang hama berbahaya bagi seluruh kampung"
+      ], 0, "Berkebun di rumah menghubungkan kita langsung dengan alam dan sumber makanan sehat."],
+      ["SD", "Popok sekali pakai bekas dibuang ke sungai karena malas membuangnya ke tempat sampah.", [
+        "Gel kimia dan plastik popok menyumbat aliran sungai serta mencemari air bagi ikan dan warga",
+        "Popok sekali pakai larut bersih di air sungai seperti garam dapur",
+        "Ikan sungai memakai serat popok untuk membuat sarang yang hangat"
+      ], 0, "Sampah popok termasuk limbah residu yang wajib dibuang ke tempat sampah tertutup."],
+      ["SD", "Perangkat charger HP langsung dicabut dari stopkontak setelah baterai HP penuh.", [
+        "Listrik siaga yang terbuang diam-diam terhenti dan risiko panas berlebih berkurang",
+        "Baterai HP menjadi cepat rusak jika charger sering dicabut dari stopkontak",
+        "Stopkontak di dinding tidak bisa dipakai lagi setelah charger dicabut"
+      ], 0, "Mencabut charger setelah selesai mengisi daya adalah kebiasaan aman dan hemat energi."],
+      ["SD", "Menjaga ketenangan saat berkunjung ke hutan wisata atau cagar alam.", [
+        "Satwa liar tidak stres dan tetap dapat mencari makan serta merawat anaknya dengan aman",
+        "Suara teriakan keras membantu burung-burung menemukan arah pulang ke sarang",
+        "Pohon di hutan tumbuh lebih cepat jika mendengar suara musik keras"
+      ], 0, "Saat berada di alam bebas, kita adalah tamu; hormati ketenangan penghuni hutan."],
+      ["SD", "Memilih es krim dengan contong (cone) renyah yang bisa dimakan langsung.", [
+        "Tidak ada sampah wadah plastik atau sendok plastik yang tersisa setelah es krim habis",
+        "Contong es krim lebih sulit terurai daripada gelas plastik keras",
+        "Memakan es krim dengan cone membutuhkan lebih banyak air untuk mencuci wadah"
+      ], 0, "Kemasan yang bisa dimakan adalah cara paling lezat untuk mengurangi sampah."],
+      ["SD", "Membuang sisa pensil warna pendek ke pot tanaman dengan harapan tumbuh pohon baru.", [
+        "Pensil tidak tumbuh karena kayu sudah mati dan catnya justru bisa mengotori tanah pot",
+        "Pensil tumbuh menjadi pohon warna-warni dalam waktu satu bulan",
+        "Cat pada pensil menjadi vitamin super bagi akar bunga"
+      ], 0, "Hanya biji tanaman hidup yang bisa tumbuh; pakailah pensil sampai benar-benar pendek."],
+      ["SD", "Menonton televisi bersama keluarga di satu ruangan dibanding menyalakan 3 TV terpisah.", [
+        "Konsumsi listrik rumah tangga hemat hingga sepertiganya dan kebersamaan keluarga makin erat",
+        "Menyalakan tiga TV sekaligus membuat listrik rumah menjadi lebih stabil",
+        "Satu TV yang ditonton bersama menyedot listrik lebih besar daripada tiga TV"
+      ], 0, "Berbagi ruang dan energi bersama keluarga adalah gaya hidup Eco Warrior yang hangat."],
+      ["SD", "Menggunakan tas kain belanja sendiri saat menemani orang tua berbelanja ke pasar.", [
+        "Puluhan kantong plastik kresek sekali pakai berhasil dicegah agar tidak menjadi sampah",
+        "Pedagang pasar merugi karena tidak bisa memberikan kantong kresek gratis",
+        "Tas kain hanya boleh dipakai satu kali lalu harus dibuang ke tempat sampah"
+      ], 0, "Membawa tas belanja sendiri adalah aksi nyata menolak sampah plastik sejak dari sumbernya."],
+      ["SD", "Menyimpan makanan sisa makan malam di wadah tertutup rapat di dalam kulkas.", [
+        "Makanan tetap segar untuk sarapan esok hari sehingga tidak terbuang basi ke tempat sampah",
+        "Makanan di wadah tertutup menjadi beracun jika disimpan semalaman",
+        "Menyimpan sisa makanan di kulkas memboroskan lebih banyak bahan pangan daripada membuangnya"
+      ], 0, "Mengolah atau menyimpan makanan sisa mencegah pemborosan pangan di rumah."],
+      ["SD", "Mengajak teman dengan sopan untuk memungut bungkus jajanan yang jatuh di halaman sekolah.", [
+        "Lingkungan sekolah tetap bersih dan kebiasaan peduli bumi menular ke teman-teman lain",
+        "Teman menjadi marah dan membuang lebih banyak sampah di kelas",
+        "Halaman sekolah menjadi kotor karena sampah dipindahkan ke tong sampah"
+      ], 0, "Keteladanan dan ajakan yang ramah jauh lebih efektif menumbuhkan kesadaran lingkungan."],
+      ["SD", "Air hujan ditampung menggunakan ember besar di bawah talang atap rumah.", [
+        "Tersedia air gratis untuk menyiram tanaman dan mencuci halaman tanpa menyedot air tanah",
+        "Air hujan mengandung racun mematikan yang langsung membunuh semua tanaman",
+        "Menampung air hujan menyebabkan hujan berhenti turun di daerah tersebut"
+      ], 0, "Memanen air hujan membantu menjaga cadangan air bersih saat musim kemarau tiba."],
+      ["SD", "Melempar batu ke sarang burung atau sarang lebah di pohon dekat rumah.", [
+        "Hewan merasa terancam, merusak keseimbangan penyerbukan kebun, dan berisiko menyengat warga",
+        "Burung dan lebah menjadi lebih jinak dan senang bersarang di dalam rumah",
+        "Pohon berbuah lebih lebat karena sarang di dahannya dijatuhkan"
+      ], 0, "Menghormati ruang hidup hewan liar menjaga keamanan manusia dan kelestarian alam."],
+      ["SD", "Memakai kembali kantong kertas kado yang masih rapi untuk membungkus hadiah berikutnya.", [
+        "Umur pakai kertas bertambah panjang dan mengurangi kebutuhan produksi kertas baru",
+        "Kertas kado bekas tidak bisa ditempeli selotip lagi",
+        "Memberi kado dengan kantong pakai ulang merusak kebahagiaan penerima"
+      ], 0, "Membuka kado dengan hati-hati membuat kertas dan pitanya bisa dipakai kembali."],
+      ["SD", "Mencuci sepeda menggunakan satu ember air dan kain lap dibanding selang air mengalir.", [
+        "Penghematan air mencapai lebih dari 100 liter dalam satu kali mencuci sepeda",
+        "Sepeda menjadi lebih kotor dan berkarat jika dicuci memakai air ember",
+        "Air dari selang yang mengalir terus otomatis tersaring kembali ke sumur"
+      ], 0, "Menggunakan ember memberi kendali penuh atas jumlah air yang benar-benar kita butuhkan."],
+      ["SD", "Membiarkan sampah organik basah tercampur dengan kertas koran dan kardus bekas.", [
+        "Kertas menjadi basah, kotor, dan berminyak sehingga gagal didaur ulang menjadi kertas baru",
+        "Kertas koran menyerap bau sampah dan berubah menjadi pupuk kompos instan",
+        "Pabrik daur ulang lebih menyukai kardus yang tercampur kuah makanan"
+      ], 0, "Kunci keberhasilan daur ulang adalah memisahkan sampah kering bersih dari sampah basah."],
+      ["SD", "Menanam pohon bakau dan cemara laut di kawasan pesisir yang rawan abrasi.", [
+        "Garis pantai terlindungi dari kikisan ombak dan udara pesisir menjadi lebih teduh",
+        "Pohon pesisir menyerap semua ikan kecil sehingga nelayan sulit melaut",
+        "Air laut menjadi surut permanen akibat diserap akar pohon"
+      ], 0, "Vegetasi pesisir melindungi permukiman warga pantai dari gelombang pasang dan angin kencang."],
+      ["SD", "Menyalakan televisi hanya sebagai suara latar saat sedang asyik bermain HP di kamar.", [
+        "Dua perangkat menyedot listrik bersamaan padahal hanya satu yang benar-benar digunakan",
+        "Suara TV membantu baterai HP terisi lebih cepat secara nirkabel",
+        "Televisi menjadi lebih awet jika menyala bersama perangkat elektronik lain"
+      ], 0, "Fokus pada satu aktivitas dan matikan perangkat lain yang tidak sedang dipakai."],
+      ["SD", "Membuang sisa pupuk kimia atau obat pembasmi serangga ke kolam ikan pekarangan.", [
+        "Zat racun larut dalam air kolam dan menyebabkan ikan mati lemas secara massal",
+        "Ikan tumbuh lebih kebal terhadap penyakit karena terkena obat serangga",
+        "Air kolam menjadi lebih bening seperti kaca tanpa lumut"
+      ], 0, "Bahan kimia pertanian sangat beracun bagi kehidupan akuatik; jauhkan dari sumber air."],
+      ["SD", "Menggunakan botol minum yang sama ke sekolah selama bertahun-tahun dengan merawatnya baik.", [
+        "Ribuan botol plastik sekali pakai berhasil dicegah agar tidak mencemari sungai dan laut",
+        "Botol minum pakai ulang menjadi berbahaya setelah dipakai lebih dari satu minggu",
+        "Membawa botol sendiri membuat tas sekolah jauh lebih boros energi"
+      ], 0, "Merawat satu barang awet jauh lebih ramah bumi daripada terus berganti-ganti barang."],
+      ["SD", "Menjaga kebersihan pantai dengan membawa pulang kembali sampah sendiri saat piknik.", [
+        "Pantai tetap indah, bebas bau busuk, dan aman bagi penyu yang bertelur di pasir",
+        "Petugas pantai kehilangan arah membersihkan pantai jika tidak ada sampah",
+        "Pasir pantai menjadi keras jika tidak ada sampah organik yang membusuk di atasnya"
+      ], 0, "Prinsip pendaki dan penjelajah alam: jangan tinggalkan apa pun kecuali jejak kaki."],
+      ["SD", "Memilih berjalan menaiki tangga untuk naik satu lantai di gedung sekolah atau mal.", [
+        "Energi listrik lift dihemat dan otot kaki serta jantung menjadi lebih kuat",
+        "Menaiki tangga merusak lantai gedung lebih cepat daripada memakai lift",
+        "Lift menggunakan energi matahari gratis sehingga tidak perlu dihemat"
+      ], 0, "Gerak fisik harian sederhana bermanfaat ganda bagi kesehatan tubuh dan penghematan energi."],
+      ["SD", "Membuang bungkus makanan ringan mengilap ke tanah kebun dengan mengira bisa membusuk.", [
+        "Lapisan plastik dan aluminium tetap utuh puluhan tahun dan menghalangi akar tanaman",
+        "Lapisan mengilap memantulkan cahaya matahari sehingga tanaman tumbuh lebih cepat",
+        "Cacing tanah memakan kemasan mengilap dan menghasilkan pupuk berkualitas tinggi"
+      ], 0, "Kemasan sachet dan makanan ringan berlapis sulit terurai; kumpulkan ke bank sampah atau ecobrick."],
+      ["SD", "Menyediakan wadah minum berisi air bersih untuk burung-burung di halaman saat kemarau.", [
+        "Burung liar terbantu bertahan hidup di cuaca panas dan terus membantu penyerbukan kebun",
+        "Burung akan merusak seluruh atap rumah jika diberi minum di halaman",
+        "Air di wadah luar ruangan berubah menjadi racun dalam waktu 5 menit"
+      ], 0, "Empati pada makhluk hidup sekitar menumbuhkan kepekaan sebagai penjaga alam."],
+      ["SD", "Mematikan komputer sekolah setelah selesai jam pelajaran TIK di laboratorium.", [
+        "Listrik sekolah hemat ratusan watt setiap hari dan perangkat komputer lebih awet",
+        "Komputer menjadi lambat jika sering dimatikan setelah selesai digunakan",
+        "Data pelajaran hilang seluruhnya setiap kali komputer dimatikan dengan benar"
+      ], 0, "Disiplin mematikan peralatan bersama di sekolah melatih tanggung jawab kolektif."],
+      ["SD", "Menghindari penggunaan sedotan plastik saat minum langsung dari gelas di rumah makan.", [
+        "Sampah sedotan plastik sekali pakai berkurang dan tidak berisiko melukai satwa laut",
+        "Minum langsung dari gelas membuat minuman menjadi lebih cepat habis",
+        "Sedotan plastik sangat mudah didaur ulang di semua tempat sampah biasa"
+      ], 0, "Jika tidak ada kebutuhan medis khusus, minum langsung dari gelas adalah pilihan paling ramah bumi."],
+      ["SD", "Menjaga agar tanaman penutup tanah dan rumput tetap tumbuh di halaman miring.", [
+        "Air hujan tertahan dan meresap perlahan sehingga tanah tidak terkikis erosi saat hujan deras",
+        "Rumput membuat tanah miring menjadi lebih licin dan mudah runtuh",
+        "Tanah gundul tanpa rumput menyerap air jauh lebih banyak daripada tanah berumput"
+      ], 0, "Vegetasi penutup tanah melindungi lapisan tanah subur dari sapuan air hujan."],
+      ["SD", "Menggunakan lap kain dapur untuk membersihkan meja makan dibanding tisu kertas.", [
+        "Penggunaan tisu berkurang drastis sehingga penebangan pohon untuk pulp kertas ikut turun",
+        "Lap kain dapur lebih boros sumber daya daripada memakai puluhan lembar tisu tiap hari",
+        "Tisu kertas dibuat dari plastik sehingga tidak ada hubungannya dengan pohon"
+      ], 0, "Beralih dari barang sekali pakai ke barang pakai ulang adalah inti gaya hidup Eco Warrior."],
+      ["SD", "Membiarkan pintu kulkas terbuka lama saat mengambil es batu atau minuman dingin.", [
+        "Hawa dingin keluar sehingga mesin kompresor bekerja ekstra keras dan boros listrik",
+        "Udara dingin kulkas menyejukkan seluruh dapur sehingga hemat kipas angin",
+        "Es batu di dalam freezer membeku lebih cepat saat pintu kulkas dibuka"
+      ], 0, "Pikirkan dulu apa yang ingin diambil sebelum membuka pintu kulkas."],
+      ["SD", "Menanam bibit pohon buah di halaman rumah seperti mangga, jambu, atau belimbing.", [
+        "Rumah mendapat udara sejuk, buah sehat gratis, dan burung mendapat tempat berteduh",
+        "Akar pohon buah menyerap seluruh oksigen di sekitar rumah",
+        "Pohon buah membuat suhu udara halaman naik menjadi lebih panas"
+      ], 0, "Menanam satu pohon buah memberi manfaat panjang bagi keluarga dan satwa sekitar."],
+      ["SD", "Membuang sampah kaleng dan botol plastik di tempat sampah terpilah yang tersedia di taman.", [
+        "Petugas kebersihan mudah menyalurkan sampah ke fasilitas daur ulang tanpa tercampur kotoran",
+        "Tempat sampah terpilah hanya pajangan dan isinya selalu dibuang ke sungai",
+        "Memilah sampah membuat waktu pengangkutan sampah menjadi jauh lebih lama"
+      ], 0, "Gunakan tempat sampah terpilah sesuai labelnya agar upaya daur ulang berjalan lancar."],
+      ["SD", "Menggunakan sisi kosong amplop bekas untuk mencatat daftar belanja keluarga.", [
+        "Kertas bekas dimanfaatkan maksimal sehingga mengurangi sampah kertas harian di rumah",
+        "Tinta pulpen merusak serat kertas bekas sehingga tidak bisa didaur ulang",
+        "Menghemat kertas di rumah tidak memberi pengaruh apa pun pada kelestarian hutan"
+      ], 0, "Kebiasaan hemat sumber daya terlihat dari bagaimana kita menghargai benda kecil."],
+      ["SD", "Menghindari membeli hewan liar langka yang dijual bebas di pasar untuk dipelihara.", [
+        "Populasi satwa liar di hutan tetap terjaga dan perburuan liar berkurang karena tidak ada pembeli",
+        "Memelihara satwa langka di kandang sempit membuat hutan menjadi lebih seimbang",
+        "Satwa liar berkembang biak lebih cepat di dalam kandang kota daripada di hutan"
+      ], 0, "Satwa liar paling bahagia dan bermanfaat saat hidup bebas di habitat aslinya."],
+      ["SD", "Menutup panci saat merebus air atau memasak sayur di dapur bersama orang tua.", [
+        "Panas terperangkap di dalam panci sehingga air cepat mendidih dan gas elpiji lebih hemat",
+        "Menutup panci membuat air membutuhkan waktu dua kali lebih lama untuk mendidih",
+        "Uap panas yang keluar dari panci terbuka membantu mendinginkan ruangan dapur"
+      ], 0, "Trik dapur sederhana ini menghemat bahan bakar memasak setiap hari."],
+      ["SD", "Membuang sisa sabun mandi batangan kecil dengan menyatukannya ke sabun batangan baru.", [
+        "Sabun terpakai habis sampai tuntas tanpa menyisakan potongan kecil yang terbuang",
+        "Menyatukan sabun membuat busa sabun hilang seluruhnya saat dipakai mandi",
+        "Sisa sabun kecil berbahaya bagi kulit jika ditempelkan ke sabun baru"
+      ], 0, "Menghabiskan setiap produk hingga tetes dan bagian terakhir mencegah pemborosan."],
+      ["SD", "Menjaga kebersihan sungai di dekat desa dengan tidak membuang bangkai hewan ke air.", [
+        "Air sungai terhindar dari kuman penyakit dan tetap layak bagi ekosistem ikan serta warga",
+        "Bangkai di sungai menjadi pupuk alami yang menjernihkan air dalam sekejap",
+        "Aliran sungai menjadi lebih deras jika banyak benda hanyut di dalamnya"
+      ], 0, "Sungai bersih adalah sumber kehidupan bagi seluruh makhluk di sepanjang alirannya."],
+      ["SD", "Menggunakan penerangan cahaya matahari dari jendela kelas saat belajar di pagi hari.", [
+        "Ruang kelas terang alami, mata lebih nyaman, dan sekolah menghemat banyak listrik",
+        "Cahaya matahari pagi membuat papan tulis tidak bisa terbaca sama sekali",
+        "Menyalakan lampu kelas di pagi cerah membuat siswa belajar lebih cepat"
+      ], 0, "Manfaatkan cahaya alami sebelum menekan saklar lampu listrik."],
+      ["SD", "Merawat sepatu dan tas sekolah dengan membersihkannya rutin agar tidak cepat rusak.", [
+        "Usia pakai perlengkapan sekolah lebih panjang sehingga mengurangi limbah dan biaya beli baru",
+        "Sering membersihkan sepatu membuat bahannya cepat hancur dalam satu bulan",
+        "Membeli tas baru setiap semester adalah kebiasaan paling ramah lingkungan"
+      ], 0, "Merawat barang yang sudah dimiliki adalah bentuk nyata rasa syukur dan peduli bumi."],
+      ["SD", "Membuang sampah kulit kacang dan kulit buah di tempat sampah khusus organik.", [
+        "Bahan organik mudah diolah menjadi kompos penyubur tanaman tanpa mengotori plastik",
+        "Kulit kacang membuat tempat sampah organik meledak jika terkena sinar matahari",
+        "Sampah organik tidak bisa membusuk jika dipisahkan dari kantong kresek"
+      ], 0, "Pemilahan organik dan anorganik adalah langkah dasar pengelolaan sampah modern."],
+      ["SD", "Menghindari penggunaan petasan dan kembang api berlebihan saat malam perayaan.", [
+        "Udara terhindar dari asap beracun dan burung serta hewan peliharaan tidak ketakutan stres",
+        "Asap petasan membantu mengusir awan mendung sehingga cuaca selalu cerah",
+        "Suara ledakan petasan melatih pendengaran satwa malam menjadi lebih tajam"
+      ], 0, "Merayakan momen bahagia tanpa polusi udara dan suara menjaga kenyamanan semua makhluk."],
+      ["SD", "Menanam tanaman rambat atau membuat taman vertikal di tembok rumah yang sempit.", [
+        "Dinding rumah menjadi lebih sejuk, debu tersaring, dan udara sekitar terasa lebih segar",
+        "Tanaman rambat menyerap seluruh air hujan sehingga rumah menjadi kekeringan",
+        "Tembok bertanaman memantulkan panas matahari lebih kuat daripada tembok polos"
+      ], 0, "Lahan sempit bukan halangan untuk berkontribusi menghijaukan lingkungan."],
+      ["SD", "Mengumpulkan tutup botol plastik warna-warni untuk disalurkan ke pengrajin daur ulang.", [
+        "Plastik keras HDPE diolah kembali menjadi pot, bangku, atau kerajinan berguna",
+        "Tutup botol plastik tidak bisa didaur ulang sehingga harus dibakar di halaman",
+        "Melepas tutup botol membuat botol plastik tidak bisa didaur ulang lagi"
+      ], 0, "Banyak komunitas kreatif mengubah tutup botol bekas menjadi barang fungsional bernilai tinggi."],
+      ["SD", "Membawa pulang kembali botol minum dan wadah makan setelah piknik di taman kota.", [
+        "Taman kota tetap bersih indah dan tempat sampah umum tidak meluap berlebihan",
+        "Meninggalkan wadah di taman membantu petugas kebersihan menambah koleksi barang",
+        "Wadah pakai ulang akan berkarat jika dibawa pulang setelah piknik"
+      ], 0, "Tanggung jawab pribadi atas barang bawaan menjaga ruang publik tetap nyaman."],
+      ["SD", "Menghabiskan air minum di botol bekal atau menyiramkannya ke tanaman sebelum pulang.", [
+        "Air bersih tetap bermanfaat bagi tanaman dan tidak terbuang percuma ke saluran pembuangan",
+        "Menyiram air minum ke tanaman membuat akar tanaman keracunan mineral",
+        "Membuang air bersih ke wastafel lebih bermanfaat daripada menyiram tanaman"
+      ], 0, "Setiap tetes air bersih berharga; pastikan tidak ada yang terbuang sia-sia."],
+      ["SD", "Menggunakan pensil mekanik atau pulpen isi ulang (refill) saat belajar di sekolah.", [
+        "Sampah batang plastik pulpen berkurang karena cukup mengganti isi tintanya saja",
+        "Pulpen isi ulang menghasilkan lebih banyak sampah plastik daripada pulpen sekali buang",
+        "Tinta isi ulang mencemari kertas lebih parah daripada tinta pulpen biasa"
+      ], 0, "Memilih produk yang bisa diisi ulang (refillable) memangkas limbah plastik harian."],
+      ["SD", "Membiarkan lumut dan tanaman pakis tumbuh alami di batu taman yang lembap.", [
+        "Kelembapan mikro terjaga dan serangga kecil mendapat tempat berlindung yang alami",
+        "Lumut taman menyebarkan gas beracun yang mematikan seluruh pohon besar",
+        "Batu berlumut memanaskan suhu udara taman hingga 10 derajat lebih tinggi"
+      ], 0, "Tumbuhan perintis seperti lumut dan pakis berperan penting menjaga kelembapan ekosistem."],
+      ["SD", "Mengeringkan tangan dengan mengibaskannya terlebih dahulu sebelum mengambil 1 lembar tisu.", [
+        "Pemakaian tisu berkurang setengahnya sehingga menghemat serat kayu dari pohon",
+        "Mengibaskan tangan membuat kuman menyebar ke seluruh ruangan",
+        "Satu lembar tisu tidak mungkin cukup mengeringkan tangan yang sudah dikibaskan"
+      ], 0, "Trik sederhana 'kibaskan dan lipat' menghemat jutaan lembar tisu setiap hari."],
+      ["SD", "Menjaga kelelawar pemakan buah dan serangga yang bersarang di gua atau pohon besar.", [
+        "Kelelawar membantu penyerbukan pohon durian/petai serta memakan ribuan nyamuk tiap malam",
+        "Kelelawar menghancurkan semua hutan tropis dalam waktu satu tahun",
+        "Keberadaan kelelawar membuat tanaman buah tidak bisa berbunga selamanya"
+      ], 0, "Banyak buah favorit kita seperti durian dan petai bergantung pada penyerbukan kelelawar."],
+      ["SD", "Menyimpan baju bekas layak pakai yang kekecilan untuk diberikan kepada sepupu atau tetangga.", [
+        "Pakaian terus dimanfaatkan secara optimal sehingga limbah tekstil berkurang",
+        "Baju yang diwariskan tidak lagi nyaman dipakai karena sudah dicuci berkali-kali",
+        "Memberikan baju bekas menghambat pertumbuhan industri kapas alami"
+      ], 0, "Budaya mewariskan pakaian layak pakai adalah tradisi hemat sumber daya yang patut dijaga."],
+      ["SD", "Memperhatikan label hemat energi saat membantu orang tua memilih lampu rumah baru.", [
+        "Lampu LED hemat energi menyala terang dengan daya listrik jauh lebih rendah dan awet",
+        "Lampu hemat energi menghasilkan cahaya redup yang merusak kesehatan mata",
+        "Lampu pijar lama lebih ramah lingkungan karena menghasilkan banyak panas"
+      ], 0, "Pilihan cerdas saat berbelanja berdampak pada penghematan energi bertahun-tahun."],
+      ["SD", "Menjadikan kebiasaan peduli lingkungan sebagai rutinitas harian tanpa menunggu hari peringatan.", [
+        "Kesadaran diri tertanam kuat sehingga bumi terjaga setiap hari sepanjang tahun",
+        "Aksi lingkungan hanya bermanfaat jika dilakukan setahun sekali saat Hari Bumi",
+        "Kebiasaan kecil individu tidak memiliki hubungan dengan kesehatan planet bumi"
+      ], 0, "Menjadi Eco Warrior adalah gaya hidup sadar setiap hari, bukan sekadar acara seremonial."],
+
+      // ==================== SMP: 105 SKENARIO ====================
+      ["SMP", "Limbah deterjen fosfat dan pupuk pertanian mengalir deras ke danau tertutup.", [
+        "Terjadi ledakan pertumbuhan alga (eutrofikasi) yang menguras oksigen air sehingga ikan mati massal",
+        "Air danau menjadi kaya oksigen terlarut dan populasi ikan meningkat tiga kali lipat",
+        "Alga mengubah air danau menjadi air tawar murni bebas bakteri"
+      ], 0, "Eutrofikasi memutus suplai oksigen terlarut di perairan dan menciptakan zona mati bagi biota air."],
+      ["SMP", "Hutan mangrove di pesisir dibabat habis untuk dijadikan tambak tanpa sabuk hijau.", [
+        "Abrasi pantai meningkat tajam, intrusi air asin masuk ke sumur warga, dan stok ikan pesisir turun",
+        "Air laut di pesisir menjadi lebih tenang dan terumbu karang tumbuh makin subur",
+        "Cadangan air tawar di sumur warga pesisir bertambah melimpah"
+      ], 0, "Mangrove adalah tempat pemijahan (nursery ground) berbagai ikan, udang, dan kepiting bernilai ekonomi."],
+      ["SMP", "Sampah organik sisa makanan ditimbun dalam kantong plastik tertutup rapat di TPA.", [
+        "Pembusukan anaerob menghasilkan gas metana (CH4) yang memerangkap panas jauh lebih kuat dari CO2",
+        "Sampah organik berubah menjadi pupuk kompos berkualitas tinggi dalam waktu tiga hari",
+        "Gas yang keluar dari tumpukan sampah membantu mendinginkan atmosfer bumi"
+      ], 0, "Mengomposkan sisa makanan di rumah mencegah pembentukan gas metana berbahaya di TPA."],
+      ["SMP", "Lampu sorot kota dan gedung tinggi dibiarkan menyala terang mengarah ke langit malam.", [
+        "Polusi cahaya mengacaukan navigasi burung migran, serangga penyerbuk malam, dan ritme satwa nokturnal",
+        "Tanaman kota berfotosintesis 24 jam penuh sehingga udara menjadi jauh lebih bersih",
+        "Lampu terang mengusir seluruh nyamuk dan hama tanpa memengaruhi ekosistem lain"
+      ], 0, "Gunakan lampu luar ruang berpelindung mengarah ke bawah dan matikan saat tidak diperlukan."],
+      ["SMP", "Seseorang rutin membeli pakaian tren murah (fast fashion) tiap bulan lalu membuangnya.", [
+        "Konsumsi air industri tekstil melonjak, pewarna kimia mencemari sungai, dan limbah kain menumpuk",
+        "Pakaian sintetis poliester mudah terurai di tanah dalam waktu dua minggu",
+        "Industri fast fashion mengurangi emisi karbon karena baju diproduksi secara massal"
+      ], 0, "Memakai pakaian minimal 30 kali dan merawatnya dengan baik memangkas jejak air serta karbon fesyen."],
+      ["SMP", "Suhu AC di ruang kelas dan kamar disetel terus-menerus pada angka 16°C.", [
+        "Kompresor bekerja maksimal tanpa henti sehingga konsumsi listrik dan emisi pembangkit melonjak",
+        "Ruangan menjadi sehat dan mesin AC bertahan dua kali lebih lama dibanding suhu 25°C",
+        "Tagihan listrik tetap sama berapapun angka suhu yang dipilih pada remote AC"
+      ], 0, "Menyetel suhu AC di kisaran 24–26°C sudah sejuk nyaman sekaligus menghemat puluhan persen listrik."],
+      ["SMP", "Perangkat elektronik seperti TV, komputer, dan konsol game dibiarkan mode standby semalaman.", [
+        "Arus listrik siaga (vampire power) terus mengalir menyedot 5–10% konsumsi listrik rumah tangga",
+        "Perangkat dalam mode standby tidak mengonsumsi daya listrik sama sekali",
+        "Mode standby justru mengembalikan daya listrik ke jaringan PLN"
+      ], 0, "Gunakan stopkontak bersaklar agar mudah memutus aliran listrik beberapa perangkat sekaligus."],
+      ["SMP", "Limbah elektronik (e-waste) seperti baterai HP dan lampu neon dibuang ke tempat sampah biasa.", [
+        "Logam berat seperti timbal dan merkuri merembes ke tanah serta air dan meracuni sistem saraf",
+        "Komponen elektronik melebur alami menjadi mineral penyubur tanah pertanian",
+        "Plastik dan logam HP langsung terpisah sendiri di truk sampah"
+      ], 0, "Kumpulkan limbah elektronik di kotak khusus dan salurkan ke dropbox e-waste resmi."],
+      ["SMP", "Pesisir pantai dan bantaran sungai dipenuhi plastik yang terpapar sinar matahari dan ombak.", [
+        "Plastik terfragmentasi menjadi mikroplastik yang tertelan plankton, ikan, hingga kembali ke manusia",
+        "Sinar ultraviolet membuat plastik menguap hilang tanpa meninggalkan jejak di laut",
+        "Plankton memanfaatkan serpihan plastik sebagai sumber energi fotosintesis"
+      ], 0, "Mikroplastik sudah ditemukan di garam laut dan ikan konsumsi; kurangi plastik sekali pakai dari hulu."],
+      ["SMP", "Ikan predator asing (seperti ikan aligator atau sapu-sapu raksasa) dilepas ke sungai lokal.", [
+        "Spesies invasif memangsa ikan asli dan merusak habitat hingga populasi ikan lokal terancam punah",
+        "Keanekaragaman ikan sungai meningkat pesat dan ekosistem menjadi lebih stabil",
+        "Ikan asing membantu membersihkan sungai dari semua sampah plastik"
+      ], 0, "Jangan pernah melepas hewan peliharaan eksotis ke perairan atau hutan alami."],
+      ["SMP", "Ruang terbuka hijau di perkotaan diubah seluruhnya menjadi aspal dan gedung beton.", [
+        "Terjadi efek pulau panas perkotaan (Urban Heat Island) sehingga suhu kota jauh lebih panas",
+        "Aspal dan beton memantulkan panas sehingga udara kota terasa lebih dingin di malam hari",
+        "Air hujan terserap lebih cepat ke dalam tanah melalui celah-celah aspal"
+      ], 0, "Taman kota, atap hijau, dan pohon peneduh menurunkan suhu udara perkotaan secara alami."],
+      ["SMP", "Pestisida kimia spektrum luas disemprotkan berlebihan ke kebun buah setiap minggu.", [
+        "Serangga penyerbuk seperti lebah ikut mati sehingga pembentukan buah justru menurun drastis",
+        "Hama kebun menghilang selamanya tanpa memengaruhi serangga bermanfaat",
+        "Buah menjadi lebih tahan lama dan tanah makin kaya cacing tanah"
+      ], 0, "Pengendalian hama terpadu menjaga musuh alami hama dan lebah penyerbuk tetap hidup."],
+      ["SMP", "Pelajar memilih naik transportasi umum, sepeda, atau carpooling bersama teman ke sekolah.", [
+        "Jumlah kendaraan di jalan berkurang sehingga emisi karbon dan polusi PM2.5 di sekitar sekolah turun",
+        "Waktu tempuh menjadi lebih macet karena bus memakan ruang jalan lebih besar dari 40 mobil",
+        "Emisi karbon per siswa meningkat dibanding masing-masing diantar mobil pribadi"
+      ], 0, "Satu bus sekolah dapat menggantikan puluhan mobil dan motor di jam berangkat sekolah."],
+      ["SMP", "Warga membuat lubang resapan biopori dan sumur resapan di kawasan padat penduduk.", [
+        "Limpasan air permukaan berkurang, risiko banjir turun, dan cadangan air tanah kembali terisi",
+        "Permukaan tanah permukiman menjadi amblas karena terlalu banyak air di bawah tanah",
+        "Air sumur warga berubah keruh akibat tercampur daun kompos di biopori"
+      ], 0, "Biopori memanen air hujan langsung ke lapisan tanah dangkal sekaligus mengomposkan daun."],
+      ["SMP", "Suhu air laut meningkat akibat perubahan iklim selama beberapa minggu berturut-turut.", [
+        "Terumbu karang mengalami stres dan melepaskan alga simbionnya hingga memutih (coral bleaching)",
+        "Terumbu karang tumbuh dua kali lebih cepat karena air laut terasa lebih hangat",
+        "Ikan karang berkembang biak lebih banyak di karang yang sudah memutih"
+      ], 0, "Pemutihan karang mengancam rumah bagi seperempat spesies laut di bumi."],
+      ["SMP", "Kotak kardus bekas pizza yang penuh minyak dan keju dimasukkan ke tempat daur ulang kertas.", [
+        "Minyak mencemari bubur kertas dalam proses daur ulang sehingga seluruh tumpukan kertas bisa gagal diolah",
+        "Minyak membuat serat kertas daur ulang menjadi lebih kuat dan tahan air",
+        "Pabrik kertas menyaring minyak pizza menjadi bahan bakar bersih"
+      ], 0, "Sobek bagian tutup kardus yang bersih untuk didaur ulang, dan komposkan bagian yang berminyak."],
+      ["SMP", "Lampu pijar lama di seluruh rumah diganti dengan lampu LED bersertifikat hemat energi.", [
+        "Konsumsi listrik penerangan turun hingga lebih dari 70% dan sampah lampu berkurang karena LED awet",
+        "Suhu di dalam ruangan meningkat drastis karena lampu LED menghasilkan panas berlebih",
+        "Tagihan listrik naik karena lampu LED membutuhkan tegangan listrik lebih besar"
+      ], 0, "Lampu LED mengubah sebagian besar energi listrik menjadi cahaya, bukan panas terbuang."],
+      ["SMP", "Kotoran ternak sapi dan limbah cair tahu diolah menggunakan reaktor biogas.", [
+        "Gas metana tertangkap menjadi bahan bakar memasak bersih dan sungai terhindar dari pencemaran",
+        "Limbah ternak menghasilkan racun udara lebih pekat dibanding dibuang langsung ke sungai",
+        "Biogas hanya bisa digunakan saat cuaca panas di siang hari"
+      ], 0, "Biogas mengubah masalah limbah organik menjadi solusi energi terbarukan bagi warga."],
+      ["SMP", "Air tanah disedot secara masif oleh gedung-gedung besar di kota pesisir setiap hari.", [
+        "Terjadi penurunan permukaan tanah (land subsidence) dan perembesan air laut asin ke sumur warga",
+        "Akuifer air tanah otomatis terisi kembali dalam satu malam dari air laut yang tersaring",
+        "Permukaan tanah kota terangkat naik sehingga aman dari banjir rob"
+      ], 0, "Menghemat air dan beralih ke air permukaan terolah mencegah kota pesisir tenggelam."],
+      ["SMP", "Mencuci pakaian dengan mesin cuci dilakukan setelah pakaian terkumpul penuh sesuai kapasitas.", [
+        "Pemakaian air, listrik, dan deterjen jauh lebih efisien dibanding mencuci sedikit-sedikit tiap hari",
+        "Mesin cuci menjadi cepat rusak jika diisi sesuai kapasitas normalnya",
+        "Pakaian menjadi kurang bersih dibanding mencuci dua potong baju dengan air penuh"
+      ], 0, "Mengoptimalkan muatan mesin cuci memangkas jejak air dan energi rumah tangga."],
+      ["SMP", "Lahan gambut dikeringkan dengan kanal-kanal besar dan dibakar untuk membuka lahan.", [
+        "Cadangan karbon purba lepas ke atmosfer dan kabut asap pekat mengganggu kesehatan serta penerbangan",
+        "Lahan gambut menjadi tanah mineral subur yang bebas dari risiko kebakaran selamanya",
+        "Asap gambut hanya bertahan di sekitar kebun dan tidak memengaruhi kualitas udara kota"
+      ], 0, "Menjaga lahan gambut tetap basah adalah salah satu kunci menahan emisi karbon Indonesia."],
+      ["SMP", "Masyarakat beralih mengonsumsi lebih banyak protein nabati lokal seperti tempe, tahu, dan kacang.", [
+        "Kebutuhan lahan pakan ternak, air bersih, dan emisi gas metana peternakan menurun signifikan",
+        "Kesehatan tubuh menurun karena protein nabati menghasilkan emisi lebih tinggi dari daging sapi",
+        "Pertanian kedelai dan kacang lokal merusak tanah lebih parah daripada peternakan intensif"
+      ], 0, "Diversifikasi menu dengan pangan nabati lokal menyehatkan tubuh sekaligus meringankan beban bumi."],
+      ["SMP", "Kebisingan lalu lintas dan mesin industri berlangsung terus-menerus di sekitar kawasan hijau.", [
+        "Burung dan satwa liar kesulitan berkomunikasi, mencari pasangan, dan mendeteksi predator",
+        "Satwa liar menjadi lebih cerdas karena terbiasa mendengar berbagai macam suara mesin",
+        "Polusi suara hanya berdampak pada telinga manusia dan tidak memengaruhi hewan"
+      ], 0, "Pepohonan rimbun di tepi jalan juga berfungsi sebagai peredam kebisingan alami."],
+      ["SMP", "Sisa buah dan kulit sayur difermentasi dengan gula merah dan air menjadi eco-enzyme.", [
+        "Sampah organik dapur berkurang drastis dan dihasilkan cairan pembersih serta pupuk alami",
+        "Fermentasi menghasilkan gas beracun yang mematikan tanaman di sekitar rumah",
+        "Eco-enzyme hanya bisa dibuat dari sampah plastik dan kaleng bekas"
+      ], 0, "Eco-enzyme adalah cara kreatif mengolah limbah dapur menjadi produk ramah lingkungan."],
+      ["SMP", "Pemburu liar menangkap burung pemangsa seperti elang dan burung hantu di kawasan hutan.", [
+        "Populasi hewan pengerat dan hama pemakan tanaman meningkat tanpa kendali alami",
+        "Hutan menjadi lebih aman bagi semua satwa sehingga keanekaragaman hayati meningkat",
+        "Pohon-pohon hutan tumbuh lebih tinggi karena tidak dihinggapi burung pemangsa"
+      ], 0, "Predator puncak menjaga kesehatan ekosistem dengan mengendalikan populasi mangsa."],
+      ["SMP", "Wadah plastik makanan berminyak langsung dimasukkan ke tempat sampah daur ulang tanpa dibilas.", [
+        "Sisa minyak dan makanan mengundang hama serta menurunkan kualitas bijih plastik daur ulang",
+        "Minyak goreng membantu melumasi mesin pencacah plastik di pabrik daur ulang",
+        "Plastik kotor lebih mahal harganya di bank sampah dibanding plastik bersih"
+      ], 0, "Bilas ringan wadah plastik bekas makanan dengan air bekas cucian sebelum disetor ke bank sampah."],
+      ["SMP", "Menanam berbagai jenis tanaman lokal (polikultur) di kebun sekolah dibanding satu jenis saja.", [
+        "Ekosistem kebun lebih tahan serangan hama dan menarik beragam serangga penyerbuk",
+        "Tanaman saling berebut nutrisi sehingga semuanya layu dalam satu bulan",
+        "Kebun monokultur selalu lebih subur dan tahan penyakit dibanding polikultur"
+      ], 0, "Keanekaragaman tanaman menciptakan keseimbangan alami yang melindungi kebun."],
+      ["SMP", "Mencetak struk transaksi ATM dan kasir fisik padahal bukti digital sudah tersedia di ponsel.", [
+        "Limbah kertas termal berlapis kimia bertambah padahal struk tersebut tidak bisa didaur ulang",
+        "Kertas struk termal sangat mudah didaur ulang menjadi buku tulis sekolah",
+        "Transaksi digital menghabiskan lebih banyak kertas daripada mencetak struk fisik"
+      ], 0, "Pilih struk digital saat berbelanja atau bertransaksi untuk memangkas sampah kertas kimia."],
+      ["SMP", "Hutan di daerah hulu sungai ditebang secara liar untuk pertambangan terbuka.", [
+        "Sungai di hilir menjadi keruh berlumpur, rawan banjir bandang saat hujan, dan kering saat kemarau",
+        "Aliran sungai di hilir menjadi lebih jernih dan kaya mineral yang menyehatkan ikan",
+        "Hilangnya hutan hulu membuat curah hujan sepanjang tahun menjadi sangat stabil"
+      ], 0, "Hutan di daerah hulu adalah penjaga tata air bagi jutaan penduduk di wilayah hilir."],
+      ["SMP", "Siswa membawa alat makan sendiri dan mencentang opsi 'tanpa alat makan plastik' saat pesan antar.", [
+        "Ribuan sendok, garpu, dan sumpit plastik sekali pakai batal diproduksi dan dibuang",
+        "Restoran mengalami kerugian besar karena harus mencuci alat makan milik pembeli",
+        "Alat makan plastik sekali pakai mudah membusuk di tanah dalam waktu seminggu"
+      ], 0, "Satu centang kecil di aplikasi pesan makanan memberi dampak besar jika dilakukan jutaan orang."],
+      ["SMP", "Kelembapan udara dan suhu rata-rata global naik 1,5°C akibat emisi gas rumah kaca.", [
+        "Gelombang panas ekstrem, kekeringan panjang, dan badai tropis terjadi lebih sering dan kuat",
+        "Iklim dunia menjadi lebih sejuk dan musim hujan dapat diprediksi dengan tepat",
+        "Es di kutub utara bertambah luas sehingga permukaan air laut menurun"
+      ], 0, "Setiap sepersekian derajat kenaikan suhu global sangat berarti bagi keselamatan ekosistem."],
+      ["SMP", "Pohon-pohon tua berdiameter besar di taman kota dipertahankan dan dirawat kesehatannya.", [
+        "Pohon tua menyimpan cadangan karbon raksasa dan menjadi habitat penting burung serta kelelawar",
+        "Pohon tua sudah berhenti menyerap karbon dioksida dan hanya menghabiskan air tanah",
+        "Menebang pohon tua lalu menggantinya dengan bibit kecil langsung menggantikan seluruh fungsi ekologisnya"
+      ], 0, "Melindungi pohon besar yang sudah ada jauh lebih cepat dampaknya daripada baru menanam bibit."],
+      ["SMP", "Air hujan dari atap gedung sekolah dialirkan ke tangki penampungan dan sumur resapan.", [
+        "Sekolah memiliki cadangan air bersih untuk menyiram taman dan mengurangi beban saluran drainase kota",
+        "Atap sekolah menjadi cepat bocor karena air hujan ditampung dalam tangki",
+        "Air hujan tidak cocok untuk menyiram tanaman karena tidak mengandung mineral"
+      ], 0, "Pemanenan air hujan (rainwater harvesting) adalah solusi cerdas adaptasi perubahan iklim."],
+      ["SMP", "Bahan kimia obat-obatan kedaluwarsa dibuang langsung ke saluran air atau kloset.", [
+        "Senyawa farmasi mencemari sungai, memengaruhi hormon ikan, dan memicu resistensi bakteri",
+        "Obat kedaluwarsa membantu menyembuhkan ikan-ikan yang sakit di sungai",
+        "Instalasi pengolahan air rumah tangga mampu menyaring semua zat kimia obat"
+      ], 0, "Keluarkan obat dari kemasan, campur dengan ampas kopi/tanah, lalu buang tersegel atau serahkan ke apotek."],
+      ["SMP", "Menggunakan wadah plastik retak atau melamin tergores parah untuk menampung kuah panas.", [
+        "Partikel mikroplastik dan zat aditif kimia lebih mudah terlepas ke dalam makanan panas",
+        "Suhu panas membuat plastik yang retak menyatu kembali seperti baru",
+        "Wadah plastik aman dipakai berulang kali untuk makanan mendidih selama puluhan tahun"
+      ], 0, "Gunakan wadah kaca, keramik, atau stainless steel untuk makanan dan minuman panas."],
+      ["SMP", "Komunitas remaja mengadakan audit sampah plastik bermerek di sungai dan pantai lokal.", [
+        "Data jenis sampah terkumpul jelas untuk mendorong produsen dan warga mengurangi kemasan sekali pakai",
+        "Audit sampah membuat jumlah sampah di sungai bertambah karena dihitung satu per satu",
+        "Data sampah tidak berguna karena semua sampah di sungai berasal dari dasar laut"
+      ], 0, "Mengukur masalah dengan data nyata membuat kampanye lingkungan jauh lebih kuat."],
+      ["SMP", "Membeli produk isi ulang (refill) dalam kemasan besar untuk sabun cuci dan sampo keluarga.", [
+        "Jumlah botol plastik keras sekali pakai berkurang drastis dan biaya belanja lebih hemat",
+        "Kemasan isi ulang menghasilkan sampah plastik lebih banyak dibanding membeli botol kecil tiap minggu",
+        "Sabun isi ulang kehilangan kemampuan membersihkan kuman setelah dipindahkan ke botol lama"
+      ], 0, "Gunakan kembali botol pompa yang masih bagus dan isi ulang dari kemasan besar atau toko curah."],
+      ["SMP", "Mengurangi kecerahan layar ponsel dan mengatur waktu layar otomatis (screen timeout).", [
+        "Konsumsi baterai menurun, frekuensi pengisian listrik berkurang, dan baterai gawai lebih awet",
+        "Layar ponsel menjadi cepat rusak jika tingkat kecerahannya diturunkan",
+        "Penghematan baterai ponsel tidak berkaitan dengan penggunaan energi listrik"
+      ], 0, "Kebiasaan hemat daya memperpanjang umur baterai sehingga menunda limbah elektronik."],
+      ["SMP", "Kebakaran hutan dan lahan terjadi akibat puntung rokok yang dibuang sembarangan di semak kering.", [
+        "Habitat satwa musnah, keanekaragaman hayati anjlok, dan emisi karbon besar lepas ke udara",
+        "Kebakaran semak membuat tanah menjadi lebih basah dan tahan terhadap kekeringan",
+        "Satwa liar berkembang biak lebih cepat setelah seluruh hutan terbakar habis"
+      ], 0, "Satu percikan api kecil di musim kemarau dapat menghancurkan ekosistem yang tumbuh puluhan tahun."],
+      ["SMP", "Warga memilih membeli sayur dan buah musiman yang ditanam petani daerah setempat.", [
+        "Jejak karbon transportasi dan pendinginan berkurang sekaligus mendukung kesejahteraan petani lokal",
+        "Buah lokal menghasilkan emisi karbon lebih tinggi daripada buah impor yang dikirim pesawat",
+        "Pertanian lokal merusak lingkungan lebih parah karena tidak menggunakan kemasan plastik berlapis"
+      ], 0, "Pangan lokal musiman lebih segar, bergizi, dan rendah emisi distribusi."],
+      ["SMP", "Filter AC di ruang kelas dan rumah dibersihkan secara rutin setiap 1–2 bulan sekali.", [
+        "Aliran udara dingin lancar sehingga kompresor tidak bekerja berat dan listrik lebih hemat",
+        "Filter kotor membantu menyaring udara lebih baik tanpa menambah pemakaian listrik",
+        "Membersihkan filter AC membuat suhu ruangan menjadi lebih hangat"
+      ], 0, "Perawatan rutin peralatan elektronik menjaga efisiensi energinya tetap optimal."],
+      ["SMP", "Populasi lebah liar dan kupu-kupu di sekitar area pertanian menurun drastis.", [
+        "Produksi buah, sayuran, dan biji-bijian anjlok karena proses penyerbukan alami terganggu",
+        "Tanaman pertanian menghasilkan buah lebih besar tanpa bantuan serangga penyerbuk",
+        "Hama ulat ikut menghilang secara otomatis saat lebah dan kupu-kupu punah"
+      ], 0, "Lebih dari 75% tanaman pangan dunia bergantung pada penyerbukan hewan seperti lebah."],
+      ["SMP", "Menyimpan buah dan sayur di rak kulkas yang mudah terlihat dengan prinsip 'lihat dulu, makan dulu'.", [
+        "Makanan tidak terlupakan hingga membusuk sehingga limbah pangan rumah tangga berkurang tajam",
+        "Buah dan sayur cepat layu jika diletakkan di bagian depan rak kulkas",
+        "Menyimpan makanan di kulkas justru mempercepat pembusukan dibanding di meja terbuka"
+      ], 0, "Penataan kulkas yang rapi adalah trik sederhana melawan pemborosan makanan."],
+      ["SMP", "Pemasangan panel surya atap dipadukan dengan penghematan listrik di gedung sekolah.", [
+        "Ketergantungan pada listrik fosil berkurang dan siswa dapat belajar langsung tentang energi bersih",
+        "Panel surya membuat atap gedung menjadi sangat panas dan merusak struktur bangunan",
+        "Listrik dari panel surya tidak bisa digunakan untuk menyalakan komputer dan lampu kelas"
+      ], 0, "Sekolah dapat menjadi laboratorium hidup transisi energi terbarukan bagi generasi muda."],
+      ["SMP", "Menolak suvenir plastik gratis atau brosur kertas yang tidak dibutuhkan saat menghadiri pameran.", [
+        "Permintaan produksi barang sekali pakai berkurang dan sampah di rumah tidak menumpuk",
+        "Menolak barang gratis membuat panitia membuang semua stok barang ke sungai",
+        "Barang promosi plastik selalu mudah didaur ulang di tempat sampah umum"
+      ], 0, "Prinsip 'Refuse' (menolak) adalah pertahanan pertama mencegah sampah sebelum tercipta."],
+      ["SMP", "Asap kendaraan bermotor dan debu jalanan menempel tebal di permukaan daun tanaman kota.", [
+        "Pori-pori daun (stomata) tersumbat sehingga proses fotosintesis dan pertumbuhan tanaman terganggu",
+        "Debu jalanan berfungsi sebagai pupuk daun yang membuat tanaman tumbuh lebih hijau",
+        "Tanaman kota menyerap seluruh partikel logam berat tanpa mengalami gangguan kesehatan"
+      ], 0, "Mengurangi asap kendaraan menjaga kesehatan manusia sekaligus pepohonan kota."],
+      ["SMP", "Menjahit ulang pakaian yang robek kecil atau memasang kembali kancing yang lepas.", [
+        "Usia pakai pakaian bertambah bertahun-tahun dan permintaan tekstil baru berkurang",
+        "Pakaian yang diperbaiki menjadi lebih boros air saat dicuci dibanding membeli baru",
+        "Keterampilan menjahit tidak memiliki hubungan dengan pengurangan sampah lingkungan"
+      ], 0, "Memperbaiki barang yang rusak adalah keterampilan penting seorang Eco Warrior."],
+      ["SMP", "Pencemaran limbah organik dan kimia membuat kadar oksigen terlarut di sungai turun drastis.", [
+        "Ikan dan organisme air sensitif mati sehingga sungai hanya dihuni cacing dan bakteri anaerob",
+        "Ikan sungai beradaptasi bernapas di darat sehingga populasinya tetap aman",
+        "Air sungai berubah menjadi jernih kebiruan akibat berkurangnya oksigen"
+      ], 0, "Keberadaan capung, udang sungai, dan ikan kecil adalah indikator alami air sungai yang sehat."],
+      ["SMP", "Pelajar memanfaatkan perpustakaan digital dan meminjam buku fisik secara bergantian.", [
+        "Kebutuhan pencetakan buku baru berkurang sehingga menghemat kayu hutan dan energi pabrik",
+        "Membaca buku perpustakaan merusak kualitas kertas lebih cepat daripada membeli baru",
+        "Buku cetak tidak menggunakan sumber daya air maupun kayu dalam pembuatannya"
+      ], 0, "Berbagi sumber belajar memperluas pengetahuan sekaligus menjaga kelestarian hutan."],
+      ["SMP", "Menumbuhkan kebiasaan berpikir kritis terhadap iklan gaya hidup mewah dan konsumtif.", [
+        "Keputusan belanja menjadi lebih sadar kebutuhan sehingga jejak sampah dan emisi pribadi menurun",
+        "Menahan diri dari belanja impulsif menghambat kemajuan teknologi ramah lingkungan",
+        "Konsumsi barang sebanyak mungkin adalah cara terbaik mendukung ekonomi hijau"
+      ], 0, "Kesadaran diri mengendalikan keinginan adalah kunci utama gaya hidup berkelanjutan."],
+
+      // ==================== SMA: 105 SKENARIO ====================
+      ["SMA", "Predator puncak seperti harimau atau serigala hilang dari suatu ekosistem hutan.", [
+        "Terjadi kaskade trofik: herbivora membludak, vegetasi muda habis dimakan, dan struktur hutan runtuh",
+        "Populasi herbivora menurun drastis karena tidak ada predator yang melatih mereka berlari",
+        "Keanekaragaman tumbuhan hutan meningkat pesat tanpa adanya predator puncak"
+      ], 0, "Kaskade trofik membuktikan bahwa hilangnya satu spesies kunci dapat merombak seluruh ekosistem."],
+      ["SMA", "Kadar CO2 atmosfer meningkat terus-menerus sehingga sebagian besar terserap oleh lautan.", [
+        "Terjadi pengasaman laut (menurunnya pH) yang melarutkan kerangka kalsium karbonat karang dan kerang",
+        "Air laut menjadi lebih basa sehingga terumbu karang dan kerang tumbuh dua kali lebih tebal",
+        "Penyerapan CO2 oleh laut tidak memengaruhi reaksi kimia air maupun biota bercangkang"
+      ], 0, "Pengasaman laut sering disebut 'kembaran jahat' pemanasan global yang mengancam jaring makanan laut."],
+      ["SMA", "Limbah merkuri dari penambangan emas ilegal masuk ke sungai dan diserap fitoplankton.", [
+        "Terjadi biomagnifikasi: konsentrasi merkuri berlipat ganda di tiap tingkat trofik hingga meracuni manusia",
+        "Kadar merkuri semakin encer dan hilang total saat dimakan oleh ikan predator besar",
+        "Fitoplankton menetralkan merkuri menjadi mineral kalsium yang aman bagi ikan"
+      ], 0, "Zat pencemar persisten tidak terurai di tubuh organisme, melainkan terakumulasi di puncak rantai makanan."],
+      ["SMA", "Lapisan es laut Arktik mencair luas akibat kenaikan suhu rata-rata global.", [
+        "Permukaan laut gelap menyerap lebih banyak radiasi matahari (penurunan albedo) sehingga pemanasan makin cepat",
+        "Air laut gelap memantulkan lebih banyak panas matahari ke angkasa dibanding es putih",
+        "Mencairnya es laut menurunkan suhu atmosfer global secara otomatis"
+      ], 0, "Umpan balik albedo es-laut adalah mekanisme penguat yang mempercepat laju perubahan iklim."],
+      ["SMA", "Ekosistem padang lamun (seagrass) dan mangrove di pesisir rusak akibat reklamasi tak terkendali.", [
+        "Penyimpanan karbon biru (blue carbon) hilang, sedimen lepas ke karang, dan stok perikanan anjlok",
+        "Terumbu karang menjadi lebih sehat karena menerima lebih banyak lumpur dari daratan",
+        "Penyerapan karbon laut meningkat karena permukaan dasar laut terbuka tanpa tumbuhan"
+      ], 0, "Ekosistem karbon biru menyimpan karbon per hektare jauh lebih padat dibanding banyak hutan darat."],
+      ["SMA", "Perusahaan menerapkan prinsip Ekonomi Sirkular dengan merancang produk modular mudah diperbaiki.", [
+        "Ekstraksi bahan baku mentah menurun, usia pakai produk panjang, dan limbah akhir mendekati nol",
+        "Biaya produksi membengkak tanpa mengurangi jumlah limbah elektronik yang masuk ke TPA",
+        "Ekonomi sirkular hanya berfokus pada pembakaran sampah menjadi abu"
+      ], 0, "Ekonomi sirkular memutus ketergantungan pada model linear 'ambil-buat-buang'."],
+      ["SMA", "Pakaian berbahan serat sintetis (poliester, nilon, akrilik) dicuci dengan mesin cuci tanpa filter.", [
+        "Ribuan serat mikrofiber plastik lepas ke saluran limbah dan masuk ke ekosistem sungai serta laut",
+        "Serat poliester larut sepenuhnya dalam air sabun menjadi senyawa organik aman",
+        "Mesin cuci menyaring seluruh mikrofiber plastik secara otomatis sebelum air dibuang"
+      ], 0, "Mencuci seperlunya, memakai air dingin, dan memilih pakaian awet menekan polusi mikrofiber."],
+      ["SMA", "Lahan hutan tropis beragam diubah menjadi perkebunan monokultur skala luas tanpa koridor satwa.", [
+        "Ketahanan ekosistem turun, ledakan hama meningkat, dan satwa terfragmentasi kehilangan jalur jelajah",
+        "Perkebunan monokultur memiliki keanekaragaman hayati dan penyerapan air sama persis dengan hutan primer",
+        "Hama tanaman menghilang karena hanya tersedia satu jenis sumber makanan"
+      ], 0, "Koridor satwa dan sistem agroforestri menjaga konektivitas ekologis serta stabilitas panen."],
+      ["SMA", "Air pendingin bersuhu tinggi dari pembangkit atau pabrik dibuang langsung ke sungai tanpa pendinginan.", [
+        "Terjadi pencemaran termal yang menurunkan kelarutan oksigen dan memicu kematian massal biota air",
+        "Suhu air yang hangat meningkatkan kadar oksigen terlarut sehingga ikan lebih aktif",
+        "Pencemaran termal hanya terjadi jika air limbah mengandung pewarna kimia pekat"
+      ], 0, "Kenaikan suhu air mendadak mengganggu metabolisme dan sistem pernapasan organisme akuatik."],
+      ["SMA", "Produsen melakukan klaim pemasaran hijau tanpa bukti ilmiah atau sertifikasi teraudit (greenwashing).", [
+        "Konsumen terkecoh membeli produk yang tetap merusak alam sehingga solusi iklim sejati tertunda",
+        "Greenwashing mempercepat transisi industri karena semua perusahaan otomatis menjadi ramah lingkungan",
+        "Label hijau pada kemasan selalu dijamin telah diaudit oleh lembaga lingkungan independen"
+      ], 0, "Literasi konsumen kritis menuntut transparansi siklus hidup produk (Life Cycle Assessment)."],
+      ["SMA", "Jaring ikan berbahan nilon yang rusak dibuang atau hilang di laut lepas (ghost nets).", [
+        "Jaring terus menjerat penyu, lumba-lumba, hiu, dan ikan karang selama puluhan tahun tanpa henti",
+        "Jaring nilon terurai oleh bakteri laut dalam waktu beberapa bulan",
+        "Terumbu karang menggunakan jaring nilon sebagai kerangka pertumbuhan baru"
+      ], 0, "Penandaan alat tangkap dan daur ulang jaring bekas nelayan sangat penting mencegah ghost fishing."],
+      ["SMA", "Suhu air laut global menghangat sehingga volume air laut mengalami pemuaian (ekspansi termal).", [
+        "Permukaan air laut naik memperparah banjir rob pesisir meskipun gletser darat belum seluruhnya mencair",
+        "Air laut menyusut saat menghangat sehingga garis pantai mundur menjauhi permukiman",
+        "Kenaikan muka air laut hanya disebabkan oleh hujan lebat di atas samudra"
+      ], 0, "Ekspansi termal air laut menyumbang sekitar separuh dari kenaikan permukaan laut global."],
+      ["SMA", "Penggunaan pupuk nitrogen sintetis secara berlebihan memicu emisi gas dinitrogen oksida (N2O).", [
+        "N2O memerangkap panas atmosfer hampir 300 kali lebih kuat dari CO2 sekaligus menipiskan ozon",
+        "Gas N2O langsung berubah menjadi oksigen murni di lapisan stratosfer",
+        "Pupuk nitrogen berlebih seluruhnya terserap akar tanpa menyisakan emisi gas"
+      ], 0, "Pemupukan presisi dan pupuk organik menekan emisi N2O sekaligus menghemat biaya petani."],
+      ["SMA", "Lapisan tanah beku (permafrost) di wilayah sub-Arktik mencair akibat pemanasan global.", [
+        "Mikroba mengurai bahan organik purba dan melepas cadangan besar gas metana serta CO2 ke atmosfer",
+        "Permafrost yang mencair berubah menjadi hutan tropis penyerap karbon dalam satu dekade",
+        "Pencairan permafrost menurunkan kadar gas rumah kaca di belahan bumi utara"
+      ], 0, "Permafrost menyimpan karbon dua kali lebih banyak daripada yang saat ini ada di atmosfer."],
+      ["SMA", "Kebijakan Extended Producer Responsibility (EPR) diterapkan ketat pada industri minuman kemasan.", [
+        "Produsen terdorong mendesain kemasan lebih ringkas, mudah didaur ulang, dan membiayai pengumpulannya",
+        "Beban pengelolaan sampah kemasan sepenuhnya dialihkan kepada masyarakat dan pemerintah daerah",
+        "Produksi plastik sekali pakai meningkat karena produsen bebas dari tanggung jawab pascakonsumsi"
+      ], 0, "EPR menggeser biaya dampak lingkungan dari publik kembali ke pihak yang merancang produk."],
+      ["SMA", "Pemasangan lampu sorot terang di sekitar pantai tempat penyu bertelur saat musim bertelur.", [
+        "Tukik (anak penyu) yang baru menetas bingung oleh cahaya buatan dan berjalan menjauhi laut menuju darat",
+        "Cahaya lampu pantai membantu tukik menemukan arah laut lebih cepat dan aman dari predator",
+        "Induk penyu lebih suka bertelur tepat di bawah tiang lampu jalan berdaya tinggi"
+      ], 0, "Tukik bernavigasi mengikuti pantulan cahaya bulan alami di permukaan laut."],
+      ["SMA", "Air asam tambang (acid mine drainage) mengalir dari lubang bekas galian tanpa penetralan ke sungai.", [
+        "pH air sungai anjlok drastis dan logam berat terlarut meracuni seluruh ekosistem daerah aliran sungai",
+        "Air asam tambang menetralkan limbah rumah tangga sehingga sungai menjadi layak minum",
+        "Logam berat mengendap aman tanpa memengaruhi organisme dasar sungai"
+      ], 0, "Reklamasi pascatambang dan pengolahan air asam tambang wajib diawasi ketat."],
+      ["SMA", "Restorasi sungai perkotaan dilakukan dengan mengembalikan sempadan alami dan lahan basah penyangga.", [
+        "Beban banjir puncak berkurang, polutan tersaring alami, dan keanekaragaman hayati kota pulih",
+        "Sempadan alami mempersempit aliran sungai sehingga banjir semakin sering terjadi",
+        "Betonisasi penuh seluruh bantaran sungai selalu lebih efektif menyerap air hujan dibanding lahan basah"
+      ], 0, "Solusi berbasis alam (Nature-based Solutions) memberi perlindungan iklim sekaligus ruang publik sehat."],
+      ["SMA", "Seseorang memesan 6 barang dari toko online yang sama dalam 6 transaksi terpisah di hari yang sama.", [
+        "Terjadi pemborosan kardus, plastik kemasan, dan peningkatan emisi rute pengiriman kurir",
+        "Pengiriman terpisah menghemat bahan bakar karena setiap paket berukuran lebih ringan",
+        "Jumlah sampah kemasan sama saja antara satu kotak gabungan dan enam paket terpisah"
+      ], 0, "Menggabungkan pesanan dalam satu pengiriman adalah langkah praktis belanja sadar karbon."],
+      ["SMA", "Pertanian regeneratif diterapkan dengan olah tanah minimal, tanaman penutup tanah, dan rotasi tanaman.", [
+        "Struktur tanah pulih, penyerapan karbon organik tanah meningkat, dan ketahanan terhadap kekeringan naik",
+        "Tanah menjadi tandus karena tidak dibajak dalam setiap musim tanam",
+        "Ketergantungan pada pestisida dan pupuk kimia meningkat dua kali lipat"
+      ], 0, "Tanah yang hidup adalah salah satu penyimpan karbon dan air paling berharga di daratan."],
+      ["SMA", "Deforestasi masif terjadi di lembah sungai besar seperti Amazon atau Kalimantan.", [
+        "Evapotranspirasi hutan menurun sehingga siklus 'sungai terbang' kelembapan terputus dan memicu kekeringan",
+        "Curah hujan regional meningkat tajam karena tidak ada daun pohon yang menghalangi air hujan",
+        "Deforestasi hanya memengaruhi suhu lokal dalam radius 100 meter dari lokasi penebangan"
+      ], 0, "Hutan hujan menciptakan hujannya sendiri melalui pelepasan uap air dari jutaan tajuk pohon."],
+      ["SMA", "Konsumen mengganti kendaraan berbahan bakar bensin ke kendaraan listrik di wilayah berlistrik batu bara kotor.", [
+        "Emisi knalpot lokal di jalan raya hilang, namun emisi total tetap tinggi hingga listrik beralih ke energi bersih",
+        "Seluruh emisi karbon siklus hidup kendaraan langsung menjadi nol sejak hari pertama dipakai",
+        "Kendaraan listrik menghasilkan emisi lebih tinggi daripada mobil bensin di semua kondisi"
+      ], 0, "Elektrifikasi transportasi harus berjalan beriringan dengan dekarbonisasi jaringan pembangkit listrik."],
+      ["SMA", "Kelelawar pemakan nektar dan burung madu kehilangan habitat akibat pembukaan hutan bukit.", [
+        "Penyerbukan tumbuhan hutan dan komoditas buah bernilai ekonomi gagal sehingga regenerasi hutan terhambat",
+        "Tumbuhan hutan beralih melakukan penyerbukan sendiri tanpa penurunan keragaman genetik",
+        "Populasi pohon buah meningkat karena nektar bunga tidak lagi dimakan kelelawar"
+      ], 0, "Interaksi mutualisme hewan-tumbuhan adalah fondasi kelestarian hutan tropis."],
+      ["SMA", "Limbah cair industri pewarna tekstil dan penyamakan kulit dibuang tanpa IPAL ke sungai.", [
+        "Cahaya matahari terhalang masuk ke air, fotosintesis alga terhenti, dan logam kromium meracuni biota",
+        "Zat warna tekstil terurai menjadi nutrisi organik yang menyuburkan sawah di hilir",
+        "Air sungai tetap aman bagi irigasi selama warna airnya tidak berbau menyengat"
+      ], 0, "Instalasi Pengolahan Air Limbah (IPAL) wajib beroperasi optimal sebelum air dilepas ke badan air."],
+      ["SMA", "Konsep 'Right to Repair' (hak memperbaiki perangkat) didukung lewat ketersediaan suku cadang mudah.", [
+        "Umur pakai gawai dan alat elektronik panjang sehingga jejak karbon manufaktur dan e-waste turun drastis",
+        "Limbah elektronik meningkat karena masyarakat membongkar perangkatnya sendiri",
+        "Memperbaiki ponsel lama lebih boros sumber daya dibanding menambang logam baru untuk ponsel baru"
+      ], 0, "Memperpanjang usia pakai smartphone satu tahun saja memangkas jutaan ton emisi global."],
+      ["SMA", "Partikel karbon hitam (black carbon/jelaga) dari pembakaran biomassa mengendap di permukaan gletser.", [
+        "Permukaan es menjadi lebih gelap, menyerap panas matahari lebih kuat, dan mencair jauh lebih cepat",
+        "Lapisan jelaga melindungi gletser dari sinar matahari seperti tabir surya alami",
+        "Karbon hitam hanya bertahan beberapa menit di atmosfer sebelum menghilang tanpa dampak"
+      ], 0, "Pengendalian pembakaran terbuka dan mesin diesel tua berdampak cepat menahan pencairan es."],
+      ["SMA", "Masyarakat adat menerapkan aturan 'Sasi' (larangan panen sementara) di wilayah pesisir dan hutan.", [
+        "Populasi ikan, teripang, dan hasil hutan sempat pulih beregenerasi sehingga panen berkelanjutan terjaga",
+        "Sumber daya alam menjadi rusak karena tidak dipanen terus-menerus setiap hari",
+        "Kearifan lokal menghambat konservasi ilmiah karena tidak menggunakan alat laboratorium"
+      ], 0, "Kearifan lokal Nusantara menyimpan prinsip ekologi berkelanjutan yang teruji lintas generasi."],
+      ["SMA", "Pemanfaatan pusat data (data center) untuk streaming 4K dan komputasi berat tumbuh eksponensial.", [
+        "Konsumsi listrik dan air pendingin server meningkat tajam sehingga efisiensi digital dan energi hijau krusial",
+        "Aktivitas komputasi awan tidak membutuhkan energi listrik maupun air sama sekali",
+        "Menghapus file lama dan mematikan autoplay video menambah beban energi server"
+      ], 0, "Literasi digital hijau mengajak kita menggunakan teknologi secara sadar sesuai kebutuhan nyata."],
+      ["SMA", "Spesies kunci seperti berang-berang laut atau bintang laut predator berkurang drastis di pesisir.", [
+        "Populasi bulu babi meledak dan memakan habis hutan rumput laut (kelp) yang menjadi habitat ribuan spesies",
+        "Hutan rumput laut tumbuh makin lebat karena tidak lagi diinjak oleh bintang laut",
+        "Keseimbangan ekosistem pesisir tetap stabil karena semua spesies punya peran yang sama persis"
+      ], 0, "Spesies kunci memiliki pengaruh ekologis jauh lebih besar daripada proporsi jumlah populasinya."],
+      ["SMA", "Produk kemasan 'oxo-degradable' plastik dipakai luas dengan anggapan ramah lingkungan.", [
+        "Plastik hanya terpecah lebih cepat akibat aditif kimia menjadi jutaan serpihan mikroplastik persisten",
+        "Plastik oxo-degradable berubah 100% menjadi air dan humus subur dalam hitungan minggu",
+        "Aditif oxo-degradable memudahkan plastik didaur ulang bersama botol PET murni"
+      ], 0, "Waspadai klaim bioplastik semu; prioritaskan pengurangan kemasan sekali pakai."],
+      ["SMA", "Baterai kendaraan listrik yang kapasitasnya turun hingga 70% tidak langsung dibuang ke TPA.", [
+        "Baterai dimanfaatkan ulang sebagai penyimpanan energi (second-life storage) untuk PLTS rumah atau gedung",
+        "Baterai bekas langsung dihancurkan dan dibakar karena tidak lagi menyimpan energi",
+        "Logam litium dan kobalt di dalam baterai hilang saat kapasitasnya menurun"
+      ], 0, "Pemanfaatan kedua (second-life) dan daur ulang baterai menutup siklus ekonomi sirkular energi bersih."],
+      ["SMA", "Kenaikan suhu udara perkotaan di malam hari memicu penggunaan AC nonstop di ribuan bangunan.", [
+        "Panas buangan unit luar AC semakin memanaskan udara luar dan menciptakan lingkaran boros energi",
+        "Unit luar AC mengeluarkan udara dingin yang membantu menurunkan suhu jalanan kota",
+        "Penggunaan AC malam hari tidak memengaruhi suhu mikro lingkungan sekitar gedung"
+      ], 0, "Penghijauan atap, cat reflektif panas, dan ventilasi alami memutus lingkaran panas perkotaan."],
+      ["SMA", "Pencemaran nitrat dan fosfat kronis terjadi di muara sungai besar yang bermuara ke laut dangkal.", [
+        "Terbentuk zona mati pesisir (hipoksia) akibat dekomposisi ledakan alga yang menghabiskan oksigen dasar laut",
+        "Perikanan pesisir meningkat pesat karena limbah pertanian menjadi pakan langsung bagi ikan tuna",
+        "Kadar oksigen dasar laut meningkat akibat fotosintesis alga yang membusuk"
+      ], 0, "Pengelolaan limbah domestik dan pertanian di darat menentukan kesehatan perairan pesisir."],
+      ["SMA", "Makanan berlabel 'Best Before' langsung dibuang ke tempat sampah tepat pada hari tanggal tercantum.", [
+        "Terjadi pemborosan pangan layak konsumsi karena label tersebut menunjukkan puncak kualitas, bukan batas racun",
+        "Semua makanan berlabel 'Best Before' otomatis berubah beracun tepat pukul 00.00 keesokan harinya",
+        "Membuang makanan kemasan tidak menyumbang emisi karena sudah terbungkus rapat"
+      ], 0, "Periksa tampilan, bau, dan rasa sebelum membuang pangan yang melewati tanggal 'Best Before'."],
+      ["SMA", "Jalur koridor hijau (green corridor) dibangun menghubungkan taman-taman kota yang terpisah.", [
+        "Burung, kupu-kupu, dan mamalia kecil dapat berpindah aman menjaga keragaman genetik populasi kota",
+        "Koridor hijau memutus jalur transportasi warga dan meningkatkan suhu permukaan jalan",
+        "Taman kota yang terisolasi memiliki keanekaragaman hayati lebih tinggi daripada yang terhubung"
+      ], 0, "Konektivitas habitat membantu satwa beradaptasi menghadapi tekanan perkotaan dan perubahan iklim."],
+      ["SMA", "Industri menerapkan pemulihan panas buang (waste heat recovery) pada cerobong pabrik bersuhu tinggi.", [
+        "Panas terbuang dikonversi menjadi uap atau listrik internal sehingga konsumsi bahan bakar fosil turun",
+        "Pemanfaatan panas buang meningkatkan polusi termal ke sungai di sekitar pabrik",
+        "Energi panas buang tidak mungkin dimanfaatkan kembali secara termodinamika"
+      ], 0, "Efisiensi energi industri adalah langkah tercepat dan termurah memangkas emisi karbon."],
+      ["SMA", "Kebiasaan membeli koleksi puluhan botol minum (tumbler) dan tote bag katun hanya karena tren warna.", [
+        "Jejak air dan energi produksi katun/logam terbuang percuma jika barang tidak dipakai puluhan hingga ratusan kali",
+        "Membeli banyak tumbler baru otomatis mengurangi sampah plastik meskipun hanya disimpan di lemari",
+        "Produksi tas katun tidak membutuhkan air maupun energi pertanian sama sekali"
+      ], 0, "Barang paling berkelanjutan adalah barang yang sudah ada di rumahmu dan terus kamu pakai."],
+      ["SMA", "Pelajar SMA terlibat dalam proyek pemantauan kualitas udara (PM2.5) dan kualitas air berbasis sains warga.", [
+        "Data lokal yang akurat mendorong kesadaran komunitas dan menjadi dasar advokasi kebijakan lingkungan",
+        "Pengukuran polusi oleh warga tidak sah karena hanya satelit luar angkasa yang bisa mendeteksi polusi",
+        "Memantau kualitas udara justru meningkatkan kecemasan tanpa manfaat perlindungan kesehatan"
+      ], 0, "Sains warga (citizen science) menjembatani literasi ilmiah dengan aksi nyata di masyarakat."],
+      ["SMA", "Lahan basah rawa gambut di pesisir dialihfungsikan menjadi kawasan industri tanpa tata air.", [
+        "Tanah gambut mengalami oksidasi dan amblesan (subsidence), memicu banjir permanen dan emisi karbon masif",
+        "Pengeringan rawa meningkatkan daya tampung air banjir wilayah pesisir",
+        "Tanah gambut menjadi lebih padat dan stabil untuk pondasi bangunan berat"
+      ], 0, "Mempertahankan fungsi hidrologis lahan basah jauh lebih murah daripada menanggulangi banjir kronis."],
+      ["SMA", "Energi surya terapung (floating PV) dipasang di atas permukaan waduk pembangkit listrik tenaga air.", [
+        "Listrik bersih dihasilkan tanpa membuka lahan hutan baru sekaligus mengurangi penguapan air waduk",
+        "Panel surya terapung memanaskan air waduk hingga mendidih dan mematikan seluruh ikan",
+        "PLTS terapung menghalangi turunnya air hujan sehingga waduk cepat kekeringan"
+      ], 0, "Pemanfaatan ruang ganda waduk mengoptimalkan produksi energi terbarukan di negara kepulauan."],
+      ["SMA", "Pembuangan obat-obatan dan disinfektan berlebih ke saluran air terjadi secara masif di perkotaan.", [
+        "Bakteri di lingkungan terpapar dosis sub-letal sehingga memicu munculnya bakteri kebal antibiotik (AMR)",
+        "Disinfektan membersihkan seluruh sungai dari polusi logam berat dan mikroplastik",
+        "Bakteri lingkungan mati total sehingga proses penguraian sampah organik berjalan lebih cepat"
+      ], 0, "Kesehatan manusia, hewan, dan lingkungan saling terhubung erat dalam konsep 'One Health'."],
+      ["SMA", "Hutan kota dan ruang terbuka hijau dirancang dengan lapisan tajuk bertingkat (pohon tinggi, perdu, semak).", [
+        "Tercipta habitat mikro beragam bagi burung, serangga, dan penyerapan air hujan serta polutan lebih optimal",
+        "Tanaman bertingkat saling menghalangi pertumbuhan sehingga semua pohon cepat mati",
+        "Rumput lapangan polos menyerap karbon dan debu lebih banyak daripada hutan bertingkat"
+      ], 0, "Meniru struktur hutan alami membuat ruang hijau kota jauh lebih hidup dan tangguh."],
+      ["SMA", "Kebijakan pajak karbon atau perdagangan emisi diterapkan pada sektor penghasil emisi besar.", [
+        "Biaya pencemaran masuk ke perhitungan bisnis sehingga investasi beralih ke teknologi bersih dan efisiensi",
+        "Perusahaan terdorong meningkatkan emisi agar mendapat potongan pajak lebih besar",
+        "Instrumen ekonomi tidak berpengaruh pada keputusan investasi energi perusahaan"
+      ], 0, "Menginternalisasi biaya lingkungan membuat praktik ramah bumi menjadi pilihan yang rasional."],
+      ["SMA", "Pengelolaan sampah organik skala kota memadukan pengomposan, biogas, dan biokonversi maggot BSF.", [
+        "Volume sampah ke TPA menyusut lebih dari 50%, emisi metana turun, dan lahir produk bernilai ekonomi",
+        "Biaya pengelolaan sampah membengkak tanpa mengurangi bau maupun air lindi di TPA",
+        "Maggot BSF menyebarkan penyakit berbahaya ke permukiman di sekitar fasilitas pengolahan"
+      ], 0, "Mengolah sampah organik di dekat sumbernya mengubah beban kota menjadi sumber daya sirkular."],
+      ["SMA", "Masyarakat pesisir menjaga kelestarian kombinasi ekosistem mangrove, padang lamun, dan terumbu karang.", [
+        "Terbentuk sistem pertahanan pesisir berlapis yang meredam energi gelombang badai dan menopang perikanan",
+        "Ketiga ekosistem tersebut saling bersaing sehingga salah satunya harus dihilangkan",
+        "Terumbu karang hanya bisa tumbuh sehat jika hutan mangrove di darat ditebang habis"
+      ], 0, "Mangrove menyaring sedimen, lamun menstabilkan dasar laut, dan karang memecah ombak."],
+      ["SMA", "Analisis daur hidup (LCA) dilakukan sebelum mengganti kantong plastik dengan kantong kertas sekali pakai.", [
+        "Terungkap bahwa produksi kertas juga butuh banyak air dan energi sehingga tas pakai ulang jauh lebih unggul",
+        "Kantong kertas sekali pakai terbukti memiliki jejak lingkungan nol di semua tahap produksi",
+        "LCA membuktikan bahwa plastik sekali pakai lebih mudah terurai daripada kertas"
+      ], 0, "Berpikir berbasis siklus hidup mencegah kita sekadar memindahkan masalah dari satu bahan ke bahan lain."],
+      ["SMA", "Kelompok masyarakat rentan di pesisir dan petani kecil terdampak paling parah oleh krisis iklim.", [
+        "Muncul kesadaran keadilan iklim bahwa solusi lingkungan harus melindungi kelompok paling terdampak",
+        "Dampak perubahan iklim dirasakan sama rata tanpa dipengaruhi kondisi sosial ekonomi masyarakat",
+        "Negara dan kelompok beremisi rendah selalu paling kebal terhadap bencana cuaca ekstrem"
+      ], 0, "Keadilan iklim menghubungkan ilmu pengetahuan lingkungan dengan empati dan hak asasi manusia."],
+      ["SMA", "Generasi muda memilih karier, karya inovasi, dan kebiasaan konsumsi yang selaras dengan batas daya dukung bumi.", [
+        "Tercipta pergeseran budaya menuju peradaban rendah karbon yang menjaga kelayakan huni planet bagi generasi mendatang",
+        "Batas daya dukung bumi dapat diperluas tanpa batas oleh teknologi meskipun seluruh ekosistem rusak",
+        "Keputusan gaya hidup generasi muda tidak memengaruhi arah pasar maupun kebijakan publik"
+      ], 0, "Kesadaran diri yang diwujudkan dalam pilihan harian dan kolaborasi adalah kekuatan utama menjaga bumi."],
+      // Tambahan Tahap 3A: soal baru; indeks bank lama dipertahankan.
+      ["SD", "Benih kacang diletakkan di kapas lembap, tetapi benih lain dibiarkan di kapas kering.", ["Benih di kapas lembap lebih mungkin berkecambah", "Benih kering pasti tumbuh lebih cepat", "Kedua benih tidak dipengaruhi air"], 0, "Air membantu benih mengaktifkan proses perkecambahan."],
+      ["SD", "Seekor siput bergerak melewati permukaan kaca yang licin dan permukaan kasar.", ["Lendir membantu siput bergerak dan mengurangi gesekan", "Cangkangnya berubah menjadi sayap", "Siput tidak membutuhkan tenaga untuk bergerak"], 0, "Lendir membantu siput meluncur dan melindungi bagian tubuhnya."],
+      ["SD", "Siswa memasang tirai pada jendela yang terkena matahari langsung.", ["Cahaya langsung dan panas dari matahari ke ruangan berkurang", "Lampu di ruangan menjadi sumber panas matahari", "Suhu luar gedung pasti turun"], 0, "Tirai mengurangi masuknya radiasi matahari langsung."],
+      ["SD", "Kue hangat diletakkan di rak terbuka hingga dingin.", ["Panas berpindah dari kue ke udara sekitar", "Kue menyerap panas terus-menerus dari udara yang lebih dingin", "Tidak ada perpindahan panas"], 0, "Kalor berpindah dari benda bersuhu lebih tinggi ke lingkungan yang lebih dingin."],
+      ["SD", "Dua bola dilepas dari ketinggian sama di lantai keras, salah satunya lunak dan sulit memantul.", ["Bola lunak yang tidak elastis memantul lebih rendah", "Semua bola pasti memantul setinggi semula", "Bola lunak tidak mengalami gravitasi"], 0, "Sebagian energi berubah menjadi panas dan deformasi saat tumbukan."],
+      ["SD", "Siswa mendorong kotak yang sama di lantai licin dan di atas karpet tebal.", ["Kotak umumnya lebih sulit didorong di atas karpet", "Kotak lebih berat karena massanya bertambah", "Gaya gesek hilang pada karpet"], 0, "Permukaan yang lebih kasar dapat memberi hambatan gerak lebih besar."],
+      ["SD", "Es batu diletakkan di mangkuk logam pada meja yang hangat.", ["Es menerima kalor dari mangkuk dan lingkungan lalu mencair", "Es menjadi semakin dingin karena menerima kalor", "Mangkuk logam menghasilkan es baru"], 0, "Kalor yang diterima membantu es berubah dari padat menjadi cair."],
+      ["SMP", "Sebuah kolam diberi aerator saat ikan terlihat sering muncul ke permukaan.", ["Pertukaran oksigen dengan udara dapat meningkat", "Kadar garam otomatis turun menjadi nol", "Air berubah menjadi lebih asam tanpa sebab"], 0, "Aerasi membantu pelarutan oksigen dan pencampuran air."],
+      ["SMA", "Pengelola kolam meningkatkan aerasi ketika kadar oksigen terlarut turun pada malam hari.", ["Laju transfer oksigen ke air bertambah", "Respirasi ikan berhenti total", "Konsentrasi oksigen tidak dipengaruhi kontak udara"], 0, "Aerasi menambah luas kontak gas dan cairan serta meningkatkan pertukaran oksigen."],
+      ["SMP", "Pakan ikan diberikan melebihi jumlah yang dapat dimakan.", ["Sisa pakan meningkatkan beban bahan organik di air", "Oksigen terlarut pasti meningkat", "Semua sisa pakan langsung menjadi mineral"], 0, "Penguraian bahan organik memakai oksigen."],
+      ["SMA", "Masukan bahan organik ke kolam naik tanpa peningkatan aerasi.", ["Kebutuhan oksigen biologis dapat meningkat", "Kebutuhan oksigen biologis selalu nol", "Kelarutan oksigen tidak lagi relevan"], 0, "BOD berkaitan dengan oksigen yang dibutuhkan mikroorganisme untuk menguraikan bahan organik."],
+      ["SMP", "Bibit ditanam pada tanah yang padat dan selalu tergenang.", ["Akar dapat kekurangan oksigen", "Akar menyerap cahaya lebih banyak", "Semua tanaman otomatis tumbuh cepat"], 0, "Ruang udara dalam tanah berkurang saat pori terisi air."],
+      ["SMA", "Tanah berpori kecil jenuh air selama berhari-hari.", ["Difusi oksigen ke akar melambat", "Respirasi aerob akar meningkat tanpa batas", "Tekanan osmotik semua sel menjadi nol"], 0, "Difusi oksigen dalam air jauh lebih lambat daripada dalam udara."],
+      ["SMP", "Tanaman kebun kekurangan air dan menutup sebagian stomatanya.", ["Kehilangan air melalui daun berkurang", "Penyerapan cahaya berhenti total", "Akar tidak lagi mengalami respirasi"], 0, "Stomata mengatur pertukaran gas dan uap air."],
+      ["SMA", "Stomata menutup ketika tumbuhan mengalami stres air.", ["Masuknya CO₂ dapat berkurang sehingga fotosintesis dibatasi", "Laju fotosintesis pasti naik", "Semua sel daun langsung berhenti hidup"], 0, "Penutupan stomata mengurangi transpirasi sekaligus membatasi pertukaran CO₂."],
+      ["SMP", "Petani menggunakan mulsa jerami di atas tanah kebun.", ["Penguapan air dari tanah dapat berkurang", "Tanah tidak lagi membutuhkan air", "Semua air hujan tertolak"], 0, "Mulsa menutup permukaan tanah dan mengurangi penguapan langsung."],
+      ["SMA", "Permukaan tanah dilindungi mulsa organik pada siang hari panas.", ["Fluktuasi suhu dan fluks penguapan permukaan dapat berkurang", "Kelembapan tanah pasti menjadi 100 persen", "Konduktivitas termal semua tanah menjadi nol"], 0, "Lapisan mulsa mengubah perpindahan kalor dan uap air di permukaan tanah."],
+      ["SMP", "Dua petak kebun diberi air sama; satu memiliki banyak bahan organik yang telah matang.", ["Tanah kaya bahan organik dapat menyimpan lebih banyak air", "Tanah tersebut tidak dapat ditembus akar", "Seluruh air langsung menguap"], 0, "Bahan organik membantu struktur dan retensi air tanah."],
+      ["SMA", "Tanah berpasir diberi kompos matang dengan dosis sesuai.", ["Kapasitas retensi air dapat bertambah", "Semua pori tanah hilang", "Kapasitas menahan air selalu turun"], 0, "Bahan organik dan perubahan agregat tanah dapat menambah air yang tertahan."],
+      ["SMP", "Tanaman polong-polongan yang memiliki bintil akar sehat tumbuh di kebun.", ["Bakteri simbiotik dapat membantu menyediakan nitrogen bagi tanaman", "Akar menghasilkan cahaya untuk bakteri", "Semua fosfor tanah hilang"], 0, "Bakteri tertentu memfiksasi nitrogen atmosfer."],
+      ["SMA", "Simbiosis Rhizobium pada akar legum aktif di kondisi yang sesuai.", ["N₂ dapat diubah menjadi senyawa nitrogen yang dimanfaatkan tumbuhan", "Nitrat diubah seluruhnya menjadi karbon dioksida", "Nitrogen tidak lagi menjadi unsur hara"], 0, "Fiksasi nitrogen biologis membutuhkan energi dan enzim nitrogenase."],
+      ["SMP", "Daun-daun kering di lantai hutan diuraikan jamur dan bakteri.", ["Unsur hara dapat kembali ke tanah", "Karbon berubah seluruhnya menjadi batu", "Penguraian tidak dipengaruhi organisme"], 0, "Dekomposer membantu mendaur ulang materi organik."],
+      ["SMA", "Serasah hutan terdekomposisi di tanah hangat dan lembap yang cukup oksigen.", ["Karbon organik sebagian dilepas sebagai CO₂", "Seluruh karbon organik langsung menjadi nitrogen", "Respirasi mikroba pasti berhenti"], 0, "Respirasi pengurai melepaskan CO₂ dan mendaur ulang unsur hara."],
+      ["SMP", "Tanaman di dekat jendela cenderung membengkok menuju sumber cahaya.", ["Daun dapat memperoleh cahaya lebih efektif", "Akar berubah menjadi daun", "Cahaya menarik tanaman seperti magnet"], 0, "Pertumbuhan terarah terhadap cahaya disebut fototropisme."],
+      ["SMA", "Batang muda mendapat cahaya hanya dari satu sisi.", ["Pertumbuhan pemanjangan yang tidak merata dapat membengkokkan batang", "Seluruh sel memanjang identik pada kedua sisi", "Auksin menghentikan pertumbuhan semua sel"], 0, "Distribusi dan respons auksin dapat menghasilkan pertumbuhan diferensial pada pucuk."],
+      ["SMP", "Sejumlah tanaman berbunga tidak dikunjungi hewan penyerbuk dan tidak terjadi penyerbukan lain.", ["Produksi biji pada tanaman yang bergantung pada penyerbuk dapat berkurang", "Semua biji pasti terbentuk lebih cepat", "Fotosintesis hanya terjadi pada bunga"], 0, "Penyerbukan diperlukan sebelum pembuahan pada tumbuhan berbunga."],
+      ["SMA", "Populasi tanaman yang bergantung pada penyerbuk mengalami fragmentasi habitat.", ["Ketersediaan pasangan genetik dan aliran serbuk sari dapat menurun", "Semua individu otomatis memiliki gen identik", "Mutasi tidak mungkin terjadi"], 0, "Fragmentasi dapat membatasi perpindahan penyerbuk dan aliran gen."],
+      ["SMP", "Kebun ditanami beberapa jenis tumbuhan yang menjadi habitat serangga berbeda.", ["Lebih banyak jenis serangga berpotensi menemukan sumber makanan", "Semua serangga menjadi satu spesies", "Tanaman berhenti bersaing"], 0, "Keragaman tumbuhan menyediakan beragam relung."],
+      ["SMA", "Restorasi habitat menambah keragaman struktur vegetasi.", ["Heterogenitas relung dapat mendukung keragaman spesies", "Kekayaan spesies harus selalu tetap", "Kompetisi ekologis hilang total"], 0, "Variasi sumber daya dan kondisi mikrohabitat dapat mendukung koeksistensi spesies."],
+      ["SMP", "Hewan yang aktif malam hari memperoleh tempat berlindung gelap pada siang hari.", ["Hewan dapat menghindari panas dan gangguan selama beristirahat", "Suhu tubuh semua hewan menjadi sama dengan es", "Hewan tidak memerlukan makanan"], 0, "Waktu dan tempat aktivitas dapat mengurangi paparan kondisi tidak sesuai."],
+      ["SMA", "Pencahayaan habitat malam diatur agar tidak mengganggu hewan nokturnal.", ["Gangguan terhadap ritme sirkadian dan perilaku dapat berkurang", "Jam biologis berhenti berfungsi", "Semua hewan menjadi diurnal"], 0, "Cahaya merupakan isyarat waktu biologis bagi banyak organisme."],
+      ["SMP", "Suatu kebun menambahkan tempat berlindung untuk burung pemakan serangga.", ["Pengendalian beberapa hama secara alami dapat terbantu", "Semua hama pasti lenyap selamanya", "Burung tidak lagi memerlukan makanan"], 0, "Predator dapat membantu menekan populasi mangsa."],
+      ["SMA", "Pemulihan habitat predator pada agroekosistem mengubah interaksi predator-mangsa.", ["Tekanan predasi dapat membantu mengatur populasi mangsa", "Daya dukung ekosistem menjadi tak terbatas", "Seluruh energi pada mangsa berpindah ke predator"], 0, "Predasi adalah salah satu faktor pengendali populasi dan hanya sebagian energi berpindah antartingkat trofik."],
+      ["SMP", "Beberapa individu dari populasi kecil berkembang biak hanya dengan kerabat dekat selama beberapa generasi.", ["Keragaman genetik dapat menurun", "Jumlah spesies otomatis meningkat", "Seluruh keturunan pasti lebih sehat"], 0, "Perkawinan kerabat dapat meningkatkan peluang bertemunya alel yang sama."],
+      ["SMA", "Populasi konservasi berukuran efektif kecil mengalami perkawinan sekerabat.", ["Heterozigositas dapat menurun dan alel resesif merugikan lebih sering terekspresi", "Frekuensi semua alel pasti tetap sama", "Laju mutasi selalu menjadi nol"], 0, "Inbreeding meningkatkan homozigositas dan dapat memicu depresi inbreeding."],
+      ["SMP", "Sebagian hama tahan terhadap satu jenis pestisida, lalu jenis tersebut digunakan berulang.", ["Hama tahan lebih berpeluang bertahan dan berkembang biak", "Semua keturunan hama pasti menjadi rentan", "Pestisida mengubah semua hama menjadi spesies baru seketika"], 0, "Seleksi alam dapat meningkatkan proporsi individu tahan."],
+      ["SMA", "Tekanan seleksi pestisida terus bekerja pada populasi dengan variasi genetik.", ["Frekuensi alel resistansi dapat meningkat", "Semua alel rentan otomatis hilang dalam satu generasi", "Seleksi tidak memengaruhi frekuensi alel"], 0, "Individu resistan mempunyai peluang reproduksi relatif lebih tinggi di bawah tekanan tersebut."],
+      ["SMP", "Jalur hijau dibuat untuk menghubungkan dua petak habitat yang terpisah.", ["Pergerakan beberapa satwa antarpeta habitat dapat lebih mudah", "Seluruh satwa otomatis berpindah dalam satu hari", "Jalur hijau menghilangkan semua predator"], 0, "Koridor habitat dapat membantu pergerakan dan akses sumber daya."],
+      ["SMA", "Koridor ekologis menghubungkan populasi yang sebelumnya terisolasi.", ["Aliran gen dapat meningkat jika perpindahan diikuti reproduksi", "Semua alel unik langsung hilang", "Ukuran genom seluruh individu bertambah"], 0, "Perpindahan individu reproduktif dapat membawa alel ke populasi lain."],
+      ["SMP", "Bunga tanaman tertentu mekar lebih awal daripada waktu kedatangan penyerbuk utamanya.", ["Penyerbukan dapat terganggu", "Bunga tidak lagi membutuhkan serbuk sari", "Semua penyerbuk langsung mengubah spesies"], 0, "Kesesuaian waktu antara bunga dan penyerbuk penting."],
+      ["SMA", "Perubahan iklim menggeser waktu berbunga dan aktivitas penyerbuk dengan laju berbeda.", ["Terjadi potensi ketidakcocokan fenologis", "Aliran energi selalu meningkat", "Relung semua spesies menyatu"], 0, "Perubahan waktu aktivitas biologis yang tidak sinkron dapat mengurangi interaksi mutualistik."],
+      ["SMP", "Benih berbagai tanaman disimpan dengan kondisi sesuai spesies di bank benih.", ["Cadangan bahan genetik dapat tersedia untuk konservasi", "Semua benih pasti hidup selamanya", "Bank benih menggantikan seluruh hutan alami"], 0, "Penyimpanan mendukung konservasi tetapi tidak menggantikan habitat."],
+      ["SMA", "Bank benih menyimpan banyak aksesi dari populasi berbeda.", ["Keragaman genetik ex situ dapat dipertahankan", "Evolusi alami di habitat asal berhenti", "Semua spesies dapat disimpan dengan prosedur identik"], 0, "Konservasi ex situ melengkapi konservasi habitat; kebutuhan penyimpanan berbeda antarspesies."],
+      ["SMP", "Hutan yang memiliki pohon berukuran dan berusia berbeda menyediakan berbagai tempat hidup.", ["Banyak jenis organisme dapat memanfaatkan lapisan hutan berbeda", "Semua organisme hidup hanya di tajuk", "Keanekaragaman selalu turun"], 0, "Struktur vegetasi menyediakan habitat yang beragam."],
+      ["SMA", "Penebangan selektif menghilangkan sebagian besar pohon tua berlubang.", ["Ketersediaan mikrohabitat bagi satwa pengguna rongga dapat turun", "Seluruh tumbuhan bawah pasti mati", "Relung spesies pengguna rongga bertambah tanpa batas"], 0, "Pohon tua dapat menyediakan struktur habitat yang sulit segera digantikan."],
+      ["SMP", "Dua tanaman dengan kebutuhan cahaya sama ditanam terlalu rapat.", ["Sebagian daun dapat saling menaungi dan pertumbuhan terhambat", "Cahaya yang diterima setiap daun pasti bertambah", "Persaingan sumber daya hilang"], 0, "Tanaman bersaing memperoleh cahaya, air, dan unsur hara."],
+      ["SMA", "Kerapatan populasi tumbuhan meningkat ketika sumber daya terbatas.", ["Kompetisi intraspesifik dapat menekan pertumbuhan per individu", "Laju reproduksi per individu selalu meningkat", "Daya dukung lingkungan naik otomatis"], 0, "Persaingan meningkat ketika kebutuhan individu melampaui ketersediaan sumber daya."],
+      ["SMP", "Bibit tumbuhan asli ditanam kembali pada lahan rusak.", ["Habitat dan sumber makanan dapat mulai pulih seiring waktu", "Ekosistem langsung mencapai kondisi awal pada hari yang sama", "Tanah berhenti mengalami perubahan"], 0, "Restorasi memerlukan waktu dan kondisi yang sesuai."],
+      ["SMA", "Vegetasi pionir tumbuh pada substrat terbuka setelah gangguan.", ["Perubahan kondisi mikrohabitat dapat memungkinkan kolonisasi berikutnya", "Suksesi selalu menuju satu hasil yang identik", "Keanekaragaman tidak mungkin berubah"], 0, "Organisme pionir dapat mengubah kondisi dan ketersediaan sumber daya pada suksesi."],
+      ["SMP", "Permukaan atap dicat warna terang dengan bahan yang sesuai.", ["Sebagian radiasi matahari lebih banyak dipantulkan", "Atap menyerap seluruh cahaya yang datang", "Udara luar tidak lagi mengandung panas"], 0, "Permukaan terang biasanya mempunyai reflektansi matahari lebih tinggi."],
+      ["SMA", "Dua atap memiliki emisivitas dan ventilasi serupa tetapi albedo berbeda.", ["Atap beralbedo lebih tinggi umumnya menyerap radiasi gelombang pendek lebih sedikit", "Keduanya pasti menyerap energi identik", "Albedo menentukan massa atap"], 0, "Albedo merupakan fraksi radiasi datang yang dipantulkan permukaan."],
+      ["SMP", "Kain basah digantung di tempat berventilasi pada hari tidak terlalu lembap.", ["Penguapan umumnya berlangsung lebih cepat", "Air hanya dapat menguap saat mendidih", "Aliran udara membuat semua air membeku"], 0, "Ventilasi mengangkut uap air dari sekitar permukaan kain."],
+      ["SMA", "Aliran udara ditingkatkan pada permukaan cairan dengan kondisi suhu dan kelembapan lain tetap.", ["Hambatan transfer massa uap pada lapisan batas dapat menurun", "Tekanan uap jenuh ditentukan hanya oleh angin", "Penguapan berhenti karena udara bergerak"], 0, "Konveksi dapat menipiskan lapisan batas dan meningkatkan transfer massa."],
+      ["SMP", "Gelas berisi es dibiarkan di udara lembap.", ["Tetes air dapat muncul di bagian luar gelas", "Air pasti merembes menembus kaca utuh", "Es mengubah kaca menjadi spons"], 0, "Uap air udara mengembun pada permukaan dingin."],
+      ["SMA", "Suhu permukaan pipa lebih rendah daripada titik embun udara sekitarnya.", ["Kondensasi air pada permukaan pipa dapat terjadi", "Uap air menjadi semakin tak jenuh di permukaan", "Titik embun harus sama dengan titik didih"], 0, "Pendinginan udara di dekat permukaan sampai jenuh memungkinkan kondensasi."],
+      ["SMP", "Panci ditutup ketika memanaskan air.", ["Kehilangan kalor dan uap ke lingkungan dapat berkurang", "Titik didih air selalu turun menjadi suhu ruang", "Air tidak dapat menerima kalor"], 0, "Tutup membatasi pertukaran udara dan penguapan."],
+      ["SMA", "Panci biasa tertutup longgar dibandingkan panci terbuka pada pemanasan sama.", ["Kehilangan energi lewat penguapan dan konveksi dapat berkurang", "Tekanan pasti meningkat seperti panci bertekanan", "Kalor laten penguapan menjadi nol"], 0, "Tutup longgar mengurangi perpindahan energi tanpa harus menaikkan tekanan secara berarti."],
+      ["SMP", "Dinding rumah diberi lapisan isolasi yang sesuai.", ["Perpindahan kalor melalui dinding dapat melambat", "Dinding tidak dapat menyerap cahaya sama sekali", "Suhu di kedua sisi wajib sama"], 0, "Isolasi termal memiliki hambatan perpindahan panas lebih tinggi."],
+      ["SMA", "Lapisan bahan berkonduktivitas termal rendah dipertebal pada dinding.", ["Hambatan konduksi termal meningkat", "Fluks konduksi naik pada beda suhu sama", "Konduktivitas bahan pasti naik"], 0, "Pada model konduksi bidang, hambatan termal berbanding lurus dengan ketebalan."],
+      ["SMP", "Lampu pijar diganti LED dengan keluaran cahaya sebanding.", ["Pemakaian listrik untuk pencahayaan umumnya berkurang", "LED membutuhkan energi nol", "Cahaya LED tidak membawa energi"], 0, "LED umumnya menghasilkan lebih banyak cahaya tampak per watt."],
+      ["SMA", "Sistem penerangan diganti dengan sumber berefikasi luminus lebih tinggi untuk target lumen tetap.", ["Daya listrik yang diperlukan berkurang", "Keluaran lumen wajib turun menjadi nol", "Efikasi tidak berhubungan dengan daya"], 0, "Efikasi luminus didefinisikan sebagai lumen per watt."],
+      ["SMP", "Sel surya sebagian tertutup bayangan pepohonan.", ["Keluaran listrik dapat turun", "Bayangan menghasilkan arus tambahan tanpa cahaya", "Panel menjadi sumber energi kimia tak terbatas"], 0, "Sel fotovoltaik membutuhkan cahaya untuk menghasilkan listrik."],
+      ["SMA", "Sebagian sel pada rangkaian seri modul fotovoltaik mengalami bayangan.", ["Arus rangkaian dan daya modul dapat berkurang", "Semua sel pasti menghasilkan arus maksimum", "Energi keluaran meningkat seiring hilangnya foton"], 0, "Sel yang teduh dapat membatasi arus; konfigurasi bypass memengaruhi dampak akhir."],
+      ["SMP", "Kabel listrik terlalu panjang dan tipis untuk beban besar.", ["Kabel dapat lebih mudah panas akibat hambatan", "Hambatan selalu turun saat panjang bertambah", "Arus listrik tidak menghasilkan kalor"], 0, "Hambatan kabel dipengaruhi panjang dan luas penampang; gunakan instalasi sesuai standar."],
+      ["SMA", "Penghantar dengan bahan dan panjang sama memiliki luas penampang lebih kecil pada arus tetap.", ["Rugi daya Joule meningkat", "Resistansi turun menjadi nol", "Pemanasan tidak dipengaruhi resistansi"], 0, "R = ρL/A dan rugi daya pada arus tetap adalah I²R."],
+      ["SMP", "Tetes air jatuh dari wadah yang lubangnya lebih dalam di bawah permukaan air.", ["Pancaran awal air dapat lebih kuat", "Tekanan air selalu lebih kecil di kedalaman", "Gravitasi hilang di lubang bawah"], 0, "Tekanan hidrostatis bertambah dengan kedalaman."],
+      ["SMA", "Ketinggian permukaan cairan di atas lubang wadah diperbesar.", ["Kecepatan ideal pancaran meningkat", "Kecepatan ideal turun berbanding terbalik dengan tinggi", "Tekanan atmosfer menjadi nol"], 0, "Pada aliran ideal, hukum Torricelli memberikan v = √(2gh)."],
+      ["SMP", "Keran dilengkapi aerator hemat air yang sesuai.", ["Debit air dapat turun tanpa harus menghilangkan seluruh aliran", "Air menjadi lebih berat karena mengandung udara", "Seluruh pipa otomatis bersih"], 0, "Aerator mencampur udara dan dapat membatasi debit."],
+      ["SMA", "Debit air dikurangi pada durasi penggunaan sama.", ["Volume air yang digunakan berkurang", "Volume selalu tetap karena tekanan tetap", "Durasi menjadi tak terbatas"], 0, "Volume aliran merupakan integral debit terhadap waktu; untuk debit tetap, V = Qt."],
+      ["SMP", "Penyaring pasir menahan sebagian butiran lumpur dari air.", ["Air menjadi lebih jernih secara fisik", "Semua mikroba pasti mati", "Semua garam terlarut pasti hilang"], 0, "Filtrasi sederhana dapat menahan partikel tetapi belum menjamin air layak minum."],
+      ["SMA", "Air keruh difiltrasi melalui media berpori.", ["Kadar padatan tersuspensi dapat turun tanpa menjamin hilangnya zat terlarut", "Semua ion terlarut tertahan seperti kerikil", "Tidak ada perubahan partikel yang lewat"], 0, "Ukuran pori dan mekanisme filtrasi menentukan pemisahan partikel."],
+      ["SMP", "Air asin menguap dari kolam pembuatan garam.", ["Garam dapat tertinggal dan mengkristal", "Garam selalu menguap bersama air dalam jumlah sama", "Air berubah menjadi garam"], 0, "Air menguap lebih mudah daripada garam terlarut."],
+      ["SMA", "Larutan garam pekat kehilangan pelarut melalui penguapan.", ["Konsentrasi naik dan kristalisasi dapat terjadi setelah lewat kondisi jenuh", "Kelarutan garam selalu menjadi nol", "Jumlah zat terlarut harus terus meningkat"], 0, "Pengurangan pelarut menaikkan konsentrasi sampai kondisi memungkinkan pengendapan kristal."],
+      ["SMP", "Roti disimpan di tempat hangat dan lembap dibandingkan tempat sejuk.", ["Jamur umumnya lebih mudah tumbuh jika kondisi lain mendukung", "Jamur hanya tumbuh di benda logam", "Kelembapan menghentikan semua pertumbuhan"], 0, "Banyak jamur tumbuh baik pada kondisi cukup hangat dan lembap."],
+      ["SMA", "Aktivitas air bahan pangan diturunkan dengan metode pengawetan yang tepat.", ["Pertumbuhan banyak mikroorganisme dapat dihambat", "Seluruh spora selalu mati seketika", "Aktivitas air tidak berkaitan dengan pertumbuhan mikroba"], 0, "Mikroorganisme memerlukan air yang tersedia untuk menjalankan metabolisme."],
+      ["SMP", "Biji yang telah direndam mulai berkecambah dan disimpan di tempat hangat.", ["Respirasi dan pertumbuhan benih dapat meningkat", "Benih menciptakan energi dari ketiadaan", "Kebutuhan oksigen semua benih menjadi nol"], 0, "Perkecambahan memerlukan metabolisme aktif dan kondisi sesuai."],
+      ["SMA", "Benih berkecambah mengoksidasi cadangan karbohidrat secara aerob.", ["Energi kimia sebagian ditransfer ke ATP dan sebagian menjadi kalor", "Energi kimia berubah seluruhnya menjadi oksigen", "Tidak terjadi perubahan energi"], 0, "Respirasi seluler menghasilkan ATP dari oksidasi substrat dan melepaskan kalor."],
+      ["SMP", "Ragi dicampurkan ke adonan dengan sumber gula pada kondisi yang sesuai.", ["Gas dapat terbentuk dan membuat adonan mengembang", "Ragi selalu mengubah tepung menjadi batu", "Tidak ada perubahan volume adonan"], 0, "Fermentasi ragi menghasilkan karbon dioksida."],
+      ["SMA", "Sel ragi memfermentasi glukosa ketika oksigen terbatas.", ["NAD⁺ diregenerasi dan ATP terutama diperoleh melalui glikolisis", "Oksigen selalu dihasilkan sebagai produk utama", "Siklus Krebs menghasilkan seluruh ATP fermentasi"], 0, "Fermentasi alkohol memungkinkan glikolisis berlanjut dengan regenerasi NAD⁺."],
+      ["SMP", "Susu dipanaskan dengan prosedur pasteurisasi yang tepat.", ["Jumlah mikroorganisme patogen dapat dikurangi", "Susu pasti steril selamanya", "Semua nutrien hilang"], 0, "Pasteurisasi mengurangi mikroorganisme tertentu tetapi bukan sterilisasi."],
+      ["SMA", "Proses pemanasan pangan diatur berdasarkan kombinasi suhu dan waktu.", ["Inaktivasi mikroba dipengaruhi kedua variabel tersebut", "Hanya warna pangan menentukan keamanan mikroba", "Semua jenis mikroba memiliki ketahanan panas identik"], 0, "Laju inaktivasi mikroba dipengaruhi suhu dan lamanya pemanasan serta jenis mikroba."],
+      ["SMP", "Siswa memakai sabun saat mencuci tangan dan membilas dengan air mengalir.", ["Kotoran berminyak dan sebagian mikroba lebih mudah terangkat", "Semua mikroorganisme pasti mati setelah sekali cuci", "Sabun membuat air tidak membasahi kulit"], 0, "Surfaktan membantu melepaskan kotoran sehingga dapat dibilas."],
+      ["SMA", "Surfaktan ditambahkan ke air untuk membersihkan lapisan berminyak.", ["Molekul amfifilik membantu dispersi minyak dalam air", "Minyak berubah seluruhnya menjadi garam anorganik", "Tegangan antarmuka selalu meningkat"], 0, "Surfaktan memiliki bagian hidrofilik dan hidrofobik yang membantu emulsifikasi."],
+      ["SMP", "Bagian logam besi dibiarkan basah dalam udara terbuka.", ["Karat lebih mudah terbentuk", "Besi menjadi emas setelah terkena air", "Oksidasi pasti terhenti"], 0, "Air dan oksigen mendukung proses korosi besi."],
+      ["SMA", "Besi terpapar elektrolit air asin dibandingkan air rendah ion.", ["Korosi elektrokimia dapat berlangsung lebih cepat", "Elektron tidak dapat berpindah dalam logam", "Ion terlarut menghilangkan seluruh reaksi redoks"], 0, "Elektrolit meningkatkan konduktivitas larutan dan dapat mempercepat proses korosi."],
+      ["SMP", "Besi dilindungi cat yang tidak retak.", ["Kontak langsung dengan air dan oksigen dapat berkurang", "Besi tidak lagi mempunyai elektron", "Cat mempercepat semua reaksi korosi"], 0, "Lapisan pelindung berfungsi sebagai penghalang lingkungan."],
+      ["SMA", "Permukaan baja diberi lapisan seng untuk kondisi sesuai.", ["Seng dapat memberi perlindungan pengorbanan jika lapisan tergores", "Seng menjadi lebih mulia daripada semua logam", "Baja tidak lagi mengalami reaksi redoks"], 0, "Seng lebih mudah teroksidasi daripada besi sehingga dapat bertindak sebagai anoda korban."],
+      ["SMP", "Cuka dicampur dengan sedikit soda kue dalam demonstrasi terbuka oleh guru.", ["Terbentuk gelembung karbon dioksida", "Campuran menghasilkan oksigen murni saja", "Tidak ada zat baru terbentuk"], 0, "Asam bereaksi dengan bikarbonat menghasilkan karbon dioksida, air, dan garam."],
+      ["SMA", "Ion hidrogen bereaksi dengan ion bikarbonat dalam larutan.", ["Kesetimbangan dapat mengarah pada pembentukan CO₂ dan air", "Semua proton berubah menjadi elektron bebas", "Ion bikarbonat pasti berubah menjadi oksigen murni"], 0, "Asam karbonat yang terbentuk dapat terurai menjadi CO₂ dan H₂O."],
+      ["SMP", "Tanah yang terlalu asam diberi bahan pengapuran sesuai hasil uji.", ["pH tanah dapat meningkat", "pH pasti langsung menjadi 14", "Tanah tidak lagi memiliki unsur hara"], 0, "Bahan pengapuran menetralkan sebagian keasaman tanah."],
+      ["SMA", "Karbonat ditambahkan terkontrol pada tanah masam.", ["Sebagian H⁺ dinetralkan dan kapasitas penyangga dapat berubah", "Semua kation tanah terhapus", "pH pasti turun tanpa batas"], 0, "Reaksi karbonat dengan asam mengurangi aktivitas ion hidrogen."],
+      ["SMP", "Beberapa tanaman layu setelah air tanah menjadi sangat asin.", ["Penyerapan air oleh akar dapat terganggu", "Akar selalu menyerap air lebih cepat", "Garam menggantikan seluruh kebutuhan cahaya"], 0, "Kadar garam tinggi dapat menimbulkan stres osmotik."],
+      ["SMA", "Potensial air larutan tanah turun akibat salinitas meningkat.", ["Gradien yang mendukung masuknya air ke akar dapat berkurang", "Potensial air larutan selalu bertambah saat garam ditambah", "Osmosis hanya terjadi pada gas"], 0, "Air bergerak mengikuti perbedaan potensial air melalui membran permeabel selektif."],
+      ["SMP", "Irisan kentang dimasukkan ke air garam pekat dalam percobaan.", ["Irisan dapat kehilangan air dan menjadi lebih lentur", "Irisan pasti menyerap air tanpa batas", "Membran sel tidak memengaruhi perpindahan air"], 0, "Larutan pekat dapat menarik air keluar dari sel melalui osmosis."],
+      ["SMA", "Sel tumbuhan dimasukkan dalam larutan hipertonik.", ["Tekanan turgor turun dan plasmolisis dapat terjadi", "Tekanan turgor selalu naik", "Dinding sel langsung larut"], 0, "Air keluar dari protoplas ketika potensial air luar lebih rendah."],
+      ["SMP", "Bola logam dipanaskan lalu diukur kembali dengan alat yang sesuai.", ["Ukurannya umumnya sedikit bertambah", "Massanya pasti bertambah dua kali", "Logam tidak mengalami perubahan ukuran"], 0, "Banyak padatan memuai ketika suhu naik."],
+      ["SMA", "Batang logam bebas hambatan dipanaskan dengan kenaikan suhu sedang.", ["Perubahan panjang bergantung pada panjang awal, koefisien muai, dan ΔT", "Panjang akhir selalu tidak bergantung pada suhu", "Koefisien muai semua bahan identik"], 0, "Pendekatan muai linear menggunakan ΔL = αL₀ΔT."],
+      ["SMP", "Rel logam membutuhkan sambungan yang memperhitungkan perubahan suhu.", ["Pemuaian dapat ditampung tanpa tegangan berlebihan", "Rel tidak mengalami pemuaian", "Celah membuat gravitasi hilang"], 0, "Perubahan suhu menyebabkan perubahan dimensi material."],
+      ["SMA", "Batang padat terkekang tidak dapat memuai bebas saat suhu naik.", ["Tegangan termal dapat terbentuk", "Regangan bebas terjadi tanpa tegangan dalam semua kondisi", "Modulus elastisitas otomatis nol"], 0, "Kekangan terhadap muai termal dapat menimbulkan tegangan mekanik."],
+      ["SMP", "Tetes pewarna makanan dimasukkan ke segelas air tenang.", ["Warna perlahan menyebar ke bagian lain", "Pewarna hanya bergerak ke arah konsentrasi tinggi", "Molekul berhenti bergerak jika air tenang"], 0, "Difusi terjadi karena gerak acak partikel."],
+      ["SMA", "Gradien konsentrasi suatu zat dalam larutan diperbesar pada kondisi lain tetap.", ["Fluks difusi bersih umumnya meningkat", "Fluks selalu nol", "Koefisien difusi pasti menjadi negatif"], 0, "Hukum Fick menghubungkan fluks difusi dengan gradien konsentrasi."],
+      ["SMP", "Bahan makanan dipotong kecil sebelum dimasak dengan cara yang sama.", ["Bagian dalam umumnya lebih cepat mencapai suhu masak", "Luas permukaan total menjadi lebih kecil", "Panas hanya bergerak melalui cahaya"], 0, "Potongan kecil memperbesar rasio luas permukaan terhadap volume dan memperpendek jarak perpindahan kalor."],
+      ["SMA", "Padatan reaktan yang sama digerus menjadi partikel lebih kecil.", ["Laju reaksi heterogen dapat meningkat karena luas kontak bertambah", "Luas permukaan efektif pasti turun", "Konstanta kesetimbangan berubah hanya karena ukuran partikel"], 0, "Luas permukaan dapat memengaruhi kinetika tanpa mengubah konstanta kesetimbangan."],
+      ["SMP", "Kincir angin kecil ditempatkan di aliran angin yang lebih kencang pada kondisi sesuai.", ["Kincir dapat menerima lebih banyak energi dari angin", "Energi angin pasti turun saat kecepatannya naik", "Kincir menghilangkan seluruh angin"], 0, "Energi kinetik aliran udara meningkat dengan kecepatannya."],
+      ["SMA", "Kecepatan angin melewati luas sapuan tetap meningkat dalam model ideal.", ["Daya kinetik tersedia naik sebanding dengan pangkat tiga kecepatan", "Daya tidak dipengaruhi kecepatan", "Daya hanya sebanding dengan massa turbin"], 0, "Daya aliran ideal adalah ½ρAv³; turbin nyata memiliki efisiensi dan batas operasi."],
+      ["SMP", "Benda jatuh di air dengan bentuk yang memperbesar hambatan.", ["Gerak jatuh dapat lebih lambat", "Gaya gravitasi berubah arah", "Air tidak memberi gaya pada benda"], 0, "Hambatan fluida melawan gerak relatif benda."],
+      ["SMA", "Benda jatuh mencapai kecepatan terminal dalam fluida.", ["Resultan gaya menjadi nol ketika hambatan dan gaya lain menyeimbangkan berat", "Gaya gravitasi menjadi nol", "Percepatan tetap meningkat"], 0, "Kecepatan terminal terjadi ketika resultan gaya pada benda menjadi nol."],
+      ["SMP", "Perahu membawa tambahan muatan tanpa mengubah bentuk lambung secara berarti.", ["Perahu mengapung lebih dalam", "Perahu selalu mengapung lebih tinggi", "Berat perahu tidak bertambah"], 0, "Untuk menyeimbangkan berat yang lebih besar, volume air yang dipindahkan meningkat."],
+      ["SMA", "Benda terapung di cairan lebih rapat dengan berat benda tetap.", ["Volume fluida yang dipindahkan untuk keseimbangan berkurang", "Volume terendam selalu meningkat", "Gaya apung pada keadaan setimbang lebih kecil dari berat"], 0, "Menurut Archimedes, ρfluida g Vterdesak = berat benda terapung."],
+      ["SMP", "Alat ukur suhu dipindahkan dari sinar matahari langsung ke tempat teduh berventilasi.", ["Pembacaan lebih mendekati suhu udara sekitar setelah stabil", "Alat pasti menunjukkan suhu nol", "Bayangan mengubah skala Celsius"], 0, "Radiasi matahari dapat memanaskan sensor melebihi suhu udara."],
+      ["SMA", "Sensor meteorologi diberi pelindung radiasi yang tetap berventilasi.", ["Bias akibat pemanasan radiasi dapat berkurang", "Sensor tidak dapat lagi bertukar kalor", "Suhu udara otomatis lebih rendah"], 0, "Pelindung membantu mengurangi radiasi langsung tanpa menghentikan pertukaran udara."],
+      ["SMP", "Pengukuran panjang benda diulang beberapa kali menggunakan alat yang sama.", ["Sebaran hasil membantu menilai variasi pengukuran", "Semua kesalahan sistematis otomatis hilang", "Setiap hasil pasti identik"], 0, "Pengulangan membantu melihat ketidakpastian acak."],
+      ["SMA", "Rata-rata hasil pengukuran independen dihitung dari lebih banyak pengulangan.", ["Galat baku rata-rata dapat menurun jika asumsi statistik terpenuhi", "Bias kalibrasi pasti hilang", "Varians setiap pengukuran selalu nol"], 0, "Galat baku rata-rata berbanding terbalik dengan akar jumlah pengamatan independen."],
+      ["SMP", "Siswa membandingkan pertumbuhan dua kelompok tanaman dan memberi keduanya cahaya sama.", ["Pengaruh perlakuan air lebih mudah dibedakan jika faktor lain dikendalikan", "Hasil satu tanaman cukup untuk semua populasi", "Cahaya harus selalu berbeda"], 0, "Pengendalian variabel membantu menguji pengaruh perlakuan."],
+      ["SMA", "Percobaan pupuk memakai kelompok kontrol dan alokasi acak unit percobaan.", ["Risiko perancu sistematis antara perlakuan dapat berkurang", "Semua variasi biologis hilang", "Hasil selalu membuktikan hipotesis awal"], 0, "Randomisasi dan kontrol membantu inferensi sebab-akibat tetapi tidak menghapus seluruh ketidakpastian."],
+      ["SMP", "Timbangan menunjukkan nilai bukan nol sebelum benda diletakkan.", ["Hasil penimbangan bisa bergeser dari nilai sebenarnya", "Kesalahan tidak mungkin memengaruhi hasil", "Setiap benda menjadi lebih berat secara fisik"], 0, "Offset nol dapat menimbulkan kesalahan sistematis."],
+      ["SMA", "Alat ukur memiliki bias nol konstan pada semua pengamatan.", ["Pengulangan saja tidak menghilangkan bias tersebut", "Rata-rata pasti menjadi nilai benar ketika n besar", "Simpangan baku selalu menunjukkan besar bias"], 0, "Bias sistematis perlu dikoreksi melalui kalibrasi atau metode yang sesuai."],
+      ["SMP", "Suatu sampel air diukur dengan alat yang sudah dikalibrasi dan alat yang belum dikalibrasi.", ["Alat terkalibrasi dapat memberi hasil lebih dapat dipercaya", "Kalibrasi mengubah sampel air menjadi zat lain", "Alat lama selalu lebih tepat"], 0, "Kalibrasi membandingkan pembacaan alat dengan standar acuan."],
+      ["SMA", "Sensor pH dikalibrasi memakai larutan buffer acuan sebelum pengukuran.", ["Kesalahan terkait offset dan kemiringan respons dapat dikurangi", "pH larutan uji otomatis berubah menjadi 7", "Aktivitas ion hidrogen tidak lagi relevan"], 0, "Kalibrasi menyesuaikan respons sensor terhadap nilai acuan yang diketahui."],
+      ["SMP", "Suatu tumbuhan diberi cahaya cukup tetapi kekurangan unsur hara penting.", ["Pertumbuhan dapat tetap terhambat", "Cahaya menggantikan seluruh mineral", "Kekurangan hara selalu mempercepat pertumbuhan"], 0, "Pertumbuhan memerlukan beberapa faktor yang tersedia secara memadai."],
+      ["SMA", "Sumber daya yang membatasi pertumbuhan fitoplankton ditambah sementara faktor lain mencukupi.", ["Laju pertumbuhan dapat meningkat sampai faktor lain membatasi", "Laju pertumbuhan selalu tak terbatas", "Semua faktor pembatas hilang permanen"], 0, "Respons pertumbuhan bergantung pada faktor pembatas dan batas fisiologis."],
+      ["SMA", "Kekeruhan air meningkat karena banyak partikel tersuspensi.", ["Kedalaman zona fotik dapat berkurang", "Fotosintesis meningkat merata sampai dasar", "Koefisien atenuasi cahaya menjadi nol"], 0, "Partikel menyerap dan menghamburkan cahaya sehingga penetrasinya berkurang."]
+    ];
+
+    // =========================================================================
+    // STATE & DOM
+    // =========================================================================
+    const state = {
+      selectedLevel: "ALL",
+      selectedCount: "10",
+      soundOn: true,
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answered: false,
+      currentOptions: [],
+      history: [],
+      reviewFilter: "all"
+    };
+
+    const STORAGE_KEY = "eco_warrior_rantai_kehidupan_v1";
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio API untuk efek suara ringan offline
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: parsed.bestScore || 0,
+          gamesPlayed: parsed.gamesPlayed || 0,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : []
+        };
+      } catch {
+        return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+      }
+    }
+
+    function saveSessionStats(newScore, newlyMasteredIndices) {
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      if (newScore > stats.bestScore) stats.bestScore = newScore;
+      const set = new Set(stats.mastered);
+      newlyMasteredIndices.forEach((idx) => set.add(idx));
+      stats.mastered = Array.from(set);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+      renderStats();
+    }
+
+    function renderStats() {
+      const stats = loadStats();
+      $("bestScoreText").textContent = stats.bestScore;
+      $("masteredText").textContent = `${stats.mastered.length} / ${BANK_SOAL.length}`;
+      $("gamesPlayedText").textContent = stats.gamesPlayed;
+    }
+
+    function initBankInfo() {
+      const counts = { SD: 0, SMP: 0, SMA: 0 };
+      BANK_SOAL.forEach(([lvl]) => { if (counts[lvl] !== undefined) counts[lvl]++; });
+      const total = BANK_SOAL.length;
+
+      $("bankBadges").innerHTML = `
+        <span class="pill">📚 Total: ${total} Skenario</span>
+        <span class="pill">🌱 SD: ${counts.SD}</span>
+        <span class="pill">🌿 SMP: ${counts.SMP}</span>
+        <span class="pill">🌳 SMA: ${counts.SMA}</span>
+      `;
+      $("cnt-ALL").textContent = `${total} skenario campuran`;
+      $("cnt-SD").textContent = `${counts.SD} skenario dasar`;
+      $("cnt-SMP").textContent = `${counts.SMP} skenario menengah`;
+      $("cnt-SMA").textContent = `${counts.SMA} skenario lanjutan`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      ["startScreen", "gameScreen", "resultScreen"].forEach((s) => {
+        $(s).classList.toggle("active", s === id);
+      });
+      $("homeBtn").style.display = id === "startScreen" ? "none" : "inline-block";
+    }
+
+    function startGame() {
+      const stats = loadStats();
+      const masteredSet = new Set([...stats.mastered,...MT.mastered().map(Number)]);
+
+      const filtered = BANK_SOAL
+        .map((q, origIdx) => ({ q, origIdx }))
+        .filter(({ q }) => state.selectedLevel === "ALL" || q[0] === state.selectedLevel);
+
+      // Prioritaskan skenario yang belum pernah dikuasai siswa
+      const unmastered = shuffle(filtered.filter((item) => !masteredSet.has(item.origIdx)));
+      const alreadyMastered = shuffle(filtered.filter((item) => masteredSet.has(item.origIdx)));
+      const orderedPool = [...unmastered, ...alreadyMastered];
+
+      const limit = state.selectedCount === "MAX"
+        ? orderedPool.length
+        : Math.min(Number(state.selectedCount), orderedPool.length);
+
+      state.deck = orderedPool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen("gameScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const { q } = state.deck[state.index];
+      const [level, scenarioText, options, correctIdx] = q;
+      const total = state.deck.length;
+      state.answered = false;
+
+      $("hudProgress").textContent = `${state.index + 1} / ${total}`;
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${(state.index / total) * 100}%`;
+
+      const lvlTag = $("qLevelTag");
+      lvlTag.textContent = `Jenjang ${level}`;
+      lvlTag.className = `level-tag level-${level}`;
+
+      $("qNumber").textContent = `Skenario #${state.index + 1}`;
+      $("qText").textContent = scenarioText;
+
+      // Acak posisi 3 opsi dampak agar tidak mudah ditebak dari posisi
+      const mappedOptions = options.map((text, idx) => ({
+        text,
+        isRight: idx === correctIdx
+      }));
+      state.currentOptions = shuffle(mappedOptions);
+
+      state.currentOptions.forEach((opt, i) => {
+        const btn = $(`optBtn${i}`);
+        btn.disabled = false;
+        btn.className = "impact-btn";
+        $(`optText${i}`).textContent = opt.text;
+      });
+
+      $("feedbackBox").className = "feedback-box";
+      $("nextWrap").classList.remove("show");
+      $("nextBtn").textContent = state.index === total - 1
+        ? "Lihat Hasil Akhir 🏆"
+        : "Lanjut Skenario Berikutnya ➜";
+    }
+
+    function submitAnswer(pickedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const { q, origIdx } = state.deck[state.index];
+      const [level, scenarioText, options, correctIdx, reflection] = q;
+      const chosenObj = state.currentOptions[pickedIdx];
+      const isRight = chosenObj.isRight;
+      const rightOptionText = options[correctIdx];
+
+      let gained = 0;
+      if (isRight) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = 10 + Math.min((state.streak - 1) * 2, 10);
+        state.score += gained;
+      } else {
+        state.streak = 0;
+      }
+
+      MT.record(String(origIdx),isRight,state.score);state.history.push({
+        origIdx,
+        level,
+        scenarioText,
+        userText: chosenObj.text,
+        rightText: rightOptionText,
+        reflection,
+        isRight
+      });
+
+      playTone(isRight);
+
+      state.currentOptions.forEach((opt, i) => {
+        const btn = $(`optBtn${i}`);
+        btn.disabled = true;
+        if (i === pickedIdx) {
+          btn.classList.add(isRight ? "picked-correct" : "picked-wrong");
+        } else if (!isRight && opt.isRight) {
+          btn.classList.add("reveal-right");
+        }
+      });
+
+      const fb = $("feedbackBox");
+      fb.className = `feedback-box show ${isRight ? "correct" : "wrong"}`;
+      $("feedbackHeadline").textContent = isRight
+        ? "🎉 Tepat! Kamu berhasil melacak efek dominonya."
+        : "💡 Kurang tepat! Perhatikan rantai dampaknya:";
+      $("feedbackPoints").textContent = isRight ? `+${gained} poin` : "+0 poin";
+      $("feedbackDesc").textContent = reflection;
+
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextWrap").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.deck.length;
+      const wrong = total - state.correctCount;
+      const acc = Math.round((state.correctCount / total) * 100);
+      const newlyMastered = state.history.filter((h) => h.isRight).map((h) => h.origIdx);
+
+      saveSessionStats(state.score, newlyMastered);
+
+      let emoji = "🌱";
+      let title = "Tunas Eco Warrior";
+      let sub = "Langkah awal yang baik! Pelajari efek domino di bawah agar kepekaan ekologismu makin tajam.";
+      if (acc >= 90) {
+        emoji = "🏆";
+        title = "Arsitek Keseimbangan Alam";
+        sub = "Luar biasa! Kamu sangat peka melihat keterkaitan sebab-akibat di dalam ekosistem.";
+      } else if (acc >= 75) {
+        emoji = "🌿";
+        title = "Penjaga Rantai Kehidupan";
+        sub = "Hebat! Sebagian besar dampak ekosistem berhasil kamu analisis dengan tepat.";
+      } else if (acc >= 55) {
+        emoji = "🌍";
+        title = "Pengamat Ekosistem";
+        sub = "Cukup mantap! Terus berlatih agar seluruh 320 skenario dapat kamu kuasai.";
+      }
+
+      $("rankEmoji").textContent = emoji;
+      $("rankTitle").textContent = title;
+      $("rankSub").textContent = sub;
+      $("resScore").textContent = state.score;
+      $("resAcc").textContent = `${acc}%`;
+      $("resRatio").textContent = `${state.correctCount} / ${wrong}`;
+      $("resBestStreak").textContent = `🔥 ${state.bestStreak}`;
+
+      state.reviewFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderReview();
+      showScreen("resultScreen");
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isRight)
+        : state.history;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="review-item ok"><div class="review-q">🎯 Sempurna! Tidak ada jawaban salah pada sesi ini.</div></div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => `
+        <div class="review-item ${item.isRight ? "ok" : "bad"}">
+          <div class="review-q">${idx + 1}. [${item.level}] ${item.scenarioText}</div>
+          <div class="review-meta">
+            ${item.isRight
+              ? `✅ <strong>Dampak Tepat:</strong> ${item.rightText}`
+              : `❌ <strong>Pilihanmu:</strong> ${item.userText}<br/>✅ <strong>Dampak Tepat:</strong> ${item.rightText}`
+            }
+          </div>
+          <div class="review-exp">💡 ${item.reflection}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("#levelOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.querySelectorAll("#countOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = btn.dataset.count;
+      });
+    });
+
+    $("startBtn").addEventListener("click", startGame);
+    $("optBtn0").addEventListener("click", () => submitAnswer(0));
+    $("optBtn1").addEventListener("click", () => submitAnswer(1));
+    $("optBtn2").addEventListener("click", () => submitAnswer(2));
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("replayBtn").addEventListener("click", startGame);
+    $("backMenuBtn").addEventListener("click", () => showScreen("startScreen"));
+    $("homeBtn").addEventListener("click", () => showScreen("startScreen"));
+
+    $("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggle").textContent = state.soundOn ? "🔊 Suara" : "🔇 Bisukan";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("gameScreen").classList.contains("active")) return;
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        if (key === "1" || key === "a") submitAnswer(0);
+        if (key === "2" || key === "b") submitAnswer(1);
+        if (key === "3" || key === "c") submitAnswer(2);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    initBankInfo();
+    renderStats();
+  
+const MT = (()=>{
+ const key='sln.mastery.v1.15'; let data={items:{},attempts:0,correct:0,best:0},available=true;
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&x.items)data=x;}catch(e){available=false;}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch(e){available=false;}};
+ const id=(l,x)=>l+':'+BANK[l].indexOf(x);
+ const wordId=(l,x)=>l+':'+BANK[l].findIndex(y=>y.w===x.w&&y.h===x.h);
+ const known=()=>(()=>{try{return (loadStats().mastered||[]).map(String)}catch(e){return []}})();
+ const levels=()=>[...new Set(BANK_SOAL.map(q=>q[0]))].map(l=>({name:({SD1:'SD 1–3',SD2:'SD 4–6',SMA:'SMA/SMK'})[l]||l,ids:BANK_SOAL.flatMap((q,i)=>q[0]===l?[String(i)]:[])}));
+ const ids=()=>levels().flatMap(x=>x.ids);
+ const mastered=()=>[...new Set([...known(),...Object.keys(data.items).filter(k=>data.items[k].ok)])].filter(k=>ids().includes(k));
+ const prioritize=(arr,keyFn)=>{const m=new Set(mastered());return arr.slice().sort((a,b)=>Number(m.has(keyFn(a)))-Number(m.has(keyFn(b))));};
+ function render(){const el=document.getElementById('sln-mastery-panel');if(!el)return;const all=ids(),m=new Set(mastered()),done=new Set([...m,...Object.keys(data.items)]);let count=all.filter(k=>done.has(k)).length;const pct=all.length?Math.round(m.size/all.length*100):0;el.querySelector('[data-metrics]').textContent=`Dikerjakan ${count}/${all.length} · Dikuasai ${m.size} (${pct}%) · Akurasi ${data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—'} · Rekor baru ${data.best}`;el.querySelector('progress').max=all.length||1;el.querySelector('progress').value=m.size;el.querySelector('[data-levels]').textContent=levels().map(l=>l.name+': '+l.ids.filter(k=>m.has(k)).length+'/'+l.ids.length).join(' · ');el.querySelector('[data-storage]').textContent=available?'Progres lokal; akurasi dihitung sejak pembaruan.':'Penyimpanan lokal tidak tersedia; progres hanya sementara.';}
+ function record(k,ok,score,skip=false){if(!ids().includes(k))return;const x=data.items[k]||{ok:false};x.ok=x.ok||!!ok;data.items[k]=x;if(!skip){data.attempts++;if(ok)data.correct++;}data.best=Math.max(data.best,Number(score)||0);save();render();}
+ const panel=document.createElement('section');panel.id='sln-mastery-panel';panel.setAttribute('aria-label','Progres pembelajaran');panel.innerHTML='<strong>Progres pembelajaran</strong><p data-metrics></p><progress value="0" max="1" aria-label="Penguasaan soal"></progress><p data-levels></p><small data-storage></small>';const host=document.querySelector('.app')||document.querySelector('main')||document.body;host.append(panel);queueMicrotask(render);
+ return {id,wordId,record,prioritize,mastered};
+})();
+</script>
+</body>
+</html>

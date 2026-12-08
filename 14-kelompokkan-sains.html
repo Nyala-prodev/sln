@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelompokkan Sains — Eco Warrior (320 Soal)</title>
+  <style>
+    :root {
+      --bg-1: #ccfbf1;
+      --bg-2: #ecfdf5;
+      --bg-3: #e0f2fe;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-soft: #ccfbf1;
+      --cat-0: #16a34a;
+      --cat-1: #0284c7;
+      --cat-2: #dc2626;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(13, 148, 136, 0.13);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(13, 148, 136, 0.16);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #115e59 0%, #0d9488 60%, #14b8a6 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* START SCREEN */
+    .hero-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border: 1px solid #99f6e4;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.24rem;
+      color: #115e59;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .bank-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #115e59;
+      border: 1px solid #99f6e4;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 0 9px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #5eead4;
+      background: #f0fdfa;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .best-bar {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .best-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #14b8a6 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #f0fdfa;
+    }
+
+    /* GAME SCREEN */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .hud-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hud-item strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0d9488, #2dd4bf);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .level-tag, .topic-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .level-SD { background: #dcfce7; color: #166534; }
+    .level-SMP { background: #dbeafe; color: #1e40af; }
+    .level-SMA { background: #fef3c7; color: #92400e; }
+
+    .topic-tag {
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    .q-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .q-prompt-hint {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .q-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .cat-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 16px 10px;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cat-btn .cat-emoji {
+      font-size: 1.55rem;
+      line-height: 1.1;
+    }
+
+    .cat-btn .cat-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .cat-btn .cat-sub {
+      font-size: 0.73rem;
+      font-weight: 600;
+      opacity: 0.9;
+      line-height: 1.3;
+    }
+
+    .cat-0 {
+      background: linear-gradient(135deg, #15803d 0%, #22c55e 100%);
+      box-shadow: 0 6px 15px rgba(22, 163, 74, 0.24);
+    }
+
+    .cat-1 {
+      background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%);
+      box-shadow: 0 6px 15px rgba(2, 132, 199, 0.24);
+    }
+
+    .cat-2 {
+      background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%);
+      box-shadow: 0 6px 15px rgba(220, 38, 38, 0.24);
+    }
+
+    .cat-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .cat-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .cat-btn.picked-correct {
+      opacity: 1 !important;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.4);
+      transform: scale(1.02);
+    }
+
+    .cat-btn.picked-wrong {
+      opacity: 1 !important;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.4);
+    }
+
+    .cat-btn.reveal-right {
+      opacity: 0.92 !important;
+      outline: 3px dashed #16a34a;
+      outline-offset: 2px;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-desc {
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* RESULT SCREEN */
+    .result-hero {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border: 1px solid #99f6e4;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rank-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #115e59;
+    }
+
+    .rank-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .result-actions .primary-btn {
+      margin-top: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left-color: #16a34a; }
+    .review-item.bad { border-left-color: #dc2626; }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .hud, .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cat-grid {
+        grid-template-columns: 1fr;
+      }
+      .cat-btn {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 13px 14px;
+        gap: 12px;
+      }
+      .q-text {
+        font-size: 1.06rem;
+      }
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* SLN Design System v1 — standalone visual layer */
+:root{--sln-accent:#167447;--sln-dark:#105332;--sln-soft:#e0f5e6;--sln-bg:#f4fcf6;--sln-ink:#17243b;--sln-muted:#526178;--sln-line:#d9e2ef;--sln-shadow:0 5px 0 #dfe6ef,0 12px 28px #20304a0c;--primary:var(--sln-accent);--primary-dark:var(--sln-dark);--primary-light:var(--sln-soft);--primary-soft:var(--sln-soft);--text:var(--sln-ink);--text-muted:var(--sln-muted);--radius:20px;--border:var(--sln-line)}
+body{background:linear-gradient(145deg,var(--sln-soft),var(--sln-bg) 45%,#fff);color:var(--sln-ink);font-family:Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;min-width:0}
+button,input,select{font-family:inherit} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sln-accent);outline-offset:3px} button{touch-action:manipulation} 
+body{padding:20px 12px 36px}.app{max-width:880px;border:1px solid var(--sln-line);border-radius:20px;box-shadow:var(--sln-shadow)}.topbar{background:linear-gradient(125deg,var(--sln-dark),var(--sln-accent));padding:16px 20px}.brand h1{font-size:1.15rem;line-height:1.3}.brand-icon{border:1px solid #ffffff55;border-radius:12px}.brand p{font-size:.8rem}.screen{padding:22px}.hero-box{background:linear-gradient(125deg,var(--sln-soft),var(--sln-bg));border:1px solid var(--sln-line);border-radius:18px;position:relative;overflow:hidden}.hero-box h2{color:var(--sln-dark);font-size:1.4rem}.hero-box p{color:var(--sln-muted)}.pill{border-color:var(--sln-line);color:var(--sln-dark)}.choice-card{border-color:var(--sln-line);border-radius:14px;min-height:58px}.choice-card.selected{background:var(--sln-soft);border-color:var(--sln-accent);box-shadow:0 0 0 2px var(--sln-soft)}.primary-btn{background:var(--sln-accent);box-shadow:0 4px 0 var(--sln-dark);border-radius:14px;min-height:48px}.secondary-btn{border-color:var(--sln-line);min-height:44px}.hud-item,.stat-card,.best-bar{border-color:var(--sln-line);border-radius:14px;background:var(--sln-bg)}.progress-fill{background:var(--sln-accent)}.progress-wrap{background:var(--sln-soft)}.question-card{border-color:var(--sln-line);border-radius:18px;background:var(--sln-bg)}.q-text{color:var(--sln-ink);overflow-wrap:anywhere}.scenario-label,.feed-label,.topic-tag,.clue-label,.domino-label{background:var(--sln-soft);color:var(--sln-dark)}.option-btn,.decision-btn,.phenomenon-btn,.impact-btn,.verdict-btn{min-height:48px;border-radius:14px}.option-btn:not(:disabled),.decision-btn:not(:disabled),.phenomenon-btn:not(:disabled),.impact-btn:not(:disabled),.verdict-btn:not(:disabled){border-color:var(--sln-line)}.result-hero{border-radius:18px}.icon-btn{min-height:40px}.sln-emblem{width:80px;height:80px;float:right;margin:0 0 10px 12px;filter:drop-shadow(0 3px 0 #24304b15)}@media(max-width:550px){body{padding:10px 8px 24px}.screen{padding:15px}.topbar{padding:12px}.hero-box h2{font-size:1.15rem}.sln-emblem{width:58px;height:58px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-item{min-width:0}.options-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-card{min-width:0}.brand h1{font-size:1rem}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>#sln-mastery-panel{margin:16px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#17243b;font:14px/1.5 system-ui,sans-serif}#sln-mastery-panel p{margin:6px 0}#sln-mastery-panel progress{width:100%;height:12px;accent-color:var(--primary,#3356bd)}#sln-mastery-panel small{color:#475569}</style></head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🗂️</div>
+        <div>
+          <h1>Kelompokkan Sains</h1>
+          <p>SLN Mini Games · Literasi Sains • Misi Eco Warrior</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" type="button" title="Suara">🔊 Suara</button>
+        <button id="homeBtn" class="icon-btn" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box"><svg class="sln-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="7" y="7" width="86" height="86" rx="24" fill="#167447"/><circle cx="81" cy="19" r="5" fill="#ffe18a"/><path d="M30 41h40l-5 35H35zM25 41h50M42 33h16" stroke="white" stroke-width="5" fill="none" stroke-linejoin="round"/></svg>
+        <h2>Pilah & Kelompokkan Pilihan untuk Bumi!</h2>
+        <p>Latih kepekaanmu mengenali jenis sampah, dampak kebiasaan harian, serta sumber energi dan polutan ke dalam <strong>3 kelompok yang tepat</strong>.</p>
+        <div class="bank-badges" id="bankBadges"></div>
+      </div>
+
+      <div class="section-label">1. Pilih Jenjang</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="choice-card selected" data-level="ALL" type="button">
+          <strong>🌍 Semua Jenjang</strong>
+          <span id="cnt-ALL">320 soal campuran</span>
+        </button>
+        <button class="choice-card" data-level="SD" type="button">
+          <strong>🌱 SD</strong>
+          <span id="cnt-SD">107 soal dasar</span>
+        </button>
+        <button class="choice-card" data-level="SMP" type="button">
+          <strong>🌿 SMP</strong>
+          <span id="cnt-SMP">107 soal menengah</span>
+        </button>
+        <button class="choice-card" data-level="SMA" type="button">
+          <strong>🌳 SMA</strong>
+          <span id="cnt-SMA">106 soal lanjutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Pilih Topik Klasifikasi</div>
+      <div class="option-grid" id="topicOptions">
+        <button class="choice-card selected" data-topic="ALL" type="button">
+          <strong>🎯 Semua Topik</strong>
+          <span>Campuran 3 tema</span>
+        </button>
+        <button class="choice-card" data-topic="SAMPAH" type="button">
+          <strong>♻️ Pilah Sampah</strong>
+          <span>Organik • Anorganik • B3</span>
+        </button>
+        <button class="choice-card" data-topic="AKSI" type="button">
+          <strong>👣 Kebiasaan Harian</strong>
+          <span>Hijau • Boros • Perusak</span>
+        </button>
+        <button class="choice-card" data-topic="SUMBER" type="button">
+          <strong>⚡ Energi & Polutan</strong>
+          <span>Terbarukan • Fosil • Polutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">3. Pilih Jumlah Soal per Sesi</div>
+      <div class="option-grid" id="countOptions">
+        <button class="choice-card selected" data-count="10" type="button">
+          <strong>⚡ 10 Soal</strong>
+          <span>Sesi cepat (~2 menit)</span>
+        </button>
+        <button class="choice-card" data-count="20" type="button">
+          <strong>🎯 20 Soal</strong>
+          <span>Latihan standar</span>
+        </button>
+        <button class="choice-card" data-count="35" type="button">
+          <strong>🔥 35 Soal</strong>
+          <span>Tantangan penuh</span>
+        </button>
+        <button class="choice-card" data-count="MAX" type="button">
+          <strong>🏆 Semua Tersedia</strong>
+          <span>Mode maraton</span>
+        </button>
+      </div>
+
+      <div class="best-bar">
+        <span>🏅 Skor Tertinggi: <strong id="bestScoreText">0</strong></span>
+        <span>✅ Dikuasai: <strong id="masteredText">0 / 320</strong></span>
+        <span>📊 Sesi Selesai: <strong id="gamesPlayedText">0</strong></span>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">🚀 Mulai Klasifikasi</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <small>Progres</small>
+          <strong id="hudProgress">1 / 10</strong>
+        </div>
+        <div class="hud-item">
+          <small>Skor</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Streak</small>
+          <strong id="hudStreak">🔥 0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Benar</small>
+          <strong id="hudCorrect">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <div class="tag-group">
+            <span id="qLevelTag" class="level-tag level-SD">Jenjang SD</span>
+            <span id="qTopicTag" class="topic-tag">♻️ Pilah Sampah</span>
+          </div>
+          <span id="qNumber" class="q-number">Soal #1</span>
+        </div>
+        <div id="qPromptHint" class="q-prompt-hint">Masukkan item berikut ke dalam kelompok yang tepat:</div>
+        <div id="qText" class="q-text">Memuat soal...</div>
+      </div>
+
+      <div class="cat-grid" id="catGrid">
+        <button id="catBtn0" class="cat-btn cat-0" type="button">
+          <span class="cat-emoji" id="catEmoji0">🌱</span>
+          <div>
+            <div class="cat-title" id="catTitle0">Organik</div>
+            <div class="cat-sub" id="catSub0">Mudah terurai alami (Tombol 1)</div>
+          </div>
+        </button>
+        <button id="catBtn1" class="cat-btn cat-1" type="button">
+          <span class="cat-emoji" id="catEmoji1">♻️</span>
+          <div>
+            <div class="cat-title" id="catTitle1">Anorganik</div>
+            <div class="cat-sub" id="catSub1">Bisa didaur ulang (Tombol 2)</div>
+          </div>
+        </button>
+        <button id="catBtn2" class="cat-btn cat-2" type="button">
+          <span class="cat-emoji" id="catEmoji2">☣️</span>
+          <div>
+            <div class="cat-title" id="catTitle2">Limbah B3</div>
+            <div class="cat-sub" id="catSub2">Berbahaya & beracun (Tombol 3)</div>
+          </div>
+        </button>
+      </div>
+
+      <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+        <div class="feedback-title">
+          <span id="feedbackHeadline"></span>
+          <span id="feedbackPoints"></span>
+        </div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="primary-btn" type="button">Lanjut Soal Berikutnya ➜</button>
+      </div>
+
+      <div class="shortcut-hint">Pintasan keyboard: <strong>1 / 2 / 3</strong> (atau <strong>A / B / C</strong>) = Pilih Kelompok • <strong>Enter / Spasi</strong> = Lanjut</div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankEmoji" class="rank-emoji">🌟</div>
+        <div id="rankTitle" class="rank-title">Master Klasifikasi Bumi</div>
+        <div id="rankSub" class="rank-sub">Luar biasa! Kamu sangat peka memilah tindakan dan dampak lingkungan.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <small>Skor Akhir</small>
+          <strong id="resScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Akurasi</small>
+          <strong id="resAcc">0%</strong>
+        </div>
+        <div class="stat-card">
+          <small>Benar / Salah</small>
+          <strong id="resRatio">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Streak Terbaik</small>
+          <strong id="resBestStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="replayBtn" class="primary-btn" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <button id="backMenuBtn" class="secondary-btn" type="button">⚙️ Ganti Pengaturan</button>
+      </div>
+
+      <div class="review-header">
+        <h3>📝 Ulasan Jawaban & Refleksi</h3>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Salah Saja</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DEFINISI 3 TOPIK KLASIFIKASI (MASING-MASING 3 KATEGORI)
+    // =========================================================================
+    const TOPICS = {
+      SAMPAH: {
+        badge: "♻️ Pilah Sampah & Limbah",
+        hint: "Kelompokkan benda/limbah berikut ke wadah yang benar:",
+        cats: [
+          { emoji: "🌱", title: "Organik", sub: "Mudah terurai alami" },
+          { emoji: "♻️", title: "Anorganik", sub: "Sulit membusuk / daur ulang" },
+          { emoji: "☣️", title: "Limbah B3", sub: "Berbahaya & beracun" }
+        ]
+      },
+      AKSI: {
+        badge: "👣 Dampak Kebiasaan Harian",
+        hint: "Nilai dampak kebiasaan sehari-hari berikut terhadap bumi:",
+        cats: [
+          { emoji: "💚", title: "Aksi Eco Warrior", sub: "Hemat & menjaga alam" },
+          { emoji: "🟡", title: "Pemborosan", sub: "Menyia-nyiakan sumber daya" },
+          { emoji: "🔴", title: "Pencemaran", sub: "Mengotori & merusak alam" }
+        ]
+      },
+      SUMBER: {
+        badge: "⚡ Sumber Daya & Polutan",
+        hint: "Kelompokkan sumber daya atau zat berikut:",
+        cats: [
+          { emoji: "☀️", title: "Energi Terbarukan", sub: "Pulih alami & bersih" },
+          { emoji: "⛏️", title: "Tak Terbarukan", sub: "Fosil & tambang terbatas" },
+          { emoji: "🌫️", title: "Polutan & Emisi", sub: "Pencemar lingkungan" }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // BANK SOAL: 320 entri; SD: 107, SMP: 107, SMA: 106. Soal lama dipertahankan; soal baru di akhir.
+    // Format: [jenjang, topik, itemSoal, indexKategoriBenar (0/1/2), refleksi]
+    // =========================================================================
+    const BANK_SOAL = [
+      // ==================== SD: SAMPAH (35 SOAL) ====================
+      ["SD", "SAMPAH", "Kulit pisang dan potongan kulit mangga sisa camilan", 0, "Kulit buah mudah membusuk secara alami dan bisa diolah menjadi pupuk kompos."],
+      ["SD", "SAMPAH", "Botol plastik air mineral kosong yang sudah diremas", 1, "Botol plastik tidak mudah membusuk, tetapi bersih dan sangat bernilai untuk didaur ulang."],
+      ["SD", "SAMPAH", "Baterai bekas mainan mobil-mobilan yang sudah habis dayanya", 2, "Baterai mengandung logam berat beracun sehingga harus dipisahkan sebagai limbah B3."],
+      ["SD", "SAMPAH", "Daun-daun kering yang berguguran di halaman sekolah", 0, "Daun kering adalah bahan cokelat terbaik untuk membuat kompos penyubur tanah."],
+      ["SD", "SAMPAH", "Kardus bekas kemasan susu kotak yang sudah dibilas dan dilipat", 1, "Kardus bersih termasuk sampah anorganik yang dapat didaur ulang menjadi kertas baru."],
+      ["SD", "SAMPAH", "Lampu neon panjang bekas yang pecah di gudang", 2, "Lampu neon mengandung uap merkuri beracun yang berbahaya bila terhirup atau mencemari tanah."],
+      ["SD", "SAMPAH", "Sisa nasi dan tulang ikan setelah makan malam", 0, "Sisa makanan organik dapat diurai mikroorganisme tanah atau maggot menjadi kompos."],
+      ["SD", "SAMPAH", "Kaleng minuman bersoda berbahan aluminium", 1, "Kaleng aluminium termasuk sampah anorganik yang bisa dilebur dan didaur ulang berulang kali."],
+      ["SD", "SAMPAH", "Kaleng semprotan obat nyamuk yang sudah kosong", 2, "Kaleng aerosol bertekanan dan berisi sisa zat kimia beracun sehingga masuk kategori B3."],
+      ["SD", "SAMPAH", "Cangkang telur ayam bekas memasak sarapan", 0, "Cangkang telur mudah hancur di tanah dan kaya kalsium alami bagi tanaman."],
+      ["SD", "SAMPAH", "Koran lama dan majalah bekas yang sudah tidak dibaca", 1, "Kertas koran kering termasuk anorganik yang mudah didaur ulang menjadi bubur kertas."],
+      ["SD", "SAMPAH", "Obat sirup dan tablet milik keluarga yang sudah kedaluwarsa", 2, "Obat kedaluwarsa mengandung senyawa kimia yang mencemari air jika dibuang sembarangan."],
+      ["SD", "SAMPAH", "Batang sayur kangkung dan bonggol sawi sisa dapur", 0, "Sisa sayuran segar cepat terurai secara alami dan menyuburkan tanah."],
+      ["SD", "SAMPAH", "Toples kaca selai yang sudah kosong dan dicuci bersih", 1, "Kaca termasuk bahan anorganik yang aman dipakai ulang atau didaur ulang."],
+      ["SD", "SAMPAH", "Pecahan termometer raksa lama yang jatuh di lantai", 2, "Raksa (merkuri) adalah logam cair sangat beracun yang berbahaya bagi saraf dan lingkungan."],
+      ["SD", "SAMPAH", "Ranting pohon kecil yang patah tertiup angin di taman", 0, "Ranting kayu alami dapat terurai oleh jamur dan serangga tanah menjadi humus."],
+      ["SD", "SAMPAH", "Gelas plastik bekas minuman kemasan yang sudah dibilas", 1, "Plastik gelas minuman adalah sampah anorganik yang dapat dikumpulkan ke bank sampah."],
+      ["SD", "SAMPAH", "Sisa cat air berbahan kimia dan kaleng cat tembok lama", 2, "Sisa cat mengandung pelarut kimia berbahaya yang tidak boleh dibuang ke tanah atau selokan."],
+      ["SD", "SAMPAH", "Ampas teh celup tanpa kantong plastik dan ampas kopi", 0, "Ampas teh dan kopi menyuburkan tanah serta membantu mengusir bau tak sedap di kompos."],
+      ["SD", "SAMPAH", "Buku tulis lama yang sudah penuh terpakai", 1, "Kertas buku bekas termasuk sampah anorganik kering yang bisa didaur ulang."],
+      ["SD", "SAMPAH", "Kabel charger rusak dan earphone putus yang sudah tak berfungsi", 2, "Limbah elektronik kecil mengandung timbal dan bahan berbahaya sehingga masuk limbah B3."],
+      ["SD", "SAMPAH", "Kulit kacang tanah dan kulit salak", 0, "Kulit biji dan buah alami mudah terurai di dalam lubang biopori atau komposter."],
+      ["SD", "SAMPAH", "Botol sampo plastik kosong yang sudah habis isinya", 1, "Botol plastik tebal seperti kemasan sampo termasuk sampah anorganik bernilai daur ulang."],
+      ["SD", "SAMPAH", "Botol cairan pembersih lantai yang masih berisi sisa zat kimia keras", 2, "Bahan pembersih berbahan kimia korosif tergolong B3 dan tidak boleh dicampur sampah biasa."],
+      ["SD", "SAMPAH", "Rumput liar hasil mencabuti halaman rumah", 0, "Rumput segar dan kering merupakan bahan organik yang memperkaya nutrisi kompos."],
+      ["SD", "SAMPAH", "Sedotan plastik dan sendok plastik sekali pakai", 1, "Plastik sekali pakai tidak dapat membusuk secara alami sehingga masuk kelompok anorganik."],
+      ["SD", "SAMPAH", "Baterai jam dinding dan baterai remote TV yang bocor", 2, "Cairan yang keluar dari baterai bocor bersifat korosif dan beracun bagi kulit maupun tanah."],
+      ["SD", "SAMPAH", "Sabut kelapa dan tempurung kelapa muda", 0, "Bagian buah kelapa berasal dari tumbuhan alami sehingga termasuk sampah organik."],
+      ["SD", "SAMPAH", "Kantong kresek bersih yang masih utuh", 1, "Kantong plastik adalah sampah anorganik yang sebaiknya dipakai ulang berkali-kali."],
+      ["SD", "SAMPAH", "Lem super berbahan kimia keras yang sudah mengeras di botolnya", 2, "Lem kimia berpelarut kuat termasuk bahan berbahaya yang tidak boleh dibuang ke tempat sampah organik."],
+      ["SD", "SAMPAH", "Bunga layu dari vas meja ruang tamu", 0, "Bunga alami yang layu cepat terurai kembali menjadi tanah subur."],
+      ["SD", "SAMPAH", "Kaleng biskuit berbahan logam yang sudah kosong", 1, "Kaleng logam termasuk sampah anorganik yang bisa dijadikan wadah penyimpanan atau didaur ulang."],
+      ["SD", "SAMPAH", "Ponsel lama yang rusak total dan baterainya menggembung", 2, "Ponsel rusak adalah e-waste (limbah elektronik B3) yang berisiko terbakar jika tertindih."],
+      ["SD", "SAMPAH", "Biji buah rambutan dan biji alpukat", 0, "Biji buah merupakan bagian tumbuhan alami yang termasuk kelompok organik."],
+      ["SD", "SAMPAH", "Penggaris plastik patah dan pulpen bekas yang habis tintanya", 1, "Alat tulis berbahan plastik termasuk sampah anorganik yang sulit terurai di tanah."],
+
+      // ==================== SD: AKSI (35 SOAL) ====================
+      ["SD", "AKSI", "Membawa botol minum isi ulang (tumbler) setiap hari ke sekolah", 0, "Membawa tumbler mencegah puluhan botol plastik sekali pakai menumpuk tiap bulan."],
+      ["SD", "AKSI", "Membiarkan keran air terus mengalir deras saat sedang menggosok gigi", 1, "Air bersih terbuang percuma hingga berliter-liter setiap menit saat keran dibiarkan terbuka."],
+      ["SD", "AKSI", "Membuang bungkus jajanan plastik ke dalam selokan depan rumah", 2, "Sampah di selokan menyumbat aliran air hujan, memicu banjir, dan terbawa hingga ke laut."],
+      ["SD", "AKSI", "Mematikan lampu dan kipas angin saat keluar dari kamar yang kosong", 0, "Menghemat listrik dari kebiasaan kecil mengurangi pembakaran batu bara pembangkit listrik."],
+      ["SD", "AKSI", "Mengambil nasi dan lauk terlalu banyak lalu membuang separuhnya", 1, "Menyia-nyiakan makanan berarti membuang air, energi petani, dan menimbulkan gas saat membusuk."],
+      ["SD", "AKSI", "Membakar tumpukan sampah plastik di halaman belakang rumah", 2, "Asap pembakaran plastik mengandung racun berbahaya bagi paru-paru dan mencemari udara sekitar."],
+      ["SD", "AKSI", "Menggunakan kedua sisi kertas buku tulis sampai penuh sebelum ganti baru", 0, "Hemat kertas berarti ikut mengurangi penebangan pohon di hutan."],
+      ["SD", "AKSI", "Menyalakan televisi dan komputer seharian padahal sedang bermain di luar", 1, "Perangkat elektronik yang menyala tanpa ditonton memboroskan energi listrik secara sia-sia."],
+      ["SD", "AKSI", "Membuang sisa minyak goreng bekas langsung ke lubang wastafel cuci piring", 2, "Minyak jelantah membeku di pipa, menyumbat saluran, dan mencemari ribuan liter air bersih."],
+      ["SD", "AKSI", "Bersepeda atau berjalan kaki bersama teman ke sekolah yang jaraknya dekat", 0, "Transportasi tanpa mesin menjaga udara tetap bersih sekaligus menyehatkan tubuh."],
+      ["SD", "AKSI", "Menarik banyak lembar tisu hanya untuk mengelap dua tetes air di meja", 1, "Penggunaan tisu berlebihan memboroskan serat kayu dari pohon; lebih baik pakai lap kain."],
+      ["SD", "AKSI", "Mengupas kulit batang pohon di taman dengan benda tajam untuk iseng", 2, "Melukai batang pohon merusak jaringan pengangkut makanan sehingga pohon bisa sakit dan mati."],
+      ["SD", "AKSI", "Menyiram tanaman di halaman memakai air bekas cucian beras", 0, "Air cucian beras menyuburkan tanaman sekaligus menghemat pemakaian air bersih keran."],
+      ["SD", "AKSI", "Membuka pintu kulkas lama-lama sambil bingung memilih minuman", 1, "Udara dingin keluar sehingga mesin kulkas bekerja ekstra keras dan boros listrik."],
+      ["SD", "AKSI", "Membuang batu baterai bekas mainan ke sungai atau tanah kebun", 2, "Zat kimia baterai merembes ke tanah dan mencemari sumber air minum warga."],
+      ["SD", "AKSI", "Membawa kotak bekal makan sendiri saat jajan di kantin sekolah", 0, "Wadah pakai ulang mengurangi sampah styrofoam, kertas minyak, dan kantong plastik."],
+      ["SD", "AKSI", "Mencuci sepeda dengan selang air mengalir deras tanpa henti selama 30 menit", 1, "Menggunakan ember dan kain lap jauh lebih hemat air dibanding menyemprotkan selang terus-menerus."],
+      ["SD", "AKSI", "Melempar sampah dari jendela mobil saat perjalanan berwisata", 2, "Sampah di jalan raya mengotori lingkungan, menyumbat drainase, dan membahayakan pengendara lain."],
+      ["SD", "AKSI", "Menanam bibit pohon atau tanaman hias di pot bekas kaleng bersih", 0, "Menghijaukan rumah sekaligus memberi fungsi baru pada kaleng bekas adalah aksi Eco Warrior."],
+      ["SD", "AKSI", "Menyalakan semua lampu kamar di siang hari padahal sinar matahari masuk terang", 1, "Cahaya matahari alami gratis dan menyehatkan; menyalakan lampu di siang terang adalah pemborosan."],
+      ["SD", "AKSI", "Menangkap ikan di sungai menggunakan racun atau aliran listrik aki", 2, "Racun dan setrum membunuh semua anak ikan serta merusak seluruh ekosistem sungai."],
+      ["SD", "AKSI", "Menyimpan sampah permen di saku tas sampai menemukan tempat sampah", 0, "Disiplin menahan diri tidak membuang sampah sembarangan menjaga kebersihan ruang publik."],
+      ["SD", "AKSI", "Meminta dibelikan mainan plastik baru setiap minggu padahal yang lama masih bagus", 1, "Perilaku konsumtif menumpuk barang yang akhirnya cepat menjadi sampah plastik."],
+      ["SD", "AKSI", "Mengubur sampah plastik dan kaleng di pasir pantai saat liburan", 2, "Ombak akan menggali kembali sampah dari pasir dan menyeretnya ke laut hingga tertelan penyu."],
+      ["SD", "AKSI", "Menutup keran air dengan rapat setelah selesai mencuci tangan", 0, "Memastikan keran tidak menetes mencegah hilangnya puluhan liter air bersih setiap hari."],
+      ["SD", "AKSI", "Menyobek lembar tengah buku catatan yang masih kosong untuk membuat pesawat kertas", 1, "Membuang kertas bersih membuat buku cepat habis dan memboroskan sumber daya hutan."],
+      ["SD", "AKSI", "Menyemprotkan obat nyamuk aerosol berlebihan di dekat akuarium ikan", 2, "Bahan kimia aerosol sangat beracun bagi ikan dan organisme air."],
+      ["SD", "AKSI", "Menyumbangkan baju dan buku cerita yang sudah tidak terpakai ke adik atau panti", 0, "Memperpanjang usia pakai barang mengurangi kebutuhan produksi barang baru."],
+      ["SD", "AKSI", "Menyalakan AC kamar tidur dengan jendela terbuka lebar", 1, "Hawa dingin langsung keluar jendela sehingga mesin AC bekerja tanpa henti dan sangat boros listrik."],
+      ["SD", "AKSI", "Membuang popok sekali pakai ke aliran sungai di belakang kampung", 2, "Popok mengandung plastik dan gel kimia yang menyumbat sungai dan mencemari air."],
+      ["SD", "AKSI", "Menggunakan saputangan kain yang bisa dicuci saat berkeringat atau pilek", 0, "Saputangan kain menggantikan ratusan lembar tisu sekali pakai."],
+      ["SD", "AKSI", "Menuang air minum segelas penuh lalu hanya meminum satu teguk dan sisanya dibuang", 1, "Ambil air minum secukupnya agar air bersih siap minum tidak terbuang ke wastafel."],
+      ["SD", "AKSI", "Membuang pecahan gelas kaca tanpa dibungkus ke tempat sampah terbuka", 2, "Pecahan kaca terbuka berbahaya melukai hewan liar dan petugas kebersihan."],
+      ["SD", "AKSI", "Menjemur pakaian basah di bawah sinar matahari pagi", 0, "Memanfaatkan panas matahari alami menghemat listrik dibanding memakai mesin pengering."],
+      ["SD", "AKSI", "Meninggalkan charger HP tetap tertancap di stopkontak meski HP sudah dicabut", 1, "Charger yang tetap tercolok tetap menarik listrik kecil secara terus-menerus."],
+
+      // ==================== SD: SUMBER (35 SOAL) ====================
+      ["SD", "SUMBER", "Sinar matahari yang diubah menjadi listrik melalui panel surya", 0, "Energi surya selalu tersedia setiap hari, tidak akan habis, dan tidak menghasilkan asap."],
+      ["SD", "SUMBER", "Batu bara yang ditambang dari dalam tanah untuk pembangkit listrik", 1, "Batu bara terbentuk selama jutaan tahun sehingga jumlahnya terbatas dan akan habis."],
+      ["SD", "SUMBER", "Asap hitam pekat dari knalpot truk dan sepeda motor yang rusak", 2, "Asap kendaraan mengotori udara dan membuat pernapasan manusia menjadi tidak sehat."],
+      ["SD", "SUMBER", "Hembusan angin kencang yang memutar kincir angin pembangkit listrik", 0, "Energi angin adalah sumber energi bersih yang terus diperbarui oleh alam."],
+      ["SD", "SUMBER", "Minyak bumi yang diolah menjadi bensin dan solar kendaraan", 1, "Minyak bumi adalah bahan bakar fosil tak terbarukan yang cadangannya terus menipis."],
+      ["SD", "SUMBER", "Limbah busa deterjen yang mengalir ke sungai hingga membuat air berbau", 2, "Limbah kimia deterjen mencemari air sungai dan membahayakan kehidupan ikan."],
+      ["SD", "SUMBER", "Aliran air sungai deras yang memutar turbin PLTA", 0, "Tenaga air memanfaatkan siklus hujan alami sehingga termasuk energi terbarukan."],
+      ["SD", "SUMBER", "Gas alam dalam tabung LPG yang berasal dari lapisan bumi purba", 1, "Gas alam terbentuk dari sisa makhluk hidup jutaan tahun lalu sehingga tidak terbarukan."],
+      ["SD", "SUMBER", "Asap pembakaran sampah plastik dan ban bekas di pinggir jalan", 2, "Asap pembakaran plastik melepaskan zat beracun berbahaya ke udara."],
+      ["SD", "SUMBER", "Panas bumi dari dalam gunung berapi yang dimanfaatkan untuk listrik", 0, "Indonesia kaya energi panas bumi yang bersih dan dapat beroperasi sepanjang hari."],
+      ["SD", "SUMBER", "Bijih besi dan bijih aluminium yang digali dari pertambangan", 1, "Mineral tambang tidak bisa tumbuh kembali sehingga harus dihemat dan didaur ulang."],
+      ["SD", "SUMBER", "Serpihan mikroplastik yang mencemari air laut dan perut ikan", 2, "Plastik yang hancur menjadi butiran kecil menjadi polutan berbahaya di lautan."],
+      ["SD", "SUMBER", "Gas biogas yang dihasilkan dari pengolahan kotoran sapi di peternakan", 0, "Biogas mengubah limbah ternak menjadi energi memasak yang terbarukan dan bersih."],
+      ["SD", "SUMBER", "Pasir kuarsa dan batu kapur yang ditambang terus-menerus dari bukit", 1, "Bahan galian tambang membutuhkan waktu geologis sangat lama untuk terbentuk kembali."],
+      ["SD", "SUMBER", "Tumpahan minyak solar dari kapal yang menghitamkan air pantai", 2, "Tumpahan minyak merusak bulu burung laut, insang ikan, dan terumbu karang."],
+      ["SD", "SUMBER", "Ombak dan gelombang laut yang menggerakkan generator listrik pesisir", 0, "Energi gelombang laut terus bergerak secara alami dan termasuk energi terbarukan."],
+      ["SD", "SUMBER", "Bijih timah dan tembaga yang diambil dari perut bumi untuk kabel", 1, "Logam tambang jumlahnya terbatas di kerak bumi sehingga limbah kabel perlu didaur ulang."],
+      ["SD", "SUMBER", "Debu pekat dari pembakaran lahan kering yang menimbulkan kabut asap", 2, "Kabut asap mengganggu kesehatan mata, paru-paru, dan aktivitas belajar siswa."],
+      ["SD", "SUMBER", "Cahaya matahari pagi yang mengeringkan gabah padi petani", 0, "Panas matahari langsung adalah energi terbarukan paling ramah lingkungan."],
+      ["SD", "SUMBER", "Bahan bakar avtur pesawat yang disuling dari minyak bumi mentah", 1, "Avtur berasal dari minyak bumi fosil yang cadangannya terbatas."],
+      ["SD", "SUMBER", "Limbah cair pewarna tekstil yang dibuang pabrik langsung ke sungai", 2, "Zat pewarna kimia adalah polutan air yang meracuni ekosistem sungai."],
+      ["SD", "SUMBER", "Kincir air tradisional di desa yang menggerakkan penumbuk padi", 0, "Pemanfaatan arus sungai lokal adalah contoh energi terbarukan yang ramah lingkungan."],
+      ["SD", "SUMBER", "Emas dan perak yang ditambang dari pegunungan", 1, "Logam mulia adalah sumber daya alam tak terbarukan yang persediaannya terbatas."],
+      ["SD", "SUMBER", "Gas beracun karbon monoksida dari mesin kendaraan yang menyala di ruang tertutup", 2, "Karbon monoksida adalah polutan berbahaya yang dapat menyebabkan keracunan serius."],
+      ["SD", "SUMBER", "Energi surya pada lampu taman otomatis yang mengisi daya di siang hari", 0, "Lampu tenaga surya menyimpan energi terbarukan matahari tanpa menyedot listrik PLN."],
+      ["SD", "SUMBER", "Minyak tanah yang berasal dari penyulingan minyak bumi fosil", 1, "Semua turunan minyak bumi tergolong energi fosil yang tidak terbarukan."],
+      ["SD", "SUMBER", "Air selokan hitam yang tercampur sampah busuk dan oli bengkel", 2, "Oli dan sampah menjadikan air tercemar berat serta menjadi sarang penyakit."],
+      ["SD", "SUMBER", "Angin laut dan angin darat yang dimanfaatkan nelayan menggerakkan perahu layar", 0, "Tenaga angin alami tidak membutuhkan bahan bakar fosil dan bebas polusi."],
+      ["SD", "SUMBER", "Batu granit dan marmer yang dipotong dari pegunungan", 1, "Batuan alam tidak dapat diperbarui dalam waktu singkat sehingga tergolong tak terbarukan."],
+      ["SD", "SUMBER", "Asap rokok yang mengepul di ruang tamu keluarga", 2, "Asap rokok mengandung ribuan bahan kimia beracun yang mencemari udara dalam ruangan."],
+      ["SD", "SUMBER", "Biomassa dari tempurung kelapa dan sekam padi yang diolah berkelanjutan", 0, "Sisa pertanian yang ditanam kembali termasuk sumber energi terbarukan."],
+      ["SD", "SUMBER", "Bijih nikel yang ditambang dari tanah untuk bahan logam", 1, "Nikel adalah mineral tambang tak terbarukan sehingga baterainya wajib didaur ulang."],
+      ["SD", "SUMBER", "Sisa pupuk kimia dan racun hama yang hanyut dari sawah ke kolam ikan", 2, "Bahan kimia pertanian yang berlebihan menjadi polutan bagi perairan sekitar."],
+      ["SD", "SUMBER", "Aliran air terjun pegunungan yang dimanfaatkan untuk pembangkit listrik desa", 0, "Energi air terjun terus tersedia selama hutan di hulu sungai tetap terjaga."],
+      ["SD", "SUMBER", "Asap cerobong pabrik yang tidak dilengkapi penyaring debu", 2, "Emisi cerobong tanpa filter melepaskan partikel polutan ke udara sekitar permukiman."],
+
+      // ==================== SMP: SAMPAH (35 SOAL) ====================
+      ["SMP", "SAMPAH", "Gelas kertas (paper cup) kopi kekinian yang bagian dalamnya dilapisi plastik tipis", 1, "Lapisan polietilena anti-bocor membuat gelas kertas masuk kategori anorganik sulit kompos."],
+      ["SMP", "SAMPAH", "Sisa potongan buah, kulit sayur, dan ampas jus untuk bahan eco-enzyme", 0, "Bahan organik segar dapat difermentasi menjadi cairan pembersih dan pupuk ramah lingkungan."],
+      ["SMP", "SAMPAH", "Kartrid tinta printer bekas dan toner mesin fotokopi", 2, "Serbuk toner dan sisa tinta mengandung bahan kimia beracun sehingga masuk limbah B3."],
+      ["SMP", "SAMPAH", "Kemasan saset kopi instan berlapis plastik dan aluminium foil", 1, "Kemasan multilayer adalah sampah anorganik residu yang sulit didaur ulang."],
+      ["SMP", "SAMPAH", "Serbuk gergaji kayu alami tanpa campuran cat atau pelitur", 0, "Serbuk kayu murni kaya karbon dan sangat baik dicampur ke dalam komposter."],
+      ["SMP", "SAMPAH", "Oli bekas ganti mesin sepeda motor", 2, "Satu liter oli bekas dapat mencemari jutaan liter air tanah sehingga wajib disalurkan ke bengkel resmi."],
+      ["SMP", "SAMPAH", "Botol kaca bening bekas kecap atau sirup yang masih utuh", 1, "Kaca termasuk material anorganik yang dapat didaur ulang berkali-kali tanpa turun kualitas."],
+      ["SMP", "SAMPAH", "Kotoran hewan ternak seperti kambing, ayam, dan kelinci", 0, "Kotoran herbivora merupakan bahan organik bernutrisi tinggi setelah dikomposkan."],
+      ["SMP", "SAMPAH", "Papan sirkuit (PCB) dan layar retak dari laptop bekas", 2, "Komponen elektronik mengandung timbal, kadmium, dan merkuri sehingga termasuk limbah B3."],
+      ["SMP", "SAMPAH", "Styrofoam (polistirena) bekas wadah makanan siap saji", 1, "Styrofoam adalah plastik anorganik yang tidak membusuk ratusan tahun dan mudah pecah menjadi mikroplastik."],
+      ["SMP", "SAMPAH", "Kulit udang, cangkang kepiting, dan duri ikan sisa olahan laut", 0, "Limbah hasil laut bersifat organik dan dapat diolah menjadi pupuk kaya kitin serta mineral."],
+      ["SMP", "SAMPAH", "Kemasan pestisida dan botol racun tikus yang sudah kosong", 2, "Wadah bekas bahan beracun tetap menyimpan residu berbahaya sehingga masuk kategori B3."],
+      ["SMP", "SAMPAH", "Kain perca berbahan poliester sintetis dari konveksi baju", 1, "Serat poliester terbuat dari turunan minyak bumi sehingga tergolong sampah anorganik."],
+      ["SMP", "SAMPAH", "Bungkus makanan tradisional dari daun pisang dan janur kelapa", 0, "Kemasan alami dari daun mudah terurai oleh mikroorganisme tanah dalam beberapa minggu."],
+      ["SMP", "SAMPAH", "Aki bekas kendaraan yang berisi cairan asam sulfat dan timbal", 2, "Aki bekas sangat korosif dan beracun sehingga dikelola khusus sebagai limbah B3."],
+      ["SMP", "SAMPAH", "Botol plastik PET bertanda kode daur ulang angka 1", 1, "Plastik PET merupakan bahan anorganik yang paling laku dan mudah didaur ulang menjadi serat baru."],
+      ["SMP", "SAMPAH", "Batang pohon pisang yang ditebang setelah panen buah", 0, "Gedebok pisang mengandung banyak air dan serat organik yang cepat membusuk menjadi humus."],
+      ["SMP", "SAMPAH", "Masker medis sekali pakai bekas orang sakit", 2, "Masker medis bekas berpotensi membawa patogen infeksius dan serat plastik sehingga dikelola khusus."],
+      ["SMP", "SAMPAH", "Kertas HVS bekas print yang masih kering dan bersih", 1, "Kertas kering bersih termasuk anorganik bernilai jual di bank sampah."],
+      ["SMP", "SAMPAH", "Sisa adonan roti dan kue yang sudah berjamur", 0, "Bahan pangan alami yang berjamur tetap tergolong organik dan aman masuk komposter tertutup."],
+      ["SMP", "SAMPAH", "Lampu LED atau lampu hemat energi (CFL) yang sudah mati", 2, "Lampu modern memiliki komponen elektronik dan fosfor/merkuri sehingga termasuk B3."],
+      ["SMP", "SAMPAH", "Plastik bubble wrap bening bekas pembungkus paket online", 1, "Bubble wrap adalah plastik LDPE anorganik yang bisa dipakai ulang membungkus barang pecah belah."],
+      ["SMP", "SAMPAH", "Sekam padi dan jerami kering sisa panen sawah", 0, "Limbah pertanian alami adalah bahan organik yang menjaga kelembapan dan kesuburan tanah."],
+      ["SMP", "SAMPAH", "Botol cairan pemutih pakaian dan pembersih kerak kamar mandi", 2, "Bahan kimia pemutih bersifat korosif dan berbahaya bagi perairan sehingga masuk kategori B3."],
+      ["SMP", "SAMPAH", "Ban dalam sepeda berbahan karet sintetis yang sobek parah", 1, "Karet sintetis tidak mudah membusuk dan masuk kategori anorganik yang bisa diolah ulang."],
+      ["SMP", "SAMPAH", "Bulu ayam dan sisa jeroan ikan dari dapur", 0, "Limbah hewani merupakan bahan organik yang kaya nitrogen untuk pengomposan."],
+      ["SMP", "SAMPAH", "Powerbank rusak yang baterainya sudah menggelembung", 2, "Baterai litium rusak mudah terbakar dan mengandung zat kimia berbahaya (B3)."],
+      ["SMP", "SAMPAH", "Sedotan baja nirkarat (stainless steel) yang sudah bengkok tak terpakai", 1, "Logam stainless steel termasuk material anorganik yang dapat dilebur kembali."],
+      ["SMP", "SAMPAH", "Tangkai daun singkong dan kulit ubi jalar", 0, "Sisa umbi-umbian segar mudah terurai alami dan bisa menjadi pakan ternak atau kompos."],
+      ["SMP", "SAMPAH", "Kaleng cat semprot (pilox) dan cairan tiner sisa prakarya", 2, "Tiner dan cat semprot mengandung pelarut organik mudah terbakar dan beracun (B3)."],
+      ["SMP", "SAMPAH", "Tutup botol plastik warna-warni berbahan HDPE", 1, "Tutup botol HDPE adalah plastik anorganik keras yang sering diolah menjadi produk kerajinan daur ulang."],
+      ["SMP", "SAMPAH", "Rumput laut kering yang terdampar alami di tepi pantai", 0, "Rumput laut adalah organisme alami yang mudah terurai dan kaya mineral bagi tanah."],
+      ["SMP", "SAMPAH", "Jarum suntik dan botol infus bekas dari fasilitas kesehatan", 2, "Limbah medis tajam dan infeksius wajib dimusnahkan khusus sebagai limbah B3 medis."],
+      ["SMP", "SAMPAH", "Piring keramik pecah dari dapur rumah", 1, "Keramik tidak membusuk di tanah dan tergolong sampah anorganik residu."],
+      ["SMP", "SAMPAH", "Kulit durian dan kulit salak yang keras", 0, "Meski keras, kulit durian tetap serat tumbuhan organik yang akan lapuk menjadi tanah."],
+
+      // ==================== SMP: AKSI (35 SOAL) ====================
+      ["SMP", "AKSI", "Membuat lubang resapan biopori di halaman sekolah dan mengisinya dengan daun kering", 0, "Biopori mempercepat peresapan air hujan sekaligus menghasilkan kompos alami."],
+      ["SMP", "AKSI", "Menyetel suhu AC kelas di angka 16°C padahal suhu 25°C sudah sejuk dan nyaman", 1, "Menurunkan suhu AC terlalu rendah memaksa kompresor menyedot listrik jauh lebih besar."],
+      ["SMP", "AKSI", "Membuang sisa deterjen dan limbah cucian motor langsung ke kolam ikan alami", 2, "Deterjen merusak lapisan pelindung insang ikan dan memicu pencemaran air."],
+      ["SMP", "AKSI", "Membawa tas belanja lipat di dalam ransel agar siap menolak kantong plastik", 0, "Kesiapan membawa tas lipat memangkas penggunaan kantong kresek sekali pakai."],
+      ["SMP", "AKSI", "Mencetak seluruh halaman dokumen tugas padahal yang dibutuhkan hanya satu halaman", 1, "Mencetak halaman yang tidak perlu memboroskan kertas, tinta, dan listrik printer."],
+      ["SMP", "AKSI", "Membakar sampah daun yang tercampur kantong plastik dan styrofoam di sore hari", 2, "Pembakaran campuran plastik melepas gas beracun dioksin dan partikel halus PM2.5."],
+      ["SMP", "AKSI", "Memilah sampah organik dan anorganik di rumah lalu menyetorkannya ke bank sampah", 0, "Pemilahan dari sumber menjaga nilai material daur ulang dan mengurangi beban TPA."],
+      ["SMP", "AKSI", "Membeli minuman botol plastik kecil setiap hari daripada mengisi ulang tumbler dari galon", 1, "Kemasan botol kecil sekali pakai menghasilkan sampah plastik jauh lebih banyak per liter air."],
+      ["SMP", "AKSI", "Membuang puntung rokok yang masih mengandung nikotin ke saluran air hujan", 2, "Zat beracun dalam puntung rokok langsung larut ke air dan membunuh biota air kecil."],
+      ["SMP", "AKSI", "Menggunakan transportasi umum atau bersepeda bersama teman saat berangkat sekolah", 0, "Mengurangi kendaraan pribadi menekan kemacetan dan emisi gas buang karbon."],
+      ["SMP", "AKSI", "Mencuci pakaian di mesin cuci hanya dua potong baju setiap hari dengan air penuh", 1, "Mengoperasikan mesin cuci dengan muatan sangat sedikit memboroskan air dan listrik."],
+      ["SMP", "AKSI", "Membuang sisa obat cair dan antibiotik kedaluwarsa ke kloset kamar mandi", 2, "Senyawa obat mencemari sistem perairan dan dapat memicu resistensi bakteri di alam."],
+      ["SMP", "AKSI", "Memperbaiki kancing baju yang lepas atau jahitan robek kecil agar pakaian awet dipakai", 0, "Merawat pakaian memperpanjang umur pakainya dan mengurangi limbah tekstil fast fashion."],
+      ["SMP", "AKSI", "Membiarkan komputer, monitor, dan konsol game dalam mode standby semalaman", 1, "Listrik tersembunyi (vampire power) terus menyedot daya sepanjang malam tanpa manfaat."],
+      ["SMP", "AKSI", "Menebang pohon bakau (mangrove) di pesisir pantai untuk dijadikan kayu bakar", 2, "Kerusakan mangrove menghilangkan benteng alami pantai dari abrasi dan merusak habitat ikan."],
+      ["SMP", "AKSI", "Menolak alat makan plastik sekali pakai saat memesan makanan secara daring", 0, "Mencetak opsi tanpa alat makan plastik mengurangi ribuan sendok-garpu plastik tiap hari."],
+      ["SMP", "AKSI", "Membeli pakaian murah yang sedang viral lalu hanya memakainya satu kali foto", 1, "Konsumsi fesyen impulsif memboroskan ribuan liter air produksi tekstil."],
+      ["SMP", "AKSI", "Menuang sisa oli mesin motor ke tanah kosong di belakang bengkel", 2, "Oli bekas meresap ke akuifer air tanah dan meracuni sumber sumur warga sekitar."],
+      ["SMP", "AKSI", "Mengganti lampu pijar lama di rumah dengan lampu LED hemat energi", 0, "Lampu LED menghemat hingga lebih dari 70% listrik dan bertahan jauh lebih lama."],
+      ["SMP", "AKSI", "Memasak air dengan ketel listrik penuh padahal yang diminum hanya satu gelas kecil", 1, "Memanaskan air berlebih membuang energi listrik setiap kali proses pemanasan."],
+      ["SMP", "AKSI", "Membuang sampah plastik dan kaleng saat mendaki gunung di jalur pendakian", 2, "Sampah di gunung merusak ekosistem alami dan sulit diangkut turun oleh petugas."],
+      ["SMP", "AKSI", "Mengonsumsi lebih banyak sayur, tempe, dan buah lokal dibanding makanan impor", 0, "Pangan lokal memangkas jejak karbon transportasi jarak jauh dan rantai pendingin."],
+      ["SMP", "AKSI", "Menggunakan pengering rambut (hair dryer) selama 20 menit padahal cuaca sedang terik", 1, "Mengeringkan rambut dengan handuk dan angin alami menghemat daya listrik rumah."],
+      ["SMP", "AKSI", "Menggunakan pestisida kimia dosis berlebihan di kebun hingga membunuh lebah penyerbuk", 2, "Pestisida berlebih meracuni serangga penyerbuk dan mencemari tanah pertanian."],
+      ["SMP", "AKSI", "Menggunakan tangga untuk naik 1–2 lantai gedung daripada memakai lift", 0, "Naik tangga menghemat energi listrik gedung sekaligus melatih kebugaran jantung."],
+      ["SMP", "AKSI", "Membeli buah-buahan dalam jumlah terlalu banyak hingga membusuk di dalam kulkas", 1, "Makanan yang terbuang busuk memboroskan sumber daya dan menghasilkan gas metana di TPA."],
+      ["SMP", "AKSI", "Membuang sampah bangunan dan pecahan asbes ke pinggir aliran sungai", 2, "Asbes dan puing menyumbat sungai serta membahayakan kesehatan pernapasan warga."],
+      ["SMP", "AKSI", "Menampung air hujan dari talang atap untuk menyiram tanaman dan mencuci teras", 0, "Pemanenan air hujan mengurangi ketergantungan pada air tanah dan PDAM saat kemarau."],
+      ["SMP", "AKSI", "Membiarkan keran kamar mandi menetes pelan sepanjang hari tanpa diperbaiki", 1, "Tetesan kecil yang dibiarkan terus-menerus membuang puluhan liter air bersih setiap hari."],
+      ["SMP", "AKSI", "Melepas ikan predator asing ke danau alami hingga memangsa ikan-ikan lokal", 2, "Spesies invasif merusak keseimbangan rantai makanan dan mengancam kepunahan ikan asli."],
+      ["SMP", "AKSI", "Mengisi kulkas secara rapi dan tidak terlalu penuh sesak agar udara dingin bersirkulasi", 0, "Sirkulasi udara yang lancar membuat mesin pendingin kulkas bekerja lebih ringan dan hemat."],
+      ["SMP", "AKSI", "Mencetak struk ATM dan bukti transaksi fisik padahal bukti digital sudah tersimpan di HP", 1, "Kertas struk termal tidak bisa didaur ulang dan hanya menambah tumpukan sampah kertas."],
+      ["SMP", "AKSI", "Menggunakan bom ikan rakitan di area terumbu karang dangkal", 2, "Ledakan bom menghancurkan terumbu karang yang butuh puluhan tahun untuk tumbuh kembali."],
+      ["SMP", "AKSI", "Mematikan mesin motor saat menunggu teman atau berhenti cukup lama di tempat parkir", 0, "Mengurangi waktu idling menghemat bahan bakar sekaligus menekan asap knalpot di sekitar sekolah."],
+      ["SMP", "AKSI", "Menyetrika satu helai baju setiap pagi padahal bisa menyetrika sekaligus seminggu sekali", 1, "Pemanasan awal setrika menyedot daya terbesar; menyetrika sekaligus jauh lebih hemat listrik."],
+
+      // ==================== SMP: SUMBER (35 SOAL) ====================
+      ["SMP", "SUMBER", "Pembangkit Listrik Tenaga Surya (PLTS) atap di gedung sekolah", 0, "Panel surya mengubah radiasi matahari menjadi listrik bersih tanpa emisi saat beroperasi."],
+      ["SMP", "SUMBER", "Pembangkit Listrik Tenaga Uap (PLTU) yang membakar batu bara", 1, "Batu bara adalah bahan bakar fosil tak terbarukan yang menyumbang emisi karbon tinggi."],
+      ["SMP", "SUMBER", "Gas metana (CH4) yang keluar dari tumpukan sampah organik membusuk di TPA", 2, "Metana adalah gas rumah kaca kuat yang memerangkap panas puluhan kali lebih besar dari CO2."],
+      ["SMP", "SUMBER", "Turbin angin lepas pantai yang memanfaatkan angin laut konstan", 0, "Energi angin modern menghasilkan listrik skala besar tanpa menghabiskan bahan bakar."],
+      ["SMP", "SUMBER", "Gas alam cair (LNG) yang diekstraksi dari sumur gas bawah tanah", 1, "Gas alam adalah sumber energi fosil terbatas yang tidak dapat diperbarui dalam waktu singkat."],
+      ["SMP", "SUMBER", "Partikel debu halus PM2.5 dari pembakaran sampah dan asap kendaraan", 2, "PM2.5 adalah polutan udara mikroskopis yang dapat menembus jauh ke dalam paru-paru."],
+      ["SMP", "SUMBER", "Pembangkit Listrik Tenaga Panas Bumi (PLTP) di kawasan pegunungan vulkanik", 0, "Energi panas bumi bersifat terbarukan dan mampu memasok listrik stabil 24 jam."],
+      ["SMP", "SUMBER", "Bahan bakar diesel (solar) yang disuling dari minyak bumi mentah", 1, "Solar berasal dari cadangan minyak bumi purba yang jumlahnya terbatas di alam."],
+      ["SMP", "SUMBER", "Gas sulfur dioksida (SO2) dari cerobong industri pemicu hujan asam", 2, "SO2 bereaksi dengan uap air di atmosfer membentuk hujan asam yang merusak tanaman dan bangunan."],
+      ["SMP", "SUMBER", "Pembangkit Listrik Tenaga Mikrohidro (PLTMH) berbasis arus sungai desa", 0, "Mikrohidro memanfaatkan aliran air alami secara berkelanjutan tanpa membendung sungai besar."],
+      ["SMP", "SUMBER", "Bijih bauksit yang ditambang untuk bahan baku pembuatan logam aluminium", 1, "Bauksit adalah mineral tambang tak terbarukan sehingga daur ulang kaleng sangat penting."],
+      ["SMP", "SUMBER", "Limpasan pupuk fosfat dan nitrat dari pertanian yang memicu ledakan alga di danau", 2, "Kelebihan nutrien menjadi polutan perairan yang menyebabkan eutrofikasi dan kematian ikan."],
+      ["SMP", "SUMBER", "Bioetanol yang diolah dari limbah kulit singkong dan molase tebu berkelanjutan", 0, "Bioenergi dari limbah pertanian yang ditanam kembali termasuk energi terbarukan."],
+      ["SMP", "SUMBER", "Uranium tambang yang digunakan sebagai bahan bakar reaktor nuklir", 1, "Uranium adalah mineral tambang di kerak bumi sehingga tergolong sumber daya tak terbarukan."],
+      ["SMP", "SUMBER", "Serat mikrofiber plastik yang lepas dari cucian baju sintetis ke sungai", 2, "Mikrofiber plastik adalah polutan air yang sulit disaring dan masuk ke rantai makanan."],
+      ["SMP", "SUMBER", "Pemanas air tenaga surya (solar water heater) di atap rumah", 0, "Memanfaatkan panas matahari langsung untuk memanaskan air menghemat listrik dan gas."],
+      ["SMP", "SUMBER", "Batu gamping dan tanah liat tambang untuk bahan baku pabrik semen", 1, "Bahan tambang mineral terbentuk secara geologis dan tidak terbarukan dalam skala waktu manusia."],
+      ["SMP", "SUMBER", "Gas klorofluorokarbon (CFC) dari kulkas atau AC tua bocor yang merusak lapisan ozon", 2, "CFC adalah polutan atmosfer yang menipiskan lapisan ozon pelindung radiasi ultraviolet."],
+      ["SMP", "SUMBER", "Energi pasang surut air laut yang menggerakkan turbin bawah air", 0, "Pasang surut laut dipengaruhi gravitasi bulan dan matahari sehingga terus tersedia tanpa habis."],
+      ["SMP", "SUMBER", "Minyak pelumas sintetis berbahan dasar minyak bumi untuk mesin industri", 1, "Produk turunan minyak bumi berasal dari sumber daya fosil yang terbatas."],
+      ["SMP", "SUMBER", "Logam berat merkuri dan timbal yang mencemari air sungai akibat tambang ilegal", 2, "Logam berat adalah polutan beracun yang terakumulasi dalam tubuh ikan dan manusia."],
+      ["SMP", "SUMBER", "Biogas dari fermentasi limbah cair tahu dan tempe di sentra industri kecil", 0, "Mengubah limbah organik menjadi gas bahan bakar mencegah pencemaran sungai sekaligus menghasilkan energi."],
+      ["SMP", "SUMBER", "Litium dan kobalt yang ditambang dari kerak bumi untuk membuat baterai", 1, "Logam baterai adalah bahan tambang terbatas sehingga baterai bekas wajib didaur ulang."],
+      ["SMP", "SUMBER", "Gas karbon monoksida (CO) dari pembakaran bahan bakar yang tidak sempurna", 2, "Karbon monoksida adalah polutan udara beracun yang menghambat pengikatan oksigen dalam darah."],
+      ["SMP", "SUMBER", "Briket arang dari tempurung kelapa sisa industri kopra", 0, "Pemanfaatan limbah tempurung kelapa menjadi briket mengurangi penebangan kayu hutan."],
+      ["SMP", "SUMBER", "Gas propana dan butana dalam tabung gas portabel dari kilang minyak bumi", 1, "Gas hasil penyulingan minyak bumi tergolong bahan bakar fosil tak terbarukan."],
+      ["SMP", "SUMBER", "Air lindi (leachate) hitam beracun yang merembes dari gunungan sampah TPA ke tanah", 2, "Air lindi membawa bakteri dan logam berat yang mencemari air tanah sekitar TPA."],
+      ["SMP", "SUMBER", "Turbin angin vertikal kecil di sepanjang jalan tol yang memanfaatkan hembusan angin", 0, "Energi angin merupakan sumber daya terbarukan yang bersih dan tidak menghasilkan gas rumah kaca."],
+      ["SMP", "SUMBER", "Pasir besi yang ditambang dari kawasan pesisir untuk industri logam", 1, "Pasir besi adalah endapan mineral alam yang proses pembentukannya memakan waktu sangat lama."],
+      ["SMP", "SUMBER", "Asap kabut fotokimia (smog) berwarna kecokelatan di langit kota padat kendaraan", 2, "Smog terbentuk dari reaksi polutan kendaraan dan sinar matahari yang mengiritasi saluran napas."],
+      ["SMP", "SUMBER", "Energi panas matahari yang difokuskan cermin (Concentrated Solar Power)", 0, "Teknologi surya termal memanfaatkan radiasi matahari sebagai sumber energi terbarukan."],
+      ["SMP", "SUMBER", "Aspal jalan raya yang berasal dari residu penyulingan minyak bumi", 1, "Aspal merupakan fraksi berat minyak bumi fosil sehingga tergolong tak terbarukan."],
+      ["SMP", "SUMBER", "Zat pewarna tekstil sintetis dan logam kromium dalam limbah cair garmen", 2, "Limbah kimia tekstil mencemari sungai dan merusak kesuburan lahan pertanian di hilir."],
+      ["SMP", "SUMBER", "Pembangkit listrik tenaga biomassa dari cangkang sawit sisa pabrik pengolahan", 0, "Pemanfaatan sisa pertanian secara berkelanjutan membantu mengurangi ketergantungan pada batu bara."],
+      ["SMP", "SUMBER", "Polusi suara bising terus-menerus di atas 85 desibel dari mesin tanpa peredam", 2, "Kebisingan berlebih adalah polutan fisik yang mengganggu pendengaran manusia dan navigasi satwa."],
+
+      // ==================== SMA: SAMPAH (35 SOAL) ====================
+      ["SMA", "SAMPAH", "Residu ampas kopi, kulit buah, dan sisa sayuran yang diolah dengan biokonversi maggot BSF", 0, "Larva lalat Black Soldier Fly (BSF) mengurai sampah organik dalam hitungan hari menjadi protein tinggi."],
+      ["SMA", "SAMPAH", "Botol plastik HDPE (kode angka 2) bekas kemasan susu atau deterjen cair yang telah dibilas", 1, "HDPE merupakan polimer anorganik bernilai tinggi yang mudah dicacah dan dicetak ulang."],
+      ["SMA", "SAMPAH", "Limbah reagen kimia laboratorium sekolah dan botol bekas asam pekat", 2, "Bahan kimia laboratorium bersifat korosif dan reaktif sehingga wajib dikelola sebagai limbah B3."],
+      ["SMA", "SAMPAH", "Limbah daun teh, kulit kakao, dan sabut kelapa dari perkebunan", 0, "Biomassa perkebunan bersifat organik dan dapat diolah menjadi kompos maupun biochar."],
+      ["SMA", "SAMPAH", "Kaleng aluminium dan tutup botol logam yang dipisahkan dari sampah basah", 1, "Daur ulang aluminium menghemat hingga 95% energi dibanding menambang bauksit baru."],
+      ["SMA", "SAMPAH", "Baterai litium-ion bekas laptop dan sepeda listrik yang sudah rusak", 2, "Baterai litium-ion termasuk limbah B3 yang menyimpan risiko kebakaran termal dan pencemaran logam."],
+      ["SMA", "SAMPAH", "Kertas karton gelombang (corrugated cardboard) kering bekas paket logistik", 1, "Serat selulosa karton yang bersih memiliki tingkat keberhasilan daur ulang sangat tinggi."],
+      ["SMA", "SAMPAH", "Limbah padat ampas tahu dan bungkil kacang kedelai", 0, "Ampas tahu kaya bahan organik dan dapat dimanfaatkan menjadi pakan ternak, biogas, atau kompos."],
+      ["SMA", "SAMPAH", "Kain majun yang terkontaminasi oli, pelarut tiner, dan bahan kimia bengkel", 2, "Kain yang menyerap bahan berbahaya berubah status menjadi limbah B3 terkontaminasi."],
+      ["SMA", "SAMPAH", "Struk belanja kertas termal berlapis kimia BPA/BPS", 1, "Kertas termal termasuk sampah anorganik residu yang tidak boleh dicampur ke daur ulang kertas putih."],
+      ["SMA", "SAMPAH", "Limbah tulang ikan dan cangkang kerang yang digiling menjadi tepung pupuk", 0, "Limbah perikanan organik mengandung fosfor dan kalsium alami bagi tanaman."],
+      ["SMA", "SAMPAH", "Papan induk komputer (motherboard) dan kapasitor elektronik tua", 2, "Limbah elektronik mengandung logam berat berbahaya sekaligus logam mulia yang butuh pengolahan khusus."],
+      ["SMA", "SAMPAH", "Kemasan aluminium foil bekas minuman kotak (Tetra Pak) yang sudah dibilas dan dipipihkan", 1, "Karton aseptik multilayer adalah sampah anorganik yang dapat dipisahkan menjadi bubur kertas dan papan daur ulang."],
+      ["SMA", "SAMPAH", "Jerami padi dan tongkol jagung yang dikomposkan tanpa dibakar", 0, "Pengomposan limbah panen organik mengembalikan unsur hara ke tanah tanpa polusi asap."],
+      ["SMA", "SAMPAH", "Kemasan aerosol hairspray, cat semprot, dan pelumas bertekanan", 2, "Tabung bertekanan dengan residu kimia berisiko meledak dan mencemari lingkungan (B3)."],
+      ["SMA", "SAMPAH", "Botol kaca berwarna hijau dan cokelat bekas minuman", 1, "Kaca berwarna tetap dapat dilebur ulang menjadi botol kaca baru dalam ekonomi sirkular."],
+      ["SMA", "SAMPAH", "Sisa buah busuk dan limbah pasar sayur yang difermentasi menjadi biogas", 0, "Limbah organik pasar merupakan bahan baku ideal untuk digester anaerobik penghasil biogas."],
+      ["SMA", "SAMPAH", "Tinta cetak offset bekas dan pelarut pembersih mesin percetakan", 2, "Pelarut dan limbah tinta industri mengandung senyawa organik volatil dan logam berat (B3)."],
+      ["SMA", "SAMPAH", "Plastik PP (kode angka 5) bekas wadah makanan dan gelas minuman bening bersih", 1, "Polipropilena (PP) adalah plastik anorganik yang aman didaur ulang menjadi perabot atau wadah baru."],
+      ["SMA", "SAMPAH", "Sisa pangkasan dahan pohon perindang kota yang dicacah menjadi mulsa", 0, "Mulsa organik menjaga kelembapan tanah taman kota dan perlahan terurai menjadi humus."],
+      ["SMA", "SAMPAH", "Lampu tabung fluoresen dan ballast elektronik bekas gedung", 2, "Kandungan merkuri dalam lampu fluoresen menjadikannya limbah B3 yang tidak boleh dipecahkan."],
+      ["SMA", "SAMPAH", "Seng atap bekas dan potongan kawat tembaga bersih", 1, "Logam konstruksi termasuk material anorganik bernilai ekonomi tinggi untuk peleburan ulang."],
+      ["SMA", "SAMPAH", "Kulit singkong dan ampas pati tapioka dari industri rumahan", 0, "Limbah pengolahan umbi bersifat organik dan dapat diolah menjadi bioetanol atau pupuk."],
+      ["SMA", "SAMPAH", "Sisa pestisida pertanian dan botol herbisida yang telah kedaluwarsa", 2, "Pestisida kedaluwarsa sangat beracun bagi ekosistem perairan dan tanah sehingga wajib masuk jalur B3."],
+      ["SMA", "SAMPAH", "Serat kain katun murni 100% tanpa pewarna kimia berbahaya yang dikomposkan", 0, "Katun murni berasal dari serat selulosa tumbuhan alami sehingga dapat terurai secara hayati."],
+      ["SMA", "SAMPAH", "Karet ban luar mobil bekas yang dicacah menjadi bahan campuran aspal atau lapangan", 1, "Ban bekas adalah limbah anorganik polimer vulkanisir yang dapat dimanfaatkan ulang secara mekanis."],
+      ["SMA", "SAMPAH", "Filter oli bekas kendaraan dan kemasan pelumas sintetik", 2, "Filter oli menyimpan endapan logam berat dan hidrokarbon beracun (limbah B3)."],
+      ["SMA", "SAMPAH", "Limbah jamur tiram bekas media tanam (baglog serbuk kayu alami)", 0, "Media baglog jamur yang sudah habis masa panennya merupakan bahan organik kaya mikroba tanah."],
+      ["SMA", "SAMPAH", "Pecahan kaca jendela dan cermin bekas renovasi bangunan", 1, "Kaca lembaran adalah material anorganik yang perlu dibungkus aman untuk didaur ulang."],
+      ["SMA", "SAMPAH", "Obat-obatan sitotoksik dan limbah farmasi rumah tangga", 2, "Limbah farmasi harus dikembalikan ke fasilitas kesehatan/apotek program agar tidak mencemari air."],
+      ["SMA", "SAMPAH", "Endapan lumpur organik dari kolam budidaya ikan lele (bioflok)", 0, "Lumpur kolam ikan kaya nitrogen dan fosfat organik yang sangat subur untuk tanaman sayuran."],
+      ["SMA", "SAMPAH", "Plastik film LDPE (kode angka 4) bersih bekas pembungkus kemasan besar", 1, "Plastik LDPE bersih tergolong anorganik yang dapat didaur ulang menjadi kantong sampah atau bijih plastik."],
+      ["SMA", "SAMPAH", "Termometer klinis air raksa dan tensimeter merkuri yang rusak", 2, "Merkuri bersifat neurotoksik dan persisten di lingkungan sehingga tergolong limbah B3."],
+      ["SMA", "SAMPAH", "Tandan kosong kelapa sawit yang dikembalikan ke kebun sebagai mulsa alami", 0, "Tandan kosong adalah biomassa organik yang mengembalikan kalium dan bahan organik ke tanah."],
+      ["SMA", "SAMPAH", "Kaleng aerosol pengharum ruangan otomatis yang sudah habis", 2, "Kaleng bertekanan mengandung propelan gas dan residu kimia sehingga masuk kategori B3."],
+
+      // ==================== SMA: AKSI (35 SOAL) ====================
+      ["SMA", "AKSI", "Menerapkan prinsip ekonomi sirkular dengan memperbaiki gawai rusak daripada langsung membeli baru", 0, "Memperpanjang masa pakai elektronik memangkas emisi manufaktur dan menekan pertumbuhan e-waste."],
+      ["SMA", "AKSI", "Membeli barang diskonan 'beli 2 gratis 1' secara impulsif hingga akhirnya kedaluwarsa dan dibuang", 1, "Konsumsi berlebih akibat promo memboroskan bahan baku produksi dan menciptakan sampah baru."],
+      ["SMA", "AKSI", "Membuang air limbah pencelupan batik atau sablon tanpa instalasi pengolahan ke sungai", 2, "Limbah kimia tekstil mencemari air permukaan, meracuni biota, dan merusak sumber air warga."],
+      ["SMA", "AKSI", "Melakukan audit sampah dan jejak energi pribadi selama sebulan untuk menekan konsumsi berlebih", 0, "Mengukur pola konsumsi sendiri membangun kesadaran diri yang terukur dan berkelanjutan."],
+      ["SMA", "AKSI", "Memesan belanja online dalam 5 paket terpisah di hari yang sama padahal dari toko yang sama", 1, "Pemecahan paket memboroskan kardus, plastik bubble wrap, dan bahan bakar kurir pengiriman."],
+      ["SMA", "AKSI", "Membuka lahan perkebunan dengan cara membakar hutan dan lahan gambut", 2, "Pembakaran gambut melepaskan cadangan karbon raksasa dan menimbulkan bencana kabut asap lintas wilayah."],
+      ["SMA", "AKSI", "Memilih produk dengan sertifikasi keberlanjutan kredibel dan menghindari jebakan greenwashing", 0, "Konsumen kritis mendorong produsen menerapkan praktik ramah lingkungan yang jujur dan teraudit."],
+      ["SMA", "AKSI", "Menumpuk puluhan koleksi tumbler dan tote bag baru hanya demi mengikuti tren estetika", 1, "Produksi tumbler dan katun membutuhkan energi dan air besar; pakailah 1–2 barang yang sudah dimiliki."],
+      ["SMA", "AKSI", "Menggunakan sabun wajah atau scrub yang mengandung butiran mikroplastik (microbeads)", 2, "Microbeads lolos dari penyaringan air limbah dan mencemari ekosistem sungai serta laut."],
+      ["SMA", "AKSI", "Menyalurkan minyak jelantah rumah tangga ke komunitas pengumpul untuk diolah menjadi biodiesel", 0, "Daur ulang jelantah mencegah penyumbatan saluran air sekaligus menghasilkan energi terbarukan."],
+      ["SMA", "AKSI", "Membiarkan server komputer dan perangkat kantor menyala penuh sepanjang akhir pekan tanpa dipakai", 1, "Pemborosan energi listrik gedung meningkatkan beban pembangkit fosil secara sia-sia."],
+      ["SMA", "AKSI", "Menimbun atau menguruk rawa alami dan daerah resapan air untuk bangunan tanpa drainase memadai", 2, "Hilangnya lahan basah merusak fungsi penyerapan banjir alami dan keanekaragaman hayati lokal."],
+      ["SMA", "AKSI", "Menerapkan pola makan seimbang berbasis nabati lokal untuk menekan jejak karbon dan jejak air", 0, "Diversifikasi protein nabati mengurangi tekanan deforestasi lahan pakan dan emisi metana ternak."],
+      ["SMA", "AKSI", "Mengganti ponsel setiap tahun padahal perangkat lama masih berfungsi optimal", 1, "Siklus upgrade terlalu cepat memboroskan logam tanah jarang dan mempercepat krisis limbah elektronik."],
+      ["SMA", "AKSI", "Membuang limbah B3 laboratorium atau bengkel dengan cara mengencerkannya ke saluran air umum", 2, "Pengenceran tidak menghilangkan toksisitas logam berat dan bahan kimia berbahaya di perairan."],
+      ["SMA", "AKSI", "Menggunakan desain bangunan berventilasi silang alami dan pencahayaan siang hari di sekolah", 0, "Arsitektur pasif tropis menurunkan kebutuhan energi pendingin dan lampu secara signifikan."],
+      ["SMA", "AKSI", "Membuang makanan layak konsumsi hanya karena melewati tanggal 'Best Before' tanpa mengecek kondisinya", 1, "'Best Before' menandakan puncak kualitas rasa, bukan batas keamanan pangan mutlak."],
+      ["SMA", "AKSI", "Melakukan penambangan pasir dan batu sungai secara liar hingga merusak tebing dan jembatan", 2, "Eksploitasi sedimen sungai memicu erosi tebing, kekeruhan air, dan kerusakan habitat bentik."],
+      ["SMA", "AKSI", "Berpartisipasi dalam kegiatan sains warga (citizen science) memantau kualitas air sungai lokal", 0, "Pemantauan berbasis data membantu masyarakat dan peneliti mendeteksi pencemaran sejak dini."],
+      ["SMA", "AKSI", "Menyiram halaman beraspal menggunakan air bersih PDAM setiap siang agar tidak berdebu", 1, "Menggunakan air minum olahan untuk menyiram jalan beraspal adalah pemborosan air bersih."],
+      ["SMA", "AKSI", "Melepaskan balon gas massal ke udara terbuka dalam acara perayaan", 2, "Sisa balon jatuh kembali ke alam sebagai sampah plastik yang sering tertelan burung dan penyu."],
+      ["SMA", "AKSI", "Menyewa atau meminjam peralatan yang jarang dipakai (seperti alat kemah) bersama komunitas", 0, "Ekonomi berbagi menekan produksi barang baru yang sebagian besar waktunya hanya menganggur."],
+      ["SMA", "AKSI", "Memutar video streaming resolusi 4K terus-menerus hanya sebagai suara latar saat tidur", 1, "Transmisi data beresolusi tinggi tanpa ditonton memboroskan energi pusat data dan baterai perangkat."],
+      ["SMA", "AKSI", "Menggunakan merkuri atau sianida dalam penambangan emas skala kecil tanpa pengelolaan limbah", 2, "Merkuri mencemari sungai dan terakumulasi melalui biomagnifikasi hingga meracuni manusia."],
+      ["SMA", "AKSI", "Menggunakan moda transportasi kereta api atau bus antarkota dibanding mobil pribadi sendirian", 0, "Transportasi massal menurunkan emisi karbon per penumpang secara drastis."],
+      ["SMA", "AKSI", "Membeli air minum kemasan sekali pakai dalam jumlah dus untuk rapat rutin padahal tersedia dispenser", 1, "Ketergantungan pada kemasan sekali pakai menciptakan sampah plastik yang sebenarnya mudah dihindari."],
+      ["SMA", "AKSI", "Membuang jaring ikan nilon rusak (ghost nets) langsung ke laut lepas", 2, "Jaring hantu terus menjerat penyu, lumba-lumba, dan ikan selama puluhan tahun di dasar laut."],
+      ["SMA", "AKSI", "Menerapkan pertanian regeneratif dan rotasi tanaman untuk memulihkan karbon organik tanah", 0, "Tanah yang sehat menyimpan air lebih banyak dan mengurangi kebutuhan pupuk kimia sintetis."],
+      ["SMA", "AKSI", "Menggunakan AC dengan pintu atau ventilasi ruangan terbuka tanpa penyekat", 1, "Kebocoran termal membuat kompresor bekerja terus-menerus dan meningkatkan tagihan listrik."],
+      ["SMA", "AKSI", "Menyalurkan limbah tinja atau septik tangki bocor langsung ke aliran sungai permukiman", 2, "Pencemaran bakteri patogen mengancam kesehatan masyarakat dan menurunkan oksigen air sungai."],
+      ["SMA", "AKSI", "Memilih peralatan elektronik berlabel efisiensi energi bintang tertinggi saat mengganti alat rusak", 0, "Perangkat hemat energi menekan konsumsi listrik sepanjang belasan tahun masa pakainya."],
+      ["SMA", "AKSI", "Memesan makanan prasmanan atau katering berlebihan tanpa rencana penyaluran makanan berlebih", 1, "Sisa makanan acara besar sering berakhir menjadi gunungan sampah organik penghasil metana."],
+      ["SMA", "AKSI", "Memasang lampu sorot terang mengarah langsung ke pantai tempat penyu bertelur", 2, "Polusi cahaya pantai mengacaukan arah gerak tukik (anak penyu) sehingga menjauhi laut."],
+      ["SMA", "AKSI", "Mendukung kearifan lokal konservasi seperti sasi laut dan perlindungan hutan adat", 0, "Kearifan lokal terbukti efektif menjaga keseimbangan ekosistem dan ketahanan pangan masyarakat."],
+      ["SMA", "AKSI", "Menggunakan wadah styrofoam untuk membungkus makanan kuah panas berminyak", 2, "Suhu panas meluruhkan senyawa stirena ke makanan sekaligus menambah limbah plastik sulit terurai."],
+
+      // ==================== SMA: SUMBER (35 SOAL) ====================
+      ["SMA", "SUMBER", "Hidrogen hijau (green hydrogen) yang diproduksi menggunakan listrik tenaga surya dan angin", 0, "Hidrogen hijau dihasilkan dari elektrolisis air berbasis energi terbarukan tanpa emisi karbon."],
+      ["SMA", "SUMBER", "Batu bara antrasit dan lignit yang ditambang untuk pembangkit termal", 1, "Batu bara adalah bahan bakar fosil padat dengan intensitas emisi karbon paling tinggi."],
+      ["SMA", "SUMBER", "Gas dinitrogen oksida (N2O) dari penggunaan pupuk nitrogen sintetis berlebih", 2, "N2O adalah gas rumah kaca dengan potensi pemanasan global hampir 300 kali lebih kuat dari CO2."],
+      ["SMA", "SUMBER", "Pembangkit Listrik Tenaga Arus Laut (marine current turbine) di selat kepulauan", 0, "Arus laut kepulauan Indonesia memiliki potensi energi terbarukan yang dapat diprediksi."],
+      ["SMA", "SUMBER", "Gas metana serpih (shale gas) yang diekstraksi dari batuan sedimen dalam", 1, "Gas serpih tetap merupakan hidrokarbon fosil tak terbarukan dengan risiko kebocoran metana."],
+      ["SMA", "SUMBER", "Senyawa dioksin dan furan yang terbentuk dari pembakaran plastik berklorin (PVC) suhu rendah", 2, "Dioksin adalah polutan organik persisten yang sangat beracun dan bersifat karsinogenik."],
+      ["SMA", "SUMBER", "Bahan bakar penerbangan berkelanjutan (SAF) dari minyak jelantah dan limbah biomassa", 0, "SAF berbasis limbah mengurangi ketergantungan sektor aviasi pada minyak bumi fosil."],
+      ["SMA", "SUMBER", "Logam tanah jarang (rare earth elements) yang ditambang untuk magnet turbin dan elektronik", 1, "Logam tanah jarang adalah mineral tambang terbatas yang proses pemurniannya harus dikelola ketat."],
+      ["SMA", "SUMBER", "Gas nitrogen oksida (NOx) dari pembakaran suhu tinggi mesin kendaraan dan pabrik", 2, "NOx memicu kabut asap ozon permukaan tanah, hujan asam, dan gangguan pernapasan."],
+      ["SMA", "SUMBER", "Pembangkit Listrik Tenaga Bayu (PLTB) hibrida yang dipadukan dengan baterai penyimpan", 0, "Kombinasi energi angin dan sistem penyimpanan daya meningkatkan keandalan listrik terbarukan."],
+      ["SMA", "SUMBER", "Minyak mentah berat (heavy crude oil) dan pasir tar (tar sands)", 1, "Pasir tar adalah cadangan minyak fosil tak terbarukan yang ekstraksinya sangat boros energi dan air."],
+      ["SMA", "SUMBER", "Polutan organik persisten (POPs) seperti pestisida DDT lama yang terakumulasi di jaringan lemak", 2, "POPs tidak mudah terurai di alam dan mengalami biomagnifikasi pada predator puncak."],
+      ["SMA", "SUMBER", "Energi gradien salinitas (energi biru) dari pertemuan air tawar sungai dan air laut asin", 0, "Perbedaan kadar garam di muara sungai dapat dimanfaatkan sebagai sumber energi terbarukan."],
+      ["SMA", "SUMBER", "Fosfat batuan (rock phosphate) yang ditambang untuk bahan baku industri pupuk", 1, "Cadangan fosfat mineral di bumi terbatas sehingga daur ulang nutrisi organik sangat penting."],
+      ["SMA", "SUMBER", "Hidrofluorokarbon (HFC) yang bocor dari sistem pendingin industri sebagai gas rumah kaca kuat", 2, "Meski tidak merusak ozon seperti CFC, HFC adalah gas rumah kaca dengan daya perangkap panas sangat tinggi."],
+      ["SMA", "SUMBER", "Biometana hasil pemurnian biogas limbah pertanian yang disalurkan ke jaringan gas kota", 0, "Biometana menggantikan gas alam fosil dengan memanfaatkan siklus karbon biologis terbarukan."],
+      ["SMA", "SUMBER", "Bijih tembaga dan kobalt dari pertambangan bawah tanah untuk infrastruktur kelistrikan", 1, "Logam industri adalah sumber daya mineral tak terbarukan yang harus masuk siklus daur ulang."],
+      ["SMA", "SUMBER", "Limbah mikroplastik sekunder hasil fragmentasi kantong dan jaring plastik akibat sinar UV", 2, "Mikroplastik sekunder menjadi polutan persisten di seluruh kolom air laut hingga palung terdalam."],
+      ["SMA", "SUMBER", "Sistem pendingin distrik berbasis air dingin laut dalam (deep seawater cooling)", 0, "Pemanfaatan suhu dingin alami air laut dalam menghemat listrik pendingin gedung pesisir."],
+      ["SMA", "SUMBER", "Gambut purba yang dikeringkan dan ditambang sebagai bahan bakar pembangkit", 1, "Gambut membutuhkan ribuan tahun untuk terbentuk sehingga penambangannya melepas karbon purba."],
+      ["SMA", "SUMBER", "Karbon hitam (black carbon / jelaga) dari pembakaran biomassa dan mesin diesel tua", 2, "Jelaga menyerap panas matahari di atmosfer dan mempercepat pencairan es saat mengendap di gletser."],
+      ["SMA", "SUMBER", "Sel surya perovskit dan silikon generasi baru di atap kawasan industri", 0, "Inovasi fotovoltaik terus meningkatkan efisiensi konversi sinar matahari menjadi listrik bersih."],
+      ["SMA", "SUMBER", "Gas alam terkompresi (CNG) dari lapangan gas fosil lepas pantai", 1, "Meskipun lebih bersih pembakarannya dari batu bara, CNG tetap berasal dari cadangan fosil terbatas."],
+      ["SMA", "SUMBER", "Limpasan limbah organik tak terolah yang menurunkan kadar oksigen terlarut (DO) sungai", 2, "Penurunan oksigen terlarut menciptakan zona mati (hipoksia) yang mematikan biota perairan."],
+      ["SMA", "SUMBER", "Pembangkit Listrik Tenaga Panas Laut (OTEC) yang memanfaatkan beda suhu permukaan dan laut dalam", 0, "Perairan tropis Indonesia ideal untuk teknologi OTEC sebagai energi terbarukan berkelanjutan."],
+      ["SMA", "SUMBER", "Grafit alam dan litium karbonat tambang untuk bahan anoda serta katoda baterai", 1, "Bahan baku baterai adalah sumber daya tambang tak terbarukan yang menuntut ekonomi sirkular."],
+      ["SMA", "SUMBER", "Senyawa organik volatil (VOC) yang menguap dari cat berpelarut kimia dan bahan bakar", 2, "VOC adalah polutan udara yang bereaksi dengan NOx membentuk ozon troposfer berbahaya."],
+      ["SMA", "SUMBER", "Pemanfaatan panas buang industri (waste heat recovery) untuk menggerakkan turbin organik", 0, "Menangkap kembali energi panas terbuang meningkatkan efisiensi energi dan menekan kebutuhan bahan bakar baru."],
+      ["SMA", "SUMBER", "Minyak bumi ringan (light sweet crude) dari sumur pengeboran lepas pantai", 1, "Minyak bumi adalah sumber daya hidrokarbon tak terbarukan yang cadangannya terus berkurang."],
+      ["SMA", "SUMBER", "Asam sulfat dan logam terlarut dari air asam tambang (acid mine drainage)", 2, "Air asam tambang mencemari daerah aliran sungai dan merusak ekosistem perairan di hilir."],
+      ["SMA", "SUMBER", "Biodiesel dari mikroalga yang dibudidayakan menggunakan sinar matahari dan CO2", 0, "Mikroalga mampu menghasilkan lipid bahan bakar terbarukan dengan produktivitas lahan tinggi."],
+      ["SMA", "SUMBER", "Bijih silika murni dan logam perak yang ditambang untuk manufaktur elektronik", 1, "Logam dan mineral tambang terbatas jumlahnya di bumi sehingga pemulihan dari e-waste sangat penting."],
+      ["SMA", "SUMBER", "Polutan suara sonar berintensitas tinggi dan kebisingan kapal di jalur migrasi paus", 2, "Polusi akustik laut mengganggu komunikasi, pencarian makan, dan navigasi mamalia laut."],
+      ["SMA", "SUMBER", "Energi surya terapung (floating PV) di atas permukaan waduk pembangkit listrik", 0, "Panel surya terapung menghasilkan listrik terbarukan sekaligus mengurangi penguapan air waduk."],
+      ["SMA", "SUMBER", "Emisi gas karbon dioksida antropogenik dari pembakaran bahan bakar fosil global", 2, "Akumulasi CO2 berlebih di atmosfer adalah pendorong utama pemanasan global dan pengasaman laut."],
+      // Tambahan Tahap 3A: soal baru; indeks bank lama dipertahankan.
+      ["SD", "SAMPAH", "Kulit jagung alami yang dilepas saat menyiapkan jagung rebus", 0, "Kulit jagung merupakan bahan tumbuhan yang dapat terurai melalui pengomposan."],
+      ["SD", "SAMPAH", "Potongan botol kaca bening bekas yang dikumpulkan dalam wadah aman oleh orang dewasa", 1, "Kaca termasuk aliran sampah anorganik yang dapat didaur ulang; pecahannya perlu ditangani secara aman."],
+      ["SMP", "AKSI", "Memakai kembali map plastik yang masih utuh untuk menyimpan tugas semester berikutnya", 0, "Memperpanjang masa pakai barang mengurangi kebutuhan bahan dan sampah baru."],
+      ["SMP", "AKSI", "Menyalakan lampu ruang kosong pada siang hari ketika pencahayaan alami sudah cukup", 1, "Listrik dipakai tanpa manfaat yang dibutuhkan."],
+      ["SMA", "SUMBER", "Energi dari perbedaan tinggi muka air laut saat pasang dan surut", 0, "Pasang surut berulang akibat interaksi gravitasi Bumi, Bulan, dan Matahari sehingga menjadi sumber energi terbarukan."]
+    ];
+
+    // =========================================================================
+    // STATE & DOM
+    // =========================================================================
+    const state = {
+      selectedLevel: "ALL",
+      selectedTopic: "ALL",
+      selectedCount: "10",
+      soundOn: true,
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answered: false,
+      history: [],
+      reviewFilter: "all"
+    };
+
+    const STORAGE_KEY = "eco_warrior_kelompokkan_v1";
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio API untuk efek suara ringan offline
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: parsed.bestScore || 0,
+          gamesPlayed: parsed.gamesPlayed || 0,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : []
+        };
+      } catch {
+        return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+      }
+    }
+
+    function saveSessionStats(newScore, newlyMasteredIndices) {
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      if (newScore > stats.bestScore) stats.bestScore = newScore;
+      const set = new Set(stats.mastered);
+      newlyMasteredIndices.forEach((idx) => set.add(idx));
+      stats.mastered = Array.from(set);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+      renderStats();
+    }
+
+    function renderStats() {
+      const stats = loadStats();
+      $("bestScoreText").textContent = stats.bestScore;
+      $("masteredText").textContent = `${stats.mastered.length} / ${BANK_SOAL.length}`;
+      $("gamesPlayedText").textContent = stats.gamesPlayed;
+    }
+
+    function initBankInfo() {
+      const counts = { SD: 0, SMP: 0, SMA: 0 };
+      BANK_SOAL.forEach(([lvl]) => { if (counts[lvl] !== undefined) counts[lvl]++; });
+      const total = BANK_SOAL.length;
+
+      $("bankBadges").innerHTML = `
+        <span class="pill">📚 Total: ${total} Soal</span>
+        <span class="pill">🌱 SD: ${counts.SD}</span>
+        <span class="pill">🌿 SMP: ${counts.SMP}</span>
+        <span class="pill">🌳 SMA: ${counts.SMA}</span>
+      `;
+      $("cnt-ALL").textContent = `${total} soal campuran`;
+      $("cnt-SD").textContent = `${counts.SD} soal dasar`;
+      $("cnt-SMP").textContent = `${counts.SMP} soal menengah`;
+      $("cnt-SMA").textContent = `${counts.SMA} soal lanjutan`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      ["startScreen", "gameScreen", "resultScreen"].forEach((s) => {
+        $(s).classList.toggle("active", s === id);
+      });
+      $("homeBtn").style.display = id === "startScreen" ? "none" : "inline-block";
+    }
+
+    function startGame() {
+      const stats = loadStats();
+      const masteredSet = new Set([...stats.mastered,...MT.mastered().map(Number)]);
+
+      // Simpan index asli agar progres mastered tersimpan akurat
+      const filtered = BANK_SOAL
+        .map((q, origIdx) => ({ q, origIdx }))
+        .filter(({ q }) => {
+          const levelOk = state.selectedLevel === "ALL" || q[0] === state.selectedLevel;
+          const topicOk = state.selectedTopic === "ALL" || q[1] === state.selectedTopic;
+          return levelOk && topicOk;
+        });
+
+      // Prioritaskan soal yang belum dikuasai agar siswa bisa menamatkan seluruh bank soal
+      const unmastered = shuffle(filtered.filter((item) => !masteredSet.has(item.origIdx)));
+      const alreadyMastered = shuffle(filtered.filter((item) => masteredSet.has(item.origIdx)));
+      const orderedPool = [...unmastered, ...alreadyMastered];
+
+      const limit = state.selectedCount === "MAX"
+        ? orderedPool.length
+        : Math.min(Number(state.selectedCount), orderedPool.length);
+
+      state.deck = orderedPool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen("gameScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const { q } = state.deck[state.index];
+      const [level, topicKey, itemText] = q;
+      const topicMeta = TOPICS[topicKey];
+      const total = state.deck.length;
+      state.answered = false;
+
+      $("hudProgress").textContent = `${state.index + 1} / ${total}`;
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${(state.index / total) * 100}%`;
+
+      const lvlTag = $("qLevelTag");
+      lvlTag.textContent = `Jenjang ${level}`;
+      lvlTag.className = `level-tag level-${level}`;
+
+      $("qTopicTag").textContent = topicMeta.badge;
+      $("qNumber").textContent = `Soal #${state.index + 1}`;
+      $("qPromptHint").textContent = topicMeta.hint;
+      $("qText").textContent = itemText;
+
+      // Render 3 kategori sesuai topik soal
+      topicMeta.cats.forEach((cat, idx) => {
+        const btn = $(`catBtn${idx}`);
+        btn.disabled = false;
+        btn.classList.remove("picked-correct", "picked-wrong", "reveal-right");
+        $(`catEmoji${idx}`).textContent = cat.emoji;
+        $(`catTitle${idx}`).textContent = cat.title;
+        $(`catSub${idx}`).textContent = `${cat.sub} (${idx + 1})`;
+      });
+
+      $("feedbackBox").className = "feedback-box";
+      $("nextWrap").classList.remove("show");
+      $("nextBtn").textContent = state.index === total - 1
+        ? "Lihat Hasil Akhir 🏆"
+        : "Lanjut Soal Berikutnya ➜";
+    }
+
+    function submitAnswer(userCatIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const { q, origIdx } = state.deck[state.index];
+      const [level, topicKey, itemText, correctCatIdx, explanation] = q;
+      const topicMeta = TOPICS[topicKey];
+      const isRight = userCatIdx === correctCatIdx;
+
+      let gained = 0;
+      if (isRight) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = 10 + Math.min((state.streak - 1) * 2, 10);
+        state.score += gained;
+      } else {
+        state.streak = 0;
+      }
+
+      MT.record(String(origIdx),isRight,state.score);state.history.push({
+        origIdx,
+        level,
+        topicBadge: topicMeta.badge,
+        itemText,
+        userLabel: `${topicMeta.cats[userCatIdx].emoji} ${topicMeta.cats[userCatIdx].title}`,
+        correctLabel: `${topicMeta.cats[correctCatIdx].emoji} ${topicMeta.cats[correctCatIdx].title}`,
+        explanation,
+        isRight
+      });
+
+      playTone(isRight);
+
+      for (let i = 0; i < 3; i++) {
+        const btn = $(`catBtn${i}`);
+        btn.disabled = true;
+        if (i === userCatIdx) {
+          btn.classList.add(isRight ? "picked-correct" : "picked-wrong");
+        } else if (!isRight && i === correctCatIdx) {
+          btn.classList.add("reveal-right");
+        }
+      }
+
+      const rightCat = topicMeta.cats[correctCatIdx];
+      const fb = $("feedbackBox");
+      fb.className = `feedback-box show ${isRight ? "correct" : "wrong"}`;
+      $("feedbackHeadline").textContent = isRight
+        ? `🎉 Tepat! Masuk kelompok ${rightCat.emoji} ${rightCat.title}.`
+        : `💡 Kurang tepat! Seharusnya masuk ${rightCat.emoji} ${rightCat.title}.`;
+      $("feedbackPoints").textContent = isRight ? `+${gained} poin` : "+0 poin";
+      $("feedbackDesc").textContent = explanation;
+
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextWrap").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.deck.length;
+      const wrong = total - state.correctCount;
+      const acc = Math.round((state.correctCount / total) * 100);
+      const newlyMastered = state.history.filter((h) => h.isRight).map((h) => h.origIdx);
+
+      saveSessionStats(state.score, newlyMastered);
+
+      let emoji = "🌱";
+      let title = "Tunas Eco Warrior";
+      let sub = "Langkah awal yang bagus! Pelajari catatan refleksi di bawah agar makin peka.";
+      if (acc >= 90) {
+        emoji = "🏆";
+        title = "Master Klasifikasi Bumi";
+        sub = "Luar biasa! Kepekaanmu memilah sampah, kebiasaan, dan sumber daya sangat tajam.";
+      } else if (acc >= 75) {
+        emoji = "🌿";
+        title = "Ksatria Pemilah Bumi";
+        sub = "Hebat! Sebagian besar tantangan berhasil kamu kelompokkan dengan tepat.";
+      } else if (acc >= 55) {
+        emoji = "🌍";
+        title = "Penjaga Lingkungan";
+        sub = "Cukup mantap! Terus berlatih agar seluruh 320 kasus dapat kamu kuasai.";
+      }
+
+      $("rankEmoji").textContent = emoji;
+      $("rankTitle").textContent = title;
+      $("rankSub").textContent = sub;
+      $("resScore").textContent = state.score;
+      $("resAcc").textContent = `${acc}%`;
+      $("resRatio").textContent = `${state.correctCount} / ${wrong}`;
+      $("resBestStreak").textContent = `🔥 ${state.bestStreak}`;
+
+      state.reviewFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderReview();
+      showScreen("resultScreen");
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isRight)
+        : state.history;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="review-item ok"><div class="review-q">🎯 Sempurna! Tidak ada jawaban salah pada sesi ini.</div></div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => `
+        <div class="review-item ${item.isRight ? "ok" : "bad"}">
+          <div class="review-meta">
+            <strong>[${item.level}]</strong> ${item.topicBadge} •
+            Pilihanmu: <strong>${item.userLabel}</strong> •
+            Tepat: <strong>${item.correctLabel}</strong>
+            ${item.isRight ? "✅" : "❌"}
+          </div>
+          <div class="review-q">${idx + 1}. ${item.itemText}</div>
+          <div class="review-exp">💡 ${item.explanation}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("#levelOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.querySelectorAll("#topicOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#topicOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedTopic = btn.dataset.topic;
+      });
+    });
+
+    document.querySelectorAll("#countOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = btn.dataset.count;
+      });
+    });
+
+    $("startBtn").addEventListener("click", startGame);
+    $("catBtn0").addEventListener("click", () => submitAnswer(0));
+    $("catBtn1").addEventListener("click", () => submitAnswer(1));
+    $("catBtn2").addEventListener("click", () => submitAnswer(2));
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("replayBtn").addEventListener("click", startGame);
+    $("backMenuBtn").addEventListener("click", () => showScreen("startScreen"));
+    $("homeBtn").addEventListener("click", () => showScreen("startScreen"));
+
+    $("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggle").textContent = state.soundOn ? "🔊 Suara" : "🔇 Bisukan";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("gameScreen").classList.contains("active")) return;
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        if (key === "1" || key === "a") submitAnswer(0);
+        if (key === "2" || key === "b") submitAnswer(1);
+        if (key === "3" || key === "c") submitAnswer(2);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    initBankInfo();
+    renderStats();
+  
+const MT = (()=>{
+ const key='sln.mastery.v1.14'; let data={items:{},attempts:0,correct:0,best:0},available=true;
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&x.items)data=x;}catch(e){available=false;}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch(e){available=false;}};
+ const id=(l,x)=>l+':'+BANK[l].indexOf(x);
+ const wordId=(l,x)=>l+':'+BANK[l].findIndex(y=>y.w===x.w&&y.h===x.h);
+ const known=()=>(()=>{try{return (loadStats().mastered||[]).map(String)}catch(e){return []}})();
+ const levels=()=>[...new Set(BANK_SOAL.map(q=>q[0]))].map(l=>({name:({SD1:'SD 1–3',SD2:'SD 4–6',SMA:'SMA/SMK'})[l]||l,ids:BANK_SOAL.flatMap((q,i)=>q[0]===l?[String(i)]:[])}));
+ const ids=()=>levels().flatMap(x=>x.ids);
+ const mastered=()=>[...new Set([...known(),...Object.keys(data.items).filter(k=>data.items[k].ok)])].filter(k=>ids().includes(k));
+ const prioritize=(arr,keyFn)=>{const m=new Set(mastered());return arr.slice().sort((a,b)=>Number(m.has(keyFn(a)))-Number(m.has(keyFn(b))));};
+ function render(){const el=document.getElementById('sln-mastery-panel');if(!el)return;const all=ids(),m=new Set(mastered()),done=new Set([...m,...Object.keys(data.items)]);let count=all.filter(k=>done.has(k)).length;const pct=all.length?Math.round(m.size/all.length*100):0;el.querySelector('[data-metrics]').textContent=`Dikerjakan ${count}/${all.length} · Dikuasai ${m.size} (${pct}%) · Akurasi ${data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—'} · Rekor baru ${data.best}`;el.querySelector('progress').max=all.length||1;el.querySelector('progress').value=m.size;el.querySelector('[data-levels]').textContent=levels().map(l=>l.name+': '+l.ids.filter(k=>m.has(k)).length+'/'+l.ids.length).join(' · ');el.querySelector('[data-storage]').textContent=available?'Progres lokal; akurasi dihitung sejak pembaruan.':'Penyimpanan lokal tidak tersedia; progres hanya sementara.';}
+ function record(k,ok,score,skip=false){if(!ids().includes(k))return;const x=data.items[k]||{ok:false};x.ok=x.ok||!!ok;data.items[k]=x;if(!skip){data.attempts++;if(ok)data.correct++;}data.best=Math.max(data.best,Number(score)||0);save();render();}
+ const panel=document.createElement('section');panel.id='sln-mastery-panel';panel.setAttribute('aria-label','Progres pembelajaran');panel.innerHTML='<strong>Progres pembelajaran</strong><p data-metrics></p><progress value="0" max="1" aria-label="Penguasaan soal"></progress><p data-levels></p><small data-storage></small>';const host=document.querySelector('.app')||document.querySelector('main')||document.body;host.append(panel);queueMicrotask(render);
+ return {id,wordId,record,prioritize,mastered};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fakta atau Mitos Sains — Eco Warrior (320 Soal)</title>
+  <style>
+    :root {
+      --bg: #ecfdf5;
+      --bg-grad-1: #d1fae5;
+      --bg-grad-2: #f0fdf4;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #a7f3d0;
+      --accent: #0ea5e9;
+      --fakta: #16a34a;
+      --fakta-dark: #15803d;
+      --mitos: #dc2626;
+      --mitos-dark: #b91c1c;
+      --warn: #d97706;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(5, 150, 105, 0.12);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 50%, #e0f2fe 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(5, 150, 105, 0.14);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #065f46 0%, #059669 60%, #10b981 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      backdrop-filter: blur(4px);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* START SCREEN */
+    .hero-box {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+      border: 1px solid #d1fae5;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.25rem;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .bank-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .section-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 18px 0 10px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 13px 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #6ee7b7;
+      background: #f0fdf4;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #ecfdf5;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .best-bar {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .best-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #10b981 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #f0fdf4;
+    }
+
+    /* GAME SCREEN */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .hud-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hud-item strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #059669, #34d399);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .level-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .level-SD { background: #dcfce7; color: #166534; }
+    .level-SMP { background: #dbeafe; color: #1e40af; }
+    .level-SMA { background: #fef3c7; color: #92400e; }
+
+    .q-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    .answer-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .ans-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 18px 14px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ans-btn small {
+      font-size: 0.75rem;
+      font-weight: 600;
+      opacity: 0.88;
+    }
+
+    .ans-fakta {
+      background: linear-gradient(135deg, var(--fakta) 0%, #22c55e 100%);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+    }
+
+    .ans-mitos {
+      background: linear-gradient(135deg, var(--mitos) 0%, #ef4444 100%);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+    }
+
+    .ans-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .ans-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .ans-btn.picked-correct {
+      opacity: 1 !important;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.35);
+    }
+
+    .ans-btn.picked-wrong {
+      opacity: 1 !important;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.35);
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-desc {
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* RESULT SCREEN */
+    .result-hero {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rank-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .rank-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .result-actions .primary-btn {
+      margin-top: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left-color: var(--fakta); }
+    .review-item.bad { border-left-color: var(--mitos); }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hud, .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .q-text {
+        font-size: 1.06rem;
+      }
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* SLN Design System v1 — standalone visual layer */
+:root{--sln-accent:#167447;--sln-dark:#105332;--sln-soft:#e0f5e6;--sln-bg:#f4fcf6;--sln-ink:#17243b;--sln-muted:#526178;--sln-line:#d9e2ef;--sln-shadow:0 5px 0 #dfe6ef,0 12px 28px #20304a0c;--primary:var(--sln-accent);--primary-dark:var(--sln-dark);--primary-light:var(--sln-soft);--primary-soft:var(--sln-soft);--text:var(--sln-ink);--text-muted:var(--sln-muted);--radius:20px;--border:var(--sln-line)}
+body{background:linear-gradient(145deg,var(--sln-soft),var(--sln-bg) 45%,#fff);color:var(--sln-ink);font-family:Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;min-width:0}
+button,input,select{font-family:inherit} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sln-accent);outline-offset:3px} button{touch-action:manipulation} 
+body{padding:20px 12px 36px}.app{max-width:880px;border:1px solid var(--sln-line);border-radius:20px;box-shadow:var(--sln-shadow)}.topbar{background:linear-gradient(125deg,var(--sln-dark),var(--sln-accent));padding:16px 20px}.brand h1{font-size:1.15rem;line-height:1.3}.brand-icon{border:1px solid #ffffff55;border-radius:12px}.brand p{font-size:.8rem}.screen{padding:22px}.hero-box{background:linear-gradient(125deg,var(--sln-soft),var(--sln-bg));border:1px solid var(--sln-line);border-radius:18px;position:relative;overflow:hidden}.hero-box h2{color:var(--sln-dark);font-size:1.4rem}.hero-box p{color:var(--sln-muted)}.pill{border-color:var(--sln-line);color:var(--sln-dark)}.choice-card{border-color:var(--sln-line);border-radius:14px;min-height:58px}.choice-card.selected{background:var(--sln-soft);border-color:var(--sln-accent);box-shadow:0 0 0 2px var(--sln-soft)}.primary-btn{background:var(--sln-accent);box-shadow:0 4px 0 var(--sln-dark);border-radius:14px;min-height:48px}.secondary-btn{border-color:var(--sln-line);min-height:44px}.hud-item,.stat-card,.best-bar{border-color:var(--sln-line);border-radius:14px;background:var(--sln-bg)}.progress-fill{background:var(--sln-accent)}.progress-wrap{background:var(--sln-soft)}.question-card{border-color:var(--sln-line);border-radius:18px;background:var(--sln-bg)}.q-text{color:var(--sln-ink);overflow-wrap:anywhere}.scenario-label,.feed-label,.topic-tag,.clue-label,.domino-label{background:var(--sln-soft);color:var(--sln-dark)}.option-btn,.decision-btn,.phenomenon-btn,.impact-btn,.verdict-btn{min-height:48px;border-radius:14px}.option-btn:not(:disabled),.decision-btn:not(:disabled),.phenomenon-btn:not(:disabled),.impact-btn:not(:disabled),.verdict-btn:not(:disabled){border-color:var(--sln-line)}.result-hero{border-radius:18px}.icon-btn{min-height:40px}.sln-emblem{width:80px;height:80px;float:right;margin:0 0 10px 12px;filter:drop-shadow(0 3px 0 #24304b15)}@media(max-width:550px){body{padding:10px 8px 24px}.screen{padding:15px}.topbar{padding:12px}.hero-box h2{font-size:1.15rem}.sln-emblem{width:58px;height:58px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-item{min-width:0}.options-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-card{min-width:0}.brand h1{font-size:1rem}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>#sln-mastery-panel{margin:16px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#17243b;font:14px/1.5 system-ui,sans-serif}#sln-mastery-panel p{margin:6px 0}#sln-mastery-panel progress{width:100%;height:12px;accent-color:var(--primary,#3356bd)}#sln-mastery-panel small{color:#475569}</style></head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌿</div>
+        <div>
+          <h1>Fakta atau Mitos Sains</h1>
+          <p>SLN Mini Games · Literasi Sains • Tema Eco Warrior</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" type="button" title="Aktifkan/Matikan Suara">🔊 Suara</button>
+        <button id="homeBtn" class="icon-btn" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box"><svg class="sln-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="7" y="7" width="86" height="86" rx="24" fill="#167447"/><circle cx="81" cy="19" r="5" fill="#ffe18a"/><path d="M32 49l13 13 25-30" stroke="white" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>Uji Insting Sains & Kepedulian Bumimu!</h2>
+        <p>Tentukan apakah setiap pernyataan merupakan <strong>FAKTA</strong> ilmiah atau sekadar <strong>MITOS</strong>. Kumpulkan skor tertinggi dengan menjawab beruntun (streak)!</p>
+        <div class="bank-badges" id="bankBadges"></div>
+      </div>
+
+      <div class="section-label">1. Pilih Jenjang Soal</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="choice-card selected" data-level="ALL" type="button">
+          <strong>🌍 Semua Jenjang</strong>
+          <span id="cnt-ALL">320 soal campuran</span>
+        </button>
+        <button class="choice-card" data-level="SD" type="button">
+          <strong>🌱 SD</strong>
+          <span id="cnt-SD">107 soal dasar</span>
+        </button>
+        <button class="choice-card" data-level="SMP" type="button">
+          <strong>🌿 SMP</strong>
+          <span id="cnt-SMP">107 soal menengah</span>
+        </button>
+        <button class="choice-card" data-level="SMA" type="button">
+          <strong>🌳 SMA</strong>
+          <span id="cnt-SMA">106 soal lanjutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Pilih Jumlah Soal per Sesi</div>
+      <div class="option-grid" id="countOptions">
+        <button class="choice-card selected" data-count="10" type="button">
+          <strong>⚡ 10 Soal</strong>
+          <span>Main cepat (~2 menit)</span>
+        </button>
+        <button class="choice-card" data-count="20" type="button">
+          <strong>🎯 20 Soal</strong>
+          <span>Latihan standar</span>
+        </button>
+        <button class="choice-card" data-count="35" type="button">
+          <strong>🔥 35 Soal</strong>
+          <span>Tantangan 1 batch</span>
+        </button>
+        <button class="choice-card" data-count="MAX" type="button">
+          <strong>🏆 Semua Soal</strong>
+          <span>Mode maraton penuh</span>
+        </button>
+      </div>
+
+      <div class="best-bar">
+        <span>🏅 Skor Tertinggi Tersimpan: <strong id="bestScoreText">0</strong></span>
+        <span>📊 Total Sesi Selesai: <strong id="gamesPlayedText">0</strong></span>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">🚀 Mulai Bermain</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <small>Progres</small>
+          <strong id="hudProgress">1 / 10</strong>
+        </div>
+        <div class="hud-item">
+          <small>Skor</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Streak</small>
+          <strong id="hudStreak">🔥 0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Benar</small>
+          <strong id="hudCorrect">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span id="qLevelTag" class="level-tag level-SD">SD</span>
+          <span id="qNumber" class="q-number">Soal #1</span>
+        </div>
+        <div id="qText" class="q-text">Memuat pernyataan...</div>
+      </div>
+
+      <div class="answer-row">
+        <button id="btnFakta" class="ans-btn ans-fakta" type="button">
+          <span>✅ FAKTA</span>
+          <small>Benar secara sains (Tombol F)</small>
+        </button>
+        <button id="btnMitos" class="ans-btn ans-mitos" type="button">
+          <span>❌ MITOS</span>
+          <small>Keliru / Kurang tepat (Tombol M)</small>
+        </button>
+      </div>
+
+      <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+        <div class="feedback-title">
+          <span id="feedbackHeadline"></span>
+          <span id="feedbackPoints"></span>
+        </div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="primary-btn" type="button">Lanjut Soal Berikutnya ➜</button>
+      </div>
+
+      <div class="shortcut-hint">Pintasan keyboard: <strong>F</strong> = Fakta • <strong>M</strong> = Mitos • <strong>Enter / Spasi</strong> = Lanjut</div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankEmoji" class="rank-emoji">🌟</div>
+        <div id="rankTitle" class="rank-title">Master Eco Warrior</div>
+        <div id="rankSub" class="rank-sub">Luar biasa! Pemahaman sains dan kepedulian lingkunganmu sangat kuat.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <small>Skor Akhir</small>
+          <strong id="resScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Akurasi</small>
+          <strong id="resAcc">0%</strong>
+        </div>
+        <div class="stat-card">
+          <small>Benar / Salah</small>
+          <strong id="resRatio">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Streak Terbaik</small>
+          <strong id="resBestStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="replayBtn" class="primary-btn" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <button id="backMenuBtn" class="secondary-btn" type="button">⚙️ Ganti Jenjang / Jumlah</button>
+      </div>
+
+      <div class="review-header">
+        <h3>📝 Ulasan Jawaban & Pembahasan</h3>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Salah Saja</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL: 320 entri; SD: 107, SMP: 107, SMA: 106. Soal lama dipertahankan; soal baru di akhir.
+    // Format: [jenjang, pernyataan, jawabanBenar (true=Fakta, false=Mitos), pembahasan]
+    // =========================================================================
+    const BANK_SOAL = [
+      // ==================== BATCH 1: SD (35 SOAL) ====================
+      ["SD", "Pohon dan tanaman hijau menghasilkan oksigen yang kita hirup setiap hari melalui proses fotosintesis.", true, "Tumbuhan menyerap karbon dioksida dan cahaya matahari lalu melepaskan oksigen yang sangat dibutuhkan makhluk hidup."],
+      ["SD", "Mematikan lampu saat keluar dari kamar yang kosong membantu menghemat energi listrik.", true, "Sebagian besar listrik masih berasal dari bahan bakar fosil, sehingga hemat listrik ikut menjaga bumi."],
+      ["SD", "Sampah plastik bekas minuman akan hancur sendiri di dalam tanah dalam waktu satu minggu.", false, "Plastik membutuhkan ratusan tahun untuk terurai di alam dan bisa mencemari tanah serta air."],
+      ["SD", "Membuang sampah ke selokan atau sungai dapat menyumbat aliran air dan menyebabkan banjir saat hujan deras.", true, "Sampah menghalangi air mengalir ke hilir sehingga air meluap ke jalan dan rumah warga."],
+      ["SD", "Membawa botol minum sendiri (tumbler) ke sekolah membantu mengurangi sampah botol plastik sekali pakai.", true, "Satu tumbler yang dipakai rutin dapat menggantikan ratusan botol plastik dalam setahun."],
+      ["SD", "Membiarkan keran air terus mengalir saat menggosok gigi tidak memboroskan air bersih.", false, "Menutup keran saat menyikat gigi bisa menghemat puluhan liter air bersih setiap hari."],
+      ["SD", "Daun kering dan sisa kulit buah dapat diolah menjadi pupuk kompos untuk menyuburkan tanaman.", true, "Sampah organik mudah membusuk secara alami dan kaya nutrisi bagi tanah."],
+      ["SD", "Semua sampah basah dan sampah kering sebaiknya selalu dicampur jadi satu agar lebih cepat didaur ulang.", false, "Memilah sampah organik dan anorganik sejak dari rumah justru memudahkan proses daur ulang."],
+      ["SD", "Cacing tanah adalah hewan pengganggu yang merusak kesuburan tanah di kebun.", false, "Cacing tanah justru menggemburkan tanah dan membantu menguraikan bahan organik menjadi pupuk alami."],
+      ["SD", "Berjalan kaki atau bersepeda ke sekolah yang jaraknya dekat membantu mengurangi asap polusi udara.", true, "Selain ramah lingkungan tanpa gas buang, berjalan kaki dan bersepeda membuat tubuh lebih bugar."],
+      ["SD", "Menghabiskan makanan yang sudah diambil di piring membantu mengurangi sampah makanan.", true, "Makanan yang terbuang berarti air, energi, dan kerja keras petani juga ikut terbuang sia-sia."],
+      ["SD", "Kertas berasal dari pohon, sehingga menggunakan kedua sisi kertas saat menulis ikut menyelamatkan hutan.", true, "Semakin hemat kita memakai kertas, semakin sedikit pohon yang perlu ditebang."],
+      ["SD", "Membuang baterai bekas mainan bersama sampah sisa makanan adalah cara yang aman.", false, "Baterai mengandung zat kimia dan logam berat berbahaya yang harus dipisahkan dari sampah biasa."],
+      ["SD", "Menanam pohon di sekitar rumah dan sekolah membuat udara terasa lebih sejuk dan teduh.", true, "Daun pohon menyerap panas matahari dan melepaskan uap air yang menyejukkan lingkungan sekitar."],
+      ["SD", "Membakar sampah plastik di halaman rumah aman bagi pernapasan selama dilakukan di luar ruangan.", false, "Asap pembakaran plastik mengandung racun berbahaya yang dapat merusak paru-paru dan mencemari udara."],
+      ["SD", "Air bersih di bumi jumlahnya tidak terbatas sehingga kita bebas membuangnya sesuka hati.", false, "Sebagian besar air di bumi adalah air laut yang asin; air tawar bersih yang siap pakai jumlahnya sangat terbatas."],
+      ["SD", "Mematikan televisi ketika tidak ada yang menonton membantu mengurangi tagihan dan pemborosan listrik.", true, "Perangkat elektronik yang menyala tanpa dipakai hanya membuang energi percuma."],
+      ["SD", "Sedotan plastik yang hanyut ke laut dapat melukai penyu, ikan, dan burung laut.", true, "Hewan laut sering tidak sengaja menelan atau tersangkut sampah plastik yang dibuang manusia."],
+      ["SD", "Menggunakan kantong belanja berbahan kain yang bisa dicuci lebih ramah lingkungan daripada kantong plastik sekali pakai.", true, "Kantong kain dapat dipakai berulang kali selama bertahun-tahun."],
+      ["SD", "Menutup pintu kulkas dengan rapat setelah mengambil makanan membantu menjaga suhu dingin dan hemat listrik.", true, "Pintu kulkas yang dibiarkan terbuka membuat mesin pendingin bekerja jauh lebih keras."],
+      ["SD", "Sinar matahari adalah sumber energi alami yang bersih dan tidak akan habis dalam waktu dekat.", true, "Matahari membantu tumbuhan tumbuh, mengeringkan pakaian, dan dapat diubah menjadi listrik lewat panel surya."],
+      ["SD", "Mencoret-coret atau mengupas kulit batang pohon di taman tidak mengganggu kesehatan pohon tersebut.", false, "Kulit batang melindungi saluran makanan pohon; melukainya bisa membuat pohon sakit bahkan mati."],
+      ["SD", "Botol plastik bersih yang sudah kosong bisa dimanfaatkan kembali menjadi pot tanaman atau tempat pensil.", true, "Memanfaatkan ulang barang bekas (reuse) mengurangi tumpukan sampah di tempat pembuangan akhir."],
+      ["SD", "Air hujan merupakan bagian dari siklus air alami yang membantu mengisi kembali cadangan air tanah.", true, "Air yang menguap dari laut dan sungai membentuk awan lalu turun kembali sebagai hujan."],
+      ["SD", "Memetik semua bunga di taman umum untuk dibawa pulang adalah cara terbaik menunjukkan cinta alam.", false, "Bunga di taman sebaiknya dibiarkan tumbuh agar bisa dinikmati semua orang dan dikunjungi lebah atau kupu-kupu."],
+      ["SD", "Asap hitam dari knalpot kendaraan bermotor membuat udara kotor dan dapat memicu batuk.", true, "Polusi udara dari kendaraan berdampak langsung pada kesehatan pernapasan manusia."],
+      ["SD", "Menggunakan sabun secukupnya saat mandi dan mencuci tangan membantu menjaga air sungai tetap bersih.", true, "Sabun yang terlalu berlebihan menghasilkan banyak busa kimia yang akhirnya mengalir ke perairan."],
+      ["SD", "Menanam tanaman obat seperti jahe, kunyit, atau lidah buaya di pekarangan membuat halaman lebih hijau dan bermanfaat.", true, "Apotek hidup di rumah menyegarkan udara sekaligus menyediakan bahan alami bagi keluarga."],
+      ["SD", "Menjaga kebersihan lingkungan hanya menjadi tugas petugas kebersihan, bukan tugas anak sekolah.", false, "Setiap orang, termasuk anak-anak, memiliki tanggung jawab menjaga bumi tetap bersih."],
+      ["SD", "Kardus dan koran bekas yang masih kering dapat dikumpulkan untuk didaur ulang menjadi kertas baru.", true, "Menjaga kertas bekas tetap kering dan bersih membuatnya bernilai untuk didaur ulang."],
+      ["SD", "Menyiram tanaman paling baik dilakukan pada siang hari saat matahari sangat terik agar air cepat menguap.", false, "Menyiram tanaman sebaiknya dilakukan pagi atau sore hari agar air tidak cepat menguap dan terserap akar."],
+      ["SD", "Berbagi buku cerita atau mainan lama yang masih bagus dengan adik atau teman mengurangi limbah barang.", true, "Barang yang dipakai bergantian jauh lebih hemat sumber daya daripada terus membeli baru."],
+      ["SD", "Sampah kaca yang pecah boleh dibuang langsung ke tanah rumput tempat anak-anak bermain.", false, "Pecahan kaca tidak bisa terurai dan sangat berbahaya karena dapat melukai kaki manusia serta hewan."],
+      ["SD", "Mengeringkan pakaian di bawah sinar matahari langsung jauh lebih hemat listrik daripada memakai mesin pengering.", true, "Energi matahari gratis dan ramah lingkungan untuk mengeringkan cucian."],
+      ["SD", "Kebiasaan kecil seperti membuang sampah pada tempatnya setiap hari adalah langkah awal menjadi pahlawan bumi.", true, "Perubahan besar selalu dimulai dari disiplin pada hal-hal sederhana."],
+
+      // ==================== BATCH 1: SMP (35 SOAL) ====================
+      ["SMP", "Efek rumah kaca sebenarnya adalah proses alami yang menjaga suhu bumi tetap hangat, namun menjadi berbahaya jika gasnya berlebihan.", true, "Tanpa efek rumah kaca alami bumi akan membeku; masalahnya adalah kelebihan gas rumah kaca akibat aktivitas manusia."],
+      ["SMP", "Dalam prinsip 3R (Reduce, Reuse, Recycle), langkah yang paling utama dan berdampak besar adalah Reduce atau mengurangi sampah sejak awal.", true, "Mencegah timbulnya sampah jauh lebih efisien daripada mengolah atau mendaur ulangnya kemudian."],
+      ["SMP", "Mikroplastik yang sangat kecil di laut dapat termakan ikan dan akhirnya masuk ke dalam rantai makanan manusia.", true, "Plastik yang hancur menjadi serpihan mikroskopis tidak hilang, melainkan tersebar di ekosistem perairan."],
+      ["SMP", "Mengatur suhu AC di ruangan pada kisaran 24–26°C jauh lebih hemat listrik dibanding menyetelnya di 16°C.", true, "Setiap penurunan suhu AC secara ekstrem memaksa kompresor bekerja jauh lebih keras dan boros energi."],
+      ["SMP", "Lampu LED mengonsumsi listrik lebih sedikit dan memiliki usia pakai lebih lama dibandingkan lampu pijar biasa.", true, "Lampu LED mengubah sebagian besar listrik menjadi cahaya, bukan panas yang terbuang."],
+      ["SMP", "Peralatan elektronik yang dibiarkan dalam mode siaga (standby) dengan lampu indikator menyala tidak menggunakan listrik sama sekali.", false, "Fenomena 'vampire power' tetap menyedot listrik secara diam-diam sepanjang hari jika tidak dicabut."],
+      ["SMP", "Hutan bakau (mangrove) di pesisir pantai berfungsi melindungi daratan dari abrasi ombak sekaligus menyimpan karbon.", true, "Akar mangrove yang rapat menahan sedimen, menjadi habitat biota laut, dan meredam gelombang."],
+      ["SMP", "Penebangan hutan secara liar (deforestasi) mengurangi kemampuan bumi menyerap gas karbon dioksida dari atmosfer.", true, "Hutan adalah penyerap karbon alami utama; kehilangannya mempercepat pemanasan global."],
+      ["SMP", "Membuat lubang resapan biopori di halaman sekolah membantu air hujan meresap ke tanah dan mengurangi genangan.", true, "Biopori juga bisa diisi sampah organik daun sehingga sekaligus menghasilkan kompos alami."],
+      ["SMP", "Kotak kardus bekas pizza yang penuh minyak dan keju bisa langsung didaur ulang bersama kertas bersih.", false, "Minyak dan lemak merusak serat kertas saat proses pembuburan daur ulang sehingga bagian berminyak harus dipisahkan."],
+      ["SMP", "Industri pakaian cepat (fast fashion) membutuhkan sangat banyak air dan menyumbang limbah tekstil dalam jumlah besar.", true, "Memakai pakaian lebih lama dan tidak mudah tergoda tren sesaat membantu menekan limbah fesyen."],
+      ["SMP", "Limbah elektronik (e-waste) seperti ponsel rusak dan baterai bekas mengandung logam berat beracun seperti timbal dan merkuri.", true, "Limbah elektronik harus disalurkan ke titik pengumpulan khusus agar tidak mencemari tanah dan air."],
+      ["SMP", "Sampah sisa makanan yang menumpuk dan membusuk tanpa oksigen di TPA menghasilkan gas metana pemicu pemanasan global.", true, "Gas metana memiliki daya perangkap panas jauh lebih kuat dibanding karbon dioksida dalam jangka pendek."],
+      ["SMP", "Mencuci pakaian dengan mesin cuci ketika muatan sudah penuh lebih hemat air dan listrik daripada mencuci sedikit-sedikit setiap hari.", true, "Mengoptimalkan kapasitas mesin cuci menekan pemborosan energi, air, dan deterjen."],
+      ["SMP", "Polusi cahaya dari lampu kota yang terlalu terang di malam hari tidak memengaruhi kehidupan satwa liar.", false, "Polusi cahaya mengganggu navigasi burung migrasi, serangga malam, dan ritme biologis hewan nokturnal."],
+      ["SMP", "Pemutihan karang (coral bleaching) sering terjadi ketika suhu air laut meningkat terlalu hangat akibat perubahan iklim.", true, "Suhu panas membuat karang melepaskan alga simbionnya sehingga karang memutih dan rentan mati."],
+      ["SMP", "Naik transportasi umum seperti bus atau kereta menghasilkan emisi karbon per penumpang lebih rendah dibanding naik mobil pribadi sendirian.", true, "Berbagi satu kendaraan besar untuk banyak orang mengurangi jumlah mesin pembakar bahan bakar di jalan."],
+      ["SMP", "Botol kaca yang bersih dan utuh dapat didaur ulang berkali-kali tanpa mengalami penurunan kualitas material.", true, "Kaca dan aluminium termasuk material dengan potensi daur ulang sangat tinggi jika dipilah dengan benar."],
+      ["SMP", "Penggunaan pupuk kimia secara berlebihan di lahan pertanian dapat terbawa air hujan ke sungai dan memicu ledakan alga.", true, "Kelebihan nutrisi (eutrofikasi) menguras oksigen terlarut di perairan sehingga ikan sulit bertahan hidup."],
+      ["SMP", "Energi panas bumi, tenaga surya, angin, dan air termasuk sumber energi terbarukan yang lebih rendah emisi dibanding batu bara.", true, "Energi terbarukan memanfaatkan proses alam yang terus pulih dan tidak cepat habis."],
+      ["SMP", "Jejak karbon (carbon footprint) hanya berasal dari asap knalpot kendaraan, tidak ada hubungannya dengan listrik dan makanan.", false, "Jejak karbon mencakup total emisi dari transportasi, pemakaian listrik, makanan, hingga barang yang kita beli."],
+      ["SMP", "Menanam banyak pohon peneduh di area perkotaan dapat membantu menurunkan suhu udara lokal yang panas.", true, "Vegetasi mengurangi efek pulau panas perkotaan melalui naungan dan proses penguapan air dari daun."],
+      ["SMP", "Air tanah yang disedot terus-menerus secara berlebihan akan langsung terisi penuh kembali dalam satu kali hujan ringan.", false, "Pengisian ulang akuifer air tanah berlangsung lambat; penyedotan berlebih bahkan bisa menyebabkan penurunan muka tanah."],
+      ["SMP", "Membakar sampah terbuka menghasilkan partikel halus PM2.5 yang dapat masuk jauh ke dalam saluran pernapasan.", true, "Partikel sangat halus ini meningkatkan risiko asma, infeksi saluran napas, dan gangguan jantung."],
+      ["SMP", "Keanekaragaman hayati yang tinggi membuat suatu ekosistem lebih tangguh menghadapi perubahan lingkungan.", true, "Setiap spesies memiliki peran ekologis; hilangnya satu spesies dapat mengganggu keseimbangan rantai makanan."],
+      ["SMP", "Kompos yang baik membutuhkan keseimbangan antara bahan 'hijau' (sisa sayur/buah) dan bahan 'cokelat' (daun kering/kertas).", true, "Perbandingan karbon dan nitrogen yang seimbang membuat kompos cepat matang dan tidak berbau busuk."],
+      ["SMP", "Menampung air hujan dari atap rumah menggunakan tangki (rainwater harvesting) dapat menyediakan cadangan air non-minum saat kemarau.", true, "Air hujan sangat cocok untuk menyiram tanaman, mencuci halaman, dan menyiram toilet."],
+      ["SMP", "Lahan gambut yang dikeringkan dan dibakar tidak berpengaruh besar terhadap emisi karbon global.", false, "Lahan gambut menyimpan cadangan karbon sangat besar; saat terbakar, ia melepaskan karbon dan kabut asap pekat."],
+      ["SMP", "Mengurangi pemborosan makanan adalah salah satu aksi iklim paling efektif yang bisa langsung dilakukan siswa setiap hari.", true, "Sekitar sepertiga makanan dunia terbuang; menguranginya langsung menekan emisi dari pertanian hingga TPA."],
+      ["SMP", "Mendaur ulang kertas bekas menghemat air dan energi secara signifikan dibanding membuat kertas dari serat kayu baru.", true, "Proses daur ulang memangkas kebutuhan penebangan pohon sekaligus mengurangi polusi air pabrik."],
+      ["SMP", "Semua jenis kantong plastik bertuliskan 'biodegradable' pasti hancur sempurna dalam dua hari di laut.", false, "Banyak plastik biodegradable membutuhkan suhu tinggi di fasilitas kompos industri agar benar-benar terurai."],
+      ["SMP", "Mengonsumsi lebih banyak pangan nabati seperti tempe, tahu, dan sayur umumnya menghasilkan emisi lebih rendah dibanding daging sapi.", true, "Peternakan sapi membutuhkan lahan, pakan, dan air sangat besar serta menghasilkan gas metana."],
+      ["SMP", "Air bekas cucian beras dapat dimanfaatkan untuk menyiram tanaman karena masih mengandung nutrisi alami.", true, "Memanfaatkan ulang air bilasan beras adalah langkah cerdas hemat air sekaligus menyuburkan tanaman."],
+      ["SMP", "Suhu rata-rata bumi naik sedikit saja seperti 1,5°C tidak akan menimbulkan dampak berarti bagi cuaca dunia.", false, "Kenaikan rata-rata global 1,5°C cukup memicu gelombang panas ekstrem, kekeringan, dan badai yang lebih kuat."],
+      ["SMP", "Literasi sains membantu pelajar membedakan informasi lingkungan yang berbasis bukti dari hoaks di media sosial.", true, "Berpikir kritis dan memeriksa sumber ilmiah membuat aksi kepedulian lingkungan lebih tepat sasaran."],
+
+      // ==================== BATCH 1: SMA (35 SOAL) ====================
+      ["SMA", "Ekonomi sirkular bertujuan menjaga material tetap berputar melalui desain awet, perbaikan, pemakaian ulang, dan daur ulang agar limbah minimal.", true, "Berbeda dengan model linear 'ambil-buat-buang', ekonomi sirkular memaksimalkan nilai sumber daya."],
+      ["SMA", "Greenwashing adalah praktik pemasaran yang membuat suatu produk tampak ramah lingkungan padahal klaimnya menyesatkan atau tidak terbukti.", true, "Konsumen kritis perlu memeriksa bukti, sertifikasi resmi, dan transparansi siklus hidup produk."],
+      ["SMA", "Pengasaman laut (ocean acidification) terjadi karena laut menyerap sebagian besar kelebihan CO2 atmosfer sehingga pH air laut menurun.", true, "Air laut yang lebih asam menyulitkan karang dan hewan bercangkang membentuk kerangka kalsium karbonatnya."],
+      ["SMA", "Mencairnya es di kutub mempercepat pemanasan global karena permukaan laut gelap menyerap lebih banyak panas dibanding es putih (efek albedo).", true, "Fenomena ini merupakan contoh umpan balik positif iklim yang memperkuat laju pemanasan."],
+      ["SMA", "Mencairnya lapisan tanah beku (permafrost) di wilayah Arktik berisiko melepaskan cadangan metana dan karbon dalam jumlah besar.", true, "Pelepasan gas rumah kaca dari permafrost yang mencair dapat memperburuk krisis iklim global."],
+      ["SMA", "Mencuci pakaian berbahan sintetis seperti poliester dan nilon melepaskan ribuan serat mikroplastik ke saluran air limbah.", true, "Mengurangi frekuensi cuci bila belum kotor dan memakai kantong penyaring serat membantu menekan polusi mikrofiber."],
+      ["SMA", "Biomagnifikasi menyebabkan konsentrasi zat beracun seperti merkuri semakin tinggi pada predator puncak di rantai makanan.", true, "Zat pencemar yang sulit terurai terakumulasi di jaringan makhluk hidup dan meningkat kadarnya di setiap tingkat trofik."],
+      ["SMA", "Ekosistem karbon biru (blue carbon) seperti mangrove, padang lamun, dan rawa pasang surut mampu menyimpan karbon per hektare lebih padat daripada banyak hutan darat.", true, "Melindungi ekosistem pesisir Indonesia memberi kontribusi besar pada mitigasi perubahan iklim dunia."],
+      ["SMA", "Life Cycle Assessment (LCA) adalah metode ilmiah untuk menilai dampak lingkungan suatu produk dari ekstraksi bahan baku hingga pembuangan akhir.", true, "LCA membantu mencegah keputusan keliru yang hanya melihat satu tahap tanpa memperhitungkan dampak keseluruhan."],
+      ["SMA", "Konsep Extended Producer Responsibility (EPR) mewajibkan produsen ikut bertanggung jawab atas pengelolaan kemasan dan produknya setelah dipakai konsumen.", true, "Kebijakan EPR mendorong perusahaan merancang kemasan yang lebih sedikit, aman, dan mudah didaur ulang."],
+      ["SMA", "Net-zero emissions berarti kita boleh terus membakar bahan bakar fosil sebanyak mungkin selama menanam beberapa pohon.", false, "Net-zero menuntut pemangkasan emisi secara drastis terlebih dahulu; penyerapan karbon hanya untuk sisa emisi yang sulit dihilangkan."],
+      ["SMA", "Dalam menghitung emisi makanan, jenis makanan yang dikonsumsi sering kali berpengaruh lebih besar daripada jarak pengirimannya (food miles).", true, "Daging ruminansia lokal umumnya tetap memiliki emisi jauh lebih tinggi dibanding kacang-kacangan atau sayur dari luar daerah."],
+      ["SMA", "Sebagian besar oksigen di atmosfer bumi justru dihasilkan oleh fitoplankton dan organisme fotosintetik di lautan, bukan hanya hutan darat.", true, "Menjaga kesehatan laut dari polusi dan pemanasan sama pentingnya dengan menjaga hutan tropis."],
+      ["SMA", "Kenaikan permukaan air laut akibat perubahan iklim hanya disebabkan oleh mencairnya gletser darat, bukan pemuaian air laut.", false, "Sekitar separuh kenaikan muka air laut justru dipicu ekspansi termal karena air laut memuai saat menghangat."],
+      ["SMA", "Bioremediasi adalah teknik pemanfaatan mikroorganisme atau tumbuhan tertentu untuk menguraikan polutan di tanah maupun air tercemar.", true, "Pendekatan biologis ini menjadi solusi ramah lingkungan untuk memulihkan lokasi bekas tumpahan minyak atau limbah."],
+      ["SMA", "Spesies invasif yang dilepas sembarangan ke habitat baru dapat menggeser spesies asli dan merusak keseimbangan ekosistem lokal.", true, "Melepas hewan peliharaan eksotis ke sungai atau hutan sering kali memicu bencana ekologis bagi satwa asli."],
+      ["SMA", "Pertanian monokultur skala besar tanpa rotasi tanaman cenderung lebih rentan terhadap ledakan hama dan menguras unsur hara tanah.", true, "Diversifikasi tanaman dan agroforestri membantu menjaga kesuburan tanah serta ketahanan pangan."],
+      ["SMA", "Indonesia memiliki potensi energi panas bumi (geothermal) yang sangat besar karena berada di jalur Cincin Api Pasifik.", true, "Panas bumi mampu menyediakan listrik bersih yang stabil (baseload) sepanjang hari tanpa bergantung cuaca."],
+      ["SMA", "Downcycling adalah proses daur ulang yang menghasilkan material dengan kualitas lebih rendah sehingga akhirnya tetap menjadi sampah.", true, "Sebagian besar plastik mengalami downcycling, itulah sebabnya pengurangan plastik sekali pakai jauh lebih utama."],
+      ["SMA", "Pencemaran termal terjadi ketika air pendingin bersuhu tinggi dari pabrik dibuang langsung ke sungai sehingga menurunkan kadar oksigen terlarut.", true, "Kenaikan suhu air mendadak dapat menimbulkan stres berat hingga kematian massal biota sungai."],
+      ["SMA", "Konservasi in-situ berarti melestarikan spesies di luar habitat aslinya seperti di kebun binatang atau kebun raya.", false, "In-situ adalah pelestarian di dalam habitat asli (seperti taman nasional), sedangkan di luar habitat asli disebut ex-situ."],
+      ["SMA", "Deforestasi masif di hutan tropis tidak hanya melepas karbon, tetapi juga dapat mengubah pola curah hujan regional.", true, "Hutan tropis mendaur ulang kelembapan udara melalui evapotranspirasi yang menopang curah hujan wilayah sekitarnya."],
+      ["SMA", "Transisi energi berkeadilan (just energy transition) memastikan peralihan ke energi bersih juga memperhatikan nasib pekerja dan masyarakat lokal.", true, "Keberlanjutan memerlukan perlindungan sosial serta pelatihan ulang tenaga kerja agar tidak ada kelompok yang tertinggal."],
+      ["SMA", "Limbah B3 (Bahan Berbahaya dan Beracun) dari laboratorium atau industri boleh diencerkan dengan air lalu dibuang ke sungai biasa.", false, "Pengenceran tidak menghilangkan sifat racun B3; limbah tersebut wajib melalui pengolahan khusus berizin."],
+      ["SMA", "Label efisiensi energi (seperti tanda bintang hemat energi) pada peralatan elektronik membantu konsumen memilih perangkat yang lebih rendah konsumsi listriknya.", true, "Biaya awal sedikit lebih tinggi sering kali cepat tertutup oleh penghematan tagihan listrik bulanan."],
+      ["SMA", "Negara kepulauan seperti Indonesia memiliki kerentanan tinggi terhadap dampak krisis iklim seperti banjir rob, abrasi, dan intrusi air laut.", true, "Karena itu upaya mitigasi emisi dan adaptasi pesisir sangat penting bagi masa depan Indonesia."],
+      ["SMA", "Gas dinitrogen oksida (N2O) dari penggunaan pupuk nitrogen berlebih tidak termasuk gas rumah kaca.", false, "N2O adalah gas rumah kaca yang sangat kuat dan juga berkontribusi pada penipisan lapisan ozon."],
+      ["SMA", "Jejak air (water footprint) membantu kita memahami bahwa konsumsi barang industri dan fesyen ikut menyedot sumber daya air tawar global.", true, "Proses pewarnaan tekstil dan produksi chip elektronik membutuhkan volume air bersih yang sangat besar."],
+      ["SMA", "Pencemaran udara oleh PM2.5 hanya berdampak pada paru-paru dan tidak berhubungan dengan kesehatan pembuluh darah atau jantung.", false, "Partikel ultra-halus dapat masuk ke aliran darah dan meningkatkan risiko penyakit kardiovaskular."],
+      ["SMA", "Mitigasi iklim berfokus mengurangi penyebab pemanasan global, sedangkan adaptasi berfokus menyesuaikan diri dengan dampak yang sudah terjadi.", true, "Keduanya harus berjalan beriringan agar masyarakat terlindungi hari ini sekaligus menjaga masa depan."],
+      ["SMA", "Konsumsi dan produksi yang bertanggung jawab merupakan salah satu Tujuan Pembangunan Berkelanjutan (SDG 12) dari PBB.", true, "SDG 12 mendorong efisiensi sumber daya, pengurangan limbah pangan, dan gaya hidup selaras alam."],
+      ["SMA", "Efek pulau panas perkotaan (Urban Heat Island) membuat suhu di pusat kota padat beton bisa beberapa derajat lebih panas dibanding pinggiran kota hijau.", true, "Permukaan aspal dan beton menyerap panas siang hari lalu melepaskannya perlahan hingga malam."],
+      ["SMA", "Hilangnya keanekaragaman hayati saat ini berlangsung jauh lebih cepat dibanding laju kepunahan alami latar belakang akibat aktivitas manusia.", true, "Kerusakan habitat, polusi, eksploitasi berlebih, dan krisis iklim menjadi pendorong utama krisis biodiversitas."],
+      ["SMA", "Pendekatan berbasis alam (Nature-based Solutions) seperti restorasi sungai dan hutan kota dapat mengatasi banjir sekaligus menyerap karbon.", true, "Solusi berbasis alam sering kali memberikan manfaat ganda secara ekologis, sosial, dan ekonomi."],
+      ["SMA", "Kolaborasi antara ilmuwan, pemerintah, pelaku usaha, dan generasi muda diperlukan untuk mempercepat solusi krisis lingkungan.", true, "Masalah sistemik tidak cukup diselesaikan satu pihak saja, melainkan lewat aksi individu dan perubahan kebijakan bersama."],
+
+      // ==================== BATCH 2: SD (35 SOAL) ====================
+      ["SD", "Memakai tisu berlebihan untuk mengelap meja ikut memperbanyak pohon yang harus ditebang.", true, "Gunakan lap kain yang bisa dicuci ulang agar penggunaan tisu dan penebangan pohon berkurang."],
+      ["SD", "Membuang sampah di semak-semak tidak masalah karena tidak ada orang yang melihat.", false, "Bumi tetap merasakan dampaknya meski tidak dilihat orang; jujur pada alam dimulai dari diri sendiri."],
+      ["SD", "Menampung air hujan di ember untuk menyiram halaman adalah cara cerdas menghemat air bersih.", true, "Air hujan sangat bagus untuk tanaman sekaligus mengurangi pemakaian air sumur atau PDAM."],
+      ["SD", "Kipas angin yang dibiarkan berputar di kamar kosong akan membuat kamar tetap dingin untuk nanti.", false, "Kipas angin hanya menggerakkan udara di kulit kita, bukan mendinginkan ruangan kosong—matikan saat keluar kamar."],
+      ["SD", "Memelihara tanaman kecil di pot bekas botol plastik membantu mengurangi sampah sekaligus menghijaukan rumah.", true, "Kreativitas memanfaatkan barang bekas membuat sampah punya kehidupan kedua yang bermanfaat."],
+      ["SD", "Memetik daun atau mematahkan ranting pohon di taman hanya untuk iseng tidak menyakiti tanaman.", false, "Tanaman adalah makhluk hidup; merusak daun dan batangnya menghambat tanaman membuat makanan."],
+      ["SD", "Mengambil air minum secukupnya di gelas mencegah air bersih terbuang percuma.", true, "Banyak air minum berakhir di wastafel hanya karena kita menuang terlalu penuh."],
+      ["SD", "Sampah kaleng minuman bekas bisa hancur sendiri di tanah dalam dua hari.", false, "Kaleng aluminium butuh ratusan tahun terurai, padahal sangat mudah didaur ulang menjadi kaleng baru."],
+      ["SD", "Mematikan keran sampai benar-benar rapat mencegah air menetes terus-menerus.", true, "Keran yang menetes pelan sepanjang malam bisa membuang puluhan liter air bersih."],
+      ["SD", "Membawa tas belanja sendiri saat menemani orang tua ke pasar membantu mengurangi kantong kresek.", true, "Anak SD pun bisa jadi pengingat hebat bagi keluarga untuk menolak kantong plastik sekali pakai."],
+      ["SD", "Semua serangga di kebun adalah hama yang harus disemprot racun.", false, "Banyak serangga seperti kupu-kupu, capung, dan kepik justru membantu penyerbukan dan memakan hama."],
+      ["SD", "Menulis rapi di buku tulis hingga halaman terakhir sebelum membeli buku baru adalah sikap hemat sumber daya.", true, "Jangan membuang buku yang masih banyak halaman kosongnya; setiap lembar kertas berasal dari pohon."],
+      ["SD", "Membuang sisa makanan berkuah ke tempat sampah kertas tidak mengganggu proses daur ulang.", false, "Kertas yang basah dan berminyak menjadi kotor dan tidak bisa lagi didaur ulang."],
+      ["SD", "Bermain di luar rumah saat sore hari tanpa gadget membuat tubuh sehat sekaligus hemat listrik.", true, "Mengurangi waktu layar tidak hanya baik untuk mata, tetapi juga mengurangi pengisian daya listrik."],
+      ["SD", "Kantung plastik bening aman dimakan penyu laut karena mirip ubur-ubur.", false, "Penyu sering keliru mengira plastik bening sebagai ubur-ubur, yang bisa menyumbat perut dan membunuhnya."],
+      ["SD", "Menyumbangkan baju atau sepatu yang sudah kekecilan ke orang lain lebih baik daripada membuangnya.", true, "Barang yang masih layak pakai akan sangat berguna bagi orang lain dan tidak menumpuk di tempat sampah."],
+      ["SD", "Menyalakan keran dengan aliran paling kencang saat mencuci tangan selalu lebih bersih.", false, "Sabun dan cara menggosok tanganlah yang membunuh kuman, bukan derasnya air yang terbuang."],
+      ["SD", "Membuang sampah di pantai saat berwisata boleh saja asal dikubur di dalam pasir.", false, "Ombak akan menggali kembali sampah yang dikubur di pasir dan menyeretnya ke laut."],
+      ["SD", "Memakai pensil sampai pendek sebelum mengganti yang baru ikut menghemat kayu.", true, "Menghargai alat tulis hingga habis pakai melatih kita tidak boros pada sumber daya alam."],
+      ["SD", "Hutan hanya berguna untuk tempat tinggal hewan liar, tidak ada hubungannya dengan manusia di kota.", false, "Hutan menyaring udara, menyimpan cadangan air bersih, dan mencegah banjir hingga ke wilayah kota."],
+      ["SD", "Menaruh sisa sayur di wadah tertutup dan menyimpannya di kulkas membuat makanan awet dan tidak terbuang.", true, "Menyimpan makanan dengan benar adalah langkah sederhana mencegah sampah makanan."],
+      ["SD", "Suara klakson dan knalpot bising bukan termasuk polusi karena tidak terlihat mata.", false, "Suara terlalu keras adalah polusi suara yang membuat telinga sakit dan mengganggu ketenangan makhluk hidup."],
+      ["SD", "Menggunakan saputangan kain saat pilek atau berkeringat mengurangi tumpukan sampah tisu.", true, "Saputangan bisa dicuci dan dipakai bertahun-tahun tanpa menghasilkan sampah harian."],
+      ["SD", "Air sungai yang berwarna cokelat keruh dan berbau busuk tetap aman untuk tempat hidup semua ikan.", false, "Air tercemar membuat ikan sulit bernapas dan merusak keseimbangan kehidupan sungai."],
+      ["SD", "Memilih jajanan yang dibungkus daun pisang lebih ramah lingkungan daripada bungkus plastik berlapis.", true, "Daun pisang adalah kemasan alami yang mudah terurai kembali menjadi tanah."],
+      ["SD", "Membiarkan jendela terbuka lebar saat AC menyala membuat kamar makin sejuk dan hemat listrik.", false, "Udara dingin akan keluar sehingga mesin AC bekerja tanpa henti dan sangat boros listrik."],
+      ["SD", "Burung-burung di taman kota membantu menyebarkan biji tanaman sehingga pepohonan terus tumbuh.", true, "Menjaga kelestarian burung berarti ikut menjaga pertumbuhan pohon secara alami."],
+      ["SD", "Menumpuk mainan baru terus-menerus padahal yang lama masih bagus tidak berdampak apa pun pada bumi.", false, "Setiap mainan plastik dibuat dari minyak bumi dan energi pabrik; rawatlah mainan yang sudah ada."],
+      ["SD", "Mematikan lampu teras saat matahari sudah terbit adalah kebiasaan baik seorang Eco Warrior.", true, "Cahaya matahari pagi gratis dan jauh lebih terang daripada lampu buatan."],
+      ["SD", "Membuang popok sekali pakai ke sungai akan membuatnya larut terbawa arus.", false, "Popok mengandung plastik dan gel kimia yang menyumbat sungai dan merusak ekosistem air."],
+      ["SD", "Mengajak teman membuang sampah pada tempatnya tanpa membentak bisa menularkan kebiasaan baik.", true, "Cara menegur yang ramah membuat teman lebih senang ikut menjaga lingkungan."],
+      ["SD", "Sampah styrofoam bisa dengan mudah dimakan cacing tanah dalam semalam.", false, "Styrofoam sangat sulit terurai di alam dan mudah pecah menjadi butiran kecil yang mencemari tanah dan air."],
+      ["SD", "Mandi menggunakan pancuran (shower) secukupnya biasanya lebih hemat air dibanding berendam lama.", true, "Mengatur durasi mandi membantu menjaga ketersediaan air bersih bagi semua orang."],
+      ["SD", "Rumput dan tanah lapang di sekitar rumah membantu air hujan meresap ke dalam tanah.", true, "Jika seluruh halaman ditutup semen, air hujan tidak bisa meresap dan lebih mudah menyebabkan genangan."],
+      ["SD", "Satu anak kecil tidak mungkin bisa ikut menyelamatkan bumi.", false, "Kebiasaan baik dari jutaan anak kecil yang dilakukan setiap hari menciptakan perubahan raksasa bagi bumi."],
+
+      // ==================== BATCH 2: SMP (35 SOAL) ====================
+      ["SMP", "Membeli minuman kemasan botol kecil setiap hari menghasilkan jauh lebih banyak sampah plastik dibanding mengisi ulang dari galon.", true, "Semakin kecil ukuran kemasan sekali pakai, semakin tinggi rasio sampah plastik per liter air."],
+      ["SMP", "Mencabut rumput liar menggunakan bahan kimia keras selalu lebih aman daripada mencabutnya secara manual.", false, "Herbisida kimia dapat meresap ke air tanah dan membunuh mikroorganisme baik di dalam tanah."],
+      ["SMP", "Menurunkan kecerahan layar HP dan laptop secukupnya membantu menghemat baterai sekaligus memperpanjang usia perangkat.", true, "Pengisian daya yang lebih jarang berarti konsumsi listrik lebih rendah dan baterai tidak cepat rusak."],
+      ["SMP", "Sampah plastik yang dikirim ke bank sampah akan diolah atau disalurkan ke pendaur ulang sehingga bernilai ekonomi.", true, "Bank sampah melatih kita melihat sampah terpilah sebagai sumber daya, bukan sekadar kotoran."],
+      ["SMP", "Mencuci kendaraan setiap hari dengan selang air mengalir deras adalah kebiasaan hemat air.", false, "Menggunakan ember dan lap basah dapat menghemat hingga lebih dari 100 liter air per kali cuci."],
+      ["SMP", "Bumbu dapur atau sampo dalam kemasan saset kecil sangat mudah didaur ulang di fasilitas biasa.", false, "Kemasan saset umumnya berlapis-lapis (plastik dan aluminium) sehingga sangat sulit dipisahkan dan didaur ulang."],
+      ["SMP", "Menanam tanaman lokal (asli daerah setempat) biasanya lebih tahan cuaca dan hemat air dibanding tanaman impor.", true, "Tanaman asli sudah beradaptasi lama dengan iklim dan tanah setempat serta mendukung satwa lokal."],
+      ["SMP", "Menyalakan kendaraan bermotor dalam keadaan diam (idling) terlalu lama tetap membuang bahan bakar dan mencemari udara.", true, "Mematikan mesin saat berhenti cukup lama di tempat parkir menghemat BBM dan menjaga udara bersih."],
+      ["SMP", "Kertas daur ulang selalu kotor dan tidak layak dipakai untuk buku atau catatan.", false, "Kertas daur ulang modern sangat kuat, bersih, dan menghemat banyak air serta energi dibanding kertas baru."],
+      ["SMP", "Mengurangi konsumsi minuman manis kemasan bukan hanya menyehatkan tubuh, tetapi juga mengurangi sampah botol dan sedotan.", true, "Kesehatan diri dan kesehatan bumi sering kali berjalan beriringan lewat pilihan yang sama."],
+      ["SMP", "Kompos cair dari sisa buah dan kulit sayur (eco-enzyme) bisa dimanfaatkan sebagai pembersih alami dan pupuk.", true, "Fermentasi sampah organik rumah tangga mengurangi beban TPA sekaligus menggantikan sebagian bahan kimia."],
+      ["SMP", "Membeli barang murah yang cepat rusak dalam seminggu lebih hemat sumber daya daripada barang awet.", false, "Barang cepat rusak memaksa kita membeli berkali-kali sehingga bahan baku dan sampah yang dihasilkan berlipat."],
+      ["SMP", "Ruang kelas dengan pencahayaan matahari alami melalui jendela bersih membantu mengurangi pemakaian lampu listrik.", true, "Memanfaatkan cahaya alami juga membuat suasana belajar lebih segar dan nyaman bagi mata."],
+      ["SMP", "Membuang puntung rokok ke saluran air hujan aman karena air akan menyaring racunnya.", false, "Nikotin dan logam berat dari puntung rokok langsung larut ke air dan meracuni ikan serta biota sungai."],
+      ["SMP", "Menyimpan buah dan sayur di posisi yang mudah terlihat di kulkas membantu mencegah makanan terlupakan hingga busuk.", true, "Prinsip 'lihat dulu, makan dulu' efektif menekan pemborosan pangan di rumah."],
+      ["SMP", "Deterjen berbusa sangat banyak selalu berarti lebih ramah lingkungan.", false, "Busa berlebih sering berasal dari zat kimia berlebih yang sulit terurai di sungai dan memicu pencemaran air."],
+      ["SMP", "Menggunakan ban sepeda atau motor dengan tekanan angin yang pas membantu menghemat tenaga dan bahan bakar.", true, "Tekanan ban yang kurang membuat gesekan lebih berat sehingga kendaraan membakar lebih banyak bahan bakar."],
+      ["SMP", "Pohon besar yang sudah tua tidak lagi menyerap karbon dan sebaiknya ditebang semua.", false, "Pohon tua justru menyimpan cadangan karbon raksasa dan terus menyerap karbon sekaligus menjadi rumah satwa."],
+      ["SMP", "Memilih isi ulang (refill) untuk sabun cuci dan sampo mengurangi jumlah botol plastik baru yang diproduksi.", true, "Membeli ukuran besar atau isi ulang menekan limbah kemasan secara signifikan."],
+      ["SMP", "Asap pembakaran sampah daun dan plastik di sore hari akan hilang total ke luar angkasa pada malam hari.", false, "Partikel asap tetap melayang di udara dekat permukaan tanah dan terhirup oleh warga sekitar."],
+      ["SMP", "Membawa alat makan sendiri (sendok, garpu) saat pesan makanan antar mengurangi sampah plastik sekali pakai.", true, "Jangan lupa mencentang opsi 'tanpa alat makan plastik' saat memesan makanan secara daring."],
+      ["SMP", "Semua jenis ikan di laut jumlahnya tidak mungkin berkurang meskipun ditangkap besar-besaran setiap hari.", false, "Penangkapan ikan berlebihan (overfishing) membuat populasi ikan anjlok dan merusak rantai makanan laut."],
+      ["SMP", "Memperbaiki baju yang robek kecil atau kancing lepas adalah keterampilan Eco Warrior yang sangat berguna.", true, "Menjahit ulang memperpanjang usia pakaian dan melatih kemandirian daripada langsung membuang."],
+      ["SMP", "Plastik hitam kresek daur ulang aman dipakai langsung membungkus gorengan yang masih sangat panas.", false, "Plastik kresek hitam daur ulang tidak berstandar pangan dan dapat melepaskan zat berbahaya saat terkena panas."],
+      ["SMP", "Mengelompokkan tugas cetak atau fotokopi lalu mencetak hanya halaman penting menghemat tinta dan kertas.", true, "Tinta printer mengandung bahan kimia dan wadah kartridnya menjadi sampah sulit terurai."],
+      ["SMP", "Hujan asam dapat merusak daun tanaman, mencemari danau, serta mempercepat karat pada bangunan.", true, "Hujan asam dipicu gas polutan dari pembakaran bahan bakar fosil dan pabrik."],
+      ["SMP", "Memasang pelindung layar dan casing awet pada HP tidak ada kaitannya dengan pelestarian lingkungan.", false, "Menjaga gawai agar tidak cepat rusak mengurangi permintaan penambangan bahan baku elektronik baru."],
+      ["SMP", "Kebiasaan 'lapar mata' saat jajan atau prasmanan adalah salah satu penyebab terbesar sampah makanan remaja.", true, "Mengambil porsi secukupnya lalu tambah jika masih lapar jauh lebih bijak bagi perut dan bumi."],
+      ["SMP", "Tumbuhan air seperti eceng gondok yang tumbuh terlalu padat menutupi seluruh danau bisa mengurangi oksigen ikan.", true, "Pertumbuhan berlebih (eutrofikasi) sering dipicu limbah deterjen dan pupuk yang masuk ke perairan."],
+      ["SMP", "Berbagi tumpangan (carpooling) bersama teman searah ke sekolah membantu mengurangi kemacetan dan emisi gas buang.", true, "Lebih sedikit kendaraan di jalan berarti udara sekitar sekolah lebih bersih untuk dihirup siswa."],
+      ["SMP", "Kertas tisu bekas pakai di toilet dapat didaur ulang kembali menjadi kertas tulis putih bersih.", false, "Serat tisu sudah terlalu pendek dan terkontaminasi sehingga hampir tidak pernah bisa didaur ulang."],
+      ["SMP", "Membuat komposter sederhana dari ember bekas di rumah dapat mengubah sampah dapur menjadi pupuk padat dan cair.", true, "Pengomposan di rumah memangkas lebih dari separuh berat sampah rumah tangga."],
+      ["SMP", "Energi angin dan matahari hanya cocok dipakai di negara-negara bersalju.", false, "Indonesia sebagai negara tropis justru kaya sinar matahari sepanjang tahun untuk panel surya."],
+      ["SMP", "Menggunakan pengering rambut (hair dryer) setiap kali selesai keramas mengonsumsi listrik cukup besar.", true, "Mengeringkan rambut secara alami dengan handuk dan udara lebih hemat listrik dan menyehatkan rambut."],
+      ["SMP", "Mengetahui asal-usul barang yang kita pakai setiap hari membantu kita lebih menghargai alam.", true, "Semua barang—dari baju hingga ponsel—berasal dari sumber daya bumi yang terbatas."],
+
+      // ==================== BATCH 2: SMA (35 SOAL) ====================
+      ["SMA", "Penggunaan teknologi AI dan streaming video resolusi sangat tinggi secara terus-menerus ikut menyumbang jejak energi di pusat data.", true, "Kesadaran digital hijau berarti memakai teknologi secara bijak sesuai kebutuhan, bukan berlebihan."],
+      ["SMA", "Membakar sampah di insinerator terbuka tanpa penyaring asap adalah solusi bersih tanpa polusi.", false, "Pembakaran tanpa kendali suhu dan filter melepas dioksin, furan, dan partikel halus berbahaya bagi kesehatan."],
+      ["SMA", "Menerapkan konsep 'decluttering' dengan membuang semua barang lama lalu membeli barang baru yang estetik adalah gaya hidup minimalis ramah lingkungan.", false, "Minimalisme sejati menghargai dan memaksimalkan barang yang sudah dimiliki, bukan memicu siklus beli-buang baru."],
+      ["SMA", "Lahan basah seperti rawa dan danau alami berperan seperti spons raksasa yang menyerap air banjir dan menyaring polutan.", true, "Menguruk lahan basah untuk bangunan memperbesar risiko banjir perkotaan."],
+      ["SMA", "Bahan bakar nabati (biofuel) otomatis bebas dari dampak lingkungan apa pun di semua kondisi.", false, "Jika bahan bakunya berasal dari pembukaan hutan alami secara masif, dampak ekologisnya tetap merugikan."],
+      ["SMA", "Membeli produk lokal buatan UMKM sekitar tidak hanya menggerakkan ekonomi daerah, tetapi juga memperpendek rantai pasok karbon.", true, "Jarak distribusi yang pendek berarti konsumsi bahan bakar transportasi jauh lebih rendah."],
+      ["SMA", "Desain bangunan dengan ventilasi silang alami dan atap teduh dapat menekan kebutuhan pendingin ruangan (AC) secara drastis.", true, "Arsitektur tropis tradisional Nusantara sejak lama sudah menerapkan prinsip hemat energi ini."],
+      ["SMA", "Klaim '100% alami' pada produk pembersih atau kosmetik selalu berarti aman bagi ekosistem air.", false, "Beberapa zat alami tetap bisa merusak keseimbangan perairan jika dibuang dalam konsentrasi tinggi."],
+      ["SMA", "Perubahan iklim juga berdampak pada ketahanan pangan karena pergeseran musim tanam dan gagal panen.", true, "Petani adalah kelompok yang paling cepat merasakan dampak ketidakpastian cuaca akibat krisis iklim."],
+      ["SMA", "Pemilahan sampah di tingkat sumber (rumah/sekolah) jauh lebih efektif daripada mencoba memilah tumpukan sampah yang sudah tercampur di TPA.", true, "Begitu sampah basah dan kering tercampur, nilai daur ulang sebagian besar material langsung anjlok."],
+      ["SMA", "Pemasangan panel surya atap membantu mengurangi ketergantungan pada pembangkit listrik berbahan bakar fosil.", true, "Transisi energi bersih membutuhkan kombinasi kebijakan besar dan adopsi teknologi terbarukan di masyarakat."],
+      ["SMA", "Produk kemasan 'oxo-degradable' plastik adalah solusi terbaik karena langsung lenyap menjadi tanah subur.", false, "Plastik oxo-degradable hanya pecah lebih cepat menjadi serpihan mikroplastik yang tetap mencemari lingkungan."],
+      ["SMA", "Mengonsumsi pola makan seimbang dengan porsi sayur, buah, dan kacang-kacangan lebih banyak umumnya memiliki jejak air lebih rendah.", true, "Diversifikasi sumber protein membantu meringankan tekanan lahan dan air global."],
+      ["SMA", "Limbah cair rumah tangga (greywater) dari cucian tanpa bahan kimia keras bisa disaring secara sederhana untuk menyiram tanaman hias.", true, "Pemanfaatan ulang air non-minum membantu menghemat air bersih di musim kemarau."],
+      ["SMA", "Menjaga sungai tetap bersih tidak ada hubungannya dengan kelestarian terumbu karang di laut.", false, "Sungai membawa sampah, sedimen, dan limbah kimia langsung ke muara dan merusak terumbu karang pesisir."],
+      ["SMA", "Fenomena 'planned obsolescence' adalah strategi desain produk agar cepat usang sehingga konsumen terdorong terus membeli yang baru.", true, "Konsumen sadar memilih produk tahan lama, mudah diperbaiki, dan tidak mudah tergoda upgrade tiap tahun."],
+      ["SMA", "Menyewa atau meminjam barang yang jarang dipakai (seperti tenda kemah atau perkakas khusus) lebih berkelanjutan daripada semua orang membelinya sendiri.", true, "Ekonomi berbagi (sharing economy) mengurangi produksi barang yang sebagian besar waktunya hanya menganggur."],
+      ["SMA", "Kualitas udara dalam ruangan (indoor air quality) tidak pernah bisa lebih buruk daripada udara di luar ruangan.", false, "Asap rokok, pewangi kimia berlebih, dan ventilasi buruk bisa membuat udara dalam ruangan sangat tercemar."],
+      ["SMA", "Pestisida kimia yang digunakan berlebihan di pertanian dapat membunuh serangga penyerbuk alami seperti lebah.", true, "Hilangnya penyerbuk mengancam produksi buah dan sayuran dalam jangka panjang."],
+      ["SMA", "Menerapkan prinsip 'Refuse' (menolak barang gratis yang tidak dibutuhkan seperti suvenir plastik atau brosur) efektif mencegah sampah sejak awal.", true, "Barang gratis yang akhirnya hanya menumpuk di laci tetap membutuhkan sumber daya bumi untuk dibuat."],
+      ["SMA", "Semua jenis bioplastik dari singkong atau jagung aman dibuang langsung ke sungai.", false, "Sebagian bioplastik masih butuh kondisi pengomposan tertentu agar terurai sempurna dan tidak boleh dibuang ke perairan."],
+      ["SMA", "Kebiasaan memanaskan air dengan ketel listrik secukupnya sesuai jumlah gelas yang diminum membantu menghemat listrik.", true, "Memanaskan 1 liter air padahal hanya butuh 1 cangkir membuang energi secara sia-sia setiap hari."],
+      ["SMA", "Keberadaan taman kota dan koridor hijau membantu menjaga kesehatan mental sekaligus menurunkan stres warga perkotaan.", true, "Manusia dan alam saling membutuhkan; merawat lingkungan berarti juga merawat kesejahteraan psikologis kita."],
+      ["SMA", "Beli satu gratis satu (promo diskon) selalu menguntungkan lingkungan jika barangnya akhirnya kedaluwarsa sebelum sempat dipakai.", false, "Promo yang memicu pembelian berlebih sering berakhir menjadi sampah makanan atau limbah produk."],
+      ["SMA", "Minyak jelantah bekas rumah tangga dapat dikumpulkan dan diolah menjadi bahan bakar biodiesel atau sabun ramah lingkungan.", true, "Menyalurkan jelantah ke pengepul mencegah pencemaran air sekaligus menciptakan energi alternatif."],
+      ["SMA", "Konservasi satwa langka tidak penting selama manusia masih bisa beternak ayam dan sapi.", false, "Satwa liar menjaga keseimbangan rantai makanan, mengendalikan hama alami, dan menjaga kesehatan hutan."],
+      ["SMA", "Kertas karton kemasan paket belanja online sebaiknya dilipat rapi dan disalurkan ke pendaur ulang daripada dibakar.", true, "Kardus adalah salah satu material dengan tingkat keberhasilan daur ulang paling tinggi."],
+      ["SMA", "Kenaikan suhu malam hari di kota besar membuat penggunaan AC meningkat dan menciptakan lingkaran boros energi.", true, "Menambah vegetasi atap, pohon peneduh, dan cat reflektif membantu memutus siklus panas perkotaan."],
+      ["SMA", "Edukasi lingkungan di sekolah hanya berguna untuk mata pelajaran Biologi dan Geografi.", false, "Literasi lingkungan menyentuh ekonomi, teknologi, etika sosial, dan keputusan hidup setiap profesi."],
+      ["SMA", "Membaca label komposisi produk membantu konsumen menghindari bahan berbahaya seperti microbeads plastik pada sabun scrub.", true, "Microbeads terlalu kecil untuk disaring instalasi air sehingga langsung mencemari sungai dan laut."],
+      ["SMA", "Penggunaan botol air isi ulang berbahan aluminium atau stainless steel yang dirawat baik dapat menggantikan ribuan botol plastik sepanjang hidupnya.", true, "Kunci keberlanjutan bukan memiliki 10 tumbler koleksi, melainkan memakai 1–2 tumbler secara konsisten."],
+      ["SMA", "Kerusakan terumbu karang tidak berdampak pada keselamatan penduduk pesisir.", false, "Terumbu karang berfungsi sebagai pemecah ombak alami yang melindungi pantai dari erosi dan badai."],
+      ["SMA", "Membuat audit sampah pribadi selama satu minggu adalah cara efektif menyadarkan diri jenis sampah apa yang paling sering kita hasilkan.", true, "Apa yang bisa kita ukur, jauh lebih mudah untuk kita kurangi secara nyata."],
+      ["SMA", "Transisi menuju gaya hidup ramah lingkungan harus dilakukan secara ekstrem agar dianggap sah.", false, "Langkah kecil yang konsisten—seperti bawa tumbler, hemat listrik, dan habiskan makanan—jauh lebih bertahan lama."],
+      ["SMA", "Generasi muda yang kritis terhadap iklan konsumtif memiliki peran besar dalam mendorong industri lebih bertanggung jawab pada bumi.", true, "Permintaan pasar yang cerdas memaksa produsen beralih ke praktik yang lebih jujur dan lestari."],
+
+      // ==================== BATCH 3: SD (35 SOAL) ====================
+      ["SD", "Membuang sisa pensil warna yang patah ke tanah akan membuatnya tumbuh menjadi pohon baru.", false, "Pensil terbuat dari kayu yang sudah diolah dan mengandung cat; hanya biji tanaman hidup yang bisa tumbuh."],
+      ["SD", "Menjaga kebersihan selokan depan rumah membantu mencegah sarang nyamuk dan banjir saat hujan.", true, "Air yang mengalir lancar tidak akan menggenang menjadi tempat nyamuk bertelur."],
+      ["SD", "Menggunakan air bekas bilasan terakhir cucian untuk mengepel teras atau menyiram halaman adalah cara hemat air.", true, "Memakai ulang air bersih yang masih layak guna mengurangi pemborosan air harian."],
+      ["SD", "Membiarkan pintu kamar ber-AC terbuka sedikit tidak berpengaruh pada kerja mesin AC.", false, "Celah pintu membuat hawa dingin bocor keluar sehingga AC menyedot listrik lebih besar."],
+      ["SD", "Menyimpan bekal makanan di wadah bertutup rapat menjaga makanan tetap segar dan tidak perlu bungkus plastik tambahan.", true, "Kotak bekal pakai ulang adalah perlengkapan wajib seorang Eco Warrior cilik."],
+      ["SD", "Membuang kulit jeruk di halaman sekolah sembarangan akan langsung bersih seketika.", false, "Kulit buah butuh waktu membusuk, mengundang lalat, dan membuat lingkungan kotor jika tidak ditaruh di tempat sampah organik."],
+      ["SD", "Menonton TV bersama keluarga di satu ruangan lebih hemat listrik daripada menyalakan TV di setiap kamar.", true, "Selain hemat energi, berkumpul bersama juga mempererat kebersamaan keluarga."],
+      ["SD", "Batu baterai mainan yang sudah habis bisa dibakar agar tidak menumpuk.", false, "Baterai yang dibakar bisa meledak dan mengeluarkan gas beracun yang sangat berbahaya."],
+      ["SD", "Merawat tanaman di kelas dengan menyiramnya secara rutin melatih rasa tanggung jawab terhadap makhluk hidup.", true, "Tanaman di kelas juga membantu udara terasa lebih segar saat belajar."],
+      ["SD", "Mengambil banyak tisu hanya untuk mengeringkan dua tetes air di tangan adalah kebiasaan ramah lingkungan.", false, "Gunakan satu lembar tisu secukupnya atau keringkan tangan dengan saputangan kain."],
+      ["SD", "Ikan dan katak di sawah membantu petani memakan serangga pengganggu tanaman padi.", true, "Menjaga sawah bebas sampah dan racun berlebihan melindungi hewan-hewan penolong petani."],
+      ["SD", "Membuang sampah dari jendela mobil saat perjalanan tidak apa-apa karena nanti ada petugas yang menyapu jalan.", false, "Sampah dari jendela membahayakan pengendara lain, mengotori lingkungan, dan tidak menghargai petugas kebersihan."],
+      ["SD", "Memakai kembali kantong kertas hadiah yang masih rapi untuk membungkus kado lain membantu mengurangi sampah.", true, "Membuka kado dengan hati-hati membuat kertas atau kantongnya bisa dipakai lagi."],
+      ["SD", "Semakin banyak lampu yang menyala di rumah pada siang hari, semakin sehat rumah tersebut.", false, "Cahaya matahari alami dari jendela jauh lebih sehat bagi tubuh dan gratis tanpa listrik."],
+      ["SD", "Menghormati hewan liar dengan tidak melemparinya batu adalah bagian dari mencintai alam.", true, "Hewan liar memiliki peran masing-masing di alam dan berhak hidup tenang."],
+      ["SD", "Sampah plastik yang dibuang di gunung akan turun sendiri ke tempat sampah di kota.", false, "Sampah di gunung akan merusak keindahan alam dan membahayakan satwa gunung selama ratusan tahun."],
+      ["SD", "Membawa saputangan atau handuk kecil saat olahraga lebih baik daripada memakai banyak tisu sekali pakai.", true, "Handuk kecil mudah dicuci dan siap dipakai berkali-kali."],
+      ["SD", "Menyalakan komputer seharian penuh padahal hanya dipakai 30 menit adalah kebiasaan hemat energi.", false, "Matikan komputer atau atur mode tidur (sleep) jika tidak digunakan agar listrik tidak terbuang."],
+      ["SD", "Mengumpulkan kertas bekas yang satu sisinya masih kosong untuk kertas coretan matematika adalah ide cerdas.", true, "Kertas bekas satu sisi sangat berguna untuk latihan soal tanpa harus memakai kertas baru."],
+      ["SD", "Air laut bisa langsung dipakai menyiram semua tanaman di halaman rumah agar cepat subur.", false, "Kandungan garam yang tinggi pada air laut justru membuat sebagian besar tanaman darat layu dan mati."],
+      ["SD", "Memilih es krim dengan cone (contong renyah yang bisa dimakan) menghasilkan lebih sedikit sampah daripada wadah plastik.", true, "Kemasan yang bisa dimakan langsung tidak menyisakan sampah apa pun."],
+      ["SD", "Jika tempat sampah belum terlihat di dekat kita, kita boleh menjatuhkan bungkus permen di pojok tembok.", false, "Simpan dulu sampah kecil di saku atau tas sampai menemukan tempat sampah yang tepat."],
+      ["SD", "Menanam sayur sederhana seperti kangkung atau cabai di halaman rumah membantu keluarga mendapatkan makanan segar.", true, "Berkebun sendiri mengurangi perjalanan pengiriman makanan sekaligus melatih kesabaran."],
+      ["SD", "Akar pohon membantu menahan tanah agar tidak mudah longsor saat hujan deras.", true, "Menjaga pepohonan di lereng bukit sangat penting untuk keselamatan manusia dari bencana longsor."],
+      ["SD", "Menyikat gigi dengan air segelas lebih hemat dibandingkan membiarkan keran terus mengalir.", true, "Cukup satu gelas air untuk berkumur dan membilas sikat gigi sudah sangat bersih."],
+      ["SD", "Semua sampah yang sudah masuk truk sampah akan otomatis lenyap seperti sulap.", false, "Sebagian besar sampah menumpuk menggunung di TPA; mengurangi sampah dari rumah adalah cara terbaik."],
+      ["SD", "Menggunakan botol minum yang sama setiap hari ke sekolah tidak memalukan, melainkan membanggakan.", true, "Membawa tumbler adalah tanda kamu peduli pada kesehatan diri dan masa depan bumi."],
+      ["SD", "Menyalakan keran air panas hanya untuk mencuci satu sendok kecil adalah cara paling hemat energi.", false, "Air biasa dengan sabun sudah cukup untuk membersihkan alat makan sehari-hari."],
+      ["SD", "Kupu-kupu membantu bunga menghasilkan buah dan biji baru.", true, "Menanam tanaman berbunga di halaman rumah membantu kupu-kupu mendapatkan makanan."],
+      ["SD", "Membeli banyak jajanan lalu membuang separuhnya karena tidak suka adalah hal yang wajar.", false, "Cobalah membeli secukupnya agar makanan tidak terbuang sia-sia."],
+      ["SD", "Mematikan lampu kamar mandi segera setelah keluar adalah kebiasaan kecil yang berdampak besar.", true, "Lampu kamar mandi adalah salah satu lampu yang paling sering lupa dimatikan di rumah."],
+      ["SD", "Plastik pembungkus makanan ringan yang mengilap mudah hancur jika terkena air hujan.", false, "Kemasan mengilap berlapis plastik dan aluminium sangat tahan cuaca dan sulit terurai puluhan tahun."],
+      ["SD", "Meminjam buku di perpustakaan sekolah membantu mengurangi kebutuhan mencetak terlalu banyak buku baru.", true, "Satu buku di perpustakaan bisa dibaca oleh puluhan siswa secara bergantian."],
+      ["SD", "Menjaga kebersihan sungai dimulai dari tidak membuang sampah sekecil apa pun ke selokan rumah.", true, "Selokan rumah terhubung langsung dengan sungai dan akhirnya bermuara ke laut."],
+      ["SD", "Menjadi Eco Warrior berarti berani memulai kebiasaan baik dari diri sendiri tanpa menunggu disuruh.", true, "Kesadaran dari dalam diri membuat kita tetap peduli lingkungan di mana pun berada."],
+
+      // ==================== BATCH 3: SMP (35 SOAL) ====================
+      ["SMP", "Menggunakan wadah makan berbahan melamin retak atau plastik tergores parah untuk makanan panas tetap sepenuhnya aman.", false, "Wadah plastik atau melamin yang rusak dapat melepaskan partikel kimia saat terkena suhu tinggi; ganti dengan wadah aman."],
+      ["SMP", "Menjaga tekanan ban sepeda dan merawat rantai membuat bersepeda ke sekolah lebih ringan dan nyaman.", true, "Bersepeda adalah transportasi nol emisi yang juga meningkatkan kebugaran remaja."],
+      ["SMP", "Membeli pakaian hanya karena sedang viral lalu dipakai sekali saja merupakan pemicu utama limbah tekstil.", true, "Tanyakan pada diri sendiri apakah pakaian itu akan dipakai minimal 30 kali sebelum membelinya."],
+      ["SMP", "Menanam rumput sintetis plastik di seluruh halaman rumah membantu penyerapan air hujan sama baiknya dengan rumput asli.", false, "Rumput sintetis memanaskan permukaan, melepas mikroplastik, dan tidak mendukung kehidupan serangga tanah."],
+      ["SMP", "Mematikan Wi-Fi router atau mencabut stopkontak elektronik yang jarang dipakai saat bepergian jauh menghemat listrik rumah.", true, "Selain menghemat energi, mencabut perangkat saat bepergian juga meningkatkan keamanan dari korsleting."],
+      ["SMP", "Sisa kopi bubuk dan ampas teh bisa dimanfaatkan sebagai campuran kompos atau penghilang bau alami.", true, "Banyak sisa dapur memiliki manfaat kedua sebelum benar-benar dibuang."],
+      ["SMP", "Membungkus setiap buah yang sudah punya kulit alami (seperti pisang dan jeruk) dengan plastik wrap tambahan sangat diperlukan.", false, "Alam sudah memberi kulit pelindung terbaik; plastik tambahan pada buah berkulit hanya menciptakan sampah percuma."],
+      ["SMP", "Menggunakan fitur penghemat daya (battery saver) saat baterai cukup membantu mengurangi frekuensi pengisian listrik.", true, "Kebiasaan manajemen daya membuat komponen baterai gawai lebih awet bertahun-tahun."],
+      ["SMP", "Pohon bambu tumbuh jauh lebih cepat daripada pohon kayu keras sehingga bisa menjadi bahan alternatif yang ramah lingkungan.", true, "Bambu juga kuat menahan erosi tanah dan menyerap karbon dengan sangat baik."],
+      ["SMP", "Membuang sisa cat tembok atau tiner langsung ke tanah halaman aman karena akan terserap bumi.", false, "Cat dan pelarut kimia termasuk limbah B3 yang dapat meracuni air tanah dan sumur warga."],
+      ["SMP", "Membawa tas lipat kecil di dalam tas sekolah memudahkan kita menolak kantong plastik saat mendadak membeli barang.", true, "Kesiapan kecil seperti menyimpan tas lipat membuat aksi ramah lingkungan terasa mudah."],
+      ["SMP", "Menggunakan tangga untuk naik 1 atau 2 lantai lebih hemat energi dibanding memakai lift.", true, "Selain menghemat listrik gedung, naik tangga melatih kesehatan jantung dan kaki."],
+      ["SMP", "Sampah organik yang dibungkus rapat dalam kantong plastik hitam di TPA tetap membusuk dengan ramah lingkungan.", false, "Tanpa oksigen di dalam tumpukan plastik tertutup, pembusukan menghasilkan gas metana pemicu pemanasan global."],
+      ["SMP", "Mengatur lemari es agar tidak terlalu penuh sesak membantu sirkulasi udara dingin lebih efisien.", true, "Kulkas yang terlalu padat membuat mesin bekerja ekstra keras untuk menjaga suhu dingin."],
+      ["SMP", "Mencetak tiket atau struk belanja fisik padahal versi digital sudah diterima di aplikasi tetap menambah sampah kertas.", true, "Memilih struk dan tiket digital adalah langkah praktis mengurangi penggunaan kertas termal."],
+      ["SMP", "Kualitas tanah yang subur tidak membutuhkan keberadaan bakteri dan jamur tanah.", false, "Mikroorganisme tanah adalah pengurai utama yang mengubah bahan organik menjadi nutrisi tanaman."],
+      ["SMP", "Menghindari penggunaan sedotan sama sekali saat minum langsung dari gelas adalah pilihan paling sederhana bagi lingkungan.", true, "Jika tidak memiliki kebutuhan medis khusus, minum langsung dari gelas mengurangi jutaan sedotan tiap hari."],
+      ["SMP", "Membuka kulkas berulang kali sambil berpikir ingin makan apa tidak memengaruhi konsumsi listrik.", false, "Udara dingin cepat keluar setiap kali pintu dibuka; pikirkan dulu apa yang mau diambil sebelum membuka kulkas."],
+      ["SMP", "Kegiatan bersih-bersih pantai atau sungai (clean-up) melatih empati langsung terhadap dampak sampah manusia.", true, "Melihat langsung jenis sampah di alam membuat kita jauh lebih berhati-hati saat mengonsumsi barang."],
+      ["SMP", "Semua produk berlabel 'organik' pasti tidak memiliki kemasan plastik sama sekali.", false, "Produk organik tetap bisa dikemas plastik berlebih; tetap perhatikan kemasan saat berbelanja."],
+      ["SMP", "Memanfaatkan barang bekas sekolah untuk kerajinan yang benar-benar fungsional lebih baik daripada membuat pajangan yang akhirnya dibuang lagi.", true, "Daur ulang kreatif (upcycling) paling bermakna jika hasilnya benar-benar dipakai sehari-hari."],
+      ["SMP", "Menyetrika pakaian dalam jumlah banyak sekaligus jauh lebih hemat listrik dibanding menyetrika satu baju setiap hari.", true, "Pemanasan awal setrika memakan listrik paling besar, sehingga menyetrika sekaligus jauh lebih efisien."],
+      ["SMP", "Asap kendaraan bermotor tidak berpengaruh pada kesehatan tanaman di pinggir jalan.", false, "Debu dan gas polutan dapat menutup pori-pori daun (stomata) sehingga mengganggu fotosintesis tanaman."],
+      ["SMP", "Memilih buku catatan atau tisu yang memiliki sertifikat pengelolaan hutan lestari membantu mencegah deforestasi ilegal.", true, "Label pengelolaan hutan bertanggung jawab memastikan pohon yang ditebang ditanam kembali."],
+      ["SMP", "Membuang minyak goreng bekas ke selokan tidak masalah asal disiram air panas.", false, "Minyak akan kembali membeku saat dingin di dalam pipa dan membentuk gumpalan lemak penyumbat saluran."],
+      ["SMP", "Mengurangi kebiasaan membeli minuman gelas plastik berperekat (cup sealer) di luar sekolah mengurangi sampah plastik keras.", true, "Banyak kedai kini memperbolehkan pelanggan membawa tumbler sendiri, bahkan memberi potongan harga."],
+      ["SMP", "Air sumur yang jernih dan tidak berbau pasti 100% bebas dari bakteri dan pencemaran kimia.", false, "Beberapa bakteri dan zat kimia terlarut tidak terlihat mata sehingga air tetap perlu dimasak atau diuji."],
+      ["SMP", "Menjaga agar makanan tidak jatuh atau basi di tas sekolah mencegah pemborosan energi petani yang menanamnya.", true, "Di balik setiap butir nasi ada kerja keras petani, air, dan energi yang patut kita hargai."],
+      ["SMP", "Menggunakan sapu dan pengki untuk membersihkan lantai lebih hemat energi daripada menyalakan penyedot debu untuk kotoran ringan.", true, "Pilih alat manual untuk pekerjaan ringan agar pemakaian listrik tetap terjaga."],
+      ["SMP", "Kebakaran hutan hanya merugikan hewan, sedangkan ekonomi manusia tidak terdampak.", false, "Kabut asap mengganggu sekolah, penerbangan, kesehatan masyarakat, dan menimbulkan kerugian ekonomi besar."],
+      ["SMP", "Mengikuti ekstrakurikuler pecinta alam atau kader lingkungan (Adiwiyata) memperluas dampak positif kita di sekolah.", true, "Aksi bersama komunitas membuat gerakan peduli bumi lebih menyenangkan dan konsisten."],
+      ["SMP", "Menaruh makanan yang masih panas mengepul langsung ke dalam kulkas membuat kulkas lebih awet.", false, "Makanan panas memaksa mesin kulkas bekerja keras menurunkan suhu ruangan kulkas; tunggu hingga suhu ruang dulu."],
+      ["SMP", "Menggunakan kembali amplop atau map bekas untuk menyimpan dokumen pribadi membantu menghemat kertas dan plastik.", true, "Merawat map dan alat tulis agar awet bertahun-tahun adalah kebiasaan hemat sumber daya."],
+      ["SMP", "Lapisan ozon di atmosfer berfungsi melindungi makhluk hidup di bumi dari radiasi ultraviolet berbahaya matahari.", true, "Menghindari produk aerosol dan pendingin ilegal membantu menjaga lapisan ozon tetap pulih."],
+      ["SMP", "Kesadaran lingkungan bukan soal menjadi sempurna, tetapi soal terus belajar membuat pilihan yang lebih baik setiap hari.", true, "Setiap langkah kecil yang dilakukan dengan sadar adalah kemenangan bagi bumi."],
+
+      // ==================== BATCH 3: SMA (35 SOAL) ====================
+      ["SMA", "Prinsip 'polluter pays' dalam kebijakan lingkungan berarti pihak yang menghasilkan pencemaran wajib menanggung biaya pemulihannya.", true, "Aturan ini mendorong industri berinvestasi pada teknologi bersih daripada membuang limbah sembarangan."],
+      ["SMA", "Pengiriman paket belanja online dalam satu kotak gabungan jauh lebih rendah emisinya daripada memecah pesanan menjadi banyak paket terpisah.", true, "Menggabungkan pembelian dalam satu kali pengiriman menghemat kardus, plastik gelembung, dan bahan bakar kurir."],
+      ["SMA", "Energi nuklir menghasilkan asap karbon dioksida raksasa dari cerobongnya selama beroperasi normal.", false, "Pembangkit nuklir hampir tidak melepas CO2 saat beroperasi, namun tantangannya ada pada pengelolaan limbah radioaktif dan keamanan."],
+      ["SMA", "Konsep 'carbon offset' (membeli kredit penanaman pohon) tidak boleh dijadikan alasan untuk terus boros emisi tanpa berubah.", true, "Prioritas utama tetap mengurangi emisi secara langsung, bukan sekadar menebus rasa bersalah."],
+      ["SMA", "Ekosistem padang lamun (seagrass) di laut dangkal berperan besar menyerap karbon sekaligus menjadi tempat asuhan ikan kecil.", true, "Selain mangrove dan terumbu karang, padang lamun adalah penjaga penting kesehatan pesisir Indonesia."],
+      ["SMA", "Menggunakan pakaian berbahan serat alami seperti katun, linen, atau rami memudahkan penguraian kain di akhir masa pakainya dibanding poliester.", true, "Namun tetap utamakan memakai pakaian yang sudah dimiliki selama mungkin apa pun bahannya."],
+      ["SMA", "Kenaikan suhu global tidak berpengaruh terhadap penyebaran penyakit yang dibawa nyamuk seperti demam berdarah.", false, "Suhu yang lebih hangat dan perubahan pola hujan memperluas wilayah serta masa berkembang biak nyamuk pembawa penyakit."],
+      ["SMA", "Menjaga transparansi data kualitas udara dan air secara terbuka membantu masyarakat mengambil keputusan sehat setiap hari.", true, "Literasi data lingkungan memberdayakan warga untuk melindungi diri sekaligus mendorong perbaikan kebijakan."],
+      ["SMA", "Beralih ke kendaraan listrik otomatis menghapus seluruh emisi karbon jika listrik pengisiannya masih 100% dari pembangkit batu bara kotor.", false, "Kendaraan listrik lebih efisien, tetapi manfaat iklim maksimalnya baru tercapai jika diiringi transisi listrik energi terbarukan."],
+      ["SMA", "Menerapkan pola 'capsule wardrobe' (memilih sedikit pakaian yang mudah dipadupadankan dan awet) efektif menekan dampak industri fesyen.", true, "Gaya berpakaian yang cerdas tidak diukur dari penuhnya lemari, melainkan dari kualitas dan kesadaran memilih."],
+      ["SMA", "Pertanian regeneratif berfokus memulihkan kesehatan tanah agar mampu menyimpan lebih banyak air dan karbon secara alami.", true, "Tanah yang sehat mengurangi ketergantungan pada pupuk kimia sintetis dan lebih tahan kekeringan."],
+      ["SMA", "Sampah plastik yang dibuang di negara maju tidak pernah berakhir dikirim ke negara berkembang.", false, "Perdagangan limbah global sering memindahkan beban sampah ke negara berkembang, sehingga pengurangan plastik di hulu sangat krusial."],
+      ["SMA", "Menggunakan botol parfum, kosmetik, atau skincare sampai benar-benar habis sebelum membeli merek baru yang sedang tren mengurangi limbah kemasan.", true, "FOMO (takut ketinggalan tren) sering menjadi musuh utama gaya hidup berkelanjutan."],
+      ["SMA", "Konservasi air bukan hanya soal menutup keran, tetapi juga mengurangi 'air virtual' yang tersembunyi dalam makanan terbuang dan baju berlebih.", true, "Satu kilogram daging atau satu potong celana jeans menyembunyikan ribuan liter air dalam proses produksinya."],
+      ["SMA", "Penambangan nikel, litium, atau logam untuk teknologi hijau tidak memerlukan pengawasan lingkungan sama sekali.", false, "Teknologi bersih tetap membutuhkan praktik penambangan bertanggung jawab dan daur ulang baterai agar tidak merusak alam lokal."],
+      ["SMA", "Mencatat daftar belanja sebelum pergi ke supermarket membantu mencegah pembelian impulsif yang berujung menjadi sampah makanan.", true, "Perencanaan sederhana menghemat uang sekaligus mencegah makanan membusuk di kulkas."],
+      ["SMA", "Kearifan lokal masyarakat adat Indonesia—seperti hutan larangan dan sasi laut—terbukti efektif menjaga kelestarian ekosistem secara turun-temurun.", true, "Pengetahuan tradisional dan sains modern saling melengkapi dalam upaya konservasi."],
+      ["SMA", "Membuang limbah elektronik kecil seperti kabel rusak dan earphone ke tempat sampah biasa aman karena ukurannya kecil.", false, "Jutaan aksesori kecil yang menumpuk menyumbang logam berat beracun; kumpulkan dan salurkan ke dropbox e-waste."],
+      ["SMA", "Penggunaan AC dengan teknologi inverter umumnya lebih hemat energi dibanding AC standar untuk pemakaian jangka panjang.", true, "Teknologi inverter menyesuaikan kecepatan kompresor secara stabil tanpa sering mati-nyala yang boros daya."],
+      ["SMA", "Krisis iklim adalah masalah masa depan yang baru akan terasa 200 tahun lagi.", false, "Gelombang panas, rob pesisir, gagal panen, dan cuaca ekstrem sudah terjadi hari ini di sekitar kita."],
+      ["SMA", "Menolak plastik bubble wrap berlapis saat membeli barang tidak mudah pecah secara online membantu menekan sampah plastik.", true, "Kita bisa menulis catatan kepada penjual agar memakai kemasan kertas atau secukupnya saja."],
+      ["SMA", "Menjaga keseimbangan predator puncak (seperti harimau atau elang) di hutan penting agar populasi hewan pemakan tumbuhan tidak meledak dan merusak hutan.", true, "Fenomena ini disebut trofik kaskade—semua tingkat rantai makanan saling menjaga keseimbangan."],
+      ["SMA", "Menggunakan air minum kemasan sekali pakai saat rapat atau acara sekolah adalah satu-satunya cara yang praktis.", false, "Menyediakan galon isi ulang dan mengimbau peserta membawa tumbler jauh lebih hemat biaya dan minim sampah."],
+      ["SMA", "Pencemaran cahaya buatan di pantai tempat penyu bertelur dapat membingungkan tukik (anak penyu) sehingga berjalan menjauhi laut.", true, "Tukik mengandalkan cahaya alami bulan di permukaan laut sebagai penunjuk arah."],
+      ["SMA", "Mengaudit kebiasaan penggunaan listrik di rumah melalui catatan tagihan bulanan melatih literasi energi sekaligus pengelolaan keuangan.", true, "Hemat energi selalu memberi manfaat ganda: bumi lebih lega, dompet keluarga pun lebih hemat."],
+      ["SMA", "Produk daur ulang pasti selalu lebih boros energi daripada menambang bahan baku mentah baru dari alam.", false, "Mendaur ulang aluminium misalnya menghemat hingga 95% energi dibanding menambang dan mengolah bauksit baru."],
+      ["SMA", "Berpartisipasi dalam proyek sains warga (citizen science) seperti memantau burung lokal atau kualitas sungai membantu peneliti mengumpulkan data nyata.", true, "Pelajar SMA bisa berkontribusi langsung pada ilmu pengetahuan lingkungan lewat pengamatan sekitar."],
+      ["SMA", "Menghindari penggunaan wadah styrofoam untuk makanan berminyak dan panas melindungi kesehatan tubuh sekaligus lingkungan.", true, "Stirena dari styrofoam dapat berpindah ke makanan panas, sementara limbahnya mencemari lingkungan sangat lama."],
+      ["SMA", "Keberlanjutan (sustainability) hanya berbicara soal lingkungan tanpa peduli pada kesejahteraan sosial dan ekonomi manusia.", false, "Keberlanjutan sejati bertumpu pada tiga pilar yang seimbang: lingkungan, sosial, dan ekonomi."],
+      ["SMA", "Memilih moda transportasi kereta api untuk perjalanan antarkota umumnya menghasilkan emisi per penumpang jauh lebih rendah dibanding pesawat atau mobil pribadi.", true, "Transportasi berbasis rel adalah salah satu opsi perjalanan jarak menengah paling ramah iklim."],
+      ["SMA", "Menyebarkan informasi lingkungan yang akurat dan berbasis data di media sosial adalah bentuk kontribusi positif di era digital.", true, "Pastikan selalu memverifikasi sumber ilmiah sebelum membagikan fakta iklim agar tidak menyebar hoaks."],
+      ["SMA", "Menumpuk koleksi barang 'ramah lingkungan' seperti puluhan sedotan besi dan tote bag baru justru bertentangan dengan semangat keberlanjutan.", true, "Barang paling ramah lingkungan adalah barang yang sudah ada di rumahmu dan terus kamu pakai."],
+      ["SMA", "Pengelolaan sampah organik menggunakan maggot (larva lalat BSF) dapat mengurai sampah makanan jauh lebih cepat sekaligus menjadi pakan ternak bernilai tinggi.", true, "Inovasi biokonversi ini semakin banyak diterapkan oleh komunitas dan sekolah di Indonesia."],
+      ["SMA", "Keadilan iklim menyoroti bahwa kelompok masyarakat yang paling sedikit menghasilkan emisi sering kali paling parah terdampak bencana iklim.", true, "Empati terhadap sesama manusia adalah alasan kuat mengapa aksi iklim menyangkut nilai kemanusiaan."],
+      ["SMA", "Kesadaran diri sebagai Eco Warrior tumbuh saat kita berhenti merasa 'hanya satu orang' dan mulai bertanggung jawab atas jejak kita sendiri.", true, "Perubahan besar peradaban selalu dimulai dari individu yang sadar lalu bergerak bersama."],
+      // Tambahan Tahap 3A: soal baru; indeks bank lama dipertahankan.
+      ["SD", "Bayangan benda di bawah sinar matahari dapat berubah panjang dari pagi hingga siang.", true, "Posisi tampak Matahari berubah sepanjang hari sehingga sudut datang cahaya dan panjang bayangan ikut berubah."],
+      ["SD", "Magnet biasa dapat menarik semua benda yang terbuat dari logam, termasuk aluminium.", false, "Magnet biasa kuat menarik bahan feromagnetik seperti besi; aluminium tidak tertarik kuat oleh magnet biasa."],
+      ["SMP", "Pada tekanan udara yang lebih rendah, air murni dapat mendidih pada suhu lebih rendah daripada di permukaan laut.", true, "Air mendidih ketika tekanan uapnya menyamai tekanan lingkungan. Tekanan yang lebih rendah membuat titik didih turun."],
+      ["SMP", "Bunyi dapat merambat melalui ruang hampa udara tanpa medium apa pun.", false, "Bunyi merupakan gelombang mekanik yang memerlukan medium seperti udara, air, atau benda padat."],
+      ["SMA", "Katalis mempercepat tercapainya kesetimbangan kimia tanpa mengubah konstanta kesetimbangan pada suhu tetap.", true, "Katalis menyediakan jalur reaksi dengan energi aktivasi lebih rendah untuk reaksi maju dan balik."]
+    ];
+
+    // =========================================================================
+    // STATE & DOM
+    // =========================================================================
+    const state = {
+      selectedLevel: "ALL",
+      selectedCount: "10",
+      soundOn: true,
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answered: false,
+      history: [],
+      reviewFilter: "all"
+    };
+
+    const STORAGE_KEY = "eco_warrior_fakta_mitos_v1";
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio API untuk efek suara ringan (tanpa file eksternal)
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.09);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, gamesPlayed: 0 };
+        return JSON.parse(raw);
+      } catch {
+        return { bestScore: 0, gamesPlayed: 0 };
+      }
+    }
+
+    function saveStats(newScore) {
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      if (newScore > stats.bestScore) stats.bestScore = newScore;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+      renderStats();
+    }
+
+    function renderStats() {
+      const stats = loadStats();
+      $("bestScoreText").textContent = stats.bestScore;
+      $("gamesPlayedText").textContent = stats.gamesPlayed;
+    }
+
+    function initBankInfo() {
+      const counts = { SD: 0, SMP: 0, SMA: 0 };
+      BANK_SOAL.forEach(([lvl]) => { if (counts[lvl] !== undefined) counts[lvl]++; });
+      const total = BANK_SOAL.length;
+
+      $("bankBadges").innerHTML = `
+        <span class="pill">📚 Total: ${total} Soal</span>
+        <span class="pill">🌱 SD: ${counts.SD}</span>
+        <span class="pill">🌿 SMP: ${counts.SMP}</span>
+        <span class="pill">🌳 SMA: ${counts.SMA}</span>
+      `;
+      $("cnt-ALL").textContent = `${total} soal campuran`;
+      $("cnt-SD").textContent = `${counts.SD} soal dasar`;
+      $("cnt-SMP").textContent = `${counts.SMP} soal menengah`;
+      $("cnt-SMA").textContent = `${counts.SMA} soal lanjutan`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      ["startScreen", "gameScreen", "resultScreen"].forEach((s) => {
+        $(s).classList.toggle("active", s === id);
+      });
+      $("homeBtn").style.display = id === "startScreen" ? "none" : "inline-block";
+    }
+
+    function startGame() {
+      const pool = state.selectedLevel === "ALL"
+        ? BANK_SOAL
+        : BANK_SOAL.filter((q) => q[0] === state.selectedLevel);
+
+      const shuffled = MT.prioritize(shuffle(pool),x=>String(BANK_SOAL.indexOf(x)));
+      const limit = state.selectedCount === "MAX"
+        ? shuffled.length
+        : Math.min(Number(state.selectedCount), shuffled.length);
+
+      state.deck = shuffled.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen("gameScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = state.deck[state.index];
+      const total = state.deck.length;
+      state.answered = false;
+
+      $("hudProgress").textContent = `${state.index + 1} / ${total}`;
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${(state.index / total) * 100}%`;
+
+      const tag = $("qLevelTag");
+      tag.textContent = `Jenjang ${q[0]}`;
+      tag.className = `level-tag level-${q[0]}`;
+
+      $("qNumber").textContent = `Soal #${state.index + 1}`;
+      $("qText").textContent = q[1];
+
+      const btnF = $("btnFakta");
+      const btnM = $("btnMitos");
+      btnF.disabled = false;
+      btnM.disabled = false;
+      btnF.classList.remove("picked-correct", "picked-wrong");
+      btnM.classList.remove("picked-correct", "picked-wrong");
+
+      $("feedbackBox").className = "feedback-box";
+      $("nextWrap").classList.remove("show");
+      $("nextBtn").textContent = state.index === total - 1
+        ? "Lihat Hasil Akhir 🏆"
+        : "Lanjut Soal Berikutnya ➜";
+    }
+
+    function submitAnswer(userChoice) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const [level, statement, correctAnswer, explanation] = state.deck[state.index];
+      const isRight = userChoice === correctAnswer;
+
+      let gained = 0;
+      if (isRight) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = 10 + Math.min((state.streak - 1) * 2, 10);
+        state.score += gained;
+      } else {
+        state.streak = 0;
+      }
+
+      MT.record(String(BANK_SOAL.indexOf(state.deck[state.index])),isRight,state.score);state.history.push({
+        level,
+        statement,
+        userChoice,
+        correctAnswer,
+        explanation,
+        isRight
+      });
+
+      playTone(isRight);
+
+      const btnF = $("btnFakta");
+      const btnM = $("btnMitos");
+      btnF.disabled = true;
+      btnM.disabled = true;
+
+      const pickedBtn = userChoice ? btnF : btnM;
+      pickedBtn.classList.add(isRight ? "picked-correct" : "picked-wrong");
+
+      const fb = $("feedbackBox");
+      fb.className = `feedback-box show ${isRight ? "correct" : "wrong"}`;
+      $("feedbackHeadline").textContent = isRight
+        ? `🎉 Tepat! Jawabannya memang ${correctAnswer ? "FAKTA" : "MITOS"}.`
+        : `💡 Kurang tepat! Jawabannya adalah ${correctAnswer ? "FAKTA" : "MITOS"}.`;
+      $("feedbackPoints").textContent = isRight ? `+${gained} poin` : "+0 poin";
+      $("feedbackDesc").textContent = explanation;
+
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextWrap").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.deck.length;
+      const wrong = total - state.correctCount;
+      const acc = Math.round((state.correctCount / total) * 100);
+
+      saveStats(state.score);
+
+      let emoji = "🌱";
+      let title = "Tunas Eco Warrior";
+      let sub = "Awal yang baik! Baca pembahasan di bawah untuk memperkuat insting sainsmu.";
+      if (acc >= 90) {
+        emoji = "🏆";
+        title = "Master Eco Warrior";
+        sub = "Luar biasa! Pemahaman literasi sains dan kepedulian bumimu sangat tajam.";
+      } else if (acc >= 75) {
+        emoji = "🌿";
+        title = "Ksatria Bumi";
+        sub = "Hebat! Sebagian besar fakta dan mitos sains berhasil kamu taklukkan.";
+      } else if (acc >= 55) {
+        emoji = "🌍";
+        title = "Penjaga Lingkungan";
+        sub = "Cukup mantap! Sedikit latihan lagi kamu siap naik ke level Ksatria Bumi.";
+      }
+
+      $("rankEmoji").textContent = emoji;
+      $("rankTitle").textContent = title;
+      $("rankSub").textContent = sub;
+      $("resScore").textContent = state.score;
+      $("resAcc").textContent = `${acc}%`;
+      $("resRatio").textContent = `${state.correctCount} / ${wrong}`;
+      $("resBestStreak").textContent = `🔥 ${state.bestStreak}`;
+
+      state.reviewFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderReview();
+      showScreen("resultScreen");
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isRight)
+        : state.history;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="review-item ok"><div class="review-q">🎯 Sempurna! Tidak ada jawaban yang salah di sesi ini.</div></div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => `
+        <div class="review-item ${item.isRight ? "ok" : "bad"}">
+          <div class="review-meta">
+            <strong>[${item.level}]</strong> •
+            Jawabanmu: <strong>${item.userChoice ? "FAKTA" : "MITOS"}</strong> •
+            Kunci: <strong>${item.correctAnswer ? "FAKTA" : "MITOS"}</strong>
+            ${item.isRight ? "✅" : "❌"}
+          </div>
+          <div class="review-q">${idx + 1}. ${item.statement}</div>
+          <div class="review-exp">💡 ${item.explanation}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("#levelOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.querySelectorAll("#countOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = btn.dataset.count;
+      });
+    });
+
+    $("startBtn").addEventListener("click", startGame);
+    $("btnFakta").addEventListener("click", () => submitAnswer(true));
+    $("btnMitos").addEventListener("click", () => submitAnswer(false));
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("replayBtn").addEventListener("click", startGame);
+    $("backMenuBtn").addEventListener("click", () => showScreen("startScreen"));
+    $("homeBtn").addEventListener("click", () => showScreen("startScreen"));
+
+    $("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggle").textContent = state.soundOn ? "🔊 Suara" : "🔇 Bisukan";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("gameScreen").classList.contains("active")) return;
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        if (key === "f" || e.key === "ArrowLeft") submitAnswer(true);
+        if (key === "m" || e.key === "ArrowRight") submitAnswer(false);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    initBankInfo();
+    renderStats();
+  
+const MT = (()=>{
+ const key='sln.mastery.v1.13'; let data={items:{},attempts:0,correct:0,best:0},available=true;
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&x.items)data=x;}catch(e){available=false;}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch(e){available=false;}};
+ const id=(l,x)=>l+':'+BANK[l].indexOf(x);
+ const wordId=(l,x)=>l+':'+BANK[l].findIndex(y=>y.w===x.w&&y.h===x.h);
+ const known=()=>[];
+ const levels=()=>[...new Set(BANK_SOAL.map(q=>q[0]))].map(l=>({name:({SD1:'SD 1–3',SD2:'SD 4–6',SMA:'SMA/SMK'})[l]||l,ids:BANK_SOAL.flatMap((q,i)=>q[0]===l?[String(i)]:[])}));
+ const ids=()=>levels().flatMap(x=>x.ids);
+ const mastered=()=>[...new Set([...known(),...Object.keys(data.items).filter(k=>data.items[k].ok)])].filter(k=>ids().includes(k));
+ const prioritize=(arr,keyFn)=>{const m=new Set(mastered());return arr.slice().sort((a,b)=>Number(m.has(keyFn(a)))-Number(m.has(keyFn(b))));};
+ function render(){const el=document.getElementById('sln-mastery-panel');if(!el)return;const all=ids(),m=new Set(mastered()),done=new Set([...m,...Object.keys(data.items)]);let count=all.filter(k=>done.has(k)).length;const pct=all.length?Math.round(m.size/all.length*100):0;el.querySelector('[data-metrics]').textContent=`Dikerjakan ${count}/${all.length} · Dikuasai ${m.size} (${pct}%) · Akurasi ${data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—'} · Rekor baru ${data.best}`;el.querySelector('progress').max=all.length||1;el.querySelector('progress').value=m.size;el.querySelector('[data-levels]').textContent=levels().map(l=>l.name+': '+l.ids.filter(k=>m.has(k)).length+'/'+l.ids.length).join(' · ');el.querySelector('[data-storage]').textContent=available?'Progres lokal; akurasi dihitung sejak pembaruan.':'Penyimpanan lokal tidak tersedia; progres hanya sementara.';}
+ function record(k,ok,score,skip=false){if(!ids().includes(k))return;const x=data.items[k]||{ok:false};x.ok=x.ok||!!ok;data.items[k]=x;if(!skip){data.attempts++;if(ok)data.correct++;}data.best=Math.max(data.best,Number(score)||0);save();render();}
+ const panel=document.createElement('section');panel.id='sln-mastery-panel';panel.setAttribute('aria-label','Progres pembelajaran');panel.innerHTML='<strong>Progres pembelajaran</strong><p data-metrics></p><progress value="0" max="1" aria-label="Penguasaan soal"></progress><p data-levels></p><small data-storage></small>';const host=document.querySelector('.app')||document.querySelector('main')||document.body;host.append(panel);queueMicrotask(render);
+ return {id,wordId,record,prioritize,mastered};
+})();
+</script>
+</body>
+</html>
