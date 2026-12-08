@@ -50,17 +50,17 @@ const SECTIONS = Object.freeze([
   {
     id: "pengertian",
     label: "Pengertian",
-    description: "Ruang untuk definisi, ruang lingkup, dan istilah utama bidang literasi ini.",
+    description: "Kenali makna literasi, kemampuan yang dikembangkan, dan contoh penerapannya di sekolah.",
   },
   {
     id: "latar-belakang-tujuan",
     label: "Latar Belakang dan Tujuan",
-    description: "Ruang untuk konteks program, kebutuhan, sasaran, dan tujuan implementasi.",
+    description: "Pahami alasan pengembangan literasi serta tujuan pembelajaran bagi siswa dan guru.",
   },
   {
     id: "modul-juknis",
     label: "Modul dan Juknis",
-    description: "Ruang untuk modul, petunjuk teknis, serta dokumen pendukung pelaksanaan.",
+    description: "Panduan bagi guru untuk mempersiapkan, melaksanakan, dan melaporkan proyek literasi.",
   },
   {
     id: "kelas",
