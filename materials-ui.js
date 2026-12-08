@@ -3,7 +3,8 @@
 const data=globalThis.SLNMaterialsData;
 const guides=globalThis.SLNTeacherGuides;
 const editorial=globalThis.SLNEditorial;
-const ids=new Set(["pengertian","latar-belakang-tujuan","modul-juknis"]);
+const catalog=globalThis.SLNCourseCatalog;
+const ids=new Set(["pengertian","latar-belakang-tujuan","modul-juknis","kelas","proyek"]);
 const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
 const put=(p,...children)=>{p.append(...children);return p;};
 const section=(parent,title,intro)=>{const x=el("section","mat-section");x.append(el("h4","mat-heading",title));if(intro)x.append(el("p","mat-copy",intro));parent.append(x);return x;};
@@ -14,11 +15,23 @@ const contact=parent=>{const x=section(parent,"Butuh arahan lebih lanjut?","Salw
 const narrative=(parent,paragraphs)=>{const block=el("div","mat-narrative");paragraphs.forEach(p=>block.append(el("p","",p)));parent.append(block);};
 const drawing=(parent,id,key,caption)=>{const source=globalThis.SLNIllustrations[id]?.[key];if(!source)return;const fig=el("figure","mat-drawing");const image=el("div","mat-svg");image.innerHTML=source;fig.append(image,el("figcaption","",caption));parent.append(fig);};
 const visualFlow=(parent,steps)=>{const list=el("ol","mat-visual-flow");steps.forEach(([title,desc],i)=>list.append(put(el("li",""),el("span","mat-flow-number",String(i+1)),put(el("div",""),el("strong","",title),el("p","",desc)))));parent.append(list);};
+function renderCourses(root,id){
+const c=catalog[id];
+narrative(section(root,"Dari kelas menuju proyek"),[c.intro,"Bapak/Ibu dapat mengikuti kelas secara mandiri atau bersama siswa sesuai arahan konsultan. Urutan berikut adalah rekomendasi belajar, bukan syarat teknis yang mengunci kelas berikutnya. Ikuti kelas yang termasuk fasilitas paket sekolah."]);
+const list=el("ol","mat-course-roadmap");let number=0;
+const card=(course,extra)=>{const item=el("li","mat-course-item");const marker=el("span","mat-course-marker",extra?"＋":String(++number).padStart(2,"0"));const body=el("article","mat-course-card");const thumb=el("a","mat-course-thumb");thumb.href=course.url;thumb.target="_blank";thumb.rel="noopener noreferrer";thumb.setAttribute("aria-label","Buka kelas "+course.title);const fallback=el("div","mat-course-fallback",course.title);fallback.hidden=true;const img=el("img","");img.alt="Sampul kelas "+course.title;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.addEventListener("error",()=>{img.hidden=true;fallback.hidden=false;},{once:true});img.src=course.image;thumb.append(img,fallback);const desc=el("div","mat-course-copy");desc.append(el("p","mat-kicker",extra?course.extra:"URUTAN BELAJAR "+number),el("h5","",course.title),el("p","mat-course-package","Tag paket LMS: "+course.packages),el("p","mat-course-description",course.description));links(desc,[["Buka kelas di Nyalaakademi",course.url]]);body.append(thumb,desc);item.append(marker,body);return item;};
+c.courses.filter(x=>!x.extra).forEach(x=>list.append(card(x,false)));section(root,"Urutan belajar yang disarankan").append(list);
+const extra=c.courses.filter(x=>x.extra);if(extra.length){const more=el("ol","mat-course-roadmap mat-course-extra");extra.forEach(x=>more.append(card(x,true)));section(root,"Kelas pengayaan","Kelas ini dapat dimanfaatkan pada tahap yang disebutkan di bawah, sesuai fasilitas sekolah.").append(more);}
+if(c.note)narrative(section(root,"Catatan ketersediaan kelas"),[c.note]);
+const access=section(root,"Cara mengakses kelas","Gunakan akun Nyalaakademi yang sesuai dan kode voucher apabila diperlukan. Jika fasilitas belum muncul, hubungi Salwa agar sekolah memperoleh arahan akses yang tepat.");visualFlow(access,[["Masuk ke Nyalaakademi","Gunakan akun peserta sesuai mekanisme akses yang diinformasikan konsultan."],["Pastikan fasilitas kelas","Jika diperlukan, klaim voucher yang diberikan kepada sekolah."],["Buka kelas sesuai urutan","Gunakan tautan langsung pada sampul atau judul kelas di atas."]]);links(access,[["Masuk Nyalaakademi","https://nyalaakademi.nyalanesia.id/web/login"],["Klaim voucher","https://nyalaakademi.nyalanesia.id/en/elearning/voucher"],["Kelas saya","https://nyalaakademi.nyalanesia.id/en/slides/all?my=1"]]);
+}
+function projectClasses(parent,id,i){const c=catalog[id];const matching=c.projectClasses[i].map(n=>c.courses.find(x=>x.id===n)).filter(Boolean);const wrap=el("div","mat-project-class");wrap.append(el("h6","mat-rule-heading","Bekal kelas yang relevan"),el("p","mat-copy","Pelajari materi berikut sesuai fasilitas paket sekolah. Daftar ini merupakan rekomendasi untuk membantu persiapan proyek."));links(wrap,matching.map(x=>[x.title,x.url]));parent.append(wrap);}
 function render(root,id,menu){
 root.replaceChildren();const d=data[id];if(!d||!ids.has(menu))return;
 const e=editorial[id];
-const hero=el("header","mat-hero");hero.append(el("p","mat-kicker",e.name.toUpperCase()),el("h4","mat-title",menu==="pengertian"?e.headline:menu==="latar-belakang-tujuan"?"Mengapa "+e.name+" penting dikembangkan?":"Panduan pelaksanaan "+e.name));root.append(hero);
-if(menu==="pengertian"){
+const hero=el("header","mat-hero");hero.append(el("p","mat-kicker",e.name.toUpperCase()),el("h4","mat-title",menu==="pengertian"?e.headline:menu==="latar-belakang-tujuan"?"Mengapa "+e.name+" penting dikembangkan?":menu==="kelas"?"Urutan belajar "+e.name:menu==="proyek"?"Panduan praktik "+e.name:"Panduan pelaksanaan "+e.name));root.append(hero);
+if(menu==="kelas"){renderCourses(root,id);
+}else if(menu==="pengertian"){
 drawing(root,id,"concept","Ilustrasi konsep pembelajaran, bukan dokumentasi peserta.");
 narrative(section(root,"Memahami "+e.name),e.intro);
 grid(section(root,"Kemampuan yang dikembangkan"),d.concepts);
@@ -39,10 +52,14 @@ grid(roles,[["Guru koordinator","Mengatur pelaksanaan, menghubungkan tim sekolah
 const overview=section(root,"Kenali proyek yang dapat dilaksanakan di sekolah Bapak/Ibu","Setiap proyek memiliki peserta dan hasil akhir yang berbeda. Bacalah keterangan berikut untuk mengetahui kegiatan yang sesuai dengan jenjang dan fasilitas sekolah. Proyek yang bersifat opsional tidak wajib dilaksanakan.");
 const routes=el("div","mat-route-map");
 d.projects.forEach((p,i)=>{const g=guides[id][i];const item=el("article","mat-route-card");item.append(el("p","mat-kicker","JALUR "+(i+1)),el("h5","",p.title),el("p","",g.audience),el("p","mat-route-output",p.output));routes.append(item);});overview.append(routes);
+if(menu==="modul-juknis"){
+narrative(section(root,"Cara menggunakan panduan ini"),["Mulailah dengan membaca gambaran program dan fasilitas sekolah. Menu Kelas menunjukkan urutan pembelajaran yang disarankan. Setelah memperoleh bekal, buka menu Proyek untuk membaca instruksi pelaksanaan secara lengkap, termasuk contoh, pembagian tugas, ketentuan teknis dan persiapan pelaporan."]);
+d.projects.forEach((p,i)=>{const article=el("article","mat-project");article.append(el("h5","mat-project-title",p.title));visualFlow(article,p.steps.map(([name,desc])=>[name,desc]));if(p.rules.length){const dl=el("dl","mat-rules");p.rules.forEach(([name,desc])=>dl.append(put(el("div",""),el("dt","",name),el("dd","",desc))));article.append(dl);}overview.append(article);});
+}else{
 d.projects.forEach((p,i)=>{
 const g=guides[id][i];const article=el("article","mat-project");
 article.append(el("p","mat-kicker","JALUR "+String(i+1).padStart(2,"0")),el("h5","mat-project-title",p.title),el("p","mat-audience",g.audience));
-article.append(put(el("div","mat-output"),el("span","mat-kicker","HASIL AKHIR PROGRAM"),el("p","",p.output)));
+article.append(put(el("div","mat-output"),el("span","mat-kicker","HASIL AKHIR PROGRAM"),el("p","",p.output)));projectClasses(article,id,i);
 const sample=put(el("figure","mat-sample"),el("figcaption","mat-kicker","CONTOH ILUSTRATIF — BUKAN KETENTUAN WAJIB"));
 const visual=el("div","mat-sample-visual");g.example.forEach((x,j)=>visual.append(put(el("div","mat-sample-row"),el("span","mat-sample-index",String(j+1).padStart(2,"0")),el("span","",x))));sample.append(visual);article.append(sample);drawing(article,id,"project"+i,"Sketsa contoh hasil kegiatan. Bukan format baku atau dokumentasi resmi.");
 article.append(el("h6","mat-rule-heading","Sebelum memulai"));bullets(article,g.prep);
@@ -55,6 +72,7 @@ article.append(el("h6","mat-rule-heading","Informasi dan hasil yang perlu disiap
 article.append(el("p","mat-report-note","Ikuti mekanisme pelaporan yang diinformasikan konsultan program. Jangan mengirim data pribadi peserta melalui kanal publik."));
 article.append(el("h6","mat-rule-heading","Pertanyaan yang sering diajukan"));const faq=el("dl","mat-faq");g.faq.forEach(([q,a])=>faq.append(put(el("div",""),el("dt","",q),el("dd","",a))));article.append(faq);
 links(article,p.links);overview.append(article);});
+}
 links(section(root,"Akses pembelajaran","Informasi akses kelas dan mekanisme pengumpulan proyek disampaikan oleh konsultan program."),[["Nyalanesia / Nyalaakademi","https://nyalanesia.id/"]]);
 }
 contact(root);

@@ -65,12 +65,12 @@ const SECTIONS = Object.freeze([
   {
     id: "kelas",
     label: "Kelas",
-    description: "Ruang untuk materi kelas, aktivitas pembelajaran, dan sumber pendamping.",
+    description: "Urutan belajar yang disarankan, deskripsi kelas, dan akses langsung ke Nyalaakademi.",
   },
   {
     id: "proyek",
     label: "Proyek",
-    description: "Ruang untuk pilihan proyek, tahapan kerja, kriteria, dan contoh keluaran.",
+    description: "Panduan praktik untuk mendampingi siswa, dari persiapan hingga hasil dan pelaporan.",
   },
   {
     id: "pengumpulan-proyek",
