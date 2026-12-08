@@ -26,7 +26,21 @@
           <strong>SLN Workspace</strong>
         </div>
         <p class="menu-context">Ruang Implementasi Literasi</p>
-        <time id="workspace-clock" class="menu-clock" aria-label="Waktu saat ini"></time>
+        <div class="menu-right">
+          <button
+            id="fullscreen-toggle"
+            class="fullscreen-toggle"
+            type="button"
+            aria-label="Aktifkan layar penuh"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path>
+            </svg>
+            <span>Layar penuh</span>
+          </button>
+          <time id="workspace-clock" class="menu-clock" aria-label="Waktu saat ini"></time>
+        </div>
       </header>
 
       <main class="desktop">
@@ -62,8 +76,8 @@
                 id="maximize-window"
                 class="window-control maximize-control"
                 type="button"
-                aria-label="Perbesar jendela"
-                title="Perbesar"
+                aria-label="Buka layar penuh"
+                title="Layar penuh"
               ><span aria-hidden="true"></span></button>
             </div>
             <div class="window-heading">
