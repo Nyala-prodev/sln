@@ -1,0 +1,93 @@
+(() => {
+const ACCESS_PASSWORD = "SLN2026";
+
+const LITERACY_AREAS = Object.freeze([
+  {
+    id: "baca-tulis",
+    name: "Literasi Baca Tulis",
+    shortName: "Baca Tulis",
+    accent: "blue",
+    icon: "book",
+  },
+  {
+    id: "numerasi",
+    name: "Literasi Numerasi",
+    shortName: "Numerasi",
+    accent: "yellow",
+    icon: "calculator",
+  },
+  {
+    id: "digital",
+    name: "Literasi Digital",
+    shortName: "Digital",
+    accent: "blue",
+    icon: "laptop",
+  },
+  {
+    id: "sains",
+    name: "Literasi Sains",
+    shortName: "Sains",
+    accent: "yellow",
+    icon: "flask",
+  },
+  {
+    id: "budaya-kewargaan",
+    name: "Literasi Budaya dan Kewargaan",
+    shortName: "Budaya",
+    accent: "blue",
+    icon: "landmark",
+  },
+  {
+    id: "finansial",
+    name: "Literasi Finansial",
+    shortName: "Finansial",
+    accent: "yellow",
+    icon: "wallet",
+  },
+]);
+
+const SECTIONS = Object.freeze([
+  {
+    id: "pengertian",
+    label: "Pengertian",
+    description: "Ruang untuk definisi, ruang lingkup, dan istilah utama bidang literasi ini.",
+  },
+  {
+    id: "latar-belakang-tujuan",
+    label: "Latar Belakang dan Tujuan",
+    description: "Ruang untuk konteks program, kebutuhan, sasaran, dan tujuan implementasi.",
+  },
+  {
+    id: "modul-juknis",
+    label: "Modul dan Juknis",
+    description: "Ruang untuk modul, petunjuk teknis, serta dokumen pendukung pelaksanaan.",
+  },
+  {
+    id: "kelas",
+    label: "Kelas",
+    description: "Ruang untuk materi kelas, aktivitas pembelajaran, dan sumber pendamping.",
+  },
+  {
+    id: "proyek",
+    label: "Proyek",
+    description: "Ruang untuk pilihan proyek, tahapan kerja, kriteria, dan contoh keluaran.",
+  },
+  {
+    id: "pengumpulan-proyek",
+    label: "Pengumpulan Proyek",
+    description: "Ruang untuk petunjuk pengumpulan, format berkas, dan status kiriman proyek.",
+  },
+  {
+    id: "poster-implementasi",
+    label: "Poster Implementasi",
+    description: "Ruang untuk poster, materi publikasi, dan dokumentasi visual implementasi.",
+  },
+  {
+    id: "tools-implementasi",
+    label: "Tools Implementasi Literasi",
+    description: "Ruang untuk perangkat bantu, templat, serta tautan pendukung implementasi.",
+  },
+]);
+
+globalThis.SLN_DATA = Object.freeze({ ACCESS_PASSWORD, LITERACY_AREAS, SECTIONS });
+})();

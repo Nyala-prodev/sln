@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta
+      name="description"
+      content="Workspace Sistem Literasi Nasional untuk enam bidang literasi."
+    >
+    <title>SLN Workspace</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="workspace-shell">
+      <header class="menu-bar" aria-label="Bilah menu">
+        <div class="menu-brand">
+          <span class="brand-token" aria-hidden="true">SLN</span>
+          <strong>SLN Workspace</strong>
+        </div>
+        <p class="menu-context">Ruang Implementasi Literasi</p>
+        <time id="workspace-clock" class="menu-clock" aria-label="Waktu saat ini"></time>
+      </header>
+
+      <main class="desktop">
+        <section class="desktop-intro" aria-labelledby="desktop-title">
+          <p class="desktop-kicker">Sistem Literasi Nasional</p>
+          <h1 id="desktop-title">Ruang Implementasi Literasi</h1>
+          <p>Pilih satu bidang pada dock untuk membuka materi.</p>
+        </section>
+
+        <section
+          id="material-window"
+          class="material-window"
+          aria-labelledby="window-title"
+          hidden
+        >
+          <header class="window-bar">
+            <div class="window-controls" aria-label="Kontrol jendela">
+              <button
+                id="close-window"
+                class="window-control close-control"
+                type="button"
+                aria-label="Tutup jendela"
+                title="Tutup"
+              ><span aria-hidden="true"></span></button>
+              <button
+                id="minimize-window"
+                class="window-control minimize-control"
+                type="button"
+                aria-label="Minimalkan jendela"
+                title="Minimalkan"
+              ><span aria-hidden="true"></span></button>
+              <button
+                id="maximize-window"
+                class="window-control maximize-control"
+                type="button"
+                aria-label="Perbesar jendela"
+                title="Perbesar"
+              ><span aria-hidden="true"></span></button>
+            </div>
+            <div class="window-heading">
+              <h2 id="window-title">Materi Literasi</h2>
+            </div>
+            <span class="window-meta">SLN</span>
+          </header>
+
+          <div class="window-body">
+            <nav
+              id="section-tabs"
+              class="section-tabs"
+              role="tablist"
+              aria-label="Bagian materi"
+              aria-orientation="vertical"
+            ></nav>
+
+            <article
+              id="section-panel"
+              class="section-panel"
+              role="tabpanel"
+              tabindex="0"
+            >
+              <div class="content-heading">
+                <div>
+                  <p id="panel-area" class="panel-area"></p>
+                  <h3 id="panel-title"></h3>
+                </div>
+                <span id="placeholder-badge" class="placeholder-badge">Konten belum tersedia</span>
+              </div>
+
+              <div id="placeholder-content">
+                <div class="empty-state">
+                  <div class="empty-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" role="img">
+                      <path d="M17 12h22l9 9v31H17z"></path>
+                      <path d="M39 12v10h9M24 31h17M24 39h17"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="empty-kicker">Ruang materi</p>
+                    <h4>Bagian ini siap diisi</h4>
+                    <p id="panel-description"></p>
+                  </div>
+                </div>
+
+                <p class="content-note">
+                  Materi resmi dapat ditempatkan di bagian ini tanpa mengubah struktur navigasi.
+                </p>
+              </div>
+
+              <div id="games-root" class="games-root" hidden></div>
+            </article>
+          </div>
+        </section>
+
+        <nav class="main-dock" aria-label="Bidang literasi">
+          <button class="dock-item" type="button" data-area-id="baca-tulis" aria-label="Literasi Baca Tulis" aria-pressed="false">
+            <span class="dock-icon accent-blue" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <path d="M13 16c8-2 14 0 19 5v31c-5-5-11-7-19-5z"></path>
+                <path d="M51 16c-8-2-14 0-19 5v31c5-5 11-7 19-5z"></path>
+                <path d="M19 25h7M19 32h7M38 25h7M38 32h7"></path>
+              </svg>
+            </span>
+            <span class="dock-label">Baca Tulis</span>
+          </button>
+
+          <button class="dock-item" type="button" data-area-id="numerasi" aria-label="Literasi Numerasi" aria-pressed="false">
+            <span class="dock-icon accent-yellow" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <rect x="14" y="9" width="36" height="46" rx="7"></rect>
+                <path d="M21 17h22v9H21zM22 35h4M30 35h4M38 35h4M22 43h4M30 43h4M38 43h4"></path>
+              </svg>
+            </span>
+            <span class="dock-label">Numerasi</span>
+          </button>
+
+          <button class="dock-item" type="button" data-area-id="digital" aria-label="Literasi Digital" aria-pressed="false">
+            <span class="dock-icon accent-blue" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <rect x="12" y="13" width="40" height="30" rx="4"></rect>
+                <path d="M7 49h50M26 49l2-6h8l2 6M22 25h8l-4 7h8"></path>
+              </svg>
+            </span>
+            <span class="dock-label">Digital</span>
+          </button>
+
+          <button class="dock-item" type="button" data-area-id="sains" aria-label="Literasi Sains" aria-pressed="false">
+            <span class="dock-icon accent-yellow" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <path d="M25 10h14M28 10v15L16 47a5 5 0 0 0 4 7h24a5 5 0 0 0 4-7L36 25V10"></path>
+                <path d="M22 43h20M25 36h14"></path>
+              </svg>
+            </span>
+            <span class="dock-label">Sains</span>
+          </button>
+
+          <button class="dock-item" type="button" data-area-id="budaya-kewargaan" aria-label="Literasi Budaya dan Kewargaan" aria-pressed="false">
+            <span class="dock-icon accent-blue" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <path d="M8 23h48L32 9zM13 27h38M16 27v20M27 27v20M37 27v20M48 27v20M10 48h44v7H10z"></path>
+              </svg>
+            </span>
+            <span class="dock-label">Budaya</span>
+          </button>
+
+          <button class="dock-item" type="button" data-area-id="finansial" aria-label="Literasi Finansial" aria-pressed="false">
+            <span class="dock-icon accent-yellow" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <path d="M12 18h34a7 7 0 0 1 7 7v28H12a6 6 0 0 1-6-6V19a8 8 0 0 1 8-8h31"></path>
+                <path d="M39 31h18v13H39a6 6 0 0 1 0-13zM44 37h1"></path>
+              </svg>
+            </span>
+            <span class="dock-label">Finansial</span>
+          </button>
+
+        </nav>
+      </main>
+    </div>
+
+    <dialog
+      id="password-dialog"
+      class="password-dialog"
+      aria-labelledby="password-title"
+      aria-describedby="password-description"
+    >
+      <form id="password-form" method="dialog" novalidate>
+        <div class="dialog-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <rect x="13" y="27" width="38" height="28" rx="8"></rect>
+            <path d="M21 27v-8a11 11 0 0 1 22 0v8M32 38v7"></path>
+          </svg>
+        </div>
+        <p class="dialog-kicker">Akses materi</p>
+        <h2 id="password-title">Masukkan password</h2>
+        <p id="password-description" class="dialog-description"></p>
+
+        <label for="password-input">Password</label>
+        <div class="password-field">
+          <input
+            id="password-input"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            aria-describedby="password-help password-error"
+            required
+          >
+          <button id="toggle-password" type="button" aria-label="Tampilkan password">
+            <span class="eye-label">Lihat</span>
+          </button>
+        </div>
+        <p id="password-error" class="form-error" role="status" aria-live="polite" hidden></p>
+        <p id="password-help" class="form-help">
+          Gerbang ini untuk presentasi. Dokumen rahasia memerlukan autentikasi server.
+        </p>
+
+        <div class="dialog-actions">
+          <button id="cancel-password" class="button-secondary" type="button">Batal</button>
+          <button class="button-primary" type="submit">Buka Materi</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="data.mjs"></script>
+    <script src="games.mjs"></script>
+    <script src="games-ui.mjs"></script>
+    <script src="app.mjs"></script>
+  </body>
+</html>
