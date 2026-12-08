@@ -1,0 +1,4831 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pola &amp; Logika Angka — Literasi Numerasi (320 Soal)</title>
+  <style>
+    :root {
+      --bg-1: #dbeafe;
+      --bg-2: #f8fafc;
+      --bg-3: #e0e7ff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #bfdbfe;
+      --accent: #0284c7;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(29, 78, 216, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(29, 78, 216, 0.18);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* START SCREEN */
+    .hero-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.24rem;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .bank-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 0 9px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .best-bar {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .best-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #eff6ff;
+    }
+
+    /* GAME SCREEN */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .hud-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hud-item strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .level-SD1, .level-SD2, .level-SD { background: #dcfce7; color: #166534; }
+    .level-SMP { background: #dbeafe; color: #1e40af; }
+    .level-SMA { background: #fef3c7; color: #92400e; }
+
+    .q-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .scenario-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      background: #dbeafe;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.07rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.56;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .q-prompt {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* OPTIONS GRID */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 13px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(29, 78, 216, 0.12);
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .option-btn:hover:not(:disabled) .option-key {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.56;
+      transform: none;
+    }
+
+    .option-btn.picked-correct {
+      opacity: 1 !important;
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .option-btn.picked-correct .option-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .option-btn.picked-wrong {
+      opacity: 1 !important;
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    .option-btn.picked-wrong .option-key {
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    .option-btn.reveal-right {
+      opacity: 0.98 !important;
+      border-color: var(--ok);
+      border-style: dashed;
+      background: var(--ok-bg);
+    }
+
+    .option-btn.reveal-right .option-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-desc {
+      font-size: 0.93rem;
+      line-height: 1.52;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* RESULT SCREEN */
+    .result-hero {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rank-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .rank-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .result-actions .primary-btn {
+      margin-top: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left-color: var(--ok); }
+    .review-item.bad { border-left-color: var(--bad); }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 620px) {
+      .hud, .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .q-text {
+        font-size: 1.01rem;
+      }
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* SLN Design System v1 — standalone visual layer */
+:root{--sln-accent:#245eaa;--sln-dark:#194479;--sln-soft:#e1edff;--sln-bg:#f5f9ff;--sln-ink:#17243b;--sln-muted:#526178;--sln-line:#d9e2ef;--sln-shadow:0 5px 0 #dfe6ef,0 12px 28px #20304a0c;--primary:var(--sln-accent);--primary-dark:var(--sln-dark);--primary-light:var(--sln-soft);--primary-soft:var(--sln-soft);--text:var(--sln-ink);--text-muted:var(--sln-muted);--radius:20px;--border:var(--sln-line)}
+body{background:linear-gradient(145deg,var(--sln-soft),var(--sln-bg) 45%,#fff);color:var(--sln-ink);font-family:Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;min-width:0}
+button,input,select{font-family:inherit} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sln-accent);outline-offset:3px} button{touch-action:manipulation} 
+body{padding:20px 12px 36px}.app{max-width:880px;border:1px solid var(--sln-line);border-radius:20px;box-shadow:var(--sln-shadow)}.topbar{background:linear-gradient(125deg,var(--sln-dark),var(--sln-accent));padding:16px 20px}.brand h1{font-size:1.15rem;line-height:1.3}.brand-icon{border:1px solid #ffffff55;border-radius:12px}.brand p{font-size:.8rem}.screen{padding:22px}.hero-box{background:linear-gradient(125deg,var(--sln-soft),var(--sln-bg));border:1px solid var(--sln-line);border-radius:18px;position:relative;overflow:hidden}.hero-box h2{color:var(--sln-dark);font-size:1.4rem}.hero-box p{color:var(--sln-muted)}.pill{border-color:var(--sln-line);color:var(--sln-dark)}.choice-card{border-color:var(--sln-line);border-radius:14px;min-height:58px}.choice-card.selected{background:var(--sln-soft);border-color:var(--sln-accent);box-shadow:0 0 0 2px var(--sln-soft)}.primary-btn{background:var(--sln-accent);box-shadow:0 4px 0 var(--sln-dark);border-radius:14px;min-height:48px}.secondary-btn{border-color:var(--sln-line);min-height:44px}.hud-item,.stat-card,.best-bar{border-color:var(--sln-line);border-radius:14px;background:var(--sln-bg)}.progress-fill{background:var(--sln-accent)}.progress-wrap{background:var(--sln-soft)}.question-card{border-color:var(--sln-line);border-radius:18px;background:var(--sln-bg)}.q-text{color:var(--sln-ink);overflow-wrap:anywhere}.scenario-label,.feed-label,.topic-tag,.clue-label,.domino-label{background:var(--sln-soft);color:var(--sln-dark)}.option-btn,.decision-btn,.phenomenon-btn,.impact-btn,.verdict-btn{min-height:48px;border-radius:14px}.option-btn:not(:disabled),.decision-btn:not(:disabled),.phenomenon-btn:not(:disabled),.impact-btn:not(:disabled),.verdict-btn:not(:disabled){border-color:var(--sln-line)}.result-hero{border-radius:18px}.icon-btn{min-height:40px}.sln-emblem{width:80px;height:80px;float:right;margin:0 0 10px 12px;filter:drop-shadow(0 3px 0 #24304b15)}@media(max-width:550px){body{padding:10px 8px 24px}.screen{padding:15px}.topbar{padding:12px}.hero-box h2{font-size:1.15rem}.sln-emblem{width:58px;height:58px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-item{min-width:0}.options-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-card{min-width:0}.brand h1{font-size:1rem}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>#sln-mastery-panel{margin:16px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#17243b;font:14px/1.5 system-ui,sans-serif}#sln-mastery-panel p{margin:6px 0}#sln-mastery-panel progress{width:100%;height:12px;accent-color:var(--primary,#3356bd)}#sln-mastery-panel small{color:#475569}</style></head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🔢</div>
+        <div>
+          <h1>Pola &amp; Logika Angka</h1>
+          <p>SLN Mini Games · Literasi Numerasi • Pola, Relasi &amp; Penalaran</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" type="button" title="Suara">🔊 Suara</button>
+        <button id="homeBtn" class="icon-btn" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box"><svg viewBox="0 0 180 76" width="180" height="76" role="img" aria-label="Ilustrasi pola angka"><rect x="2" y="2" width="176" height="72" rx="14" fill="#dbeafe"/><g fill="#1d4ed8"><rect x="12" y="17" width="34" height="42" rx="9"/><rect x="52" y="17" width="34" height="42" rx="9"/><rect x="92" y="17" width="34" height="42" rx="9"/><rect x="132" y="17" width="34" height="42" rx="9" fill="#f59e0b"/></g><g font-size="21" font-weight="bold" text-anchor="middle" fill="white"><text x="29" y="45">2</text><text x="69" y="45">4</text><text x="109" y="45">8</text><text x="149" y="45">?</text></g></svg>
+        <h2>Temukan Pola, Pecahkan Tantangan Angka!</h2>
+        <p>Temukan aturan bilangan, pecahkan persoalan rasio, barisan, fungsi dan logika melalui <strong>320 tantangan numerasi</strong> dari SD hingga SMA/SMK.</p>
+        <div class="bank-badges" id="bankBadges"></div>
+      </div>
+
+      <div class="section-label">1. Pilih Jenjang</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="choice-card selected" data-level="ALL" type="button">
+          <strong>🌐 Semua Jenjang</strong>
+          <span id="cnt-ALL">320 soal campuran</span>
+        </button>
+        <button class="choice-card" data-level="SD1" type="button"><strong>🌱 SD 1–3</strong><span id="cnt-SD1">80 soal</span></button>
+<button class="choice-card" data-level="SD2" type="button"><strong>🌿 SD 4–6</strong><span id="cnt-SD2">80 soal</span></button>
+        <button class="choice-card" data-level="SMP" type="button">
+          <strong>🌿 SMP</strong>
+          <span id="cnt-SMP">80 soal menengah</span>
+        </button>
+        <button class="choice-card" data-level="SMA" type="button">
+          <strong>🌳 SMA/SMK</strong>
+          <span id="cnt-SMA">80 soal lanjutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Pilih Jumlah Soal per Sesi</div>
+      <div class="option-grid" id="countOptions">
+        <button class="choice-card selected" data-count="10" type="button">
+          <strong>⚡ 10 Soal</strong>
+          <span>Main cepat (~4 menit)</span>
+        </button>
+        <button class="choice-card" data-count="20" type="button">
+          <strong>🎯 20 Soal</strong>
+          <span>Latihan standar</span>
+        </button>
+        <button class="choice-card" data-count="35" type="button">
+          <strong>🔥 35 Soal</strong>
+          <span>Tantangan penuh</span>
+        </button>
+        <button class="choice-card" data-count="MAX" type="button">
+          <strong>🏆 Semua Tersedia</strong>
+          <span>Mode maraton</span>
+        </button>
+      </div>
+
+      <div class="best-bar">
+        <span>🏅 Skor Tertinggi: <strong id="bestScoreText">0</strong></span>
+        <span>✅ Pernah benar: <strong id="masteredText">0 / 320</strong></span>
+        <span>🔢 Sesi Selesai: <strong id="gamesPlayedText">0</strong></span>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">🔢 Mulai Misi Pola &amp; Logika Angka</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <small>Progres</small>
+          <strong id="hudProgress">1 / 10</strong>
+        </div>
+        <div class="hud-item">
+          <small>Skor</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Streak</small>
+          <strong id="hudStreak">🔥 0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Benar</small>
+          <strong id="hudCorrect">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span id="qLevelTag" class="level-tag level-SD">Jenjang SD</span>
+          <span id="qNumber" class="q-number">Soal #1</span>
+        </div>
+        <div class="scenario-label">🔢 Tantangan Pola &amp; Logika:</div>
+        <div id="qText" class="q-text">Memuat tantangan...</div>
+        <div class="q-prompt">⬇️ Pilih hasil perhitungan paling tepat di bawah ini:</div>
+      </div>
+
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+        <div class="feedback-title">
+          <span id="feedbackHeadline"></span>
+          <span id="feedbackPoints"></span>
+        </div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="primary-btn" type="button">Lanjut Soal Berikutnya ➜</button>
+      </div>
+
+      <div class="shortcut-hint">Pintasan keyboard: <strong>1–4 / A–D</strong> = Pilih Jawaban • <strong>Enter / Spasi</strong> = Lanjut</div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankEmoji" class="rank-emoji">🔢</div>
+        <div id="rankTitle" class="rank-title">Master Pola Angka</div>
+        <div id="rankSub" class="rank-sub">Luar biasa! Kamu mampu menemukan pola dan menalar hubungan antarangka.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <small>Skor Akhir</small>
+          <strong id="resScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Akurasi</small>
+          <strong id="resAcc">0%</strong>
+        </div>
+        <div class="stat-card">
+          <small>Benar / Salah</small>
+          <strong id="resRatio">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Streak Terbaik</small>
+          <strong id="resBestStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="replayBtn" class="primary-btn" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <button id="backMenuBtn" class="secondary-btn" type="button">⚙️ Ganti Pengaturan</button>
+      </div>
+
+      <div class="review-header">
+        <h3>📝 Ulasan Pola &amp; Langkah Penyelesaian</h3>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Salah Saja</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL: 320 POLA & LOGIKA ANGKA
+    // (80 per jenjang)
+    // Format: [jenjang, pertanyaan, [jawabanBenar, pengecoh1, pengecoh2, pengecoh3], pembahasan]
+    // Catatan: Opsi ke-0 selalu jawaban benar; saat ditampilkan urutannya diacak otomatis.
+    // =========================================================================
+    const BANK_SOAL = [
+  [
+    "SD1",
+    "Lengkapi pola: 3, 5, 7, 9, …",
+    [
+      "11",
+      "12",
+      "10",
+      "13"
+    ],
+    "Setiap bilangan bertambah 2. Jadi 9 + 2 = 11."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 3, 6, 9, 12, …",
+    [
+      "15",
+      "16",
+      "14",
+      "17"
+    ],
+    "Setiap bilangan bertambah 3. Jadi 12 + 3 = 15."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 3, 8, 13, 18, …",
+    [
+      "23",
+      "24",
+      "22",
+      "25"
+    ],
+    "Setiap bilangan bertambah 5. Jadi 18 + 5 = 23."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 10, 20, 30, 40, …",
+    [
+      "50",
+      "54",
+      "46",
+      "58"
+    ],
+    "Setiap bilangan bertambah 10. Jadi 40 + 10 = 50."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 43, 42, 41, 40, …",
+    [
+      "39",
+      "42",
+      "36",
+      "45"
+    ],
+    "Kurangi 1 dari setiap bilangan. Hasilnya 39."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 43, 41, 39, 37, …",
+    [
+      "35",
+      "37",
+      "33",
+      "39"
+    ],
+    "Kurangi 2 dari setiap bilangan. Hasilnya 35."
+  ],
+  [
+    "SD1",
+    "Di setiap meja ada 3 buku. Ada 4 meja. Berapa buku semuanya?",
+    [
+      "12",
+      "13",
+      "11",
+      "14"
+    ],
+    "Empat kelompok berisi 3: 4 × 3 = 12."
+  ],
+  [
+    "SD1",
+    "Pola manik-manik berulang: merah, biru, kuning. Jika pola diulang 3 kali, ada berapa manik-manik biru?",
+    [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "Setiap ulangan memiliki satu manik biru. Ada 3 ulangan."
+  ],
+  [
+    "SD1",
+    "Rina memiliki 11 stiker. Setiap hari ia mendapat 2 stiker tambahan. Berapa stiker setelah 3 hari?",
+    [
+      "17",
+      "18",
+      "16",
+      "19"
+    ],
+    "11 + 3 × 2 = 17."
+  ],
+  [
+    "SD1",
+    "Bilangan yang hilang: 3, 7, …, 15, 19.",
+    [
+      "11",
+      "12",
+      "10",
+      "13"
+    ],
+    "Pola naik 4. 7 + 4 = 11."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 4, 6, 8, 10, …",
+    [
+      "12",
+      "13",
+      "11",
+      "14"
+    ],
+    "Setiap bilangan bertambah 2. Jadi 10 + 2 = 12."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 4, 7, 10, 13, …",
+    [
+      "16",
+      "17",
+      "15",
+      "18"
+    ],
+    "Setiap bilangan bertambah 3. Jadi 13 + 3 = 16."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 4, 9, 14, 19, …",
+    [
+      "24",
+      "26",
+      "22",
+      "28"
+    ],
+    "Setiap bilangan bertambah 5. Jadi 19 + 5 = 24."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 20, 30, 40, 50, …",
+    [
+      "60",
+      "65",
+      "55",
+      "70"
+    ],
+    "Setiap bilangan bertambah 10. Jadi 50 + 10 = 60."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 46, 45, 44, 43, …",
+    [
+      "42",
+      "45",
+      "39",
+      "48"
+    ],
+    "Kurangi 1 dari setiap bilangan. Hasilnya 42."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 46, 44, 42, 40, …",
+    [
+      "38",
+      "41",
+      "35",
+      "44"
+    ],
+    "Kurangi 2 dari setiap bilangan. Hasilnya 38."
+  ],
+  [
+    "SD1",
+    "Di setiap meja ada 4 buku. Ada 4 meja. Berapa buku semuanya?",
+    [
+      "16",
+      "17",
+      "15",
+      "18"
+    ],
+    "Empat kelompok berisi 4: 4 × 4 = 16."
+  ],
+  [
+    "SD1",
+    "Pola manik-manik berulang: merah, biru, kuning. Jika pola diulang 4 kali, ada berapa manik-manik biru?",
+    [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "Setiap ulangan memiliki satu manik biru. Ada 4 ulangan."
+  ],
+  [
+    "SD1",
+    "Rina memiliki 12 stiker. Setiap hari ia mendapat 2 stiker tambahan. Berapa stiker setelah 3 hari?",
+    [
+      "18",
+      "19",
+      "17",
+      "20"
+    ],
+    "12 + 3 × 2 = 18."
+  ],
+  [
+    "SD1",
+    "Bilangan yang hilang: 4, 8, …, 16, 20.",
+    [
+      "12",
+      "13",
+      "11",
+      "14"
+    ],
+    "Pola naik 4. 8 + 4 = 12."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 5, 7, 9, 11, …",
+    [
+      "13",
+      "14",
+      "12",
+      "15"
+    ],
+    "Setiap bilangan bertambah 2. Jadi 11 + 2 = 13."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 5, 8, 11, 14, …",
+    [
+      "17",
+      "18",
+      "16",
+      "19"
+    ],
+    "Setiap bilangan bertambah 3. Jadi 14 + 3 = 17."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 5, 10, 15, 20, …",
+    [
+      "25",
+      "27",
+      "23",
+      "29"
+    ],
+    "Setiap bilangan bertambah 5. Jadi 20 + 5 = 25."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 30, 40, 50, 60, …",
+    [
+      "70",
+      "75",
+      "65",
+      "80"
+    ],
+    "Setiap bilangan bertambah 10. Jadi 60 + 10 = 70."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 49, 48, 47, 46, …",
+    [
+      "45",
+      "48",
+      "42",
+      "51"
+    ],
+    "Kurangi 1 dari setiap bilangan. Hasilnya 45."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 49, 47, 45, 43, …",
+    [
+      "41",
+      "44",
+      "38",
+      "47"
+    ],
+    "Kurangi 2 dari setiap bilangan. Hasilnya 41."
+  ],
+  [
+    "SD1",
+    "Di setiap meja ada 5 buku. Ada 4 meja. Berapa buku semuanya?",
+    [
+      "20",
+      "21",
+      "19",
+      "22"
+    ],
+    "Empat kelompok berisi 5: 4 × 5 = 20."
+  ],
+  [
+    "SD1",
+    "Pola manik-manik berulang: merah, biru, kuning. Jika pola diulang 5 kali, ada berapa manik-manik biru?",
+    [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "Setiap ulangan memiliki satu manik biru. Ada 5 ulangan."
+  ],
+  [
+    "SD1",
+    "Rina memiliki 13 stiker. Setiap hari ia mendapat 2 stiker tambahan. Berapa stiker setelah 3 hari?",
+    [
+      "19",
+      "20",
+      "18",
+      "21"
+    ],
+    "13 + 3 × 2 = 19."
+  ],
+  [
+    "SD1",
+    "Bilangan yang hilang: 5, 9, …, 17, 21.",
+    [
+      "13",
+      "14",
+      "12",
+      "15"
+    ],
+    "Pola naik 4. 9 + 4 = 13."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 6, 8, 10, 12, …",
+    [
+      "14",
+      "15",
+      "13",
+      "16"
+    ],
+    "Setiap bilangan bertambah 2. Jadi 12 + 2 = 14."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 6, 9, 12, 15, …",
+    [
+      "18",
+      "19",
+      "17",
+      "20"
+    ],
+    "Setiap bilangan bertambah 3. Jadi 15 + 3 = 18."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 6, 11, 16, 21, …",
+    [
+      "26",
+      "28",
+      "24",
+      "30"
+    ],
+    "Setiap bilangan bertambah 5. Jadi 21 + 5 = 26."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 40, 50, 60, 70, …",
+    [
+      "80",
+      "86",
+      "74",
+      "92"
+    ],
+    "Setiap bilangan bertambah 10. Jadi 70 + 10 = 80."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 52, 51, 50, 49, …",
+    [
+      "48",
+      "52",
+      "44",
+      "56"
+    ],
+    "Kurangi 1 dari setiap bilangan. Hasilnya 48."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 52, 50, 48, 46, …",
+    [
+      "44",
+      "47",
+      "41",
+      "50"
+    ],
+    "Kurangi 2 dari setiap bilangan. Hasilnya 44."
+  ],
+  [
+    "SD1",
+    "Di setiap meja ada 6 buku. Ada 4 meja. Berapa buku semuanya?",
+    [
+      "24",
+      "26",
+      "22",
+      "28"
+    ],
+    "Empat kelompok berisi 6: 4 × 6 = 24."
+  ],
+  [
+    "SD1",
+    "Pola manik-manik berulang: merah, biru, kuning. Jika pola diulang 6 kali, ada berapa manik-manik biru?",
+    [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "Setiap ulangan memiliki satu manik biru. Ada 6 ulangan."
+  ],
+  [
+    "SD1",
+    "Rina memiliki 14 stiker. Setiap hari ia mendapat 2 stiker tambahan. Berapa stiker setelah 3 hari?",
+    [
+      "20",
+      "21",
+      "19",
+      "22"
+    ],
+    "14 + 3 × 2 = 20."
+  ],
+  [
+    "SD1",
+    "Bilangan yang hilang: 6, 10, …, 18, 22.",
+    [
+      "14",
+      "15",
+      "13",
+      "16"
+    ],
+    "Pola naik 4. 10 + 4 = 14."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 7, 9, 11, 13, …",
+    [
+      "15",
+      "16",
+      "14",
+      "17"
+    ],
+    "Setiap bilangan bertambah 2. Jadi 13 + 2 = 15."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 7, 10, 13, 16, …",
+    [
+      "19",
+      "20",
+      "18",
+      "21"
+    ],
+    "Setiap bilangan bertambah 3. Jadi 16 + 3 = 19."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 7, 12, 17, 22, …",
+    [
+      "27",
+      "29",
+      "25",
+      "31"
+    ],
+    "Setiap bilangan bertambah 5. Jadi 22 + 5 = 27."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 50, 60, 70, 80, …",
+    [
+      "90",
+      "97",
+      "83",
+      "104"
+    ],
+    "Setiap bilangan bertambah 10. Jadi 80 + 10 = 90."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 55, 54, 53, 52, …",
+    [
+      "51",
+      "55",
+      "47",
+      "59"
+    ],
+    "Kurangi 1 dari setiap bilangan. Hasilnya 51."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 55, 53, 51, 49, …",
+    [
+      "47",
+      "50",
+      "44",
+      "53"
+    ],
+    "Kurangi 2 dari setiap bilangan. Hasilnya 47."
+  ],
+  [
+    "SD1",
+    "Di setiap meja ada 7 buku. Ada 4 meja. Berapa buku semuanya?",
+    [
+      "28",
+      "30",
+      "26",
+      "32"
+    ],
+    "Empat kelompok berisi 7: 4 × 7 = 28."
+  ],
+  [
+    "SD1",
+    "Pola manik-manik berulang: merah, biru, kuning. Jika pola diulang 7 kali, ada berapa manik-manik biru?",
+    [
+      "7",
+      "8",
+      "6",
+      "9"
+    ],
+    "Setiap ulangan memiliki satu manik biru. Ada 7 ulangan."
+  ],
+  [
+    "SD1",
+    "Rina memiliki 15 stiker. Setiap hari ia mendapat 2 stiker tambahan. Berapa stiker setelah 3 hari?",
+    [
+      "21",
+      "22",
+      "20",
+      "23"
+    ],
+    "15 + 3 × 2 = 21."
+  ],
+  [
+    "SD1",
+    "Bilangan yang hilang: 7, 11, …, 19, 23.",
+    [
+      "15",
+      "16",
+      "14",
+      "17"
+    ],
+    "Pola naik 4. 11 + 4 = 15."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 8, 10, 12, 14, …",
+    [
+      "16",
+      "17",
+      "15",
+      "18"
+    ],
+    "Setiap bilangan bertambah 2. Jadi 14 + 2 = 16."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 8, 11, 14, 17, …",
+    [
+      "20",
+      "21",
+      "19",
+      "22"
+    ],
+    "Setiap bilangan bertambah 3. Jadi 17 + 3 = 20."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 8, 13, 18, 23, …",
+    [
+      "28",
+      "30",
+      "26",
+      "32"
+    ],
+    "Setiap bilangan bertambah 5. Jadi 23 + 5 = 28."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 60, 70, 80, 90, …",
+    [
+      "100",
+      "108",
+      "92",
+      "116"
+    ],
+    "Setiap bilangan bertambah 10. Jadi 90 + 10 = 100."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 58, 57, 56, 55, …",
+    [
+      "54",
+      "58",
+      "50",
+      "62"
+    ],
+    "Kurangi 1 dari setiap bilangan. Hasilnya 54."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 58, 56, 54, 52, …",
+    [
+      "50",
+      "54",
+      "46",
+      "58"
+    ],
+    "Kurangi 2 dari setiap bilangan. Hasilnya 50."
+  ],
+  [
+    "SD1",
+    "Di setiap meja ada 8 buku. Ada 4 meja. Berapa buku semuanya?",
+    [
+      "32",
+      "34",
+      "30",
+      "36"
+    ],
+    "Empat kelompok berisi 8: 4 × 8 = 32."
+  ],
+  [
+    "SD1",
+    "Pola manik-manik berulang: merah, biru, kuning. Jika pola diulang 8 kali, ada berapa manik-manik biru?",
+    [
+      "8",
+      "9",
+      "7",
+      "10"
+    ],
+    "Setiap ulangan memiliki satu manik biru. Ada 8 ulangan."
+  ],
+  [
+    "SD1",
+    "Rina memiliki 16 stiker. Setiap hari ia mendapat 2 stiker tambahan. Berapa stiker setelah 3 hari?",
+    [
+      "22",
+      "23",
+      "21",
+      "24"
+    ],
+    "16 + 3 × 2 = 22."
+  ],
+  [
+    "SD1",
+    "Bilangan yang hilang: 8, 12, …, 20, 24.",
+    [
+      "16",
+      "17",
+      "15",
+      "18"
+    ],
+    "Pola naik 4. 12 + 4 = 16."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 9, 11, 13, 15, …",
+    [
+      "17",
+      "18",
+      "16",
+      "19"
+    ],
+    "Setiap bilangan bertambah 2. Jadi 15 + 2 = 17."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 9, 12, 15, 18, …",
+    [
+      "21",
+      "22",
+      "20",
+      "23"
+    ],
+    "Setiap bilangan bertambah 3. Jadi 18 + 3 = 21."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 9, 14, 19, 24, …",
+    [
+      "29",
+      "31",
+      "27",
+      "33"
+    ],
+    "Setiap bilangan bertambah 5. Jadi 24 + 5 = 29."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 70, 80, 90, 100, …",
+    [
+      "110",
+      "119",
+      "101",
+      "128"
+    ],
+    "Setiap bilangan bertambah 10. Jadi 100 + 10 = 110."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 61, 60, 59, 58, …",
+    [
+      "57",
+      "61",
+      "53",
+      "65"
+    ],
+    "Kurangi 1 dari setiap bilangan. Hasilnya 57."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 61, 59, 57, 55, …",
+    [
+      "53",
+      "57",
+      "49",
+      "61"
+    ],
+    "Kurangi 2 dari setiap bilangan. Hasilnya 53."
+  ],
+  [
+    "SD1",
+    "Di setiap meja ada 9 buku. Ada 4 meja. Berapa buku semuanya?",
+    [
+      "36",
+      "39",
+      "33",
+      "42"
+    ],
+    "Empat kelompok berisi 9: 4 × 9 = 36."
+  ],
+  [
+    "SD1",
+    "Pola manik-manik berulang: merah, biru, kuning. Jika pola diulang 9 kali, ada berapa manik-manik biru?",
+    [
+      "9",
+      "10",
+      "8",
+      "11"
+    ],
+    "Setiap ulangan memiliki satu manik biru. Ada 9 ulangan."
+  ],
+  [
+    "SD1",
+    "Rina memiliki 17 stiker. Setiap hari ia mendapat 2 stiker tambahan. Berapa stiker setelah 3 hari?",
+    [
+      "23",
+      "24",
+      "22",
+      "25"
+    ],
+    "17 + 3 × 2 = 23."
+  ],
+  [
+    "SD1",
+    "Bilangan yang hilang: 9, 13, …, 21, 25.",
+    [
+      "17",
+      "18",
+      "16",
+      "19"
+    ],
+    "Pola naik 4. 13 + 4 = 17."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 10, 12, 14, 16, …",
+    [
+      "18",
+      "19",
+      "17",
+      "20"
+    ],
+    "Setiap bilangan bertambah 2. Jadi 16 + 2 = 18."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 10, 13, 16, 19, …",
+    [
+      "22",
+      "23",
+      "21",
+      "24"
+    ],
+    "Setiap bilangan bertambah 3. Jadi 19 + 3 = 22."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 10, 15, 20, 25, …",
+    [
+      "30",
+      "32",
+      "28",
+      "34"
+    ],
+    "Setiap bilangan bertambah 5. Jadi 25 + 5 = 30."
+  ],
+  [
+    "SD1",
+    "Lengkapi pola: 80, 90, 100, 110, …",
+    [
+      "120",
+      "130",
+      "110",
+      "140"
+    ],
+    "Setiap bilangan bertambah 10. Jadi 110 + 10 = 120."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 64, 63, 62, 61, …",
+    [
+      "60",
+      "65",
+      "55",
+      "70"
+    ],
+    "Kurangi 1 dari setiap bilangan. Hasilnya 60."
+  ],
+  [
+    "SD1",
+    "Bilangan berikutnya: 64, 62, 60, 58, …",
+    [
+      "56",
+      "60",
+      "52",
+      "64"
+    ],
+    "Kurangi 2 dari setiap bilangan. Hasilnya 56."
+  ],
+  [
+    "SD1",
+    "Di setiap meja ada 10 buku. Ada 4 meja. Berapa buku semuanya?",
+    [
+      "40",
+      "43",
+      "37",
+      "46"
+    ],
+    "Empat kelompok berisi 10: 4 × 10 = 40."
+  ],
+  [
+    "SD1",
+    "Pola manik-manik berulang: merah, biru, kuning. Jika pola diulang 10 kali, ada berapa manik-manik biru?",
+    [
+      "10",
+      "11",
+      "9",
+      "12"
+    ],
+    "Setiap ulangan memiliki satu manik biru. Ada 10 ulangan."
+  ],
+  [
+    "SD1",
+    "Rina memiliki 18 stiker. Setiap hari ia mendapat 2 stiker tambahan. Berapa stiker setelah 3 hari?",
+    [
+      "24",
+      "26",
+      "22",
+      "28"
+    ],
+    "18 + 3 × 2 = 24."
+  ],
+  [
+    "SD1",
+    "Bilangan yang hilang: 10, 14, …, 22, 26.",
+    [
+      "18",
+      "19",
+      "17",
+      "20"
+    ],
+    "Pola naik 4. 14 + 4 = 18."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 1, 2, 4, 8, …",
+    [
+      "16",
+      "17",
+      "15",
+      "18"
+    ],
+    "Setiap suku dikali 2. 8 × 2 = 16."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 1, 3, 9, 27, …",
+    [
+      "81",
+      "87",
+      "75",
+      "93"
+    ],
+    "Setiap suku dikali 3. 27 × 3 = 81."
+  ],
+  [
+    "SD2",
+    "Pola 1, 4, 10, 19, … berlanjut dengan kenaikan 12. Berapa suku berikutnya?",
+    [
+      "31",
+      "33",
+      "29",
+      "35"
+    ],
+    "Selisih berturut-turut 3, 6, 9, 12. 19 + 12 = 31."
+  ],
+  [
+    "SD2",
+    "Baris pertama berisi 6 kursi, setiap baris berikutnya bertambah 3 kursi. Berapa kursi pada baris ke-6?",
+    [
+      "21",
+      "22",
+      "20",
+      "23"
+    ],
+    "6 + 5 × 3 = 21."
+  ],
+  [
+    "SD2",
+    "Pola bilangan kuadrat: 1, 4, 9, … . Berapa suku berikutnya?",
+    [
+      "16",
+      "17",
+      "15",
+      "18"
+    ],
+    "Bilangan berikutnya adalah kuadrat dari 4, yaitu 16."
+  ],
+  [
+    "SD2",
+    "Untuk setiap 2 gelas jus diperlukan 3 buah jeruk. Berapa buah untuk 6 gelas?",
+    [
+      "9",
+      "10",
+      "8",
+      "11"
+    ],
+    "6 gelas = 3 × 2 gelas, sehingga diperlukan 9 buah."
+  ],
+  [
+    "SD2",
+    "Sebuah mesin angka menambah 4, lalu mengalikan 2. Jika input 10, berapa output?",
+    [
+      "28",
+      "30",
+      "26",
+      "32"
+    ],
+    "(10 + 4) × 2 = 28."
+  ],
+  [
+    "SD2",
+    "Bilangan 12 dibagi menjadi 4 kelompok sama banyak. Berapa anggota setiap kelompok?",
+    [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "12 ÷ 4 = 3."
+  ],
+  [
+    "SD2",
+    "Pola bergantian tambah 2 lalu tambah 5: 1, 3, 8, 10, …",
+    [
+      "15",
+      "16",
+      "14",
+      "17"
+    ],
+    "Langkah berikutnya tambah 5: 10 + 5 = 15."
+  ],
+  [
+    "SD2",
+    "Satu kotak berisi 5 pensil. Jika 5 kotak penuh dan 3 pensil lepas, berapa jumlah pensil?",
+    [
+      "28",
+      "30",
+      "26",
+      "32"
+    ],
+    "5 × 5 + 3 = 28."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 2, 4, 8, 16, …",
+    [
+      "32",
+      "34",
+      "30",
+      "36"
+    ],
+    "Setiap suku dikali 2. 16 × 2 = 32."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 2, 6, 18, 54, …",
+    [
+      "162",
+      "175",
+      "149",
+      "188"
+    ],
+    "Setiap suku dikali 3. 54 × 3 = 162."
+  ],
+  [
+    "SD2",
+    "Pola 2, 5, 11, 20, … berlanjut dengan kenaikan 12. Berapa suku berikutnya?",
+    [
+      "32",
+      "34",
+      "30",
+      "36"
+    ],
+    "Selisih berturut-turut 3, 6, 9, 12. 20 + 12 = 32."
+  ],
+  [
+    "SD2",
+    "Baris pertama berisi 7 kursi, setiap baris berikutnya bertambah 3 kursi. Berapa kursi pada baris ke-6?",
+    [
+      "22",
+      "23",
+      "21",
+      "24"
+    ],
+    "7 + 5 × 3 = 22."
+  ],
+  [
+    "SD2",
+    "Pola bilangan kuadrat: 4, 9, 16, … . Berapa suku berikutnya?",
+    [
+      "25",
+      "27",
+      "23",
+      "29"
+    ],
+    "Bilangan berikutnya adalah kuadrat dari 5, yaitu 25."
+  ],
+  [
+    "SD2",
+    "Untuk setiap 2 gelas jus diperlukan 4 buah jeruk. Berapa buah untuk 6 gelas?",
+    [
+      "12",
+      "13",
+      "11",
+      "14"
+    ],
+    "6 gelas = 3 × 2 gelas, sehingga diperlukan 12 buah."
+  ],
+  [
+    "SD2",
+    "Sebuah mesin angka menambah 5, lalu mengalikan 2. Jika input 10, berapa output?",
+    [
+      "30",
+      "32",
+      "28",
+      "34"
+    ],
+    "(10 + 5) × 2 = 30."
+  ],
+  [
+    "SD2",
+    "Bilangan 24 dibagi menjadi 4 kelompok sama banyak. Berapa anggota setiap kelompok?",
+    [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "24 ÷ 4 = 6."
+  ],
+  [
+    "SD2",
+    "Pola bergantian tambah 2 lalu tambah 5: 2, 4, 9, 11, …",
+    [
+      "16",
+      "17",
+      "15",
+      "18"
+    ],
+    "Langkah berikutnya tambah 5: 11 + 5 = 16."
+  ],
+  [
+    "SD2",
+    "Satu kotak berisi 6 pensil. Jika 5 kotak penuh dan 3 pensil lepas, berapa jumlah pensil?",
+    [
+      "33",
+      "35",
+      "31",
+      "37"
+    ],
+    "5 × 6 + 3 = 33."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 3, 6, 12, 24, …",
+    [
+      "48",
+      "52",
+      "44",
+      "56"
+    ],
+    "Setiap suku dikali 2. 24 × 2 = 48."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 3, 9, 27, 81, …",
+    [
+      "243",
+      "263",
+      "223",
+      "283"
+    ],
+    "Setiap suku dikali 3. 81 × 3 = 243."
+  ],
+  [
+    "SD2",
+    "Pola 3, 6, 12, 21, … berlanjut dengan kenaikan 12. Berapa suku berikutnya?",
+    [
+      "33",
+      "35",
+      "31",
+      "37"
+    ],
+    "Selisih berturut-turut 3, 6, 9, 12. 21 + 12 = 33."
+  ],
+  [
+    "SD2",
+    "Baris pertama berisi 8 kursi, setiap baris berikutnya bertambah 3 kursi. Berapa kursi pada baris ke-6?",
+    [
+      "23",
+      "24",
+      "22",
+      "25"
+    ],
+    "8 + 5 × 3 = 23."
+  ],
+  [
+    "SD2",
+    "Pola bilangan kuadrat: 9, 16, 25, … . Berapa suku berikutnya?",
+    [
+      "36",
+      "39",
+      "33",
+      "42"
+    ],
+    "Bilangan berikutnya adalah kuadrat dari 6, yaitu 36."
+  ],
+  [
+    "SD2",
+    "Untuk setiap 2 gelas jus diperlukan 5 buah jeruk. Berapa buah untuk 6 gelas?",
+    [
+      "15",
+      "16",
+      "14",
+      "17"
+    ],
+    "6 gelas = 3 × 2 gelas, sehingga diperlukan 15 buah."
+  ],
+  [
+    "SD2",
+    "Sebuah mesin angka menambah 6, lalu mengalikan 2. Jika input 10, berapa output?",
+    [
+      "32",
+      "34",
+      "30",
+      "36"
+    ],
+    "(10 + 6) × 2 = 32."
+  ],
+  [
+    "SD2",
+    "Bilangan 36 dibagi menjadi 4 kelompok sama banyak. Berapa anggota setiap kelompok?",
+    [
+      "9",
+      "10",
+      "8",
+      "11"
+    ],
+    "36 ÷ 4 = 9."
+  ],
+  [
+    "SD2",
+    "Pola bergantian tambah 2 lalu tambah 5: 3, 5, 10, 12, …",
+    [
+      "17",
+      "18",
+      "16",
+      "19"
+    ],
+    "Langkah berikutnya tambah 5: 12 + 5 = 17."
+  ],
+  [
+    "SD2",
+    "Satu kotak berisi 7 pensil. Jika 5 kotak penuh dan 3 pensil lepas, berapa jumlah pensil?",
+    [
+      "38",
+      "41",
+      "35",
+      "44"
+    ],
+    "5 × 7 + 3 = 38."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 4, 8, 16, 32, …",
+    [
+      "64",
+      "69",
+      "59",
+      "74"
+    ],
+    "Setiap suku dikali 2. 32 × 2 = 64."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 4, 12, 36, 108, …",
+    [
+      "324",
+      "351",
+      "297",
+      "378"
+    ],
+    "Setiap suku dikali 3. 108 × 3 = 324."
+  ],
+  [
+    "SD2",
+    "Pola 4, 7, 13, 22, … berlanjut dengan kenaikan 12. Berapa suku berikutnya?",
+    [
+      "34",
+      "36",
+      "32",
+      "38"
+    ],
+    "Selisih berturut-turut 3, 6, 9, 12. 22 + 12 = 34."
+  ],
+  [
+    "SD2",
+    "Baris pertama berisi 9 kursi, setiap baris berikutnya bertambah 3 kursi. Berapa kursi pada baris ke-6?",
+    [
+      "24",
+      "26",
+      "22",
+      "28"
+    ],
+    "9 + 5 × 3 = 24."
+  ],
+  [
+    "SD2",
+    "Pola bilangan kuadrat: 16, 25, 36, … . Berapa suku berikutnya?",
+    [
+      "49",
+      "53",
+      "45",
+      "57"
+    ],
+    "Bilangan berikutnya adalah kuadrat dari 7, yaitu 49."
+  ],
+  [
+    "SD2",
+    "Untuk setiap 2 gelas jus diperlukan 6 buah jeruk. Berapa buah untuk 6 gelas?",
+    [
+      "18",
+      "19",
+      "17",
+      "20"
+    ],
+    "6 gelas = 3 × 2 gelas, sehingga diperlukan 18 buah."
+  ],
+  [
+    "SD2",
+    "Sebuah mesin angka menambah 7, lalu mengalikan 2. Jika input 10, berapa output?",
+    [
+      "34",
+      "36",
+      "32",
+      "38"
+    ],
+    "(10 + 7) × 2 = 34."
+  ],
+  [
+    "SD2",
+    "Bilangan 48 dibagi menjadi 4 kelompok sama banyak. Berapa anggota setiap kelompok?",
+    [
+      "12",
+      "13",
+      "11",
+      "14"
+    ],
+    "48 ÷ 4 = 12."
+  ],
+  [
+    "SD2",
+    "Pola bergantian tambah 2 lalu tambah 5: 4, 6, 11, 13, …",
+    [
+      "18",
+      "19",
+      "17",
+      "20"
+    ],
+    "Langkah berikutnya tambah 5: 13 + 5 = 18."
+  ],
+  [
+    "SD2",
+    "Satu kotak berisi 8 pensil. Jika 5 kotak penuh dan 3 pensil lepas, berapa jumlah pensil?",
+    [
+      "43",
+      "46",
+      "40",
+      "49"
+    ],
+    "5 × 8 + 3 = 43."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 5, 10, 20, 40, …",
+    [
+      "80",
+      "86",
+      "74",
+      "92"
+    ],
+    "Setiap suku dikali 2. 40 × 2 = 80."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 5, 15, 45, 135, …",
+    [
+      "405",
+      "438",
+      "372",
+      "471"
+    ],
+    "Setiap suku dikali 3. 135 × 3 = 405."
+  ],
+  [
+    "SD2",
+    "Pola 5, 8, 14, 23, … berlanjut dengan kenaikan 12. Berapa suku berikutnya?",
+    [
+      "35",
+      "37",
+      "33",
+      "39"
+    ],
+    "Selisih berturut-turut 3, 6, 9, 12. 23 + 12 = 35."
+  ],
+  [
+    "SD2",
+    "Baris pertama berisi 10 kursi, setiap baris berikutnya bertambah 3 kursi. Berapa kursi pada baris ke-6?",
+    [
+      "25",
+      "27",
+      "23",
+      "29"
+    ],
+    "10 + 5 × 3 = 25."
+  ],
+  [
+    "SD2",
+    "Pola bilangan kuadrat: 25, 36, 49, … . Berapa suku berikutnya?",
+    [
+      "64",
+      "69",
+      "59",
+      "74"
+    ],
+    "Bilangan berikutnya adalah kuadrat dari 8, yaitu 64."
+  ],
+  [
+    "SD2",
+    "Untuk setiap 2 gelas jus diperlukan 7 buah jeruk. Berapa buah untuk 6 gelas?",
+    [
+      "21",
+      "22",
+      "20",
+      "23"
+    ],
+    "6 gelas = 3 × 2 gelas, sehingga diperlukan 21 buah."
+  ],
+  [
+    "SD2",
+    "Sebuah mesin angka menambah 8, lalu mengalikan 2. Jika input 10, berapa output?",
+    [
+      "36",
+      "39",
+      "33",
+      "42"
+    ],
+    "(10 + 8) × 2 = 36."
+  ],
+  [
+    "SD2",
+    "Bilangan 60 dibagi menjadi 4 kelompok sama banyak. Berapa anggota setiap kelompok?",
+    [
+      "15",
+      "16",
+      "14",
+      "17"
+    ],
+    "60 ÷ 4 = 15."
+  ],
+  [
+    "SD2",
+    "Pola bergantian tambah 2 lalu tambah 5: 5, 7, 12, 14, …",
+    [
+      "19",
+      "20",
+      "18",
+      "21"
+    ],
+    "Langkah berikutnya tambah 5: 14 + 5 = 19."
+  ],
+  [
+    "SD2",
+    "Satu kotak berisi 9 pensil. Jika 5 kotak penuh dan 3 pensil lepas, berapa jumlah pensil?",
+    [
+      "48",
+      "52",
+      "44",
+      "56"
+    ],
+    "5 × 9 + 3 = 48."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 6, 12, 24, 48, …",
+    [
+      "96",
+      "104",
+      "88",
+      "112"
+    ],
+    "Setiap suku dikali 2. 48 × 2 = 96."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 6, 18, 54, 162, …",
+    [
+      "486",
+      "526",
+      "446",
+      "566"
+    ],
+    "Setiap suku dikali 3. 162 × 3 = 486."
+  ],
+  [
+    "SD2",
+    "Pola 6, 9, 15, 24, … berlanjut dengan kenaikan 12. Berapa suku berikutnya?",
+    [
+      "36",
+      "39",
+      "33",
+      "42"
+    ],
+    "Selisih berturut-turut 3, 6, 9, 12. 24 + 12 = 36."
+  ],
+  [
+    "SD2",
+    "Baris pertama berisi 11 kursi, setiap baris berikutnya bertambah 3 kursi. Berapa kursi pada baris ke-6?",
+    [
+      "26",
+      "28",
+      "24",
+      "30"
+    ],
+    "11 + 5 × 3 = 26."
+  ],
+  [
+    "SD2",
+    "Pola bilangan kuadrat: 36, 49, 64, … . Berapa suku berikutnya?",
+    [
+      "81",
+      "87",
+      "75",
+      "93"
+    ],
+    "Bilangan berikutnya adalah kuadrat dari 9, yaitu 81."
+  ],
+  [
+    "SD2",
+    "Untuk setiap 2 gelas jus diperlukan 8 buah jeruk. Berapa buah untuk 6 gelas?",
+    [
+      "24",
+      "26",
+      "22",
+      "28"
+    ],
+    "6 gelas = 3 × 2 gelas, sehingga diperlukan 24 buah."
+  ],
+  [
+    "SD2",
+    "Sebuah mesin angka menambah 9, lalu mengalikan 2. Jika input 10, berapa output?",
+    [
+      "38",
+      "41",
+      "35",
+      "44"
+    ],
+    "(10 + 9) × 2 = 38."
+  ],
+  [
+    "SD2",
+    "Bilangan 72 dibagi menjadi 4 kelompok sama banyak. Berapa anggota setiap kelompok?",
+    [
+      "18",
+      "19",
+      "17",
+      "20"
+    ],
+    "72 ÷ 4 = 18."
+  ],
+  [
+    "SD2",
+    "Pola bergantian tambah 2 lalu tambah 5: 6, 8, 13, 15, …",
+    [
+      "20",
+      "21",
+      "19",
+      "22"
+    ],
+    "Langkah berikutnya tambah 5: 15 + 5 = 20."
+  ],
+  [
+    "SD2",
+    "Satu kotak berisi 10 pensil. Jika 5 kotak penuh dan 3 pensil lepas, berapa jumlah pensil?",
+    [
+      "53",
+      "57",
+      "49",
+      "61"
+    ],
+    "5 × 10 + 3 = 53."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 7, 14, 28, 56, …",
+    [
+      "112",
+      "121",
+      "103",
+      "130"
+    ],
+    "Setiap suku dikali 2. 56 × 2 = 112."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 7, 21, 63, 189, …",
+    [
+      "567",
+      "614",
+      "520",
+      "661"
+    ],
+    "Setiap suku dikali 3. 189 × 3 = 567."
+  ],
+  [
+    "SD2",
+    "Pola 7, 10, 16, 25, … berlanjut dengan kenaikan 12. Berapa suku berikutnya?",
+    [
+      "37",
+      "40",
+      "34",
+      "43"
+    ],
+    "Selisih berturut-turut 3, 6, 9, 12. 25 + 12 = 37."
+  ],
+  [
+    "SD2",
+    "Baris pertama berisi 12 kursi, setiap baris berikutnya bertambah 3 kursi. Berapa kursi pada baris ke-6?",
+    [
+      "27",
+      "29",
+      "25",
+      "31"
+    ],
+    "12 + 5 × 3 = 27."
+  ],
+  [
+    "SD2",
+    "Pola bilangan kuadrat: 49, 64, 81, … . Berapa suku berikutnya?",
+    [
+      "100",
+      "108",
+      "92",
+      "116"
+    ],
+    "Bilangan berikutnya adalah kuadrat dari 10, yaitu 100."
+  ],
+  [
+    "SD2",
+    "Untuk setiap 2 gelas jus diperlukan 9 buah jeruk. Berapa buah untuk 6 gelas?",
+    [
+      "27",
+      "29",
+      "25",
+      "31"
+    ],
+    "6 gelas = 3 × 2 gelas, sehingga diperlukan 27 buah."
+  ],
+  [
+    "SD2",
+    "Sebuah mesin angka menambah 10, lalu mengalikan 2. Jika input 10, berapa output?",
+    [
+      "40",
+      "43",
+      "37",
+      "46"
+    ],
+    "(10 + 10) × 2 = 40."
+  ],
+  [
+    "SD2",
+    "Bilangan 84 dibagi menjadi 4 kelompok sama banyak. Berapa anggota setiap kelompok?",
+    [
+      "21",
+      "22",
+      "20",
+      "23"
+    ],
+    "84 ÷ 4 = 21."
+  ],
+  [
+    "SD2",
+    "Pola bergantian tambah 2 lalu tambah 5: 7, 9, 14, 16, …",
+    [
+      "21",
+      "22",
+      "20",
+      "23"
+    ],
+    "Langkah berikutnya tambah 5: 16 + 5 = 21."
+  ],
+  [
+    "SD2",
+    "Satu kotak berisi 11 pensil. Jika 5 kotak penuh dan 3 pensil lepas, berapa jumlah pensil?",
+    [
+      "58",
+      "62",
+      "54",
+      "66"
+    ],
+    "5 × 11 + 3 = 58."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 8, 16, 32, 64, …",
+    [
+      "128",
+      "138",
+      "118",
+      "148"
+    ],
+    "Setiap suku dikali 2. 64 × 2 = 128."
+  ],
+  [
+    "SD2",
+    "Pola perkalian: 8, 24, 72, 216, …",
+    [
+      "648",
+      "702",
+      "594",
+      "756"
+    ],
+    "Setiap suku dikali 3. 216 × 3 = 648."
+  ],
+  [
+    "SD2",
+    "Pola 8, 11, 17, 26, … berlanjut dengan kenaikan 12. Berapa suku berikutnya?",
+    [
+      "38",
+      "41",
+      "35",
+      "44"
+    ],
+    "Selisih berturut-turut 3, 6, 9, 12. 26 + 12 = 38."
+  ],
+  [
+    "SD2",
+    "Baris pertama berisi 13 kursi, setiap baris berikutnya bertambah 3 kursi. Berapa kursi pada baris ke-6?",
+    [
+      "28",
+      "30",
+      "26",
+      "32"
+    ],
+    "13 + 5 × 3 = 28."
+  ],
+  [
+    "SD2",
+    "Pola bilangan kuadrat: 64, 81, 100, … . Berapa suku berikutnya?",
+    [
+      "121",
+      "131",
+      "111",
+      "141"
+    ],
+    "Bilangan berikutnya adalah kuadrat dari 11, yaitu 121."
+  ],
+  [
+    "SD2",
+    "Untuk setiap 2 gelas jus diperlukan 10 buah jeruk. Berapa buah untuk 6 gelas?",
+    [
+      "30",
+      "32",
+      "28",
+      "34"
+    ],
+    "6 gelas = 3 × 2 gelas, sehingga diperlukan 30 buah."
+  ],
+  [
+    "SD2",
+    "Sebuah mesin angka menambah 11, lalu mengalikan 2. Jika input 10, berapa output?",
+    [
+      "42",
+      "45",
+      "39",
+      "48"
+    ],
+    "(10 + 11) × 2 = 42."
+  ],
+  [
+    "SD2",
+    "Bilangan 96 dibagi menjadi 4 kelompok sama banyak. Berapa anggota setiap kelompok?",
+    [
+      "24",
+      "26",
+      "22",
+      "28"
+    ],
+    "96 ÷ 4 = 24."
+  ],
+  [
+    "SD2",
+    "Pola bergantian tambah 2 lalu tambah 5: 8, 10, 15, 17, …",
+    [
+      "22",
+      "23",
+      "21",
+      "24"
+    ],
+    "Langkah berikutnya tambah 5: 17 + 5 = 22."
+  ],
+  [
+    "SD2",
+    "Satu kotak berisi 12 pensil. Jika 5 kotak penuh dan 3 pensil lepas, berapa jumlah pensil?",
+    [
+      "63",
+      "68",
+      "58",
+      "73"
+    ],
+    "5 × 12 + 3 = 63."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika memiliki suku pertama 5 dan beda 3. Tentukan suku ke-12.",
+    [
+      "38",
+      "41",
+      "35",
+      "44"
+    ],
+    "U12 = 5 + 11 × 3 = 38."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika dimulai 5, 8, 11. Berapa jumlah 8 suku pertama?",
+    [
+      "124",
+      "134",
+      "114",
+      "144"
+    ],
+    "S8 = 8/2 × (2 × 5 + 7 × 3) = 124."
+  ],
+  [
+    "SMP",
+    "Barisan geometri memiliki suku pertama 5 dan rasio 2. Tentukan suku ke-7.",
+    [
+      "320",
+      "346",
+      "294",
+      "372"
+    ],
+    "U7 = 5 × 2⁶ = 320."
+  ],
+  [
+    "SMP",
+    "Jumlah 5 suku pertama barisan geometri 5, 15, 45, … adalah?",
+    [
+      "605",
+      "655",
+      "555",
+      "705"
+    ],
+    "S5 = 5 × (1 + 3 + 9 + 27 + 81) = 605."
+  ],
+  [
+    "SMP",
+    "Jika 3x + 3 = 18, tentukan x.",
+    [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "3x = 18 − 3 = 15; x = 5."
+  ],
+  [
+    "SMP",
+    "Jika f(x) = 3x + 5, berapa f(5)?",
+    [
+      "20",
+      "21",
+      "19",
+      "22"
+    ],
+    "3 × 5 + 5 = 20."
+  ],
+  [
+    "SMP",
+    "Rasio siswa laki-laki dan perempuan 3:5. Jika jumlah siswa 40, berapa siswa perempuan?",
+    [
+      "25",
+      "27",
+      "23",
+      "29"
+    ],
+    "5/8 × 40 = 25."
+  ],
+  [
+    "SMP",
+    "Pola bilangan segitiga T(n) = n(n+1)/2. Tentukan T(5).",
+    [
+      "15",
+      "16",
+      "14",
+      "17"
+    ],
+    "5 × 6 ÷ 2 = 15."
+  ],
+  [
+    "SMP",
+    "Selisih dua bilangan berurutan dalam pola adalah 3. Jika suku ke-5 = 17, berapa suku pertama?",
+    [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "U1 = U5 − 4d = 17 − 12 = 5."
+  ],
+  [
+    "SMP",
+    "Pola titik berbentuk persegi panjang berukuran n × (n+2). Berapa titik ketika n = 5?",
+    [
+      "35",
+      "37",
+      "33",
+      "39"
+    ],
+    "5 × 7 = 35."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika memiliki suku pertama 6 dan beda 4. Tentukan suku ke-12.",
+    [
+      "50",
+      "54",
+      "46",
+      "58"
+    ],
+    "U12 = 6 + 11 × 4 = 50."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika dimulai 6, 10, 14. Berapa jumlah 8 suku pertama?",
+    [
+      "160",
+      "173",
+      "147",
+      "186"
+    ],
+    "S8 = 8/2 × (2 × 6 + 7 × 4) = 160."
+  ],
+  [
+    "SMP",
+    "Barisan geometri memiliki suku pertama 6 dan rasio 2. Tentukan suku ke-7.",
+    [
+      "384",
+      "416",
+      "352",
+      "448"
+    ],
+    "U7 = 6 × 2⁶ = 384."
+  ],
+  [
+    "SMP",
+    "Jumlah 5 suku pertama barisan geometri 6, 18, 54, … adalah?",
+    [
+      "726",
+      "786",
+      "666",
+      "846"
+    ],
+    "S5 = 6 × (1 + 3 + 9 + 27 + 81) = 726."
+  ],
+  [
+    "SMP",
+    "Jika 3x + 4 = 22, tentukan x.",
+    [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "3x = 22 − 4 = 18; x = 6."
+  ],
+  [
+    "SMP",
+    "Jika f(x) = 4x + 5, berapa f(6)?",
+    [
+      "29",
+      "31",
+      "27",
+      "33"
+    ],
+    "4 × 6 + 5 = 29."
+  ],
+  [
+    "SMP",
+    "Rasio siswa laki-laki dan perempuan 3:5. Jika jumlah siswa 48, berapa siswa perempuan?",
+    [
+      "30",
+      "32",
+      "28",
+      "34"
+    ],
+    "5/8 × 48 = 30."
+  ],
+  [
+    "SMP",
+    "Pola bilangan segitiga T(n) = n(n+1)/2. Tentukan T(6).",
+    [
+      "21",
+      "22",
+      "20",
+      "23"
+    ],
+    "6 × 7 ÷ 2 = 21."
+  ],
+  [
+    "SMP",
+    "Selisih dua bilangan berurutan dalam pola adalah 4. Jika suku ke-5 = 22, berapa suku pertama?",
+    [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "U1 = U5 − 4d = 22 − 16 = 6."
+  ],
+  [
+    "SMP",
+    "Pola titik berbentuk persegi panjang berukuran n × (n+2). Berapa titik ketika n = 6?",
+    [
+      "48",
+      "52",
+      "44",
+      "56"
+    ],
+    "6 × 8 = 48."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika memiliki suku pertama 7 dan beda 5. Tentukan suku ke-12.",
+    [
+      "62",
+      "67",
+      "57",
+      "72"
+    ],
+    "U12 = 7 + 11 × 5 = 62."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika dimulai 7, 12, 17. Berapa jumlah 8 suku pertama?",
+    [
+      "196",
+      "212",
+      "180",
+      "228"
+    ],
+    "S8 = 8/2 × (2 × 7 + 7 × 5) = 196."
+  ],
+  [
+    "SMP",
+    "Barisan geometri memiliki suku pertama 7 dan rasio 2. Tentukan suku ke-7.",
+    [
+      "448",
+      "485",
+      "411",
+      "522"
+    ],
+    "U7 = 7 × 2⁶ = 448."
+  ],
+  [
+    "SMP",
+    "Jumlah 5 suku pertama barisan geometri 7, 21, 63, … adalah?",
+    [
+      "847",
+      "917",
+      "777",
+      "987"
+    ],
+    "S5 = 7 × (1 + 3 + 9 + 27 + 81) = 847."
+  ],
+  [
+    "SMP",
+    "Jika 3x + 5 = 26, tentukan x.",
+    [
+      "7",
+      "8",
+      "6",
+      "9"
+    ],
+    "3x = 26 − 5 = 21; x = 7."
+  ],
+  [
+    "SMP",
+    "Jika f(x) = 5x + 5, berapa f(7)?",
+    [
+      "40",
+      "43",
+      "37",
+      "46"
+    ],
+    "5 × 7 + 5 = 40."
+  ],
+  [
+    "SMP",
+    "Rasio siswa laki-laki dan perempuan 3:5. Jika jumlah siswa 56, berapa siswa perempuan?",
+    [
+      "35",
+      "37",
+      "33",
+      "39"
+    ],
+    "5/8 × 56 = 35."
+  ],
+  [
+    "SMP",
+    "Pola bilangan segitiga T(n) = n(n+1)/2. Tentukan T(7).",
+    [
+      "28",
+      "30",
+      "26",
+      "32"
+    ],
+    "7 × 8 ÷ 2 = 28."
+  ],
+  [
+    "SMP",
+    "Selisih dua bilangan berurutan dalam pola adalah 5. Jika suku ke-5 = 27, berapa suku pertama?",
+    [
+      "7",
+      "8",
+      "6",
+      "9"
+    ],
+    "U1 = U5 − 4d = 27 − 20 = 7."
+  ],
+  [
+    "SMP",
+    "Pola titik berbentuk persegi panjang berukuran n × (n+2). Berapa titik ketika n = 7?",
+    [
+      "63",
+      "68",
+      "58",
+      "73"
+    ],
+    "7 × 9 = 63."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika memiliki suku pertama 8 dan beda 6. Tentukan suku ke-12.",
+    [
+      "74",
+      "80",
+      "68",
+      "86"
+    ],
+    "U12 = 8 + 11 × 6 = 74."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika dimulai 8, 14, 20. Berapa jumlah 8 suku pertama?",
+    [
+      "232",
+      "251",
+      "213",
+      "270"
+    ],
+    "S8 = 8/2 × (2 × 8 + 7 × 6) = 232."
+  ],
+  [
+    "SMP",
+    "Barisan geometri memiliki suku pertama 8 dan rasio 2. Tentukan suku ke-7.",
+    [
+      "512",
+      "554",
+      "470",
+      "596"
+    ],
+    "U7 = 8 × 2⁶ = 512."
+  ],
+  [
+    "SMP",
+    "Jumlah 5 suku pertama barisan geometri 8, 24, 72, … adalah?",
+    [
+      "968",
+      "1048",
+      "888",
+      "1128"
+    ],
+    "S5 = 8 × (1 + 3 + 9 + 27 + 81) = 968."
+  ],
+  [
+    "SMP",
+    "Jika 3x + 6 = 30, tentukan x.",
+    [
+      "8",
+      "9",
+      "7",
+      "10"
+    ],
+    "3x = 30 − 6 = 24; x = 8."
+  ],
+  [
+    "SMP",
+    "Jika f(x) = 6x + 5, berapa f(8)?",
+    [
+      "53",
+      "57",
+      "49",
+      "61"
+    ],
+    "6 × 8 + 5 = 53."
+  ],
+  [
+    "SMP",
+    "Rasio siswa laki-laki dan perempuan 3:5. Jika jumlah siswa 64, berapa siswa perempuan?",
+    [
+      "40",
+      "43",
+      "37",
+      "46"
+    ],
+    "5/8 × 64 = 40."
+  ],
+  [
+    "SMP",
+    "Pola bilangan segitiga T(n) = n(n+1)/2. Tentukan T(8).",
+    [
+      "36",
+      "39",
+      "33",
+      "42"
+    ],
+    "8 × 9 ÷ 2 = 36."
+  ],
+  [
+    "SMP",
+    "Selisih dua bilangan berurutan dalam pola adalah 6. Jika suku ke-5 = 32, berapa suku pertama?",
+    [
+      "8",
+      "9",
+      "7",
+      "10"
+    ],
+    "U1 = U5 − 4d = 32 − 24 = 8."
+  ],
+  [
+    "SMP",
+    "Pola titik berbentuk persegi panjang berukuran n × (n+2). Berapa titik ketika n = 8?",
+    [
+      "80",
+      "86",
+      "74",
+      "92"
+    ],
+    "8 × 10 = 80."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika memiliki suku pertama 9 dan beda 7. Tentukan suku ke-12.",
+    [
+      "86",
+      "93",
+      "79",
+      "100"
+    ],
+    "U12 = 9 + 11 × 7 = 86."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika dimulai 9, 16, 23. Berapa jumlah 8 suku pertama?",
+    [
+      "268",
+      "290",
+      "246",
+      "312"
+    ],
+    "S8 = 8/2 × (2 × 9 + 7 × 7) = 268."
+  ],
+  [
+    "SMP",
+    "Barisan geometri memiliki suku pertama 9 dan rasio 2. Tentukan suku ke-7.",
+    [
+      "576",
+      "624",
+      "528",
+      "672"
+    ],
+    "U7 = 9 × 2⁶ = 576."
+  ],
+  [
+    "SMP",
+    "Jumlah 5 suku pertama barisan geometri 9, 27, 81, … adalah?",
+    [
+      "1089",
+      "1179",
+      "999",
+      "1269"
+    ],
+    "S5 = 9 × (1 + 3 + 9 + 27 + 81) = 1089."
+  ],
+  [
+    "SMP",
+    "Jika 3x + 7 = 34, tentukan x.",
+    [
+      "9",
+      "10",
+      "8",
+      "11"
+    ],
+    "3x = 34 − 7 = 27; x = 9."
+  ],
+  [
+    "SMP",
+    "Jika f(x) = 7x + 5, berapa f(9)?",
+    [
+      "68",
+      "73",
+      "63",
+      "78"
+    ],
+    "7 × 9 + 5 = 68."
+  ],
+  [
+    "SMP",
+    "Rasio siswa laki-laki dan perempuan 3:5. Jika jumlah siswa 72, berapa siswa perempuan?",
+    [
+      "45",
+      "48",
+      "42",
+      "51"
+    ],
+    "5/8 × 72 = 45."
+  ],
+  [
+    "SMP",
+    "Pola bilangan segitiga T(n) = n(n+1)/2. Tentukan T(9).",
+    [
+      "45",
+      "48",
+      "42",
+      "51"
+    ],
+    "9 × 10 ÷ 2 = 45."
+  ],
+  [
+    "SMP",
+    "Selisih dua bilangan berurutan dalam pola adalah 7. Jika suku ke-5 = 37, berapa suku pertama?",
+    [
+      "9",
+      "10",
+      "8",
+      "11"
+    ],
+    "U1 = U5 − 4d = 37 − 28 = 9."
+  ],
+  [
+    "SMP",
+    "Pola titik berbentuk persegi panjang berukuran n × (n+2). Berapa titik ketika n = 9?",
+    [
+      "99",
+      "107",
+      "91",
+      "115"
+    ],
+    "9 × 11 = 99."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika memiliki suku pertama 10 dan beda 8. Tentukan suku ke-12.",
+    [
+      "98",
+      "106",
+      "90",
+      "114"
+    ],
+    "U12 = 10 + 11 × 8 = 98."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika dimulai 10, 18, 26. Berapa jumlah 8 suku pertama?",
+    [
+      "304",
+      "329",
+      "279",
+      "354"
+    ],
+    "S8 = 8/2 × (2 × 10 + 7 × 8) = 304."
+  ],
+  [
+    "SMP",
+    "Barisan geometri memiliki suku pertama 10 dan rasio 2. Tentukan suku ke-7.",
+    [
+      "640",
+      "693",
+      "587",
+      "746"
+    ],
+    "U7 = 10 × 2⁶ = 640."
+  ],
+  [
+    "SMP",
+    "Jumlah 5 suku pertama barisan geometri 10, 30, 90, … adalah?",
+    [
+      "1210",
+      "1310",
+      "1110",
+      "1410"
+    ],
+    "S5 = 10 × (1 + 3 + 9 + 27 + 81) = 1210."
+  ],
+  [
+    "SMP",
+    "Jika 3x + 8 = 38, tentukan x.",
+    [
+      "10",
+      "11",
+      "9",
+      "12"
+    ],
+    "3x = 38 − 8 = 30; x = 10."
+  ],
+  [
+    "SMP",
+    "Jika f(x) = 8x + 5, berapa f(10)?",
+    [
+      "85",
+      "92",
+      "78",
+      "99"
+    ],
+    "8 × 10 + 5 = 85."
+  ],
+  [
+    "SMP",
+    "Rasio siswa laki-laki dan perempuan 3:5. Jika jumlah siswa 80, berapa siswa perempuan?",
+    [
+      "50",
+      "54",
+      "46",
+      "58"
+    ],
+    "5/8 × 80 = 50."
+  ],
+  [
+    "SMP",
+    "Pola bilangan segitiga T(n) = n(n+1)/2. Tentukan T(10).",
+    [
+      "55",
+      "59",
+      "51",
+      "63"
+    ],
+    "10 × 11 ÷ 2 = 55."
+  ],
+  [
+    "SMP",
+    "Selisih dua bilangan berurutan dalam pola adalah 8. Jika suku ke-5 = 42, berapa suku pertama?",
+    [
+      "10",
+      "11",
+      "9",
+      "12"
+    ],
+    "U1 = U5 − 4d = 42 − 32 = 10."
+  ],
+  [
+    "SMP",
+    "Pola titik berbentuk persegi panjang berukuran n × (n+2). Berapa titik ketika n = 10?",
+    [
+      "120",
+      "130",
+      "110",
+      "140"
+    ],
+    "10 × 12 = 120."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika memiliki suku pertama 11 dan beda 9. Tentukan suku ke-12.",
+    [
+      "110",
+      "119",
+      "101",
+      "128"
+    ],
+    "U12 = 11 + 11 × 9 = 110."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika dimulai 11, 20, 29. Berapa jumlah 8 suku pertama?",
+    [
+      "340",
+      "368",
+      "312",
+      "396"
+    ],
+    "S8 = 8/2 × (2 × 11 + 7 × 9) = 340."
+  ],
+  [
+    "SMP",
+    "Barisan geometri memiliki suku pertama 11 dan rasio 2. Tentukan suku ke-7.",
+    [
+      "704",
+      "762",
+      "646",
+      "820"
+    ],
+    "U7 = 11 × 2⁶ = 704."
+  ],
+  [
+    "SMP",
+    "Jumlah 5 suku pertama barisan geometri 11, 33, 99, … adalah?",
+    [
+      "1331",
+      "1441",
+      "1221",
+      "1551"
+    ],
+    "S5 = 11 × (1 + 3 + 9 + 27 + 81) = 1331."
+  ],
+  [
+    "SMP",
+    "Jika 3x + 9 = 42, tentukan x.",
+    [
+      "11",
+      "12",
+      "10",
+      "13"
+    ],
+    "3x = 42 − 9 = 33; x = 11."
+  ],
+  [
+    "SMP",
+    "Jika f(x) = 9x + 5, berapa f(11)?",
+    [
+      "104",
+      "112",
+      "96",
+      "120"
+    ],
+    "9 × 11 + 5 = 104."
+  ],
+  [
+    "SMP",
+    "Rasio siswa laki-laki dan perempuan 3:5. Jika jumlah siswa 88, berapa siswa perempuan?",
+    [
+      "55",
+      "59",
+      "51",
+      "63"
+    ],
+    "5/8 × 88 = 55."
+  ],
+  [
+    "SMP",
+    "Pola bilangan segitiga T(n) = n(n+1)/2. Tentukan T(11).",
+    [
+      "66",
+      "71",
+      "61",
+      "76"
+    ],
+    "11 × 12 ÷ 2 = 66."
+  ],
+  [
+    "SMP",
+    "Selisih dua bilangan berurutan dalam pola adalah 9. Jika suku ke-5 = 47, berapa suku pertama?",
+    [
+      "11",
+      "12",
+      "10",
+      "13"
+    ],
+    "U1 = U5 − 4d = 47 − 36 = 11."
+  ],
+  [
+    "SMP",
+    "Pola titik berbentuk persegi panjang berukuran n × (n+2). Berapa titik ketika n = 11?",
+    [
+      "143",
+      "154",
+      "132",
+      "165"
+    ],
+    "11 × 13 = 143."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika memiliki suku pertama 12 dan beda 10. Tentukan suku ke-12.",
+    [
+      "122",
+      "132",
+      "112",
+      "142"
+    ],
+    "U12 = 12 + 11 × 10 = 122."
+  ],
+  [
+    "SMP",
+    "Barisan aritmetika dimulai 12, 22, 32. Berapa jumlah 8 suku pertama?",
+    [
+      "376",
+      "407",
+      "345",
+      "438"
+    ],
+    "S8 = 8/2 × (2 × 12 + 7 × 10) = 376."
+  ],
+  [
+    "SMP",
+    "Barisan geometri memiliki suku pertama 12 dan rasio 2. Tentukan suku ke-7.",
+    [
+      "768",
+      "832",
+      "704",
+      "896"
+    ],
+    "U7 = 12 × 2⁶ = 768."
+  ],
+  [
+    "SMP",
+    "Jumlah 5 suku pertama barisan geometri 12, 36, 108, … adalah?",
+    [
+      "1452",
+      "1573",
+      "1331",
+      "1694"
+    ],
+    "S5 = 12 × (1 + 3 + 9 + 27 + 81) = 1452."
+  ],
+  [
+    "SMP",
+    "Jika 3x + 10 = 46, tentukan x.",
+    [
+      "12",
+      "13",
+      "11",
+      "14"
+    ],
+    "3x = 46 − 10 = 36; x = 12."
+  ],
+  [
+    "SMP",
+    "Jika f(x) = 10x + 5, berapa f(12)?",
+    [
+      "125",
+      "135",
+      "115",
+      "145"
+    ],
+    "10 × 12 + 5 = 125."
+  ],
+  [
+    "SMP",
+    "Rasio siswa laki-laki dan perempuan 3:5. Jika jumlah siswa 96, berapa siswa perempuan?",
+    [
+      "60",
+      "65",
+      "55",
+      "70"
+    ],
+    "5/8 × 96 = 60."
+  ],
+  [
+    "SMP",
+    "Pola bilangan segitiga T(n) = n(n+1)/2. Tentukan T(12).",
+    [
+      "78",
+      "84",
+      "72",
+      "90"
+    ],
+    "12 × 13 ÷ 2 = 78."
+  ],
+  [
+    "SMP",
+    "Selisih dua bilangan berurutan dalam pola adalah 10. Jika suku ke-5 = 52, berapa suku pertama?",
+    [
+      "12",
+      "13",
+      "11",
+      "14"
+    ],
+    "U1 = U5 − 4d = 52 − 40 = 12."
+  ],
+  [
+    "SMP",
+    "Pola titik berbentuk persegi panjang berukuran n × (n+2). Berapa titik ketika n = 12?",
+    [
+      "168",
+      "182",
+      "154",
+      "196"
+    ],
+    "12 × 14 = 168."
+  ],
+  [
+    "SMA",
+    "Barisan aritmetika dengan U3 = 12 dan U8 = 27. Berapa U20?",
+    [
+      "63",
+      "68",
+      "58",
+      "73"
+    ],
+    "Beda = (27 − 12)/5 = 3; U20 = 6 + 19 × 3 = 63."
+  ],
+  [
+    "SMA",
+    "Deret aritmetika memiliki a = 6 dan d = 3. Hitung S20.",
+    [
+      "690",
+      "747",
+      "633",
+      "804"
+    ],
+    "S20 = 10(2 × 6 + 19 × 3) = 690."
+  ],
+  [
+    "SMA",
+    "Deret geometri tak hingga dengan suku pertama 12 dan rasio 1/2. Hitung jumlahnya.",
+    [
+      "24",
+      "26",
+      "22",
+      "28"
+    ],
+    "S∞ = 12/(1 − 1/2) = 24."
+  ],
+  [
+    "SMA",
+    "Populasi awal 60 sel berlipat dua setiap jam. Berapa populasi setelah 5 jam?",
+    [
+      "1920",
+      "2080",
+      "1760",
+      "2240"
+    ],
+    "60 × 2⁵ = 1920."
+  ],
+  [
+    "SMA",
+    "Barisan rekursif U1 = 6, U(n+1) = 2U(n) + 1. Tentukan U4.",
+    [
+      "55",
+      "59",
+      "51",
+      "63"
+    ],
+    "U2 = 13, U3 = 27, U4 = 55."
+  ],
+  [
+    "SMA",
+    "Fungsi f(x) = 2x + 3 dan g(x) = x². Hitung f(g(6)).",
+    [
+      "75",
+      "81",
+      "69",
+      "87"
+    ],
+    "g(6) = 36; f(g(6)) = 2 × 36 + 3 = 75."
+  ],
+  [
+    "SMA",
+    "Barisan U(n) = n² + 3n. Tentukan selisih U(7) dan U(6).",
+    [
+      "16",
+      "17",
+      "15",
+      "18"
+    ],
+    "Selisih = 2n + 1 + 3 = 16 saat n = 6."
+  ],
+  [
+    "SMA",
+    "Berapa banyak cara memilih 2 anggota dari 6 siswa tanpa memperhatikan urutan?",
+    [
+      "15",
+      "16",
+      "14",
+      "17"
+    ],
+    "C(6,2) = 6 × 5/2 = 15."
+  ],
+  [
+    "SMA",
+    "Jika log₂ x = 3, berapa x?",
+    [
+      "8",
+      "9",
+      "7",
+      "10"
+    ],
+    "x = 2^3 = 8."
+  ],
+  [
+    "SMA",
+    "Suku pertama barisan geometri 6, suku ke-4 162, dan rasio positif. Tentukan suku ke-5.",
+    [
+      "486",
+      "526",
+      "446",
+      "566"
+    ],
+    "r³ = 27, jadi r = 3. U5 = 6 × 3⁴ = 486."
+  ],
+  [
+    "SMA",
+    "Barisan aritmetika dengan U3 = 15 dan U8 = 35. Berapa U20?",
+    [
+      "83",
+      "89",
+      "77",
+      "95"
+    ],
+    "Beda = (35 − 15)/5 = 4; U20 = 7 + 19 × 4 = 83."
+  ],
+  [
+    "SMA",
+    "Deret aritmetika memiliki a = 7 dan d = 4. Hitung S20.",
+    [
+      "900",
+      "975",
+      "825",
+      "1050"
+    ],
+    "S20 = 10(2 × 7 + 19 × 4) = 900."
+  ],
+  [
+    "SMA",
+    "Deret geometri tak hingga dengan suku pertama 14 dan rasio 1/2. Hitung jumlahnya.",
+    [
+      "28",
+      "30",
+      "26",
+      "32"
+    ],
+    "S∞ = 14/(1 − 1/2) = 28."
+  ],
+  [
+    "SMA",
+    "Populasi awal 70 sel berlipat dua setiap jam. Berapa populasi setelah 5 jam?",
+    [
+      "2240",
+      "2426",
+      "2054",
+      "2612"
+    ],
+    "70 × 2⁵ = 2240."
+  ],
+  [
+    "SMA",
+    "Barisan rekursif U1 = 7, U(n+1) = 2U(n) + 1. Tentukan U4.",
+    [
+      "63",
+      "68",
+      "58",
+      "73"
+    ],
+    "U2 = 15, U3 = 31, U4 = 63."
+  ],
+  [
+    "SMA",
+    "Fungsi f(x) = 2x + 4 dan g(x) = x². Hitung f(g(7)).",
+    [
+      "102",
+      "110",
+      "94",
+      "118"
+    ],
+    "g(7) = 49; f(g(7)) = 2 × 49 + 4 = 102."
+  ],
+  [
+    "SMA",
+    "Barisan U(n) = n² + 4n. Tentukan selisih U(8) dan U(7).",
+    [
+      "19",
+      "20",
+      "18",
+      "21"
+    ],
+    "Selisih = 2n + 1 + 4 = 19 saat n = 7."
+  ],
+  [
+    "SMA",
+    "Berapa banyak cara memilih 2 anggota dari 7 siswa tanpa memperhatikan urutan?",
+    [
+      "21",
+      "22",
+      "20",
+      "23"
+    ],
+    "C(7,2) = 7 × 6/2 = 21."
+  ],
+  [
+    "SMA",
+    "Jika log₂ x = 4, berapa x?",
+    [
+      "16",
+      "17",
+      "15",
+      "18"
+    ],
+    "x = 2^4 = 16."
+  ],
+  [
+    "SMA",
+    "Suku pertama barisan geometri 7, suku ke-4 189, dan rasio positif. Tentukan suku ke-5.",
+    [
+      "567",
+      "614",
+      "520",
+      "661"
+    ],
+    "r³ = 27, jadi r = 3. U5 = 7 × 3⁴ = 567."
+  ],
+  [
+    "SMA",
+    "Barisan aritmetika dengan U3 = 18 dan U8 = 43. Berapa U20?",
+    [
+      "103",
+      "111",
+      "95",
+      "119"
+    ],
+    "Beda = (43 − 18)/5 = 5; U20 = 8 + 19 × 5 = 103."
+  ],
+  [
+    "SMA",
+    "Deret aritmetika memiliki a = 8 dan d = 5. Hitung S20.",
+    [
+      "1110",
+      "1202",
+      "1018",
+      "1294"
+    ],
+    "S20 = 10(2 × 8 + 19 × 5) = 1110."
+  ],
+  [
+    "SMA",
+    "Deret geometri tak hingga dengan suku pertama 16 dan rasio 1/2. Hitung jumlahnya.",
+    [
+      "32",
+      "34",
+      "30",
+      "36"
+    ],
+    "S∞ = 16/(1 − 1/2) = 32."
+  ],
+  [
+    "SMA",
+    "Populasi awal 80 sel berlipat dua setiap jam. Berapa populasi setelah 5 jam?",
+    [
+      "2560",
+      "2773",
+      "2347",
+      "2986"
+    ],
+    "80 × 2⁵ = 2560."
+  ],
+  [
+    "SMA",
+    "Barisan rekursif U1 = 8, U(n+1) = 2U(n) + 1. Tentukan U4.",
+    [
+      "71",
+      "76",
+      "66",
+      "81"
+    ],
+    "U2 = 17, U3 = 35, U4 = 71."
+  ],
+  [
+    "SMA",
+    "Fungsi f(x) = 2x + 5 dan g(x) = x². Hitung f(g(8)).",
+    [
+      "133",
+      "144",
+      "122",
+      "155"
+    ],
+    "g(8) = 64; f(g(8)) = 2 × 64 + 5 = 133."
+  ],
+  [
+    "SMA",
+    "Barisan U(n) = n² + 5n. Tentukan selisih U(9) dan U(8).",
+    [
+      "22",
+      "23",
+      "21",
+      "24"
+    ],
+    "Selisih = 2n + 1 + 5 = 22 saat n = 8."
+  ],
+  [
+    "SMA",
+    "Berapa banyak cara memilih 2 anggota dari 8 siswa tanpa memperhatikan urutan?",
+    [
+      "28",
+      "30",
+      "26",
+      "32"
+    ],
+    "C(8,2) = 8 × 7/2 = 28."
+  ],
+  [
+    "SMA",
+    "Jika log₂ x = 5, berapa x?",
+    [
+      "32",
+      "34",
+      "30",
+      "36"
+    ],
+    "x = 2^5 = 32."
+  ],
+  [
+    "SMA",
+    "Suku pertama barisan geometri 8, suku ke-4 216, dan rasio positif. Tentukan suku ke-5.",
+    [
+      "648",
+      "702",
+      "594",
+      "756"
+    ],
+    "r³ = 27, jadi r = 3. U5 = 8 × 3⁴ = 648."
+  ],
+  [
+    "SMA",
+    "Barisan aritmetika dengan U3 = 21 dan U8 = 51. Berapa U20?",
+    [
+      "123",
+      "133",
+      "113",
+      "143"
+    ],
+    "Beda = (51 − 21)/5 = 6; U20 = 9 + 19 × 6 = 123."
+  ],
+  [
+    "SMA",
+    "Deret aritmetika memiliki a = 9 dan d = 6. Hitung S20.",
+    [
+      "1320",
+      "1430",
+      "1210",
+      "1540"
+    ],
+    "S20 = 10(2 × 9 + 19 × 6) = 1320."
+  ],
+  [
+    "SMA",
+    "Deret geometri tak hingga dengan suku pertama 18 dan rasio 1/2. Hitung jumlahnya.",
+    [
+      "36",
+      "39",
+      "33",
+      "42"
+    ],
+    "S∞ = 18/(1 − 1/2) = 36."
+  ],
+  [
+    "SMA",
+    "Populasi awal 90 sel berlipat dua setiap jam. Berapa populasi setelah 5 jam?",
+    [
+      "2880",
+      "3120",
+      "2640",
+      "3360"
+    ],
+    "90 × 2⁵ = 2880."
+  ],
+  [
+    "SMA",
+    "Barisan rekursif U1 = 9, U(n+1) = 2U(n) + 1. Tentukan U4.",
+    [
+      "79",
+      "85",
+      "73",
+      "91"
+    ],
+    "U2 = 19, U3 = 39, U4 = 79."
+  ],
+  [
+    "SMA",
+    "Fungsi f(x) = 2x + 6 dan g(x) = x². Hitung f(g(9)).",
+    [
+      "168",
+      "182",
+      "154",
+      "196"
+    ],
+    "g(9) = 81; f(g(9)) = 2 × 81 + 6 = 168."
+  ],
+  [
+    "SMA",
+    "Barisan U(n) = n² + 6n. Tentukan selisih U(10) dan U(9).",
+    [
+      "25",
+      "27",
+      "23",
+      "29"
+    ],
+    "Selisih = 2n + 1 + 6 = 25 saat n = 9."
+  ],
+  [
+    "SMA",
+    "Berapa banyak cara memilih 2 anggota dari 9 siswa tanpa memperhatikan urutan?",
+    [
+      "36",
+      "39",
+      "33",
+      "42"
+    ],
+    "C(9,2) = 9 × 8/2 = 36."
+  ],
+  [
+    "SMA",
+    "Jika log₂ x = 6, berapa x?",
+    [
+      "64",
+      "69",
+      "59",
+      "74"
+    ],
+    "x = 2^6 = 64."
+  ],
+  [
+    "SMA",
+    "Suku pertama barisan geometri 9, suku ke-4 243, dan rasio positif. Tentukan suku ke-5.",
+    [
+      "729",
+      "789",
+      "669",
+      "849"
+    ],
+    "r³ = 27, jadi r = 3. U5 = 9 × 3⁴ = 729."
+  ],
+  [
+    "SMA",
+    "Barisan aritmetika dengan U3 = 24 dan U8 = 59. Berapa U20?",
+    [
+      "143",
+      "154",
+      "132",
+      "165"
+    ],
+    "Beda = (59 − 24)/5 = 7; U20 = 10 + 19 × 7 = 143."
+  ],
+  [
+    "SMA",
+    "Deret aritmetika memiliki a = 10 dan d = 7. Hitung S20.",
+    [
+      "1530",
+      "1657",
+      "1403",
+      "1784"
+    ],
+    "S20 = 10(2 × 10 + 19 × 7) = 1530."
+  ],
+  [
+    "SMA",
+    "Deret geometri tak hingga dengan suku pertama 20 dan rasio 1/2. Hitung jumlahnya.",
+    [
+      "40",
+      "43",
+      "37",
+      "46"
+    ],
+    "S∞ = 20/(1 − 1/2) = 40."
+  ],
+  [
+    "SMA",
+    "Populasi awal 100 sel berlipat dua setiap jam. Berapa populasi setelah 5 jam?",
+    [
+      "3200",
+      "3466",
+      "2934",
+      "3732"
+    ],
+    "100 × 2⁵ = 3200."
+  ],
+  [
+    "SMA",
+    "Barisan rekursif U1 = 10, U(n+1) = 2U(n) + 1. Tentukan U4.",
+    [
+      "87",
+      "94",
+      "80",
+      "101"
+    ],
+    "U2 = 21, U3 = 43, U4 = 87."
+  ],
+  [
+    "SMA",
+    "Fungsi f(x) = 2x + 7 dan g(x) = x². Hitung f(g(10)).",
+    [
+      "207",
+      "224",
+      "190",
+      "241"
+    ],
+    "g(10) = 100; f(g(10)) = 2 × 100 + 7 = 207."
+  ],
+  [
+    "SMA",
+    "Barisan U(n) = n² + 7n. Tentukan selisih U(11) dan U(10).",
+    [
+      "28",
+      "30",
+      "26",
+      "32"
+    ],
+    "Selisih = 2n + 1 + 7 = 28 saat n = 10."
+  ],
+  [
+    "SMA",
+    "Berapa banyak cara memilih 2 anggota dari 10 siswa tanpa memperhatikan urutan?",
+    [
+      "45",
+      "48",
+      "42",
+      "51"
+    ],
+    "C(10,2) = 10 × 9/2 = 45."
+  ],
+  [
+    "SMA",
+    "Jika log₂ x = 7, berapa x?",
+    [
+      "128",
+      "138",
+      "118",
+      "148"
+    ],
+    "x = 2^7 = 128."
+  ],
+  [
+    "SMA",
+    "Suku pertama barisan geometri 10, suku ke-4 270, dan rasio positif. Tentukan suku ke-5.",
+    [
+      "810",
+      "877",
+      "743",
+      "944"
+    ],
+    "r³ = 27, jadi r = 3. U5 = 10 × 3⁴ = 810."
+  ],
+  [
+    "SMA",
+    "Barisan aritmetika dengan U3 = 27 dan U8 = 67. Berapa U20?",
+    [
+      "163",
+      "176",
+      "150",
+      "189"
+    ],
+    "Beda = (67 − 27)/5 = 8; U20 = 11 + 19 × 8 = 163."
+  ],
+  [
+    "SMA",
+    "Deret aritmetika memiliki a = 11 dan d = 8. Hitung S20.",
+    [
+      "1740",
+      "1885",
+      "1595",
+      "2030"
+    ],
+    "S20 = 10(2 × 11 + 19 × 8) = 1740."
+  ],
+  [
+    "SMA",
+    "Deret geometri tak hingga dengan suku pertama 22 dan rasio 1/2. Hitung jumlahnya.",
+    [
+      "44",
+      "47",
+      "41",
+      "50"
+    ],
+    "S∞ = 22/(1 − 1/2) = 44."
+  ],
+  [
+    "SMA",
+    "Populasi awal 110 sel berlipat dua setiap jam. Berapa populasi setelah 5 jam?",
+    [
+      "3520",
+      "3813",
+      "3227",
+      "4106"
+    ],
+    "110 × 2⁵ = 3520."
+  ],
+  [
+    "SMA",
+    "Barisan rekursif U1 = 11, U(n+1) = 2U(n) + 1. Tentukan U4.",
+    [
+      "95",
+      "102",
+      "88",
+      "109"
+    ],
+    "U2 = 23, U3 = 47, U4 = 95."
+  ],
+  [
+    "SMA",
+    "Fungsi f(x) = 2x + 8 dan g(x) = x². Hitung f(g(11)).",
+    [
+      "250",
+      "270",
+      "230",
+      "290"
+    ],
+    "g(11) = 121; f(g(11)) = 2 × 121 + 8 = 250."
+  ],
+  [
+    "SMA",
+    "Barisan U(n) = n² + 8n. Tentukan selisih U(12) dan U(11).",
+    [
+      "31",
+      "33",
+      "29",
+      "35"
+    ],
+    "Selisih = 2n + 1 + 8 = 31 saat n = 11."
+  ],
+  [
+    "SMA",
+    "Berapa banyak cara memilih 2 anggota dari 11 siswa tanpa memperhatikan urutan?",
+    [
+      "55",
+      "59",
+      "51",
+      "63"
+    ],
+    "C(11,2) = 11 × 10/2 = 55."
+  ],
+  [
+    "SMA",
+    "Jika log₂ x = 8, berapa x?",
+    [
+      "256",
+      "277",
+      "235",
+      "298"
+    ],
+    "x = 2^8 = 256."
+  ],
+  [
+    "SMA",
+    "Suku pertama barisan geometri 11, suku ke-4 297, dan rasio positif. Tentukan suku ke-5.",
+    [
+      "891",
+      "965",
+      "817",
+      "1039"
+    ],
+    "r³ = 27, jadi r = 3. U5 = 11 × 3⁴ = 891."
+  ],
+  [
+    "SMA",
+    "Barisan aritmetika dengan U3 = 30 dan U8 = 75. Berapa U20?",
+    [
+      "183",
+      "198",
+      "168",
+      "213"
+    ],
+    "Beda = (75 − 30)/5 = 9; U20 = 12 + 19 × 9 = 183."
+  ],
+  [
+    "SMA",
+    "Deret aritmetika memiliki a = 12 dan d = 9. Hitung S20.",
+    [
+      "1950",
+      "2112",
+      "1788",
+      "2274"
+    ],
+    "S20 = 10(2 × 12 + 19 × 9) = 1950."
+  ],
+  [
+    "SMA",
+    "Deret geometri tak hingga dengan suku pertama 24 dan rasio 1/2. Hitung jumlahnya.",
+    [
+      "48",
+      "52",
+      "44",
+      "56"
+    ],
+    "S∞ = 24/(1 − 1/2) = 48."
+  ],
+  [
+    "SMA",
+    "Populasi awal 120 sel berlipat dua setiap jam. Berapa populasi setelah 5 jam?",
+    [
+      "3840",
+      "4160",
+      "3520",
+      "4480"
+    ],
+    "120 × 2⁵ = 3840."
+  ],
+  [
+    "SMA",
+    "Barisan rekursif U1 = 12, U(n+1) = 2U(n) + 1. Tentukan U4.",
+    [
+      "103",
+      "111",
+      "95",
+      "119"
+    ],
+    "U2 = 25, U3 = 51, U4 = 103."
+  ],
+  [
+    "SMA",
+    "Fungsi f(x) = 2x + 9 dan g(x) = x². Hitung f(g(12)).",
+    [
+      "297",
+      "321",
+      "273",
+      "345"
+    ],
+    "g(12) = 144; f(g(12)) = 2 × 144 + 9 = 297."
+  ],
+  [
+    "SMA",
+    "Barisan U(n) = n² + 9n. Tentukan selisih U(13) dan U(12).",
+    [
+      "34",
+      "36",
+      "32",
+      "38"
+    ],
+    "Selisih = 2n + 1 + 9 = 34 saat n = 12."
+  ],
+  [
+    "SMA",
+    "Berapa banyak cara memilih 2 anggota dari 12 siswa tanpa memperhatikan urutan?",
+    [
+      "66",
+      "71",
+      "61",
+      "76"
+    ],
+    "C(12,2) = 12 × 11/2 = 66."
+  ],
+  [
+    "SMA",
+    "Jika log₂ x = 9, berapa x?",
+    [
+      "512",
+      "554",
+      "470",
+      "596"
+    ],
+    "x = 2^9 = 512."
+  ],
+  [
+    "SMA",
+    "Suku pertama barisan geometri 12, suku ke-4 324, dan rasio positif. Tentukan suku ke-5.",
+    [
+      "972",
+      "1053",
+      "891",
+      "1134"
+    ],
+    "r³ = 27, jadi r = 3. U5 = 12 × 3⁴ = 972."
+  ],
+  [
+    "SMA",
+    "Barisan aritmetika dengan U3 = 33 dan U8 = 83. Berapa U20?",
+    [
+      "203",
+      "219",
+      "187",
+      "235"
+    ],
+    "Beda = (83 − 33)/5 = 10; U20 = 13 + 19 × 10 = 203."
+  ],
+  [
+    "SMA",
+    "Deret aritmetika memiliki a = 13 dan d = 10. Hitung S20.",
+    [
+      "2160",
+      "2340",
+      "1980",
+      "2520"
+    ],
+    "S20 = 10(2 × 13 + 19 × 10) = 2160."
+  ],
+  [
+    "SMA",
+    "Deret geometri tak hingga dengan suku pertama 26 dan rasio 1/2. Hitung jumlahnya.",
+    [
+      "52",
+      "56",
+      "48",
+      "60"
+    ],
+    "S∞ = 26/(1 − 1/2) = 52."
+  ],
+  [
+    "SMA",
+    "Populasi awal 130 sel berlipat dua setiap jam. Berapa populasi setelah 5 jam?",
+    [
+      "4160",
+      "4506",
+      "3814",
+      "4852"
+    ],
+    "130 × 2⁵ = 4160."
+  ],
+  [
+    "SMA",
+    "Barisan rekursif U1 = 13, U(n+1) = 2U(n) + 1. Tentukan U4.",
+    [
+      "111",
+      "120",
+      "102",
+      "129"
+    ],
+    "U2 = 27, U3 = 55, U4 = 111."
+  ],
+  [
+    "SMA",
+    "Fungsi f(x) = 2x + 10 dan g(x) = x². Hitung f(g(13)).",
+    [
+      "348",
+      "377",
+      "319",
+      "406"
+    ],
+    "g(13) = 169; f(g(13)) = 2 × 169 + 10 = 348."
+  ],
+  [
+    "SMA",
+    "Barisan U(n) = n² + 10n. Tentukan selisih U(14) dan U(13).",
+    [
+      "37",
+      "40",
+      "34",
+      "43"
+    ],
+    "Selisih = 2n + 1 + 10 = 37 saat n = 13."
+  ],
+  [
+    "SMA",
+    "Berapa banyak cara memilih 2 anggota dari 13 siswa tanpa memperhatikan urutan?",
+    [
+      "78",
+      "84",
+      "72",
+      "90"
+    ],
+    "C(13,2) = 13 × 12/2 = 78."
+  ],
+  [
+    "SMA",
+    "Jika log₂ x = 10, berapa x?",
+    [
+      "1024",
+      "1109",
+      "939",
+      "1194"
+    ],
+    "x = 2^10 = 1024."
+  ],
+  [
+    "SMA",
+    "Suku pertama barisan geometri 13, suku ke-4 351, dan rasio positif. Tentukan suku ke-5.",
+    [
+      "1053",
+      "1140",
+      "966",
+      "1227"
+    ],
+    "r³ = 27, jadi r = 3. U5 = 13 × 3⁴ = 1053."
+  ]
+];
+
+    // =========================================================================
+    // STATE & DOM
+    // =========================================================================
+    const state = {
+      selectedLevel: "ALL",
+      selectedCount: "10",
+      soundOn: true,
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answered: false,
+      currentOptions: [],
+      history: [],
+      reviewFilter: "all"
+    };
+
+    const STORAGE_KEY = "sln_pola_logika_angka_v1";
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio API untuk efek suara ringan offline
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: parsed.bestScore || 0,
+          gamesPlayed: parsed.gamesPlayed || 0,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : []
+        };
+      } catch {
+        return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+      }
+    }
+
+    function saveSessionStats(newScore, newlyMasteredIndices) {
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      if (newScore > stats.bestScore) stats.bestScore = newScore;
+      const set = new Set(stats.mastered);
+      newlyMasteredIndices.forEach((idx) => set.add(idx));
+      stats.mastered = Array.from(set);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+      renderStats();
+    }
+
+    function renderStats() {
+      const stats = loadStats();
+      $("bestScoreText").textContent = stats.bestScore;
+      $("masteredText").textContent = `${stats.mastered.length} / ${BANK_SOAL.length}`;
+      $("gamesPlayedText").textContent = stats.gamesPlayed;
+    }
+
+    function initBankInfo() {
+      const counts = { SD1: 0, SD2: 0, SMP: 0, SMA: 0 };
+      BANK_SOAL.forEach(([lvl]) => { if (counts[lvl] !== undefined) counts[lvl]++; });
+      const total = BANK_SOAL.length;
+
+      $("bankBadges").innerHTML = `
+        <span class="pill">📚 Total: ${total} Soal</span>
+        <span class="pill">🌱 SD 1–3: ${counts.SD1}</span><span class="pill">🌿 SD 4–6: ${counts.SD2}</span>
+        <span class="pill">🌿 SMP: ${counts.SMP}</span>
+        <span class="pill">🌳 SMA: ${counts.SMA}</span>
+      `;
+      $("cnt-ALL").textContent = `${total} soal campuran`;
+      $("cnt-SD1").textContent = `${counts.SD1} soal dasar`;
+$("cnt-SD2").textContent = `${counts.SD2} soal lanjutan SD`;
+      $("cnt-SMP").textContent = `${counts.SMP} soal menengah`;
+      $("cnt-SMA").textContent = `${counts.SMA} soal lanjutan`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      ["startScreen", "gameScreen", "resultScreen"].forEach((s) => {
+        $(s).classList.toggle("active", s === id);
+      });
+      $("homeBtn").style.display = id === "startScreen" ? "none" : "inline-block";
+    }
+
+    function startGame() {
+      const stats = loadStats();
+      const masteredSet = new Set([...stats.mastered,...MT.mastered().map(Number)]);
+
+      const filtered = BANK_SOAL
+        .map((q, origIdx) => ({ q, origIdx }))
+        .filter(({ q }) => state.selectedLevel === "ALL" || q[0] === state.selectedLevel);
+
+      // Prioritaskan soal yang belum pernah dijawab benar
+      const unmastered = shuffle(filtered.filter((item) => !masteredSet.has(item.origIdx)));
+      const alreadyMastered = shuffle(filtered.filter((item) => masteredSet.has(item.origIdx)));
+      const orderedPool = [...unmastered, ...alreadyMastered];
+
+      const limit = state.selectedCount === "MAX"
+        ? orderedPool.length
+        : Math.min(Number(state.selectedCount), orderedPool.length);
+
+      state.deck = orderedPool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen("gameScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const { q } = state.deck[state.index];
+      const [level, scenarioText, options] = q;
+      const total = state.deck.length;
+      state.answered = false;
+
+      $("hudProgress").textContent = `${state.index + 1} / ${total}`;
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${(state.index / total) * 100}%`;
+
+      const lvlTag = $("qLevelTag");
+      lvlTag.textContent = `Jenjang ${ {SD1:"SD 1–3", SD2:"SD 4–6", SMP:"SMP", SMA:"SMA/SMK"}[level] }`;
+      lvlTag.className = `level-tag level-${level}`;
+
+      $("qNumber").textContent = `Soal #${state.index + 1}`;
+      $("qText").textContent = scenarioText;
+
+      // Acak posisi 4 opsi (index 0 pada data asli adalah jawaban benar)
+      state.currentOptions = shuffle(
+        options.map((text, idx) => ({ text, isCorrect: idx === 0 }))
+      );
+
+      const keys = ["A", "B", "C", "D"];
+      const grid = $("optionsGrid");
+      grid.innerHTML = state.currentOptions.map((opt, idx) => `
+        <button class="option-btn" data-idx="${idx}" type="button">
+          <span class="option-key">${keys[idx]}</span>
+          <span class="option-text">${opt.text}</span>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => submitAnswer(Number(btn.dataset.idx)));
+      });
+
+      $("feedbackBox").className = "feedback-box";
+      $("nextWrap").classList.remove("show");
+      $("nextBtn").textContent = state.index === total - 1
+        ? "Lihat Hasil Akhir 🏆"
+        : "Lanjut Soal Berikutnya ➜";
+    }
+
+    function submitAnswer(pickedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const { q, origIdx } = state.deck[state.index];
+      const [level, scenarioText, , explanation] = q;
+      const pickedOpt = state.currentOptions[pickedIdx];
+      const correctIdx = state.currentOptions.findIndex((o) => o.isCorrect);
+      const correctOpt = state.currentOptions[correctIdx];
+      const isRight = pickedOpt.isCorrect;
+
+      let gained = 0;
+      if (isRight) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = 10 + Math.min((state.streak - 1) * 2, 10);
+        state.score += gained;
+      } else {
+        state.streak = 0;
+      }
+
+      if (isRight) {
+ const stats = loadStats();
+ stats.mastered = [...new Set([...stats.mastered, origIdx])];
+ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch {}
+ renderStats();
+ }
+ MT.record(String(origIdx),isRight,state.score);state.history.push({
+        origIdx,
+        level,
+        scenarioText,
+        userChoiceText: pickedOpt.text,
+        correctChoiceText: correctOpt.text,
+        explanation,
+        isRight
+      });
+
+      playTone(isRight);
+
+      const buttons = $("optionsGrid").querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === pickedIdx) {
+          btn.classList.add(isRight ? "picked-correct" : "picked-wrong");
+        } else if (!isRight && idx === correctIdx) {
+          btn.classList.add("reveal-right");
+        }
+      });
+
+      const keys = ["A", "B", "C", "D"];
+      const fb = $("feedbackBox");
+      fb.className = `feedback-box show ${isRight ? "correct" : "wrong"}`;
+      $("feedbackHeadline").textContent = isRight
+        ? `🎉 Tepat (${keys[pickedIdx]})! Penalaran angkamu akurat.`
+        : `💡 Belum tepat! Jawaban benar adalah ${keys[correctIdx]} (${correctOpt.text}).`;
+      $("feedbackPoints").textContent = isRight ? `+${gained} poin` : "+0 poin";
+      $("feedbackDesc").textContent = explanation;
+
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextWrap").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.deck.length;
+      const wrong = total - state.correctCount;
+      const acc = Math.round((state.correctCount / total) * 100);
+      const newlyMastered = state.history.filter((h) => h.isRight).map((h) => h.origIdx);
+
+      saveSessionStats(state.score, newlyMastered);
+
+      let emoji = "🌱";
+      let title = "Penjelajah Angka Pemula";
+      let sub = "Langkah awal yang baik! Pelajari pembahasan untuk memperkuat penalaranmu.";
+      if (acc >= 90) {
+        emoji = "🏆";
+        title = "Master Pola Angka";
+        sub = "Luar biasa! Kamu sangat cermat menemukan pola dan hubungan bilangan.";
+      } else if (acc >= 75) {
+        emoji = "🔢";
+        title = "Ahli Pola Cermat";
+        sub = "Hebat! Sebagian besar tantangan pola berhasil kamu pecahkan.";
+      } else if (acc >= 55) {
+        emoji = "📈";
+        title = "Penalar Angka Berkembang";
+        sub = "Terus berlatih untuk menguasai seluruh 320 tantangan.";
+      }
+
+      $("rankEmoji").textContent = emoji;
+      $("rankTitle").textContent = title;
+      $("rankSub").textContent = sub;
+      $("resScore").textContent = state.score;
+      $("resAcc").textContent = `${acc}%`;
+      $("resRatio").textContent = `${state.correctCount} / ${wrong}`;
+      $("resBestStreak").textContent = `🔥 ${state.bestStreak}`;
+
+      state.reviewFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderReview();
+      showScreen("resultScreen");
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isRight)
+        : state.history;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="review-item ok"><div class="review-q">🎯 Sempurna! Tidak ada jawaban keliru pada sesi ini.</div></div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => `
+        <div class="review-item ${item.isRight ? "ok" : "bad"}">
+          <div class="review-q">${idx + 1}. [${item.level}] ${item.scenarioText}</div>
+          <div class="review-meta">
+            ${item.isRight
+              ? `✅ <strong>Jawabanmu (Benar):</strong> ${item.correctChoiceText}`
+              : `❌ <strong>Jawabanmu:</strong> ${item.userChoiceText}<br/>✅ <strong>Jawaban Benar:</strong> ${item.correctChoiceText}`
+            }
+          </div>
+          <div class="review-exp">💡 ${item.explanation}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("#levelOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.querySelectorAll("#countOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = btn.dataset.count;
+      });
+    });
+
+    $("startBtn").addEventListener("click", startGame);
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("replayBtn").addEventListener("click", startGame);
+    $("backMenuBtn").addEventListener("click", () => showScreen("startScreen"));
+    $("homeBtn").addEventListener("click", () => showScreen("startScreen"));
+
+    $("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggle").textContent = state.soundOn ? "🔊 Suara" : "🔇 Bisukan";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("gameScreen").classList.contains("active")) return;
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        if (key === "1" || key === "a") submitAnswer(0);
+        if (key === "2" || key === "b") submitAnswer(1);
+        if (key === "3" || key === "c") submitAnswer(2);
+        if (key === "4" || key === "d") submitAnswer(3);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    initBankInfo();
+    renderStats();
+  
+const MT = (()=>{
+ const key='sln.mastery.v1.24'; let data={items:{},attempts:0,correct:0,best:0},available=true;
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&x.items)data=x;}catch(e){available=false;}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch(e){available=false;}};
+ const id=(l,x)=>l+':'+BANK[l].indexOf(x);
+ const wordId=(l,x)=>l+':'+BANK[l].findIndex(y=>y.w===x.w&&y.h===x.h);
+ const known=()=>(()=>{try{return (loadStats().mastered||[]).map(String)}catch(e){return []}})();
+ const levels=()=>[...new Set(BANK_SOAL.map(q=>q[0]))].map(l=>({name:({SD1:'SD 1–3',SD2:'SD 4–6',SMA:'SMA/SMK'})[l]||l,ids:BANK_SOAL.flatMap((q,i)=>q[0]===l?[String(i)]:[])}));
+ const ids=()=>levels().flatMap(x=>x.ids);
+ const mastered=()=>[...new Set([...known(),...Object.keys(data.items).filter(k=>data.items[k].ok)])].filter(k=>ids().includes(k));
+ const prioritize=(arr,keyFn)=>{const m=new Set(mastered());return arr.slice().sort((a,b)=>Number(m.has(keyFn(a)))-Number(m.has(keyFn(b))));};
+ function render(){const el=document.getElementById('sln-mastery-panel');if(!el)return;const all=ids(),m=new Set(mastered()),done=new Set([...m,...Object.keys(data.items)]);let count=all.filter(k=>done.has(k)).length;const pct=all.length?Math.round(m.size/all.length*100):0;el.querySelector('[data-metrics]').textContent=`Dikerjakan ${count}/${all.length} · Dikuasai ${m.size} (${pct}%) · Akurasi ${data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—'} · Rekor baru ${data.best}`;el.querySelector('progress').max=all.length||1;el.querySelector('progress').value=m.size;el.querySelector('[data-levels]').textContent=levels().map(l=>l.name+': '+l.ids.filter(k=>m.has(k)).length+'/'+l.ids.length).join(' · ');el.querySelector('[data-storage]').textContent=available?'Progres lokal; akurasi dihitung sejak pembaruan.':'Penyimpanan lokal tidak tersedia; progres hanya sementara.';}
+ function record(k,ok,score,skip=false){if(!ids().includes(k))return;const x=data.items[k]||{ok:false};x.ok=x.ok||!!ok;data.items[k]=x;if(!skip){data.attempts++;if(ok)data.correct++;}data.best=Math.max(data.best,Number(score)||0);save();render();}
+ const panel=document.createElement('section');panel.id='sln-mastery-panel';panel.setAttribute('aria-label','Progres pembelajaran');panel.innerHTML='<strong>Progres pembelajaran</strong><p data-metrics></p><progress value="0" max="1" aria-label="Penguasaan soal"></progress><p data-levels></p><small data-storage></small>';const host=document.querySelector('.app')||document.querySelector('main')||document.body;host.append(panel);queueMicrotask(render);
+ return {id,wordId,record,prioritize,mastered};
+})();
+</script>
+</body>
+</html>

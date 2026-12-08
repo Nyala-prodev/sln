@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belanja Cerdas — Literasi Finansial &amp; Numerasi (320 Soal)</title>
+  <style>
+    :root {
+      --bg-1: #d1fae5;
+      --bg-2: #f8fafc;
+      --bg-3: #fef3c7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #047857;
+      --primary-dark: #065f46;
+      --primary-light: #a7f3d0;
+      --accent: #b45309;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(4, 120, 87, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(4, 120, 87, 0.18);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #059669 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* START SCREEN */
+    .hero-box {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.24rem;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .bank-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #047857;
+      border: 1px solid #6ee7b7;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 0 9px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #6ee7b7;
+      background: #ecfdf5;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #ecfdf5;
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.15);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .best-bar {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .best-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #10b981 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #ecfdf5;
+    }
+
+    /* GAME SCREEN */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .hud-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hud-item strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #047857, #34d399);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .level-SD { background: #dcfce7; color: #166534; }
+    .level-SMP { background: #dbeafe; color: #1e40af; }
+    .level-SMA { background: #fef3c7; color: #92400e; }
+
+    .q-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .scenario-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.54;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #059669;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .q-prompt {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* OPTIONS GRID */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 13px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #ecfdf5;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(4, 120, 87, 0.12);
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: #047857;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .option-btn:hover:not(:disabled) .option-key {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.56;
+      transform: none;
+    }
+
+    .option-btn.picked-correct {
+      opacity: 1 !important;
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .option-btn.picked-correct .option-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .option-btn.picked-wrong {
+      opacity: 1 !important;
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    .option-btn.picked-wrong .option-key {
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    .option-btn.reveal-right {
+      opacity: 0.98 !important;
+      border-color: var(--ok);
+      border-style: dashed;
+      background: var(--ok-bg);
+    }
+
+    .option-btn.reveal-right .option-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-desc {
+      font-size: 0.93rem;
+      line-height: 1.52;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* RESULT SCREEN */
+    .result-hero {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rank-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .rank-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .result-actions .primary-btn {
+      margin-top: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left-color: var(--ok); }
+    .review-item.bad { border-left-color: var(--bad); }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 620px) {
+      .hud, .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .q-text {
+        font-size: 1.01rem;
+      }
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* SLN Design System v1 — standalone visual layer */
+:root{--sln-accent:#245eaa;--sln-dark:#194479;--sln-soft:#e1edff;--sln-bg:#f5f9ff;--sln-ink:#17243b;--sln-muted:#526178;--sln-line:#d9e2ef;--sln-shadow:0 5px 0 #dfe6ef,0 12px 28px #20304a0c;--primary:var(--sln-accent);--primary-dark:var(--sln-dark);--primary-light:var(--sln-soft);--primary-soft:var(--sln-soft);--text:var(--sln-ink);--text-muted:var(--sln-muted);--radius:20px;--border:var(--sln-line)}
+body{background:linear-gradient(145deg,var(--sln-soft),var(--sln-bg) 45%,#fff);color:var(--sln-ink);font-family:Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;min-width:0}
+button,input,select{font-family:inherit} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sln-accent);outline-offset:3px} button{touch-action:manipulation} 
+body{padding:20px 12px 36px}.app{max-width:880px;border:1px solid var(--sln-line);border-radius:20px;box-shadow:var(--sln-shadow)}.topbar{background:linear-gradient(125deg,var(--sln-dark),var(--sln-accent));padding:16px 20px}.brand h1{font-size:1.15rem;line-height:1.3}.brand-icon{border:1px solid #ffffff55;border-radius:12px}.brand p{font-size:.8rem}.screen{padding:22px}.hero-box{background:linear-gradient(125deg,var(--sln-soft),var(--sln-bg));border:1px solid var(--sln-line);border-radius:18px;position:relative;overflow:hidden}.hero-box h2{color:var(--sln-dark);font-size:1.4rem}.hero-box p{color:var(--sln-muted)}.pill{border-color:var(--sln-line);color:var(--sln-dark)}.choice-card{border-color:var(--sln-line);border-radius:14px;min-height:58px}.choice-card.selected{background:var(--sln-soft);border-color:var(--sln-accent);box-shadow:0 0 0 2px var(--sln-soft)}.primary-btn{background:var(--sln-accent);box-shadow:0 4px 0 var(--sln-dark);border-radius:14px;min-height:48px}.secondary-btn{border-color:var(--sln-line);min-height:44px}.hud-item,.stat-card,.best-bar{border-color:var(--sln-line);border-radius:14px;background:var(--sln-bg)}.progress-fill{background:var(--sln-accent)}.progress-wrap{background:var(--sln-soft)}.question-card{border-color:var(--sln-line);border-radius:18px;background:var(--sln-bg)}.q-text{color:var(--sln-ink);overflow-wrap:anywhere}.scenario-label,.feed-label,.topic-tag,.clue-label,.domino-label{background:var(--sln-soft);color:var(--sln-dark)}.option-btn,.decision-btn,.phenomenon-btn,.impact-btn,.verdict-btn{min-height:48px;border-radius:14px}.option-btn:not(:disabled),.decision-btn:not(:disabled),.phenomenon-btn:not(:disabled),.impact-btn:not(:disabled),.verdict-btn:not(:disabled){border-color:var(--sln-line)}.result-hero{border-radius:18px}.icon-btn{min-height:40px}.sln-emblem{width:80px;height:80px;float:right;margin:0 0 10px 12px;filter:drop-shadow(0 3px 0 #24304b15)}@media(max-width:550px){body{padding:10px 8px 24px}.screen{padding:15px}.topbar{padding:12px}.hero-box h2{font-size:1.15rem}.sln-emblem{width:58px;height:58px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-item{min-width:0}.options-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-card{min-width:0}.brand h1{font-size:1rem}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>#sln-mastery-panel{margin:16px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#17243b;font:14px/1.5 system-ui,sans-serif}#sln-mastery-panel p{margin:6px 0}#sln-mastery-panel progress{width:100%;height:12px;accent-color:var(--primary,#3356bd)}#sln-mastery-panel small{color:#475569}</style></head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🛒</div>
+        <div>
+          <h1>Belanja Cerdas</h1>
+          <p>SLN Mini Games · Literasi Numerasi • Keputusan Finansial Cermat &amp; Berkelanjutan</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" type="button" title="Suara">🔊 Suara</button>
+        <button id="homeBtn" class="icon-btn" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box"><svg class="sln-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="7" y="7" width="86" height="86" rx="24" fill="#245eaa"/><circle cx="81" cy="19" r="5" fill="#ffe18a"/><path d="M23 30h9l10 34h29l9-25H35" fill="none" stroke="white" stroke-width="5" stroke-linejoin="round"/><circle cx="45" cy="74" r="6" fill="#ffe18a"/><circle cx="70" cy="74" r="6" fill="#ffe18a"/></svg>
+        <h2>Hitung Cermat Sebelum Membeli, Kelola Keuangan dengan Bijak!</h2>
+        <p>Dari membandingkan harga satuan, menghitung diskon bertingkat &amp; PPN, mengelola anggaran kebutuhan vs keinginan, hingga memahami bunga majemuk dan inflasi—pecahkan <strong>320 studi kasus finansial</strong> sehari-hari!</p>
+        <div class="bank-badges" id="bankBadges"></div>
+      </div>
+
+      <div class="section-label">1. Pilih Jenjang</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="choice-card selected" data-level="ALL" type="button">
+          <strong>🌐 Semua Jenjang</strong>
+          <span id="cnt-ALL">320 soal campuran</span>
+        </button>
+        <button class="choice-card" data-level="SD" type="button">
+          <strong>🌱 SD</strong>
+          <span id="cnt-SD">107 soal dasar</span>
+        </button>
+        <button class="choice-card" data-level="SMP" type="button">
+          <strong>🌿 SMP</strong>
+          <span id="cnt-SMP">107 soal menengah</span>
+        </button>
+        <button class="choice-card" data-level="SMA" type="button">
+          <strong>🌳 SMA</strong>
+          <span id="cnt-SMA">106 soal lanjutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Pilih Jumlah Soal per Sesi</div>
+      <div class="option-grid" id="countOptions">
+        <button class="choice-card selected" data-count="10" type="button">
+          <strong>⚡ 10 Soal</strong>
+          <span>Main cepat (~4 menit)</span>
+        </button>
+        <button class="choice-card" data-count="20" type="button">
+          <strong>🎯 20 Soal</strong>
+          <span>Latihan standar</span>
+        </button>
+        <button class="choice-card" data-count="35" type="button">
+          <strong>🔥 35 Soal</strong>
+          <span>Tantangan penuh</span>
+        </button>
+        <button class="choice-card" data-count="MAX" type="button">
+          <strong>🏆 Semua Tersedia</strong>
+          <span>Mode maraton</span>
+        </button>
+      </div>
+
+      <div class="best-bar">
+        <span>🏅 Skor Tertinggi: <strong id="bestScoreText">0</strong></span>
+        <span>✅ Dikuasai: <strong id="masteredText">0 / 320</strong></span>
+        <span>📊 Sesi Selesai: <strong id="gamesPlayedText">0</strong></span>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">🛒 Mulai Misi Belanja Cerdas</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <small>Progres</small>
+          <strong id="hudProgress">1 / 10</strong>
+        </div>
+        <div class="hud-item">
+          <small>Skor</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Streak</small>
+          <strong id="hudStreak">🔥 0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Benar</small>
+          <strong id="hudCorrect">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span id="qLevelTag" class="level-tag level-SD">Jenjang SD</span>
+          <span id="qNumber" class="q-number">Soal #1</span>
+        </div>
+        <div class="scenario-label">💳 Situasi Belanja &amp; Keputusan Finansial:</div>
+        <div id="qText" class="q-text">Memuat kasus belanja cerdas...</div>
+        <div class="q-prompt">⬇️ Pilih jawaban atau keputusan paling tepat di bawah ini:</div>
+      </div>
+
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+        <div class="feedback-title">
+          <span id="feedbackHeadline"></span>
+          <span id="feedbackPoints"></span>
+        </div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="primary-btn" type="button">Lanjut Soal Berikutnya ➜</button>
+      </div>
+
+      <div class="shortcut-hint">Pintasan keyboard: <strong>1–4 / A–D</strong> = Pilih Jawaban • <strong>Enter / Spasi</strong> = Lanjut</div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankEmoji" class="rank-emoji">🛒</div>
+        <div id="rankTitle" class="rank-title">Konsumen Cerdas &amp; Perencana Finansial Andal</div>
+        <div id="rankSub" class="rank-sub">Luar biasa! Kamu mampu menghitung harga secara teliti, membedakan kebutuhan dari keinginan, dan mengambil keputusan finansial bijak.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <small>Skor Akhir</small>
+          <strong id="resScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Akurasi</small>
+          <strong id="resAcc">0%</strong>
+        </div>
+        <div class="stat-card">
+          <small>Benar / Salah</small>
+          <strong id="resRatio">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Streak Terbaik</small>
+          <strong id="resBestStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="replayBtn" class="primary-btn" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <button id="backMenuBtn" class="secondary-btn" type="button">⚙️ Ganti Pengaturan</button>
+      </div>
+
+      <div class="review-header">
+        <h3>📝 Ulasan Perhitungan &amp; Refleksi Finansial</h3>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Salah Saja</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL LENGKAP: 320 SOAL BELANJA CERDAS & LITERASI FINANSIAL
+    // (107 SD + 107 SMP + 106 SMA)
+    // Format: [jenjang, situasiBelanja, [jawabanBenar, pengecoh1, pengecoh2, pengecoh3], pembahasan]
+    // Catatan: Opsi ke-0 selalu jawaban benar; saat ditampilkan urutannya diacak otomatis.
+    // =========================================================================
+    const BANK_SOAL = [
+      // ==================== SD: 50 SOAL ====================
+      ["SD", "Rani membawa uang Rp50.000 ke toko buku untuk membeli buku gambar seharga Rp18.500 dan pensil warna seharga Rp4.500. Berapa uang kembalian yang diterima Rani?", [
+        "Rp27.000",
+        "Rp23.000",
+        "Rp31.500",
+        "Rp26.500"
+      ], "Total belanja = Rp18.500 + Rp4.500 = Rp23.000. Kembalian = Rp50.000 − Rp23.000 = Rp27.000."],
+      ["SD", "Di minimarket, susu kotak Kemasan A berisi 4 kotak dijual Rp20.000, sedangkan Kemasan B berisi 6 kotak dijual Rp27.000 dengan ukuran kotak sama. Kemasan mana yang lebih hemat dan berapa selisih harga per kotaknya?", [
+        "Kemasan B lebih hemat Rp500 per kotak",
+        "Kemasan A lebih hemat Rp500 per kotak",
+        "Kemasan B lebih hemat Rp1.000 per kotak",
+        "Keduanya sama harganya per kotak"
+      ], "Harga Kemasan A = Rp20.000 ÷ 4 = Rp5.000/kotak. Harga Kemasan B = Rp27.000 ÷ 6 = Rp4.500/kotak (hemat Rp500/kotak)."],
+      ["SD", "Budi menyisihkan uang jajannya sebesar Rp2.500 setiap hari untuk dimasukkan ke celengan. Berapa total uang tabungan Budi setelah 12 hari?", [
+        "Rp30.000",
+        "Rp25.000",
+        "Rp32.500",
+        "Rp27.500"
+      ], "Total tabungan = 12 hari × Rp2.500 = Rp30.000."],
+      ["SD", "Sinta memiliki uang saku Rp15.000. Di koperasi sekolah ia membutuhkan penghapus Rp3.000 dan buku tulis Rp6.000, sementara ia juga menginginkan stiker karakter Rp8.000. Bagaimana keputusan belanja paling bijak?", [
+        "Membeli penghapus dan buku tulis (Rp9.000) terlebih dahulu sebagai kebutuhan sekolah, lalu menabung sisa Rp6.000.",
+        "Membeli stiker karakter dan buku tulis (Rp14.000) lalu meminjam penghapus teman.",
+        "Meminjam uang teman Rp2.000 agar bisa membeli semuanya sekaligus.",
+        "Menghabiskan seluruh Rp15.000 untuk membeli stiker."
+      ], "Mendahulukan kebutuhan utama sekolah dan menabung sisanya merupakan kebiasaan literasi finansial yang sehat."],
+      ["SD", "Ibu membeli 3 kg jeruk manis di pasar buah dengan harga Rp14.000 per kilogram. Berapa total harga jeruk yang harus dibayar Ibu?", [
+        "Rp42.000",
+        "Rp38.000",
+        "Rp44.000",
+        "Rp28.000"
+      ], "Total harga = 3 kg × Rp14.000 = Rp42.000."],
+      ["SD", "Sebuah toko roti mengadakan promo 'Beli 2 Gratis 1' untuk roti tawar seharga Rp6.000 per bungkus. Jika keluarga Andi membutuhkan 3 bungkus roti tawar, berapa rupiah yang harus dibayar?", [
+        "Rp12.000",
+        "Rp18.000",
+        "Rp6.000",
+        "Rp15.000"
+      ], "Dengan promo 'Beli 2 Gratis 1', untuk membawa pulang 3 roti pembeli cukup membayar 2 roti = 2 × Rp6.000 = Rp12.000."],
+      ["SD", "Di dalam dompet Dika terdapat 2 lembar uang Rp10.000, 3 lembar uang Rp5.000, dan 4 keping uang logam Rp500. Berapa jumlah seluruh uang Dika?", [
+        "Rp37.000",
+        "Rp35.500",
+        "Rp39.000",
+        "Rp32.000"
+      ], "Jumlah uang = (2 × 10.000) + (3 × 5.000) + (4 × 500) = 20.000 + 15.000 + 2.000 = Rp37.000."],
+      ["SD", "Harga normal sebuah tas sekolah adalah Rp85.000. Karena ada potongan harga Rp15.000, berapa harga tas sekolah tersebut sekarang?", [
+        "Rp70.000",
+        "Rp100.000",
+        "Rp75.000",
+        "Rp65.000"
+      ], "Harga setelah potongan = Rp85.000 − Rp15.000 = Rp70.000."],
+      ["SD", "Sabun cuci tangan kemasan botol pompa 500 ml dijual seharga Rp20.000, sedangkan kemasan isi ulang (refill) 500 ml dijual Rp14.500. Jika di rumah sudah ada botol kosong yang bersih, berapa rupiah yang dihemat dengan membeli kemasan isi ulang?", [
+        "Rp5.500",
+        "Rp6.500",
+        "Rp4.500",
+        "Rp14.500"
+      ], "Penghematan = Rp20.000 − Rp14.500 = Rp5.500, sekaligus mengurangi limbah botol plastik baru."],
+      ["SD", "Saldo tabungan celengan Maya mula-mula Rp35.000. Ia menambahkan uang hadiah sebesar Rp12.500, lalu mengambil Rp8.000 untuk membeli alat tulis. Berapa sisa uang di celengan Maya sekarang?", [
+        "Rp39.500",
+        "Rp47.500",
+        "Rp31.500",
+        "Rp40.500"
+      ], "Sisa tabungan = Rp35.000 + Rp12.500 − Rp8.000 = Rp39.500."],
+      ["SD", "Ayah membeli 5 bungkus mi instan dengan harga Rp3.200 per bungkus. Berapa total harga seluruh mi instan tersebut?", [
+        "Rp16.000",
+        "Rp15.000",
+        "Rp16.500",
+        "Rp15.200"
+      ], "Total harga = 5 × Rp3.200 = Rp16.000."],
+      ["SD", "Toko alat tulis menjual 1 lusin (12 batang) pensil seharga Rp24.000. Berapa harga satuan 1 batang pensil tersebut?", [
+        "Rp2.000",
+        "Rp2.400",
+        "Rp1.500",
+        "Rp3.000"
+      ], "Karena 1 lusin = 12 buah, maka harga 1 batang pensil = Rp24.000 ÷ 12 = Rp2.000."],
+      ["SD", "Uang saku Edo selama seminggu (7 hari) adalah Rp35.000 yang dibagi rata setiap hari. Jika setiap hari Edo menyisihkan Rp1.500 untuk ditabung, berapa total tabungan Edo dalam seminggu?", [
+        "Rp10.500",
+        "Rp7.500",
+        "Rp24.500",
+        "Rp14.000"
+      ], "Tabungan seminggu = 7 hari × Rp1.500 = Rp10.500."],
+      ["SD", "Tika membeli 2 botol air mineral seharga Rp3.500 per botol dan 1 roti cokelat seharga Rp7.500. Jika Tika membayar dengan uang Rp20.000, berapa uang kembaliannya?", [
+        "Rp5.500",
+        "Rp6.500",
+        "Rp9.000",
+        "Rp4.500"
+      ], "Total belanja = (2 × Rp3.500) + Rp7.500 = Rp7.000 + Rp7.500 = Rp14.500. Kembalian = Rp20.000 − Rp14.500 = Rp5.500."],
+      ["SD", "Harga 1 kg buah apel adalah Rp28.000. Jika Ibu hanya membeli ½ kg buah apel tersebut, berapa rupiah yang harus dibayar Ibu?", [
+        "Rp14.000",
+        "Rp18.000",
+        "Rp12.000",
+        "Rp56.000"
+      ], "Harga ½ kg apel = ½ × Rp28.000 = Rp14.000."],
+      ["SD", "Biskuit kemasan kecil berisi 100 gram dijual Rp5.000, sedangkan kemasan keluarga berisi 250 gram dijual Rp10.000. Kemasan mana yang lebih hemat dan berapa selisih harganya per 100 gram?", [
+        "Kemasan keluarga lebih hemat Rp1.000 per 100 gram",
+        "Kemasan kecil lebih hemat Rp1.000 per 100 gram",
+        "Kemasan keluarga lebih hemat Rp5.000 per 100 gram",
+        "Harga keduanya sama per 100 gram"
+      ], "Kemasan kecil = Rp5.000 per 100 g. Kemasan keluarga = (10.000 ÷ 2,5) = Rp4.000 per 100 g (hemat Rp1.000 per 100 g)."],
+      ["SD", "Mengapa membuat daftar belanja sebelum pergi ke pasar atau swalayan merupakan kebiasaan pembeli yang cerdas?", [
+        "Membantu kita fokus membeli barang yang benar-benar dibutuhkan dan mencegah pemborosan uang.",
+        "Agar belanja di toko menjadi jauh lebih lama.",
+        "Supaya kasir memberikan semua barang secara gratis.",
+        "Karena tanpa daftar belanja kita tidak boleh masuk ke toko."
+      ], "Daftar belanja menjaga disiplin anggaran agar tidak mudah tergoda membeli barang di luar rencana."],
+      ["SD", "Harga 4 buah penghapus adalah Rp10.000. Jika Dika ingin membeli 6 buah penghapus yang sama, berapa rupiah yang harus ia bayar?", [
+        "Rp15.000",
+        "Rp12.500",
+        "Rp16.000",
+        "Rp14.000"
+      ], "Harga 1 penghapus = Rp10.000 ÷ 4 = Rp2.500. Harga 6 penghapus = 6 × Rp2.500 = Rp15.000."],
+      ["SD", "Farah ingin membeli sepatu olahraga seharga Rp120.000 dari hasil tabungannya sendiri dalam waktu 8 minggu. Berapa rupiah minimal yang harus Farah tabung setiap minggu?", [
+        "Rp15.000 per minggu",
+        "Rp12.000 per minggu",
+        "Rp20.000 per minggu",
+        "Rp10.000 per minggu"
+      ], "Target tabungan mingguan = Rp120.000 ÷ 8 minggu = Rp15.000 per minggu."],
+      ["SD", "Total belanjaan Ayah di kasir adalah Rp33.500. Ayah membayar dengan 2 lembar uang Rp20.000. Berapa uang kembalian yang diterima Ayah?", [
+        "Rp6.500",
+        "Rp7.500",
+        "Rp13.500",
+        "Rp5.500"
+      ], "Uang yang dibayarkan = 2 × Rp20.000 = Rp40.000. Kembalian = Rp40.000 − Rp33.500 = Rp6.500."],
+      ["SD", "Minyak goreng kemasan 1 liter dijual Rp18.000, sedangkan kemasan 2 liter dijual Rp34.000. Berapa rupiah penghematan per liter jika membeli kemasan 2 liter?", [
+        "Rp1.000 per liter",
+        "Rp2.000 per liter",
+        "Rp16.000 per liter",
+        "Rp500 per liter"
+      ], "Kemasan 2 liter = Rp34.000 ÷ 2 = Rp17.000/liter, sehingga lebih hemat Rp1.000 per liter."],
+      ["SD", "Di kasir swalayan, Ibu membeli beras Rp62.000, telur ayam Rp28.000, dan gula pasir Rp15.000. Berapa total seluruh belanjaan Ibu?", [
+        "Rp105.000",
+        "Rp95.000",
+        "Rp115.000",
+        "Rp100.000"
+      ], "Total belanja = Rp62.000 + Rp28.000 + Rp15.000 = Rp105.000."],
+      ["SD", "Budi membawa uang Rp25.000 untuk membeli 3 buah buku gambar seharga Rp5.500 per buku. Berapa sisa uang Budi setelah membayar buku gambar tersebut?", [
+        "Rp8.500",
+        "Rp16.500",
+        "Rp9.500",
+        "Rp7.500"
+      ], "Harga 3 buku = 3 × Rp5.500 = Rp16.500. Sisa uang = Rp25.000 − Rp16.500 = Rp8.500."],
+      ["SD", "Tabungan koin Nisa terdiri atas 6 keping Rp1.000, 8 keping Rp500, dan 5 keping Rp200. Berapa total nilai uang koin Nisa?", [
+        "Rp11.000",
+        "Rp10.000",
+        "Rp12.000",
+        "Rp9.500"
+      ], "Total koin = (6 × 1.000) + (8 × 500) + (5 × 200) = 6.000 + 4.000 + 1.000 = Rp11.000."],
+      ["SD", "Harga 1 kodi (20 lembar) sapu tangan katun adalah Rp100.000. Berapa harga 3 lembar sapu tangan jika dijual dengan harga satuan yang sama?", [
+        "Rp15.000",
+        "Rp5.000",
+        "Rp30.000",
+        "Rp20.000"
+      ], "Karena 1 kodi = 20 buah, harga 1 lembar = Rp100.000 ÷ 20 = Rp5.000. Harga 3 lembar = 3 × Rp5.000 = Rp15.000."],
+      ["SD", "Ibu membeli 2 kg gula pasir seharga Rp16.500 per kg dan 1 liter minyak goreng seharga Rp17.000. Berapa total belanja Ibu?", [
+        "Rp50.000",
+        "Rp33.500",
+        "Rp49.000",
+        "Rp51.000"
+      ], "Total belanja = (2 × Rp16.500) + Rp17.000 = Rp33.000 + Rp17.000 = Rp50.000."],
+      ["SD", "Apa keuntungan utama menabung di rekening Simpanan Pelajar (SimPel) di bank resmi dibandingkan menyimpan uang tunai sembarangan di laci?", [
+        "Uang tercatat aman oleh lembaga resmi yang diawasi negara dan melatih disiplin menabung jangka panjang.",
+        "Uang di rekening bank otomatis bertambah sepuluh kali lipat dalam semalam.",
+        "Tabungan di bank tidak pernah boleh diambil meskipun untuk biaya pendidikan.",
+        "Menabung di bank membuat kita tidak perlu mencatat pengeluaran."
+      ], "Rekening SimPel melatih anak mengenal perbankan resmi secara aman dan terencana."],
+      ["SD", "Harga normal kaus kaki sekolah adalah Rp12.000 per pasang. Toko memberikan harga paket 3 pasang sebesar Rp30.000. Berapa rupiah yang dihemat jika membeli paket 3 pasang?", [
+        "Rp6.000",
+        "Rp18.000",
+        "Rp12.000",
+        "Rp3.000"
+      ], "Harga satuan 3 pasang = 3 × Rp12.000 = Rp36.000. Penghematan = Rp36.000 − Rp30.000 = Rp6.000."],
+      ["SD", "Ibu membeli 1,5 kg telur ayam dengan harga Rp28.000 per kg. Berapa rupiah yang harus dibayar Ibu?", [
+        "Rp42.000",
+        "Rp35.000",
+        "Rp44.000",
+        "Rp38.000"
+      ], "Harga 1,5 kg telur = 1,5 × Rp28.000 = Rp28.000 + Rp14.000 = Rp42.000."],
+      ["SD", "Rina memenangkan hadiah lomba menggambar sebesar Rp100.000. Ia menyisihkan ½ bagian untuk ditabung, ¼ bagian untuk membeli buku cerita, dan sisanya untuk berbagi. Berapa rupiah yang ditabung Rina?", [
+        "Rp50.000",
+        "Rp25.000",
+        "Rp75.000",
+        "Rp40.000"
+      ], "Bagian yang ditabung = ½ × Rp100.000 = Rp50.000."],
+      ["SD", "Toko A menjual 3 batang cokelat seharga Rp21.000, sedangkan Toko B menjual 4 batang cokelat sejenis seharga Rp26.000. Toko manakah yang harga per batangnya lebih murah?", [
+        "Toko B (Rp6.500/batang dibanding Rp7.000/batang)",
+        "Toko A (Rp6.500/batang dibanding Rp7.000/batang)",
+        "Keduanya sama-sama Rp7.000 per batang",
+        "Toko A karena total harganya lebih kecil"
+      ], "Toko A = Rp21.000 ÷ 3 = Rp7.000/batang. Toko B = Rp26.000 ÷ 4 = Rp6.500/batang."],
+      ["SD", "Total belanjaan di kasir adalah Rp46.000. Pembeli menyerahkan 1 lembar uang Rp50.000 dan 1 lembar uang Rp1.000 agar kasir mudah mengembalikan pecahan bulat. Berapa uang kembaliannya?", [
+        "Rp5.000",
+        "Rp4.000",
+        "Rp6.000",
+        "Rp15.000"
+      ], "Total uang diserahkan = Rp51.000. Kembalian = Rp51.000 − Rp46.000 = Rp5.000."],
+      ["SD", "Harga 1 rim (500 lembar) kertas HVS adalah Rp45.000. Jika dihitung sebanding, berapa harga untuk 100 lembar kertas HVS tersebut?", [
+        "Rp9.000",
+        "Rp4.500",
+        "Rp15.000",
+        "Rp10.000"
+      ], "Karena 500 lembar ÷ 5 = 100 lembar, maka harga 100 lembar = Rp45.000 ÷ 5 = Rp9.000."],
+      ["SD", "Siti selalu membawa tas belanja kain sendiri sehingga menghemat pembelian 2 kantong belanja seharga Rp500 setiap kali belanja. Jika Siti berbelanja 10 kali dalam sebulan, berapa rupiah yang dihemat?", [
+        "Rp10.000",
+        "Rp5.000",
+        "Rp1.000",
+        "Rp20.000"
+      ], "Penghematan per belanja = 2 × Rp500 = Rp1.000. Dalam 10 kali belanja = 10 × Rp1.000 = Rp10.000."],
+      ["SD", "Harga 2 kg mangga harum manis adalah Rp32.000. Jika Ayah membeli 5 kg mangga yang sama, berapa rupiah yang harus dibayar Ayah?", [
+        "Rp80.000",
+        "Rp64.000",
+        "Rp75.000",
+        "Rp96.000"
+      ], "Harga 1 kg = Rp32.000 ÷ 2 = Rp16.000. Harga 5 kg = 5 × Rp16.000 = Rp80.000."],
+      ["SD", "Uang belanja sebesar Rp75.000 dibelanjakan kebutuhan dapur sebesar Rp48.500. Berapa sisa uang belanja tersebut?", [
+        "Rp26.500",
+        "Rp27.500",
+        "Rp36.500",
+        "Rp25.500"
+      ], "Sisa uang = Rp75.000 − Rp48.500 = Rp26.500."],
+      ["SD", "Susu kotak Merek A berisi 200 ml dijual Rp4.000, sedangkan Merek B berisi 250 ml dijual Rp4.500. Merek manakah yang lebih hemat per mililiternya?", [
+        "Merek B (Rp18/ml dibanding Rp20/ml)",
+        "Merek A (Rp18/ml dibanding Rp20/ml)",
+        "Keduanya sama persis Rp20/ml",
+        "Merek A karena harganya lebih murah Rp500"
+      ], "Merek A = Rp4.000 ÷ 200 ml = Rp20/ml. Merek B = Rp4.500 ÷ 250 ml = Rp18/ml."],
+      ["SD", "Setelah membayar di kasir dan menerima struk belanja, sikap pembeli yang teliti adalah...", [
+        "Memeriksa kesesuaian nama barang, jumlah barang, potongan diskon, serta uang kembalian sebelum meninggalkan kasir.",
+        "Langsung membuang struk belanja tanpa melihat daftar harga yang tercetak.",
+        "Meninggalkan kasir tanpa menghitung uang kembalian.",
+        "Mengambil barang tambahan di rak tanpa melapor ke kasir."
+      ], "Memeriksa struk di tempat mencegah kekeliruan pemindaian harga maupun perhitungan kembalian."],
+      ["SD", "Harga 1 ikat bayam adalah Rp3.000 dan 1 ikat kangkung adalah Rp2.500. Jika Ibu membeli 3 ikat bayam dan 2 ikat kangkung, berapa total harganya?", [
+        "Rp14.000",
+        "Rp13.500",
+        "Rp15.000",
+        "Rp12.500"
+      ], "Total harga = (3 × Rp3.000) + (2 × Rp2.500) = Rp9.000 + Rp5.000 = Rp14.000."],
+      ["SD", "Dani menabung Rp4.000 setiap hari Senin sampai Jumat (5 hari), serta menabung Rp6.000 pada hari Sabtu dan Minggu (2 hari). Berapa total tabungan Dani dalam seminggu?", [
+        "Rp32.000",
+        "Rp28.000",
+        "Rp30.000",
+        "Rp34.000"
+      ], "Total tabungan = (5 × Rp4.000) + (2 × Rp6.000) = Rp20.000 + Rp12.000 = Rp32.000."],
+      ["SD", "Harga 1 gross (144 buah) kancing baju adalah Rp36.000. Berapa harga untuk 1 lusin (12 buah) kancing baju tersebut?", [
+        "Rp3.000",
+        "Rp4.000",
+        "Rp2.500",
+        "Rp3.600"
+      ], "Karena 1 gross = 12 lusin (144 ÷ 12), maka harga 1 lusin = Rp36.000 ÷ 12 = Rp3.000."],
+      ["SD", "Ayah mengisi 4 liter bahan bakar dengan harga Rp10.000 per liter dan membayar menggunakan selembar uang Rp50.000. Berapa uang kembaliannya?", [
+        "Rp10.000",
+        "Rp40.000",
+        "Rp15.000",
+        "Rp5.000"
+      ], "Total bayar = 4 × Rp10.000 = Rp40.000. Kembalian = Rp50.000 − Rp40.000 = Rp10.000."],
+      ["SD", "Pensil warna kotak isi 12 batang dijual Rp24.000, sedangkan kotak isi 24 batang dijual Rp42.000. Berapa rupiah lebih hemat per batang jika membeli kotak isi 24 batang?", [
+        "Rp250 per batang",
+        "Rp500 per batang",
+        "Rp1.750 per batang",
+        "Rp2.000 per batang"
+      ], "Isi 12 = Rp24.000 ÷ 12 = Rp2.000/batang. Isi 24 = Rp42.000 ÷ 24 = Rp1.750/batang (hemat Rp250/batang)."],
+      ["SD", "Bu Ani membeli 2,5 kg beras pulen dengan harga Rp14.000 per kg. Berapa total harga beras yang dibeli Bu Ani?", [
+        "Rp35.000",
+        "Rp28.000",
+        "Rp34.000",
+        "Rp42.000"
+      ], "Harga 2,5 kg beras = (2 × Rp14.000) + (0,5 × Rp14.000) = Rp28.000 + Rp7.000 = Rp35.000."],
+      ["SD", "Jika harga 5 buah jeruk adalah Rp12.500, berapa rupiah harga 8 buah jeruk dengan jenis dan berat yang sama?", [
+        "Rp20.000",
+        "Rp18.500",
+        "Rp22.500",
+        "Rp17.500"
+      ], "Harga 1 jeruk = Rp12.500 ÷ 5 = Rp2.500. Harga 8 jeruk = 8 × Rp2.500 = Rp20.000."],
+      ["SD", "Mengapa memeriksa tanggal kedaluwarsa (expired date) sangat penting saat melihat produk makanan diskon besar di swalayan?", [
+        "Untuk memastikan produk masih aman dikonsumsi dan tidak segera kedaluwarsa sebelum sempat habis digunakan.",
+        "Karena tanggal kedaluwarsa menunjukkan harga asli barang.",
+        "Agar kita bisa membeli produk yang sudah kedaluwarsa dalam jumlah banyak.",
+        "Karena produk diskon tidak pernah memiliki tanggal kedaluwarsa."
+      ], "Diskon besar pada makanan sering kali diberikan mendekati masa kedaluwarsa sehingga pembeli harus cermat."],
+      ["SD", "Uang saku Andi hari ini Rp20.000. Ia membeli makan siang Rp11.000 dan air minum Rp3.500. Berapa sisa uang Andi yang dapat dimasukkan ke celengan?", [
+        "Rp5.500",
+        "Rp6.500",
+        "Rp4.500",
+        "Rp14.500"
+      ], "Total pengeluaran = Rp11.000 + Rp3.500 = Rp14.500. Sisa ditabung = Rp20.000 − Rp14.500 = Rp5.500."],
+      ["SD", "Satu paket alat tulis berisi buku, pulpen, dan penggaris dijual Rp15.000. Jika dibeli terpisah: buku Rp7.000, pulpen Rp4.500, dan penggaris Rp5.000. Berapa rupiah yang dihemat jika membeli paket?", [
+        "Rp1.500",
+        "Rp2.500",
+        "Rp1.000",
+        "Rp3.500"
+      ], "Total harga terpisah = Rp7.000 + Rp4.500 + Rp5.000 = Rp16.500. Hemat = Rp16.500 − Rp15.000 = Rp1.500."],
+      ["SD", "Koperasi sekolah menjual 1 buku tulis kotak seharga Rp4.500. Jika pengurus kelas membeli 30 buku tulis untuk stok kelas, berapa total biayanya?", [
+        "Rp135.000",
+        "Rp125.000",
+        "Rp145.000",
+        "Rp130.000"
+      ], "Total biaya = 30 × Rp4.500 = Rp135.000."],
+      ["SD", "Apa kebiasaan paling mendasar yang mencerminkan pelajar cerdas finansial sejak dini?", [
+        "Mendahulukan kebutuhan daripada keinginan, membandingkan harga satuan, memeriksa struk, dan rutin menabung.",
+        "Membeli semua mainan baru yang sedang tren meskipun uang tabungan habis.",
+        "Tidak pernah menghitung kembalian saat berbelanja di kantin.",
+        "Meminjam uang teman setiap hari untuk jajan berlebihan."
+      ], "Kebiasaan kecil yang konsisten membentuk kecerdasan mengelola keuangan sepanjang hidup."],
+
+      // ==================== SMP: 50 SOAL ====================
+      ["SMP", "Sepasang sepatu olahraga bertanda harga Rp300.000 mendapat diskon 25%. Berapa harga yang harus dibayar setelah diskon?", [
+        "Rp225.000",
+        "Rp75.000",
+        "Rp250.000",
+        "Rp275.000"
+      ], "Potongan = 25% × Rp300.000 = Rp75.000. Harga bayar = Rp300.000 − Rp75.000 = Rp225.000."],
+      ["SMP", "Sebuah keluarga makan di restoran dengan total tagihan makanan Rp150.000 dan dikenakan pajak restoran 10%. Berapa total tagihan akhir yang harus dibayar?", [
+        "Rp165.000",
+        "Rp160.000",
+        "Rp135.000",
+        "Rp151.500"
+      ], "Pajak 10% × Rp150.000 = Rp15.000. Total pembayaran = Rp150.000 + Rp15.000 = Rp165.000."],
+      ["SMP", "Sebuah jaket seharga Rp400.000 mendapat diskon bertingkat '20% + 10%'. Berapa harga akhir jaket tersebut setelah kedua diskon diterapkan?", [
+        "Rp288.000",
+        "Rp280.000",
+        "Rp320.000",
+        "Rp290.000"
+      ], "Diskon pertama 20%: Rp400.000 × 80% = Rp320.000. Diskon kedua 10% dari Rp320.000: Rp320.000 × 90% = Rp288.000."],
+      ["SMP", "Pada kemasan kotak sereal tertulis Bruto 500 gram dan Neto 460 gram. Berapa persentase Tara (berat kemasan) terhadap Bruto?", [
+        "8%",
+        "4%",
+        "10%",
+        "8,7%"
+      ], "Tara = Bruto − Neto = 500 − 460 = 40 gram. Persentase Tara = (40 / 500) × 100% = 8%."],
+      ["SMP", "Toko A menjual tas sekolah seharga Rp250.000 dengan diskon 30%, sedangkan Toko B menjual tas yang sama seharga Rp220.000 dengan diskon 20%. Toko mana yang lebih murah dan berapa selisihnya?", [
+        "Toko A lebih murah Rp1.000",
+        "Toko B lebih murah Rp1.000",
+        "Toko A lebih murah Rp10.000",
+        "Keduanya sama harganya"
+      ], "Toko A = Rp250.000 × 70% = Rp175.000. Toko B = Rp220.000 × 80% = Rp176.000. Toko A lebih murah Rp1.000."],
+      ["SMP", "Pedagang membeli 1 karung gula berisi 50 kg seharga Rp650.000, lalu menjualnya secara eceran seharga Rp15.000 per kg. Berapa total keuntungan yang diperoleh pedagang tersebut?", [
+        "Rp100.000",
+        "Rp150.000",
+        "Rp75.000",
+        "Rp50.000"
+      ], "Total penjualan = 50 kg × Rp15.000 = Rp750.000. Keuntungan = Rp750.000 − Rp650.000 = Rp100.000."],
+      ["SMP", "Raka menabung di bank sebesar Rp2.000.000 dengan suku bunga tunggal 6% per tahun. Berapa jumlah tabungan Raka setelah 8 bulan?", [
+        "Rp2.080.000",
+        "Rp2.120.000",
+        "Rp2.060.000",
+        "Rp2.096.000"
+      ], "Bunga 8 bulan = Rp2.000.000 × 6% × (8/12) = Rp80.000. Total tabungan = Rp2.080.000."],
+      ["SMP", "Harga sebuah kemeja setelah mendapatkan diskon 20% adalah Rp160.000. Berapa harga asli kemeja tersebut sebelum diskon?", [
+        "Rp200.000",
+        "Rp192.000",
+        "Rp180.000",
+        "Rp128.000"
+      ], "Harga setelah diskon 20% adalah 80% harga awal: Harga awal = Rp160.000 ÷ 0,80 = Rp200.000."],
+      ["SMP", "Saat belanja daring, harga barang Rp120.000 dan ongkos kirim Rp18.000. Kamu hanya boleh memilih 1 voucher: Voucher A (diskon harga barang 15%) atau Voucher B (potongan ongkir Rp15.000). Mana yang lebih hemat?", [
+        "Voucher A lebih hemat Rp3.000 (total bayar Rp120.000 vs Rp123.000)",
+        "Voucher B lebih hemat Rp3.000 (total bayar Rp120.000 vs Rp123.000)",
+        "Keduanya memberikan potongan yang sama besar Rp15.000",
+        "Voucher B lebih hemat Rp15.000"
+      ], "Voucher A memotong 15% × Rp120.000 = Rp18.000 (bayar Rp120.000). Voucher B memotong Rp15.000 (bayar Rp123.000)."],
+      ["SMP", "Deterjen Merek X kemasan 800 gram dijual Rp22.000, sedangkan Merek Y kemasan 1.200 gram dijual Rp30.000. Berapa selisih harga per gram antara kedua merek tersebut?", [
+        "Rp2,50 per gram (Merek Y lebih murah)",
+        "Rp5,00 per gram (Merek Y lebih murah)",
+        "Rp2,50 per gram (Merek X lebih murah)",
+        "Rp8,00 per gram"
+      ], "Merek X = Rp22.000 ÷ 800 = Rp27,50/g. Merek Y = Rp30.000 ÷ 1.200 = Rp25,00/g. Selisih = Rp2,50/g."],
+      ["SMP", "Budi membeli sepeda bekas seharga Rp900.000, memperbaikinya dengan biaya suku cadang Rp150.000, lalu menjualnya seharga Rp1.260.000. Berapa persentase keuntungan Budi terhadap total modalnya?", [
+        "20%",
+        "25%",
+        "40%",
+        "16,7%"
+      ], "Total modal = Rp900.000 + Rp150.000 = Rp1.050.000. Untung = Rp210.000. Persentase = (210.000 / 1.050.000) × 100% = 20%."],
+      ["SMP", "Harga dasar sebuah kalkulator ilmiah sebelum pajak adalah Rp200.000. Jika dikenakan Pajak Pertambahan Nilai (PPN) sebesar 11%, berapa harga jual akhirnya?", [
+        "Rp222.000",
+        "Rp211.000",
+        "Rp220.000",
+        "Rp178.000"
+      ], "PPN 11% × Rp200.000 = Rp22.000. Harga setelah PPN = Rp200.000 + Rp22.000 = Rp222.000."],
+      ["SMP", "Dina menerapkan aturan anggaran 50/30/20 (50% kebutuhan, 30% keinginan, 20% tabungan) dari uang saku bulanannya sebesar Rp600.000. Berapa rupiah alokasi untuk tabungan dan kebutuhan berturut-turut?", [
+        "Rp120.000 dan Rp300.000",
+        "Rp300.000 dan Rp120.000",
+        "Rp180.000 dan Rp300.000",
+        "Rp120.000 dan Rp180.000"
+      ], "Tabungan (20%) = Rp120.000; Kebutuhan (50%) = Rp300.000; Keinginan (30%) = Rp180.000."],
+      ["SMP", "Sebuah toko menawarkan promo 'Beli 3 Bayar 2' untuk produk sejenis. Promo tersebut setara dengan diskon efektif sebesar berapa persen?", [
+        "33,33%",
+        "50%",
+        "25%",
+        "66,67%"
+      ], "Pembeli mendapat 3 barang dengan membayar harga 2 barang, sehingga hemat 1 dari 3 barang = (1/3) × 100% = 33,33%."],
+      ["SMP", "Koperasi membeli 1 lusin (12 buah) piring keramik seharga Rp144.000. Dalam perjalanan, 2 buah piring pecah. Berapa harga jual per piring dari sisa piring yang utuh agar koperasi tepat impas (tidak rugi)?", [
+        "Rp14.400 per piring",
+        "Rp12.000 per piring",
+        "Rp15.000 per piring",
+        "Rp13.200 per piring"
+      ], "Sisa piring utuh = 12 − 2 = 10 piring. Harga jual impas = Rp144.000 ÷ 10 = Rp14.400 per piring."],
+      ["SMP", "Harga laptop Rp6.000.000 mendapat diskon toko 10%, kemudian dikenakan PPN 11% dari harga setelah diskon. Berapa total harga yang harus dibayar pembeli?", [
+        "Rp5.994.000",
+        "Rp6.060.000",
+        "Rp5.400.000",
+        "Rp6.000.000"
+      ], "Setelah diskon 10% = Rp5.400.000. PPN 11% × Rp5.400.000 = Rp594.000. Total bayar = Rp5.400.000 + Rp594.000 = Rp5.994.000."],
+      ["SMP", "Pinjaman koperasi sebesar Rp3.000.000 dikenakan bunga tunggal 1% per bulan dan diangsur rata selama 10 bulan. Berapa besar angsuran setiap bulannya?", [
+        "Rp330.000 per bulan",
+        "Rp300.000 per bulan",
+        "Rp303.000 per bulan",
+        "Rp350.000 per bulan"
+      ], "Total bunga 10 bulan = 10 × 1% × Rp3.000.000 = Rp300.000. Total bayar = Rp3.300.000 ÷ 10 bulan = Rp330.000/bulan."],
+      ["SMP", "Sebuah dompet digital menawarkan 'Cashback 20% maksimal Rp15.000'. Jika kamu berbelanja sebesar Rp120.000, berapa cashback yang masuk ke saldomu?", [
+        "Rp15.000",
+        "Rp24.000",
+        "Rp12.000",
+        "Rp20.000"
+      ], "Hitungan 20% × Rp120.000 = Rp24.000, tetapi karena dibatasi maksimal Rp15.000, cashback yang diterima adalah Rp15.000."],
+      ["SMP", "Perbandingan harga kamus A dan kamus B adalah 3 : 5. Jika selisih harga kedua kamus tersebut adalah Rp24.000, berapa harga kamus B?", [
+        "Rp60.000",
+        "Rp36.000",
+        "Rp40.000",
+        "Rp72.000"
+      ], "Selisih rasio = 5 − 3 = 2 bagian senilai Rp24.000 → 1 bagian = Rp12.000. Kamus B = 5 × Rp12.000 = Rp60.000."],
+      ["SMP", "Seorang penjual mengalami kerugian 15% saat menjual ponsel lamanya seharga Rp1.700.000. Berapa harga beli awal ponsel tersebut?", [
+        "Rp2.000.000",
+        "Rp1.955.000",
+        "Rp1.850.000",
+        "Rp2.100.000"
+      ], "Harga jual mewakili 85% dari harga beli: Harga beli = Rp1.700.000 ÷ 0,85 = Rp2.000.000."],
+      ["SMP", "Jika kurs jual 1 Dolar Singapura (SGD) adalah Rp11.800, berapa Dolar Singapura yang diperoleh jika menukarkan uang sebesar Rp2.950.000?", [
+        "250 SGD",
+        "200 SGD",
+        "275 SGD",
+        "300 SGD"
+      ], "Jumlah SGD = Rp2.950.000 ÷ Rp11.800 = 250 SGD."],
+      ["SMP", "Harga suatu barang naik 25% dari Rp40.000 menjadi Rp50.000. Berapa persen diskon yang diperlukan agar harga Rp50.000 kembali turun tepat menjadi Rp40.000?", [
+        "20%",
+        "25%",
+        "15%",
+        "30%"
+      ], "Penurunan Rp10.000 dihitung terhadap harga Rp50.000: (10.000 / 50.000) × 100% = 20%."],
+      ["SMP", "Satu peti jeruk bertuliskan Bruto 25 kg dan Tara 4%. Jika harga beli seluruh peti Rp360.000, berapa harga beli per kilogram buah bersih (Neto)?", [
+        "Rp15.000 per kg",
+        "Rp14.400 per kg",
+        "Rp16.000 per kg",
+        "Rp14.000 per kg"
+      ], "Tara = 4% × 25 kg = 1 kg, sehingga Neto = 24 kg. Harga beli per kg bersih = Rp360.000 ÷ 24 kg = Rp15.000/kg."],
+      ["SMP", "Paket internet Operator A memberikan kuota 15 GB seharga Rp45.000, sedangkan Paket Operator B memberikan kuota 28 GB seharga Rp70.000. Berapa selisih harga per GB antara kedua paket?", [
+        "Rp500 per GB (Operator B lebih murah)",
+        "Rp1.000 per GB (Operator B lebih murah)",
+        "Rp500 per GB (Operator A lebih murah)",
+        "Rp2.500 per GB"
+      ], "Operator A = Rp45.000 ÷ 15 = Rp3.000/GB. Operator B = Rp70.000 ÷ 28 = Rp2.500/GB. Selisih = Rp500/GB."],
+      ["SMP", "Ibu membeli 2 baju seharga Rp125.000/baju dan 1 celana seharga Rp180.000. Toko memberi promo 'Potongan Rp50.000 untuk minimal belanja Rp400.000'. Berapa total yang dibayar Ibu?", [
+        "Rp380.000",
+        "Rp430.000",
+        "Rp330.000",
+        "Rp390.000"
+      ], "Total awal = (2 × Rp125.000) + Rp180.000 = Rp430.000 (memenuhi syarat minimal Rp400.000). Bayar = Rp430.000 − Rp50.000 = Rp380.000."],
+      ["SMP", "Mengapa promo cicilan '0% selama 12 bulan' tetap memerlukan pertimbangan anggaran yang matang sebelum diambil?", [
+        "Karena tetap mengikat arus kas bulanan selama setahun dan dapat memicu pembelian barang konsumtif di luar kemampuan.",
+        "Karena cicilan 0% berarti barangnya tidak perlu dibayar sama sekali.",
+        "Karena cicilan 0% selalu dikenakan bunga 50% di akhir bulan.",
+        "Karena barang yang dibeli dengan cicilan 0% tidak memiliki garansi."
+      ], "Cicilan mengurangi ruang fleksibilitas anggaran bulanan di masa depan sehingga harus disesuaikan dengan kemampuan bayar."],
+      ["SMP", "Harga 3 kg beras dan 2 liter minyak goreng adalah Rp76.000, sedangkan harga 2 kg beras dan 2 liter minyak goreng adalah Rp62.000. Berapa harga 1 kg beras?", [
+        "Rp14.000",
+        "Rp17.000",
+        "Rp15.000",
+        "Rp13.000"
+      ], "Selisih pembelian 1 kg beras = Rp76.000 − Rp62.000 = Rp14.000."],
+      ["SMP", "Tabungan awal Andi Rp1.500.000. Setelah disimpan selama 9 bulan dengan bunga tunggal tahunan, saldo tabungannya menjadi Rp1.590.000. Berapa suku bunga tunggal per tahunnya?", [
+        "8% per tahun",
+        "6% per tahun",
+        "9% per tahun",
+        "12% per tahun"
+      ], "Bunga 9 bulan = Rp90.000 → bunga setahun = Rp90.000 × (12/9) = Rp120.000. Suku bunga = (120.000 / 1.500.000) × 100% = 8%."],
+      ["SMP", "Menjelang tutup toko, toko roti memberi diskon 40% untuk roti yang dipanggang hari itu. Jika harga normal Rp25.000 per roti, berapa harga 3 roti setelah diskon?", [
+        "Rp45.000",
+        "Rp30.000",
+        "Rp50.000",
+        "Rp60.000"
+      ], "Harga 1 roti setelah diskon = 60% × Rp25.000 = Rp15.000. Harga 3 roti = 3 × Rp15.000 = Rp45.000."],
+      ["SMP", "Pemakaian listrik sebuah rumah bulan ini tercatat 250 kWh dengan tarif Rp1.440 per kWh ditambah biaya administrasi Rp3.000. Berapa total tagihan listrik bulan ini?", [
+        "Rp363.000",
+        "Rp360.000",
+        "Rp357.000",
+        "Rp390.000"
+      ], "Biaya pemakaian = 250 × Rp1.440 = Rp360.000. Ditambah administrasi Rp3.000 = Rp363.000."],
+      ["SMP", "Seorang pedagang mencampur 20 kg beras jenis A (Rp12.000/kg) dengan 30 kg beras jenis B (Rp15.000/kg). Berapa harga pokok rata-rata per kg beras campuran tersebut?", [
+        "Rp13.800 per kg",
+        "Rp13.500 per kg",
+        "Rp14.000 per kg",
+        "Rp13.200 per kg"
+      ], "Total modal = (20 × 12.000) + (30 × 15.000) = 240.000 + 450.000 = Rp690.000 untuk 50 kg → Rp690.000 ÷ 50 = Rp13.800/kg."],
+      ["SMP", "Lampu LED 10 Watt mengonsumsi 3 kWh dalam sebulan, sedangkan lampu pijar 60 Watt mengonsumsi 18 kWh dalam sebulan. Jika tarif listrik Rp1.500/kWh, berapa biaya listrik bulanan yang dihemat dengan mengganti 1 lampu pijar ke LED?", [
+        "Rp22.500 per bulan",
+        "Rp27.000 per bulan",
+        "Rp4.500 per bulan",
+        "Rp15.000 per bulan"
+      ], "Penghematan energi = 18 − 3 = 15 kWh. Penghematan biaya = 15 × Rp1.500 = Rp22.500 per bulan."],
+      ["SMP", "Harga tiket masuk museum sains adalah Rp20.000 per orang. Untuk rombongan minimal 20 orang diberikan diskon 15%. Berapa total biaya tiket untuk 24 siswa?", [
+        "Rp408.000",
+        "Rp480.000",
+        "Rp384.000",
+        "Rp420.000"
+      ], "Total awal = 24 × Rp20.000 = Rp480.000. Setelah diskon 15% = Rp480.000 × 85% = Rp408.000."],
+      ["SMP", "Rasio pengeluaran makan, transportasi, dan tabungan sebuah keluarga adalah 5 : 2 : 3 dari penghasilan Rp8.000.000 per bulan. Berapa rupiah dana yang ditabung setiap bulan?", [
+        "Rp2.400.000",
+        "Rp1.600.000",
+        "Rp4.000.000",
+        "Rp3.000.000"
+      ], "Total bagian = 5 + 2 + 3 = 10. Dana tabungan = (3/10) × Rp8.000.000 = Rp2.400.000."],
+      ["SMP", "Sebuah sepeda dijual seharga Rp276.000 setelah pedagang mengambil keuntungan 15% dari harga beli. Berapa harga beli awal sepeda tersebut?", [
+        "Rp240.000",
+        "Rp234.600",
+        "Rp250.000",
+        "Rp261.000"
+      ], "Harga jual = 115% dari harga beli: Harga beli = Rp276.000 ÷ 1,15 = Rp240.000."],
+      ["SMP", "Mengapa diskon bertingkat '50% + 20%' tidak sama dengan diskon tunggal '70%'?", [
+        "Karena diskon kedua 20% dihitung dari sisa harga 50% (total diskon efektif hanya 60%, bukan 70%).",
+        "Karena tanda '+' pada promo toko berarti harga barang ditambah 20%.",
+        "Karena diskon kedua hanya berlaku untuk pembeli ke-70.",
+        "Sebenarnya 50% + 20% sama persis dengan diskon tunggal 70%."
+      ], "Jika harga awal Rp100.000, setelah diskon 50% menjadi Rp50.000, lalu dipotong 20% menjadi Rp40.000 (diskon efektif 60%)."],
+      ["SMP", "Pada aplikasi belanja daring: harga buku Rp85.000, ongkir Rp12.000, biaya layanan Rp2.000, dan asuransi Rp1.500. Jika tersedia voucher diskon ongkir Rp10.000, berapa total yang harus dibayar?", [
+        "Rp90.500",
+        "Rp88.500",
+        "Rp100.500",
+        "Rp87.000"
+      ], "Ongkir bersih = Rp12.000 − Rp10.000 = Rp2.000. Total = Rp85.000 + Rp2.000 + Rp2.000 + Rp1.500 = Rp90.500."],
+      ["SMP", "Berat bersih (Neto) satu kaleng biskuit adalah 425 gram, yang merupakan 85% dari berat kotor (Bruto). Berapa gram berat kaleng kosong (Tara) tersebut?", [
+        "75 gram",
+        "63,75 gram",
+        "85 gram",
+        "50 gram"
+      ], "Bruto = 425 ÷ 0,85 = 500 gram. Tara = Bruto − Neto = 500 − 425 = 75 gram."],
+      ["SMP", "Toko alat tulis menjual paket 5 buku seharga Rp22.500 dan paket 8 buku seharga Rp34.000. Jika pengurus kelas membutuhkan tepat 40 buku, kombinasi paket mana yang paling hemat?", [
+        "5 paket isi 8 buku seharga Rp170.000",
+        "8 paket isi 5 buku seharga Rp180.000",
+        "4 paket isi 8 buku + 2 paket isi 5 buku seharga Rp181.000",
+        "Semua kombinasi menghasilkan total biaya sama"
+      ], "5 paket isi 8 buku = 40 buku seharga 5 × Rp34.000 = Rp170.000 (lebih hemat Rp10.000 dibanding 8 paket isi 5 buku)."],
+      ["SMP", "Seseorang membeli logam mulia 2 gram seharga Rp1.350.000/gram, lalu menjualnya kembali saat harga buyback mencapai Rp1.485.000/gram. Berapa persentase keuntungannya?", [
+        "10%",
+        "13,5%",
+        "9,1%",
+        "15%"
+      ], "Untung per gram = Rp1.485.000 − Rp1.350.000 = Rp135.000. Persentase = (135.000 / 1.350.000) × 100% = 10%."],
+      ["SMP", "Paket langganan aplikasi edukasi keluarga Rp84.000/bulan dapat dipakai 6 anggota keluarga, sedangkan paket individu Rp54.000/bulan. Jika 6 anggota keluarga patungan rata paket keluarga, berapa penghematan per orang tiap bulan?", [
+        "Rp40.000 per orang",
+        "Rp30.000 per orang",
+        "Rp14.000 per orang",
+        "Rp42.000 per orang"
+      ], "Biaya patungan = Rp84.000 ÷ 6 = Rp14.000/orang. Penghematan = Rp54.000 − Rp14.000 = Rp40.000/orang."],
+      ["SMP", "Pajak Penghasilan (PPh) final UMKM adalah 0,5% dari omzet bruto bulanan. Jika kedai minuman mencatat omzet Rp40.000.000 dalam sebulan, berapa pajak final yang harus disetorkan?", [
+        "Rp200.000",
+        "Rp2.000.000",
+        "Rp20.000",
+        "Rp400.000"
+      ], "PPh final = 0,5% × Rp40.000.000 = 0,005 × 40.000.000 = Rp200.000."],
+      ["SMP", "Harga satuan sirup Rp18.000/botol. Pada promo spesial, pembelian paket 3 botol dijual Rp48.000. Jika Ibu membutuhkan 7 botol sirup, berapa biaya minimal yang harus dibayar?", [
+        "Rp114.000",
+        "Rp126.000",
+        "Rp112.000",
+        "Rp108.000"
+      ], "Beli 2 paket 3 botol (6 botol) = 2 × Rp48.000 = Rp96.000, ditambah 1 botol satuan Rp18.000 = Rp114.000."],
+      ["SMP", "Catatan jajan Dika 5 hari sekolah: Senin Rp15.000, Selasa Rp12.000, Rabu Rp18.000, Kamis Rp10.000, Jumat Rp20.000. Jika anggaran mingguan Dika adalah Rp80.000, berapa sisa anggarannya?", [
+        "Rp5.000",
+        "Rp10.000",
+        "Rp0",
+        "Rp15.000"
+      ], "Total jajan = 15.000 + 12.000 + 18.000 + 10.000 + 20.000 = Rp75.000. Sisa anggaran = Rp80.000 − Rp75.000 = Rp5.000."],
+      ["SMP", "Koperasi sekolah membagikan Sisa Hasil Usaha (SHU) jasa anggota sebesar 5% dari total transaksi belanja selama setahun. Jika Rina berbelanja total Rp640.000 di koperasi, berapa SHU yang diterima?", [
+        "Rp32.000",
+        "Rp64.000",
+        "Rp16.000",
+        "Rp3.200"
+      ], "SHU = 5% × Rp640.000 = Rp32.000."],
+      ["SMP", "Air minum galon 19 liter dijual Rp20.000 (≈ Rp1.053/liter), sedangkan botol 600 ml dijual Rp3.000 (Rp5.000/liter). Kira-kira berapa persen penghematan biaya per liter dengan memakai air galon?", [
+        "Sekitar 79% lebih hemat per liter",
+        "Sekitar 20% lebih hemat per liter",
+        "Sekitar 50% lebih hemat per liter",
+        "Tidak ada perbedaan biaya per liter"
+      ], "Selisih Rp3.947 dari Rp5.000/liter setara dengan (3.947 / 5.000) × 100% ≈ 78,9% lebih hemat, sekaligus mengurangi sampah botol sekali pakai."],
+      ["SMP", "Harga sebuah buku referensi setelah ditambah PPN 11% adalah Rp88.800. Berapa harga dasar buku tersebut sebelum PPN?", [
+        "Rp80.000",
+        "Rp79.032",
+        "Rp77.800",
+        "Rp82.000"
+      ], "Harga setelah PPN adalah 111% dari harga dasar: Harga dasar = Rp88.800 ÷ 1,11 = Rp80.000."],
+      ["SMP", "Strategi 'tunda pembelian selama 24 jam' sebelum menekan tombol bayar pada barang keinginan di toko daring bertujuan untuk...", [
+        "Meredam dorongan belanja impulsif akibat emosi sesaat dan memberi waktu menilai kebutuhan serta anggaran secara rasional.",
+        "Menunggu harga barang naik dua kali lipat keesokan harinya.",
+        "Mengakali sistem pembayaran agar barang dikirim tanpa dibayar.",
+        "Menghapus riwayat pencarian browser."
+      ], "Jeda waktu 24 jam efektif menyaring keinginan sesaat dari kebutuhan yang sesungguhnya."],
+      ["SMP", "Pedagang buah membeli 40 kg jeruk seharga Rp600.000. Sebanyak 30 kg terjual Rp18.000/kg, 6 kg terjual Rp15.000/kg, dan 4 kg rusak. Bagaimana hasil penjualan pedagang tersebut?", [
+        "Untung Rp30.000 (5% dari modal)",
+        "Rugi Rp30.000 (5% dari modal)",
+        "Impas (tidak untung maupun rugi)",
+        "Untung Rp60.000 (10% dari modal)"
+      ], "Total pendapatan = (30 × 18.000) + (6 × 15.000) = 540.000 + 90.000 = Rp630.000. Untung = Rp630.000 − Rp600.000 = Rp30.000 (5%)."],
+      ["SMP", "Apa perbedaan mendasar antara aset produktif dan pengeluaran konsumtif dalam pengelolaan keuangan?", [
+        "Aset produktif memberi nilai tambah atau imbal hasil di masa depan, sedangkan pengeluaran konsumtif habis nilainya untuk pemakaian sesaat.",
+        "Aset produktif selalu berupa makanan cepat saji.",
+        "Pengeluaran konsumtif selalu menghasilkan dividen bulanan.",
+        "Keduanya tidak perlu dibedakan dalam pencatatan anggaran."
+      ], "Mengalihkan sebagian dana ke aset produktif (seperti tabungan atau alat belajar/berkarya) memperkuat kemandirian finansial."],
+
+      // ==================== SMA: 50 SOAL ====================
+      ["SMA", "Modal sebesar Rp10.000.000 diinvestasikan pada instrumen dengan imbal hasil majemuk 8% per tahun. Berapa nilai investasi tersebut setelah 2 tahun?", [
+        "Rp11.664.000",
+        "Rp11.600.000",
+        "Rp10.800.000",
+        "Rp11.800.000"
+      ], "Bunga majemuk: M₂ = Rp10.000.000 × (1 + 0,08)² = Rp10.000.000 × 1,1664 = Rp11.664.000."],
+      ["SMA", "Berdasarkan pendekatan 'Aturan 72' (Rule of 72), jika suatu portofolio investasi memberikan imbal hasil majemuk rata-rata 9% per tahun, sekitar berapa tahun dana awal akan berlipat ganda?", [
+        "8 tahun",
+        "9 tahun",
+        "7,2 tahun",
+        "12 tahun"
+      ], "Estimasi waktu penggandaan dana = 72 ÷ tingkat imbal hasil (%) = 72 ÷ 9 = 8 tahun."],
+      ["SMA", "Suku bunga tabungan bank adalah 3% per tahun, sedangkan laju inflasi tahunan tercatat 5% per tahun. Bagaimana perubahan daya beli riil dana di tabungan tersebut dalam setahun?", [
+        "Daya beli riil turun sekitar 2% (suku bunga riil negatif)",
+        "Daya beli riil naik sebesar 8%",
+        "Daya beli riil naik sebesar 3%",
+        "Daya beli riil tetap tidak berubah"
+      ], "Suku bunga riil ≈ suku bunga nominal − inflasi = 3% − 5% = −2%, artinya kenaikan harga barang melampaui pertumbuhan bunga tabungan."],
+      ["SMA", "Sebuah kedai minuman memiliki biaya tetap Rp3.000.000 per bulan, biaya variabel Rp7.000 per gelas, dan harga jual Rp15.000 per gelas. Berapa gelas minimal yang harus terjual per bulan agar mencapai titik impas (Break-Even Point)?", [
+        "375 gelas",
+        "200 gelas",
+        "429 gelas",
+        "300 gelas"
+      ], "BEP (unit) = Biaya Tetap ÷ (Harga Jual − Biaya Variabel) = Rp3.000.000 ÷ (Rp15.000 − Rp7.000) = Rp3.000.000 ÷ Rp8.000 = 375 gelas."],
+      ["SMA", "Setelah lulus SMA, Raka memilih kuliah penuh waktu dengan biaya kuliah Rp12.000.000/tahun daripada bekerja dengan gaji Rp3.500.000/bulan (Rp42.000.000/tahun). Berapa total biaya ekonomi (biaya eksplisit + biaya peluang) kuliah di tahun pertama?", [
+        "Rp54.000.000",
+        "Rp12.000.000",
+        "Rp42.000.000",
+        "Rp30.000.000"
+      ], "Biaya ekonomi mencakup biaya eksplisit (Rp12.000.000) + opportunity cost gaji yang dilepas (Rp42.000.000) = Rp54.000.000."],
+      ["SMA", "Pengeluaran wajib bulanan seorang pekerja lajang adalah Rp4.500.000. Jika perencana keuangan menyarankan dana darurat ideal sebesar 6 kali pengeluaran wajib bulanan, berapa target dana daruratnya?", [
+        "Rp27.000.000",
+        "Rp13.500.000",
+        "Rp54.000.000",
+        "Rp22.500.000"
+      ], "Target dana darurat = 6 × Rp4.500.000 = Rp27.000.000 yang ditempatkan di instrumen likuid."],
+      ["SMA", "Laptop seharga tunai Rp12.000.000 ditawarkan dengan skema kredit: uang muka (DP) Rp2.000.000 ditambah angsuran Rp950.000 per bulan selama 12 bulan. Berapa selisih total pembayaran kredit dibanding tunai?", [
+        "Rp1.400.000 lebih mahal",
+        "Rp600.000 lebih mahal",
+        "Rp1.140.000 lebih mahal",
+        "Sama saja Rp12.000.000"
+      ], "Total kredit = Rp2.000.000 + (12 × Rp950.000) = Rp2.000.000 + Rp11.400.000 = Rp13.400.000. Selisih = Rp1.400.000."],
+      ["SMA", "Penghasilan Kena Pajak (PKP) tahunan seseorang sebesar Rp80.000.000 dikenakan tarif progresif: 5% untuk Rp60.000.000 pertama dan 15% untuk sisanya. Berapa total PPh terutang dalam setahun?", [
+        "Rp6.000.000",
+        "Rp12.000.000",
+        "Rp4.000.000",
+        "Rp9.000.000"
+      ], "Lapis 1: 5% × Rp60.000.000 = Rp3.000.000. Lapis 2: 15% × Rp20.000.000 = Rp3.000.000. Total PPh = Rp6.000.000."],
+      ["SMA", "Dengan tingkat diskonto (imbal hasil acuan) 10% per tahun, berapa nilai sekarang (Present Value) dari dana sebesar Rp12.100.000 yang akan diterima tepat 2 tahun mendatang?", [
+        "Rp10.000.000",
+        "Rp11.000.000",
+        "Rp9.680.000",
+        "Rp10.890.000"
+      ], "PV = FV / (1 + r)ⁿ = Rp12.100.000 ÷ (1,10)² = Rp12.100.000 ÷ 1,21 = Rp10.000.000."],
+      ["SMA", "Batas aman rasio cicilan utang terhadap penghasilan bulanan (Debt Service Ratio) adalah maksimal 30%. Jika gaji bulanan Rp7.500.000 dan sudah ada cicilan Rp1.250.000/bulan, berapa maksimal cicilan baru yang masih aman?", [
+        "Rp1.000.000 per bulan",
+        "Rp2.250.000 per bulan",
+        "Rp1.500.000 per bulan",
+        "Rp750.000 per bulan"
+      ], "Batas 30% = 30% × Rp7.500.000 = Rp2.250.000. Sisa ruang cicilan aman = Rp2.250.000 − Rp1.250.000 = Rp1.000.000/bulan."],
+      ["SMA", "Mengapa pada pinjaman cicilan bulanan berdurasi 1 tahun, suku bunga flat 10% per tahun memiliki beban bunga efektif sebenarnya hampir dua kali lipat (~18%–19%)?", [
+        "Karena bunga flat terus dihitung dari pokok pinjaman awal meskipun saldo pokok pinjaman berkurang setiap kali membayar cicilan.",
+        "Karena bunga flat dibayarkan dua kali setiap minggu.",
+        "Karena pokok pinjaman tidak pernah berkurang hingga tahun ke-10.",
+        "Karena pajak atas bunga flat mencapai 100%."
+      ], "Pada bunga efektif/anuitas, bunga dihitung dari sisa pokok utang, sedangkan bunga flat dihitung dari pokok awal yang tetap."],
+      ["SMA", "Deposito sebesar Rp10.000.000 dengan suku bunga 5% per tahun dikenakan pajak final PPh 20% atas bunganya. Berapa bunga bersih yang diterima nasabah setelah 1 tahun?", [
+        "Rp400.000",
+        "Rp500.000",
+        "Rp100.000",
+        "Rp450.000"
+      ], "Bunga kotor = 5% × Rp10.000.000 = Rp500.000. Pajak 20% = Rp100.000. Bunga bersih = Rp400.000."],
+      ["SMA", "Seseorang memiliki tabungan Rp15.000.000, reksa dana Rp25.000.000, kendaraan senilai Rp14.000.000, serta sisa kewajiban utang Rp18.000.000. Berapa kekayaan bersih (Net Worth) orang tersebut?", [
+        "Rp36.000.000",
+        "Rp54.000.000",
+        "Rp22.000.000",
+        "Rp72.000.000"
+      ], "Kekayaan bersih = Total Aset − Total Liabilitas = (15.000.000 + 25.000.000 + 14.000.000) − 18.000.000 = Rp36.000.000."],
+      ["SMA", "Dengan strategi Dollar Cost Averaging (DCA), Budi membeli reksa dana sebesar Rp600.000 setiap bulan. Bulan 1 NAB = Rp1.000, Bulan 2 NAB = Rp1.200, dan Bulan 3 NAB = Rp1.500. Berapa harga rata-rata per unit yang diperoleh Budi?", [
+        "Rp1.200 per unit",
+        "Rp1.233 per unit",
+        "Rp1.150 per unit",
+        "Rp1.300 per unit"
+      ], "Unit diperoleh = 600 + 500 + 400 = 1.500 unit. Total dana = Rp1.800.000. Harga rata-rata = Rp1.800.000 ÷ 1.500 = Rp1.200/unit."],
+      ["SMA", "Seseorang lupa menghentikan 4 langganan digital yang jarang dipakai dengan tarif Rp65.000, Rp89.000, Rp55.000, dan Rp91.000 per bulan. Jika langganan itu dihentikan, berapa total dana yang terselamatkan dalam 3 tahun (tanpa bunga)?", [
+        "Rp10.800.000",
+        "Rp3.600.000",
+        "Rp7.200.000",
+        "Rp9.000.000"
+      ], "Total biaya bulanan = 65.000 + 89.000 + 55.000 + 91.000 = Rp300.000/bulan. Dalam 36 bulan = 36 × Rp300.000 = Rp10.800.000."],
+      ["SMA", "Sebuah usaha kriya memiliki biaya tetap Rp4.000.000, harga jual produk Rp100.000/unit, dan biaya variabel Rp60.000/unit. Berapa unit yang harus terjual agar memperoleh target laba Rp2.000.000?", [
+        "150 unit",
+        "100 unit",
+        "60 unit",
+        "200 unit"
+      ], "Target unit = (Biaya Tetap + Target Laba) ÷ Margin Kontribusi = (4.000.000 + 2.000.000) ÷ (100.000 − 60.000) = 6.000.000 ÷ 40.000 = 150 unit."],
+      ["SMA", "Pinjaman sebesar Rp100.000.000 dengan bunga majemuk 1% per bulan dilunasi dalam 2 kali angsuran bulanan sama besar masing-masing Rp50.751.244. Berapa total beban bunga yang dibayarkan selama 2 bulan tersebut?", [
+        "Rp1.502.488",
+        "Rp2.000.000",
+        "Rp1.000.000",
+        "Rp751.244"
+      ], "Total pembayaran = 2 × Rp50.751.244 = Rp101.502.488. Total bunga = Rp101.502.488 − Rp100.000.000 = Rp1.502.488."],
+      ["SMA", "Sebuah laptop produksi dibeli seharga Rp15.000.000 dengan perkiraan masa manfaat 4 tahun dan nilai sisa Rp3.000.000. Berapa beban penyusutan per tahun menggunakan metode garis lurus?", [
+        "Rp3.000.000 per tahun",
+        "Rp3.750.000 per tahun",
+        "Rp4.500.000 per tahun",
+        "Rp2.500.000 per tahun"
+      ], "Penyusutan tahunan = (Harga Perolehan − Nilai Sisa) ÷ Umur Ekonomis = (15.000.000 − 3.000.000) ÷ 4 = Rp3.000.000/tahun."],
+      ["SMA", "Manakah alokasi dana bonus Rp3.000.000 yang memiliki dampak imbal hasil jangka panjang paling optimal bagi pelajar tingkat akhir?", [
+        "Menggunakan sebagian untuk pelatihan keterampilan bersertifikat/persiapan studi ('investasi leher ke atas') dan menyimpan sisanya di instrumen tabungan aman.",
+        "Menghabiskan seluruhnya untuk membeli gawai baru secara kredit berbunga tinggi.",
+        "Menyerahkannya ke grup arisan daring anonim yang menjanjikan untung 50% seminggu.",
+        "Membeli barang mewah bermerek demi pamer di media sosial."
+      ], "Peningkatan kompetensi diri meningkatkan kapasitas penghasilan jangka panjang secara berkelanjutan."],
+      ["SMA", "Sebuah penawaran investasi daring menjanjikan 'imbal hasil pasti 25% setiap bulan tanpa risiko kerugian apa pun'. Berdasarkan prinsip keuangan (risk-return trade-off), sikap paling tepat adalah...", [
+        "Menolak dan mewaspadainya sebagai skema investasi bodong/Ponzi karena imbal hasil terlalu tinggi dan klaim bebas risiko tidak logis.",
+        "Segera meminjam uang untuk ditanamkan sebelum kuota peserta habis.",
+        "Mengajak seluruh keluarga ikut menyetor modal awal.",
+        "Menganggap tawaran tersebut aman karena memiliki testimoni di media sosial."
+      ], "Dalam prinsip keuangan, tingkat imbal hasil selalu berbanding lurus dengan tingkat risiko; janji untung besar pasti tanpa risiko adalah indikasi penipuan."],
+      ["SMA", "Kamu membeli lisensi perangkat lunak edukasi seharga USD 50 menggunakan kartu pembayaran. Jika kurs tengah Rp16.000/USD, namun penyedia layanan mengenakan selisih kurs 2% dan biaya transaksi luar negeri 1,5%, berapa total tagihannya?", [
+        "Rp828.000",
+        "Rp800.000",
+        "Rp816.000",
+        "Rp840.000"
+      ], "Nilai dasar = 50 × Rp16.000 = Rp800.000. Total biaya tambahan 3,5% × Rp800.000 = Rp28.000. Total tagihan = Rp828.000."],
+      ["SMA", "Apa tujuan utama menerapkan diversifikasi portofolio (menempatkan dana pada beberapa instrumen berbeda seperti pasar uang, obligasi, dan saham)?", [
+        "Mengurangi risiko fluktuasi ekstrem sehingga penurunan kinerja satu instrumen tidak menghancurkan keseluruhan nilai portofolio.",
+        "Menjamin bahwa setiap instrumen pasti naik setiap hari tanpa kecuali.",
+        "Menghilangkan kewajiban membayar pajak atas penghasilan.",
+        "Membuat pencatatan keuangan menjadi lebih rumit tanpa manfaat."
+      ], "Diversifikasi ('jangan menaruh semua telur dalam satu keranjang') mengelola risiko tidak sistematis secara efektif."],
+      ["SMA", "Sebuah proyek kedai kopi mini membutuhkan modal awal Rp5.000.000 dengan proyeksi arus kas bersih tahun ke-1 sebesar Rp3.300.000 dan tahun ke-2 sebesar Rp3.630.000. Pada tingkat diskonto 10% per tahun, berapa Net Present Value (NPV) proyek tersebut?", [
+        "+Rp1.000.000 (layak dijalankan)",
+        "+Rp1.930.000 (layak dijalankan)",
+        "-Rp1.000.000 (tidak layak)",
+        "Rp0 (tepat impas)"
+      ], "PV₁ = 3.300.000/1,1 = Rp3.000.000; PV₂ = 3.630.000/1,21 = Rp3.000.000. NPV = (3.000.000 + 3.000.000) − 5.000.000 = +Rp1.000.000."],
+      ["SMA", "Sebuah kamera profesional dapat disewa seharga Rp250.000/hari atau dibeli seharga Rp12.000.000 dengan biaya perawatan Rp600.000/tahun. Jika dalam setahun kamera hanya dibutuhkan 10 hari, keputusan mana yang lebih efisien secara finansial?", [
+        "Menyewa (Rp2.500.000/tahun) jauh lebih hemat daripada membeli (Rp12.600.000 serta menanggung penyusutan nilai).",
+        "Membeli karena langsung balik modal dalam 10 hari pemakaian.",
+        "Membeli secara kredit berbunga tinggi meskipun jarang dipakai.",
+        "Keduanya membutuhkan biaya tahunan yang sama."
+      ], "Untuk aset berfrekuensi pakai rendah dan cepat terdepresiasi, menyewa menghemat modal dan menjaga likuiditas."],
+      ["SMA", "Seorang mahasiswa memiliki aset lancar (kas dan tabungan) Rp6.000.000 serta kewajiban jangka pendek jatuh tempo bulan ini sebesar Rp2.000.000. Berapa rasio likuiditas pribadinya?", [
+        "3,0 (kondisi likuiditas sangat sehat)",
+        "0,33 (kondisi defisit)",
+        "4,0",
+        "1,0"
+      ], "Rasio likuiditas = Aset Lancar ÷ Kewajiban Jangka Pendek = Rp6.000.000 ÷ Rp2.000.000 = 3,0."],
+      ["SMA", "Dalam piramida perencanaan keuangan, mengapa proteksi asuransi kesehatan diprioritaskan sebelum mengalokasikan dana ke investasi berisiko tinggi?", [
+        "Untuk melindungi tabungan dan aset investasi agar tidak terkuras habis akibat biaya pengobatan tak terduga.",
+        "Karena asuransi kesehatan memberikan dividen saham setiap minggu.",
+        "Karena orang yang memiliki tabungan tidak pernah bisa jatuh sakit.",
+        "Agar tidak perlu menyisihkan dana darurat lagi."
+      ], "Manajemen risiko memastikan fondasi keuangan tetap kokoh saat terjadi guncangan kesehatan."],
+      ["SMA", "Tagihan fitur Paylater sebesar Rp1.000.000 terlambat dibayar 1 bulan sehingga dikenakan denda tetap Rp50.000 ditambah bunga 3% dari pokok tagihan. Berapa total yang harus dibayar?", [
+        "Rp1.080.000 (beban tambahan 8% hanya dalam 1 bulan)",
+        "Rp1.050.000",
+        "Rp1.030.000",
+        "Rp1.150.000"
+      ], "Total tagihan = Rp1.000.000 + Rp50.000 + (3% × Rp1.000.000) = Rp1.080.000."],
+      ["SMA", "Laporan laba rugi bulanan usaha kuliner siswa mencatat: Omzet Rp25.000.000, Harga Pokok Penjualan (HPP) Rp14.000.000, biaya operasional Rp5.500.000, dan PPh final 0,5% dari omzet (Rp125.000). Berapa laba bersih setelah pajak?", [
+        "Rp5.375.000",
+        "Rp5.500.000",
+        "Rp11.000.000",
+        "Rp5.250.000"
+      ], "Laba bersih = Rp25.000.000 − Rp14.000.000 − Rp5.500.000 − Rp125.000 = Rp5.375.000."],
+      ["SMA", "Kamu sudah membeli tiket pertunjukan Rp400.000 yang tidak dapat diuangkan kembali (non-refundable). Pada hari acara cuaca badai ekstrem dan kamu sedang demam tinggi. Keputusan rasional berdasarkan konsep 'sunk cost' adalah...", [
+        "Tetap beristirahat di rumah memulihkan kesehatan karena uang Rp400.000 sudah menjadi biaya tertanam dan tidak boleh memaksa keputusan yang membahayakan diri.",
+        "Memaksakan diri pergi dalam kondisi sakit agar uang tiket tidak terbuang.",
+        "Membeli tiket tambahan lagi agar merasa impas.",
+        "Menyalahkan ramalan cuaca tanpa menjaga kesehatan."
+      ], "Sunk cost adalah biaya masa lalu yang tidak dapat dipulihkan sehingga tidak seharusnya memengaruhi keputusan rasional masa kini."],
+      ["SMA", "Sebuah UMKM membeli mesin sablon seharga Rp4.000.000 yang mampu menghasilkan keuntungan bersih tambahan sebesar Rp5.200.000 dalam setahun. Berapa Return on Investment (ROI) investasi mesin tersebut?", [
+        "30%",
+        "130%",
+        "23,1%",
+        "25%"
+      ], "ROI = ((Keuntungan Bersih − Biaya Investasi) ÷ Biaya Investasi) × 100% = (1.200.000 ÷ 4.000.000) × 100% = 30%."],
+      ["SMA", "Dana sebesar Rp10.000.000 ditempatkan pada instrumen dengan suku bunga nominal 8% per tahun yang dimajemukkan setiap 6 bulan (4% per semester). Berapa nilai dana tersebut setelah tepat 1 tahun?", [
+        "Rp10.816.000",
+        "Rp10.800.000",
+        "Rp10.400.000",
+        "Rp11.664.000"
+      ], "M = Rp10.000.000 × (1 + 0,04)² = Rp10.000.000 × 1,0816 = Rp10.816.000 (lebih tinggi Rp16.000 karena efek pemajemukan semesteran)."],
+      ["SMA", "Ketika pendapatan keluarga turun 20% akibat kondisi ekonomi, langkah restrukturisasi anggaran yang paling sehat secara finansial adalah...", [
+        "Memangkas pengeluaran gaya hidup/keinginan terlebih dahulu, menjaga kebutuhan pokok dan dana darurat, serta menghindari utang konsumtif berbunga.",
+        "Menggunakan kartu kredit atau pinjaman daring untuk mempertahankan gaya hidup lama.",
+        "Menghentikan seluruh pembayaran tagihan wajib dan perlindungan kesehatan.",
+        "Mengabaikan pencatatan pengeluaran agar tidak stres."
+      ], "Menyesuaikan pengeluaran secara proaktif mencegah akumulasi utang konsumtif di masa sulit."],
+      ["SMA", "Sesuai ketentuan perpajakan di Indonesia (UU No. 10 Tahun 2020), dokumen perjanjian atau tanda terima pembayaran bernilai di atas Rp5.000.000 dikenakan bea meterai tunggal sebesar...", [
+        "Rp10.000",
+        "Rp6.000",
+        "Rp3.000",
+        "Rp25.000"
+      ], "Tarif tunggal bea meterai di Indonesia adalah Rp10.000 untuk dokumen perdata dan transaksi di atas Rp5.000.000."],
+      ["SMA", "Sepatu lari Merek A seharga Rp450.000 bertahan untuk 90 kali pemakaian, sedangkan Merek B seharga Rp900.000 bertahan untuk 300 kali pemakaian. Berdasarkan analisis 'cost-per-use' (biaya per pemakaian), mana yang lebih ekonomis?", [
+        "Merek B lebih ekonomis (Rp3.000/pakai dibanding Rp5.000/pakai)",
+        "Merek A lebih ekonomis (Rp3.000/pakai dibanding Rp5.000/pakai)",
+        "Keduanya memiliki biaya per pemakaian yang sama",
+        "Merek A karena harga belinya setengah dari Merek B"
+      ], "Merek A = Rp450.000 ÷ 90 = Rp5.000/pakai. Merek B = Rp900.000 ÷ 300 = Rp3.000/pakai (lebih hemat Rp2.000/pakai)."],
+      ["SMA", "Sebuah perusahaan Pengusaha Kena Pajak (PKP) membayar PPN Masukan atas bahan baku sebesar Rp1.100.000 dan memungut PPN Keluaran atas penjualan produk sebesar Rp1.650.000 dalam masa pajak yang sama. Berapa PPN kurang bayar yang harus disetorkan ke negara?", [
+        "Rp550.000",
+        "Rp2.750.000",
+        "Rp1.650.000",
+        "Rp1.100.000"
+      ], "PPN Kurang Bayar = PPN Keluaran − PPN Masukan = Rp1.650.000 − Rp1.100.000 = Rp550.000."],
+      ["SMA", "Dengan penghasilan bersih Rp9.000.000 per bulan dan total pengeluaran rutin Rp6.750.000 per bulan, sisanya dialokasikan untuk tabungan dan investasi. Berapa rasio tabungan (saving ratio) bulanan tersebut?", [
+        "25%",
+        "75%",
+        "20%",
+        "33,3%"
+      ], "Tabungan = Rp9.000.000 − Rp6.750.000 = Rp2.250.000. Saving ratio = (2.250.000 / 9.000.000) × 100% = 25%."],
+      ["SMA", "Apabila tingkat inflasi rata-rata 10% per tahun, berapa perkiraan daya beli riil uang tunai Rp10.000.000 yang hanya disimpan di laci tanpa imbal hasil setelah 2 tahun?", [
+        "Setara Rp8.264.463 pada nilai hari ini",
+        "Setara Rp8.000.000 pada nilai hari ini",
+        "Setara Rp9.000.000 pada nilai hari ini",
+        "Tetap setara Rp10.000.000"
+      ], "Daya beli riil = Rp10.000.000 ÷ (1,10)² = Rp10.000.000 ÷ 1,21 ≈ Rp8.264.463."],
+      ["SMA", "Mengapa promo 'Cashback 50% berupa koin belanja yang hangus dalam 3 hari dengan syarat minimal belanja berikutnya Rp100.000' sering menjebak pembeli?", [
+        "Karena memicu efek psikologis 'takut rugi' sehingga pembeli membelanjakan Rp100.000 lagi untuk barang yang tidak dibutuhkan demi menyelamatkan koin.",
+        "Karena koin belanja dapat langsung ditukar menjadi emas batangan.",
+        "Karena minimal belanja berikutnya selalu gratis.",
+        "Karena promo tersebut otomatis melunasi seluruh tagihan bulanan."
+      ], "Promo bersyarat sering dirancang untuk meningkatkan frekuensi transaksi berulang di luar rencana anggaran pembeli."],
+      ["SMA", "Jika harga jual suatu produk kerajinan adalah Rp125.000 per unit dan Harga Pokok Penjualan (HPP) adalah Rp75.000 per unit, berapa persentase Gross Profit Margin (margin laba kotor) produk tersebut?", [
+        "40%",
+        "66,7%",
+        "60%",
+        "50%"
+      ], "Gross Profit Margin = ((Harga Jual − HPP) ÷ Harga Jual) × 100% = (50.000 ÷ 125.000) × 100% = 40%."],
+      ["SMA", "Fenomena ketika seseorang yang gajinya naik drastis justru tetap kehabisan uang di akhir bulan karena pengeluaran gaya hidup ikut melonjak disebut...", [
+        "Lifestyle inflation (inflasi gaya hidup)",
+        "Deflasi moneter",
+        "Diversifikasi aset",
+        "Surplus neraca perdagangan"
+      ], "Mengendalikan lifestyle inflation dengan menaikkan porsi tabungan saat penghasilan naik adalah kunci membangun kekayaan."],
+      ["SMA", "Manakah ciri utama pinjaman daring (pinjol) ilegal yang wajib diwaspadai oleh masyarakat?", [
+        "Tidak terdaftar/berizin OJK, rincian bunga dan denda tidak transparan sangat tinggi, serta meminta akses kontak dan galeri ponsel.",
+        "Memiliki situs resmi terdaftar di OJK dengan bunga transparan dan layanan pengaduan resmi.",
+        "Memberikan edukasi pengelolaan anggaran sebelum pencairan.",
+        "Memverifikasi kemampuan bayar peminjam sesuai rasio utang sehat."
+      ], "Pastikan hanya menggunakan lembaga jasa keuangan yang legal dan diawasi Otoritas Jasa Keuangan (OJK)."],
+      ["SMA", "Sebuah perusahaan membagikan dividen tunai sebesar Rp150 per lembar saham. Jika harga beli saham tersebut adalah Rp2.500 per lembar, berapa persentase Dividend Yield-nya?", [
+        "6%",
+        "15%",
+        "1,5%",
+        "16,7%"
+      ], "Dividend Yield = (Dividen per Saham ÷ Harga Saham) × 100% = (150 ÷ 2.500) × 100% = 6%."],
+      ["SMA", "Panitia acara pentas seni menargetkan penjualan 400 tiket @ Rp35.000 dengan total biaya produksi tetap Rp10.500.000. Jika realisasi penjualan hanya mencapai 75% dari target (300 tiket), bagaimana kondisi keuangan acara?", [
+        "Tepat impas (pendapatan Rp10.500.000 sama dengan biaya produksi)",
+        "Surplus Rp3.500.000",
+        "Defisit Rp3.500.000",
+        "Defisit Rp1.750.000"
+      ], "Realisasi penjualan = 75% × 400 = 300 tiket. Pendapatan = 300 × Rp35.000 = Rp10.500.000 (tepat menutup biaya tetap)."],
+      ["SMA", "Investor membeli Surat Berharga Negara (SBN) ritel senilai Rp20.000.000 dengan kupon 6% per tahun yang dibayarkan bulanan dan dikenakan pajak kupon final 10%. Berapa kupon bersih yang diterima investor tiap bulan?", [
+        "Rp90.000 per bulan",
+        "Rp100.000 per bulan",
+        "Rp1.080.000 per bulan",
+        "Rp80.000 per bulan"
+      ], "Kupon kotor/bulan = (6% × Rp20.000.000) ÷ 12 = Rp100.000. Setelah pajak 10% (Rp10.000), kupon bersih = Rp90.000/bulan."],
+      ["SMA", "Mengganti lemari es lama yang boros energi (selisih konsumsi 60 kWh/bulan pada tarif Rp1.500/kWh) dengan lemari es hemat energi seharga Rp3.600.000. Berapa lama waktu balik modal (payback period) dari penghematan listriknya?", [
+        "40 bulan (3 tahun 4 bulan)",
+        "24 bulan (2 tahun)",
+        "60 bulan (5 tahun)",
+        "36 bulan (3 tahun)"
+      ], "Penghematan bulanan = 60 kWh × Rp1.500 = Rp90.000/bulan. Payback period = Rp3.600.000 ÷ Rp90.000 = 40 bulan."],
+      ["SMA", "Pengeluaran kecil berulang ('latte factor') seperti membeli minuman kemasan dan camilan Rp25.000 setiap hari selama 30 hari menghabiskan Rp750.000/bulan. Berapa akumulasi pengeluaran tersebut dalam 5 tahun (60 bulan) tanpa bunga sekalipun?", [
+        "Rp45.000.000",
+        "Rp9.000.000",
+        "Rp30.000.000",
+        "Rp15.000.000"
+      ], "Akumulasi 5 tahun = 60 bulan × Rp750.000 = Rp45.000.000."],
+      ["SMA", "Saat membayar menggunakan kode QRIS di kasir toko, langkah verifikasi keamanan terpenting sebelum memasukkan PIN adalah...", [
+        "Memeriksa bahwa nama merchant/toko pada layar aplikasi sesuai dengan toko tempat berbelanja dan nominal tagihan tepat.",
+        "Menyerahkan ponsel beserta PIN kepada orang asing di antrean.",
+        "Mengabaikan nama penerima pembayaran selama kode QR bisa dipindai.",
+        "Mengunggah tangkapan layar PIN transaksi ke media sosial."
+      ], "Verifikasi nama merchant dan nominal mencegah penipuan penggantian stiker kode QR palsu (quishing)."],
+      ["SMA", "Untuk tujuan keuangan jangka pendek di bawah 1 tahun (misalnya biaya masuk perguruan tinggi 8 bulan mendatang), jenis instrumen penyimpanan paling tepat adalah...", [
+        "Tabungan terpisah, deposito jangka pendek, atau reksa dana pasar uang yang likuid dan rendah fluktuasi.",
+        "Saham berfluktuasi tinggi dengan seluruh dana tanpa cadangan.",
+        "Aset kripto spekulatif dengan dana pinjaman.",
+        "Properti tanah yang membutuhkan waktu bertahun-tahun untuk dijual."
+      ], "Tujuan jangka pendek membutuhkan kepastian nilai pokok dan kemudahan pencairan (likuiditas tinggi)."],
+      ["SMA", "Jika harga pasar saham PT Nusantara adalah Rp3.200 per lembar dan laba bersih per saham (Earnings Per Share / EPS) tahunannya adalah Rp400, berapa nilai Price-to-Earnings Ratio (PER) saham tersebut?", [
+        "8 kali",
+        "12,5 kali",
+        "0,8 kali",
+        "4 kali"
+      ], "PER = Harga Saham ÷ EPS = Rp3.200 ÷ Rp400 = 8 kali."],
+      ["SMA", "Apa esensi tertinggi dari penguasaan literasi numerasi dan literasi finansial bagi generasi muda?", [
+        "Kemampuan bernalar kuantitatif secara kritis untuk mengambil keputusan ekonomi yang bijak, etis, mandiri, dan berkelanjutan sepanjang hayat.",
+        "Menghafal seluruh istilah perbankan tanpa pernah menerapkannya dalam pengelolaan uang sehari-hari.",
+        "Mengejar keuntungan instan tanpa memperhitungkan risiko dan legalitas.",
+        "Menghindari seluruh bentuk perencanaan anggaran karena dianggap membatasi kebebasan."
+      ], "Literasi finansial berbasis numerasi memberdayakan individu mengelola sumber daya secara bijak dan bertanggung jawab."],
+      // Soal tambahan tahap 3C
+      ["SD", "Panitia membeli 3 paket kertas dengan harga Rp7.000 per paket. Berapa total biaya?", ["Rp21.000", "Rp28.000", "Rp14.000", "Rp22.000"], "3 × Rp7.000 = Rp21.000."],
+      ["SD", "Panitia membeli 4 paket kertas dengan harga Rp8.000 per paket. Berapa total biaya?", ["Rp32.000", "Rp40.000", "Rp24.000", "Rp33.000"], "4 × Rp8.000 = Rp32.000."],
+      ["SD", "Panitia membeli 5 paket kertas dengan harga Rp9.000 per paket. Berapa total biaya?", ["Rp45.000", "Rp54.000", "Rp36.000", "Rp46.000"], "5 × Rp9.000 = Rp45.000."],
+      ["SD", "Panitia membeli 6 paket kertas dengan harga Rp10.000 per paket. Berapa total biaya?", ["Rp60.000", "Rp70.000", "Rp50.000", "Rp61.000"], "6 × Rp10.000 = Rp60.000."],
+      ["SD", "Panitia membeli 7 paket kertas dengan harga Rp11.000 per paket. Berapa total biaya?", ["Rp77.000", "Rp88.000", "Rp66.000", "Rp78.000"], "7 × Rp11.000 = Rp77.000."],
+      ["SD", "Panitia membeli 8 paket kertas dengan harga Rp12.000 per paket. Berapa total biaya?", ["Rp96.000", "Rp108.000", "Rp84.000", "Rp97.000"], "8 × Rp12.000 = Rp96.000."],
+      ["SD", "Panitia membeli 9 paket kertas dengan harga Rp13.000 per paket. Berapa total biaya?", ["Rp117.000", "Rp130.000", "Rp104.000", "Rp118.000"], "9 × Rp13.000 = Rp117.000."],
+      ["SD", "Panitia membeli 10 paket kertas dengan harga Rp14.000 per paket. Berapa total biaya?", ["Rp140.000", "Rp154.000", "Rp126.000", "Rp141.000"], "10 × Rp14.000 = Rp140.000."],
+      ["SD", "Panitia membeli 11 paket kertas dengan harga Rp15.000 per paket. Berapa total biaya?", ["Rp165.000", "Rp180.000", "Rp150.000", "Rp166.000"], "11 × Rp15.000 = Rp165.000."],
+      ["SD", "Panitia membeli 12 paket kertas dengan harga Rp16.000 per paket. Berapa total biaya?", ["Rp192.000", "Rp208.000", "Rp176.000", "Rp193.000"], "12 × Rp16.000 = Rp192.000."],
+      ["SD", "Koperasi menerima 3 kotak pensil masing-masing seharga Rp8.000. Jika dibayar Rp40.000, berapa kembaliannya?", ["Rp16.000", "Rp8.000", "Rp24.000", "Rp32.000"], "Kembalian = Rp40.000 − Rp24.000 = Rp16.000."],
+      ["SD", "Koperasi menerima 4 kotak pensil masing-masing seharga Rp9.000. Jika dibayar Rp54.000, berapa kembaliannya?", ["Rp18.000", "Rp9.000", "Rp27.000", "Rp36.000"], "Kembalian = Rp54.000 − Rp36.000 = Rp18.000."],
+      ["SD", "Koperasi menerima 5 kotak pensil masing-masing seharga Rp10.000. Jika dibayar Rp70.000, berapa kembaliannya?", ["Rp20.000", "Rp10.000", "Rp30.000", "Rp40.000"], "Kembalian = Rp70.000 − Rp50.000 = Rp20.000."],
+      ["SD", "Koperasi menerima 6 kotak pensil masing-masing seharga Rp11.000. Jika dibayar Rp88.000, berapa kembaliannya?", ["Rp22.000", "Rp11.000", "Rp33.000", "Rp44.000"], "Kembalian = Rp88.000 − Rp66.000 = Rp22.000."],
+      ["SD", "Koperasi menerima 7 kotak pensil masing-masing seharga Rp12.000. Jika dibayar Rp108.000, berapa kembaliannya?", ["Rp24.000", "Rp12.000", "Rp36.000", "Rp48.000"], "Kembalian = Rp108.000 − Rp84.000 = Rp24.000."],
+      ["SD", "Koperasi menerima 8 kotak pensil masing-masing seharga Rp13.000. Jika dibayar Rp130.000, berapa kembaliannya?", ["Rp26.000", "Rp13.000", "Rp39.000", "Rp52.000"], "Kembalian = Rp130.000 − Rp104.000 = Rp26.000."],
+      ["SD", "Koperasi menerima 9 kotak pensil masing-masing seharga Rp14.000. Jika dibayar Rp154.000, berapa kembaliannya?", ["Rp28.000", "Rp14.000", "Rp42.000", "Rp56.000"], "Kembalian = Rp154.000 − Rp126.000 = Rp28.000."],
+      ["SD", "Koperasi menerima 10 kotak pensil masing-masing seharga Rp15.000. Jika dibayar Rp180.000, berapa kembaliannya?", ["Rp30.000", "Rp15.000", "Rp45.000", "Rp60.000"], "Kembalian = Rp180.000 − Rp150.000 = Rp30.000."],
+      ["SD", "Koperasi menerima 11 kotak pensil masing-masing seharga Rp16.000. Jika dibayar Rp208.000, berapa kembaliannya?", ["Rp32.000", "Rp16.000", "Rp48.000", "Rp64.000"], "Kembalian = Rp208.000 − Rp176.000 = Rp32.000."],
+      ["SD", "Koperasi menerima 12 kotak pensil masing-masing seharga Rp17.000. Jika dibayar Rp238.000, berapa kembaliannya?", ["Rp34.000", "Rp17.000", "Rp51.000", "Rp68.000"], "Kembalian = Rp238.000 − Rp204.000 = Rp34.000."],
+      ["SD", "Harga 3 botol minum identik adalah Rp27.000. Berapa harga satu botol?", ["Rp9.000", "Rp10.000", "Rp8.000", "Rp11.000"], "Rp27.000 ÷ 3 = Rp9.000."],
+      ["SD", "Harga 4 botol minum identik adalah Rp40.000. Berapa harga satu botol?", ["Rp10.000", "Rp11.000", "Rp9.000", "Rp12.000"], "Rp40.000 ÷ 4 = Rp10.000."],
+      ["SD", "Harga 5 botol minum identik adalah Rp55.000. Berapa harga satu botol?", ["Rp11.000", "Rp12.000", "Rp10.000", "Rp13.000"], "Rp55.000 ÷ 5 = Rp11.000."],
+      ["SD", "Harga 6 botol minum identik adalah Rp72.000. Berapa harga satu botol?", ["Rp12.000", "Rp13.000", "Rp11.000", "Rp14.000"], "Rp72.000 ÷ 6 = Rp12.000."],
+      ["SD", "Harga 7 botol minum identik adalah Rp91.000. Berapa harga satu botol?", ["Rp13.000", "Rp14.000", "Rp12.000", "Rp15.000"], "Rp91.000 ÷ 7 = Rp13.000."],
+      ["SD", "Harga 8 botol minum identik adalah Rp112.000. Berapa harga satu botol?", ["Rp14.000", "Rp15.000", "Rp13.000", "Rp16.000"], "Rp112.000 ÷ 8 = Rp14.000."],
+      ["SD", "Harga 9 botol minum identik adalah Rp135.000. Berapa harga satu botol?", ["Rp15.000", "Rp16.000", "Rp14.000", "Rp17.000"], "Rp135.000 ÷ 9 = Rp15.000."],
+      ["SD", "Harga 10 botol minum identik adalah Rp160.000. Berapa harga satu botol?", ["Rp16.000", "Rp17.000", "Rp15.000", "Rp18.000"], "Rp160.000 ÷ 10 = Rp16.000."],
+      ["SD", "Harga 11 botol minum identik adalah Rp187.000. Berapa harga satu botol?", ["Rp17.000", "Rp18.000", "Rp16.000", "Rp19.000"], "Rp187.000 ÷ 11 = Rp17.000."],
+      ["SD", "Harga 12 botol minum identik adalah Rp216.000. Berapa harga satu botol?", ["Rp18.000", "Rp19.000", "Rp17.000", "Rp20.000"], "Rp216.000 ÷ 12 = Rp18.000."],
+      ["SD", "Siswa menabung Rp10.000 setiap minggu selama 3 minggu. Berapa tabungan total?", ["Rp30.000", "Rp40.000", "Rp20.000", "Rp32.000"], "3 × Rp10.000 = Rp30.000."],
+      ["SD", "Siswa menabung Rp11.000 setiap minggu selama 4 minggu. Berapa tabungan total?", ["Rp44.000", "Rp55.000", "Rp33.000", "Rp46.000"], "4 × Rp11.000 = Rp44.000."],
+      ["SD", "Siswa menabung Rp12.000 setiap minggu selama 5 minggu. Berapa tabungan total?", ["Rp60.000", "Rp72.000", "Rp48.000", "Rp62.000"], "5 × Rp12.000 = Rp60.000."],
+      ["SD", "Siswa menabung Rp13.000 setiap minggu selama 6 minggu. Berapa tabungan total?", ["Rp78.000", "Rp91.000", "Rp65.000", "Rp80.000"], "6 × Rp13.000 = Rp78.000."],
+      ["SD", "Siswa menabung Rp14.000 setiap minggu selama 7 minggu. Berapa tabungan total?", ["Rp98.000", "Rp112.000", "Rp84.000", "Rp100.000"], "7 × Rp14.000 = Rp98.000."],
+      ["SD", "Siswa menabung Rp15.000 setiap minggu selama 8 minggu. Berapa tabungan total?", ["Rp120.000", "Rp135.000", "Rp105.000", "Rp122.000"], "8 × Rp15.000 = Rp120.000."],
+      ["SD", "Siswa menabung Rp16.000 setiap minggu selama 9 minggu. Berapa tabungan total?", ["Rp144.000", "Rp160.000", "Rp128.000", "Rp146.000"], "9 × Rp16.000 = Rp144.000."],
+      ["SD", "Siswa menabung Rp17.000 setiap minggu selama 10 minggu. Berapa tabungan total?", ["Rp170.000", "Rp187.000", "Rp153.000", "Rp172.000"], "10 × Rp17.000 = Rp170.000."],
+      ["SD", "Siswa menabung Rp18.000 setiap minggu selama 11 minggu. Berapa tabungan total?", ["Rp198.000", "Rp216.000", "Rp180.000", "Rp200.000"], "11 × Rp18.000 = Rp198.000."],
+      ["SD", "Siswa menabung Rp19.000 setiap minggu selama 12 minggu. Berapa tabungan total?", ["Rp228.000", "Rp247.000", "Rp209.000", "Rp230.000"], "12 × Rp19.000 = Rp228.000."],
+      ["SD", "Dua kelas masing-masing membeli 3 paket alat tulis seharga Rp11.000 per paket. Berapa biaya kedua kelas?", ["Rp66.000", "Rp33.000", "Rp77.000", "Rp55.000"], "2 × 3 × Rp11.000 = Rp66.000."],
+      ["SD", "Dua kelas masing-masing membeli 4 paket alat tulis seharga Rp12.000 per paket. Berapa biaya kedua kelas?", ["Rp96.000", "Rp48.000", "Rp108.000", "Rp84.000"], "2 × 4 × Rp12.000 = Rp96.000."],
+      ["SD", "Dua kelas masing-masing membeli 5 paket alat tulis seharga Rp13.000 per paket. Berapa biaya kedua kelas?", ["Rp130.000", "Rp65.000", "Rp143.000", "Rp117.000"], "2 × 5 × Rp13.000 = Rp130.000."],
+      ["SD", "Dua kelas masing-masing membeli 6 paket alat tulis seharga Rp14.000 per paket. Berapa biaya kedua kelas?", ["Rp168.000", "Rp84.000", "Rp182.000", "Rp154.000"], "2 × 6 × Rp14.000 = Rp168.000."],
+      ["SD", "Dua kelas masing-masing membeli 7 paket alat tulis seharga Rp15.000 per paket. Berapa biaya kedua kelas?", ["Rp210.000", "Rp105.000", "Rp225.000", "Rp195.000"], "2 × 7 × Rp15.000 = Rp210.000."],
+      ["SD", "Dua kelas masing-masing membeli 8 paket alat tulis seharga Rp16.000 per paket. Berapa biaya kedua kelas?", ["Rp256.000", "Rp128.000", "Rp272.000", "Rp240.000"], "2 × 8 × Rp16.000 = Rp256.000."],
+      ["SD", "Dua kelas masing-masing membeli 9 paket alat tulis seharga Rp17.000 per paket. Berapa biaya kedua kelas?", ["Rp306.000", "Rp153.000", "Rp323.000", "Rp289.000"], "2 × 9 × Rp17.000 = Rp306.000."],
+      ["SD", "Dua kelas masing-masing membeli 10 paket alat tulis seharga Rp18.000 per paket. Berapa biaya kedua kelas?", ["Rp360.000", "Rp180.000", "Rp378.000", "Rp342.000"], "2 × 10 × Rp18.000 = Rp360.000."],
+      ["SD", "Dua kelas masing-masing membeli 11 paket alat tulis seharga Rp19.000 per paket. Berapa biaya kedua kelas?", ["Rp418.000", "Rp209.000", "Rp437.000", "Rp399.000"], "2 × 11 × Rp19.000 = Rp418.000."],
+      ["SD", "Dua kelas masing-masing membeli 12 paket alat tulis seharga Rp20.000 per paket. Berapa biaya kedua kelas?", ["Rp480.000", "Rp240.000", "Rp500.000", "Rp460.000"], "2 × 12 × Rp20.000 = Rp480.000."],
+      ["SD", "Dari dana Rp60.000, kelas membeli 3 buku seharga Rp12.000 per buku. Berapa sisa dana?", ["Rp24.000", "Rp12.000", "Rp36.000", "Rp48.000"], "Rp60.000 − 3 × Rp12.000 = Rp24.000."],
+      ["SD", "Dari dana Rp78.000, kelas membeli 4 buku seharga Rp13.000 per buku. Berapa sisa dana?", ["Rp26.000", "Rp13.000", "Rp39.000", "Rp52.000"], "Rp78.000 − 4 × Rp13.000 = Rp26.000."],
+      ["SD", "Dari dana Rp98.000, kelas membeli 5 buku seharga Rp14.000 per buku. Berapa sisa dana?", ["Rp28.000", "Rp14.000", "Rp42.000", "Rp56.000"], "Rp98.000 − 5 × Rp14.000 = Rp28.000."],
+      ["SD", "Dari dana Rp120.000, kelas membeli 6 buku seharga Rp15.000 per buku. Berapa sisa dana?", ["Rp30.000", "Rp15.000", "Rp45.000", "Rp60.000"], "Rp120.000 − 6 × Rp15.000 = Rp30.000."],
+      ["SD", "Dari dana Rp144.000, kelas membeli 7 buku seharga Rp16.000 per buku. Berapa sisa dana?", ["Rp32.000", "Rp16.000", "Rp48.000", "Rp64.000"], "Rp144.000 − 7 × Rp16.000 = Rp32.000."],
+      ["SD", "Dari dana Rp170.000, kelas membeli 8 buku seharga Rp17.000 per buku. Berapa sisa dana?", ["Rp34.000", "Rp17.000", "Rp51.000", "Rp68.000"], "Rp170.000 − 8 × Rp17.000 = Rp34.000."],
+      ["SD", "Dari dana Rp198.000, kelas membeli 9 buku seharga Rp18.000 per buku. Berapa sisa dana?", ["Rp36.000", "Rp18.000", "Rp54.000", "Rp72.000"], "Rp198.000 − 9 × Rp18.000 = Rp36.000."],
+      ["SMP", "Sepatu seharga Rp120.000 mendapat diskon 10%. Berapa harga setelah diskon?", ["Rp108.000", "Rp12.000", "Rp120.000", "Rp132.000"], "Rp120.000 × (100 − 10)% = Rp108.000."],
+      ["SMP", "Sepatu seharga Rp140.000 mendapat diskon 15%. Berapa harga setelah diskon?", ["Rp119.000", "Rp21.000", "Rp140.000", "Rp161.000"], "Rp140.000 × (100 − 15)% = Rp119.000."],
+      ["SMP", "Sepatu seharga Rp160.000 mendapat diskon 20%. Berapa harga setelah diskon?", ["Rp128.000", "Rp32.000", "Rp160.000", "Rp192.000"], "Rp160.000 × (100 − 20)% = Rp128.000."],
+      ["SMP", "Sepatu seharga Rp180.000 mendapat diskon 25%. Berapa harga setelah diskon?", ["Rp135.000", "Rp45.000", "Rp180.000", "Rp225.000"], "Rp180.000 × (100 − 25)% = Rp135.000."],
+      ["SMP", "Sepatu seharga Rp200.000 mendapat diskon 30%. Berapa harga setelah diskon?", ["Rp140.000", "Rp60.000", "Rp200.000", "Rp260.000"], "Rp200.000 × (100 − 30)% = Rp140.000."],
+      ["SMP", "Sepatu seharga Rp220.000 mendapat diskon 35%. Berapa harga setelah diskon?", ["Rp143.000", "Rp77.000", "Rp220.000", "Rp297.000"], "Rp220.000 × (100 − 35)% = Rp143.000."],
+      ["SMP", "Sepatu seharga Rp240.000 mendapat diskon 40%. Berapa harga setelah diskon?", ["Rp144.000", "Rp96.000", "Rp240.000", "Rp336.000"], "Rp240.000 × (100 − 40)% = Rp144.000."],
+      ["SMP", "Sepatu seharga Rp260.000 mendapat diskon 45%. Berapa harga setelah diskon?", ["Rp143.000", "Rp117.000", "Rp260.000", "Rp377.000"], "Rp260.000 × (100 − 45)% = Rp143.000."],
+      ["SMP", "Sepatu seharga Rp280.000 mendapat diskon 50%. Berapa harga setelah diskon?", ["Rp140.000", "Rp280.000", "Rp420.000", "Rp141.000"], "Rp280.000 × (100 − 50)% = Rp140.000."],
+      ["SMP", "Sepatu seharga Rp300.000 mendapat diskon 55%. Berapa harga setelah diskon?", ["Rp135.000", "Rp165.000", "Rp300.000", "Rp465.000"], "Rp300.000 × (100 − 55)% = Rp135.000."],
+      ["SMP", "Harga 3 paket alat praktik Rp24.000. Harga paket lain Rp9.000 per unit. Berapa penghematan per unit jika memilih paket pertama?", ["Rp1.000", "Rp2.000", "Rp3.000", "Rp4.000"], "Harga satuan paket pertama Rp8.000; selisih = Rp1.000."],
+      ["SMP", "Harga 4 paket alat praktik Rp36.000. Harga paket lain Rp10.000 per unit. Berapa penghematan per unit jika memilih paket pertama?", ["Rp1.000", "Rp2.000", "Rp3.000", "Rp4.000"], "Harga satuan paket pertama Rp9.000; selisih = Rp1.000."],
+      ["SMP", "Harga 5 paket alat praktik Rp50.000. Harga paket lain Rp11.000 per unit. Berapa penghematan per unit jika memilih paket pertama?", ["Rp1.000", "Rp2.000", "Rp3.000", "Rp4.000"], "Harga satuan paket pertama Rp10.000; selisih = Rp1.000."],
+      ["SMP", "Harga 6 paket alat praktik Rp66.000. Harga paket lain Rp12.000 per unit. Berapa penghematan per unit jika memilih paket pertama?", ["Rp1.000", "Rp2.000", "Rp3.000", "Rp4.000"], "Harga satuan paket pertama Rp11.000; selisih = Rp1.000."],
+      ["SMP", "Harga 7 paket alat praktik Rp84.000. Harga paket lain Rp13.000 per unit. Berapa penghematan per unit jika memilih paket pertama?", ["Rp1.000", "Rp2.000", "Rp3.000", "Rp4.000"], "Harga satuan paket pertama Rp12.000; selisih = Rp1.000."],
+      ["SMP", "Harga 8 paket alat praktik Rp104.000. Harga paket lain Rp14.000 per unit. Berapa penghematan per unit jika memilih paket pertama?", ["Rp1.000", "Rp2.000", "Rp3.000", "Rp4.000"], "Harga satuan paket pertama Rp13.000; selisih = Rp1.000."],
+      ["SMP", "Harga 9 paket alat praktik Rp126.000. Harga paket lain Rp15.000 per unit. Berapa penghematan per unit jika memilih paket pertama?", ["Rp1.000", "Rp2.000", "Rp3.000", "Rp4.000"], "Harga satuan paket pertama Rp14.000; selisih = Rp1.000."],
+      ["SMP", "Harga 10 paket alat praktik Rp150.000. Harga paket lain Rp16.000 per unit. Berapa penghematan per unit jika memilih paket pertama?", ["Rp1.000", "Rp2.000", "Rp3.000", "Rp4.000"], "Harga satuan paket pertama Rp15.000; selisih = Rp1.000."],
+      ["SMP", "Harga 11 paket alat praktik Rp176.000. Harga paket lain Rp17.000 per unit. Berapa penghematan per unit jika memilih paket pertama?", ["Rp1.000", "Rp2.000", "Rp3.000", "Rp4.000"], "Harga satuan paket pertama Rp16.000; selisih = Rp1.000."],
+      ["SMP", "Harga 12 paket alat praktik Rp204.000. Harga paket lain Rp18.000 per unit. Berapa penghematan per unit jika memilih paket pertama?", ["Rp1.000", "Rp2.000", "Rp3.000", "Rp4.000"], "Harga satuan paket pertama Rp17.000; selisih = Rp1.000."],
+      ["SMP", "Anggaran kegiatan Rp140.000. Sebanyak 10% digunakan untuk bahan. Berapa dana bahan?", ["Rp14.000", "Rp126.000", "Rp140.000", "Rp15.000"], "10% × Rp140.000 = Rp14.000."],
+      ["SMP", "Anggaran kegiatan Rp160.000. Sebanyak 15% digunakan untuk bahan. Berapa dana bahan?", ["Rp24.000", "Rp136.000", "Rp160.000", "Rp25.000"], "15% × Rp160.000 = Rp24.000."],
+      ["SMP", "Anggaran kegiatan Rp180.000. Sebanyak 20% digunakan untuk bahan. Berapa dana bahan?", ["Rp36.000", "Rp144.000", "Rp180.000", "Rp37.000"], "20% × Rp180.000 = Rp36.000."],
+      ["SMP", "Anggaran kegiatan Rp200.000. Sebanyak 25% digunakan untuk bahan. Berapa dana bahan?", ["Rp50.000", "Rp150.000", "Rp200.000", "Rp51.000"], "25% × Rp200.000 = Rp50.000."],
+      ["SMP", "Anggaran kegiatan Rp220.000. Sebanyak 30% digunakan untuk bahan. Berapa dana bahan?", ["Rp66.000", "Rp154.000", "Rp220.000", "Rp67.000"], "30% × Rp220.000 = Rp66.000."],
+      ["SMP", "Anggaran kegiatan Rp240.000. Sebanyak 35% digunakan untuk bahan. Berapa dana bahan?", ["Rp84.000", "Rp156.000", "Rp240.000", "Rp85.000"], "35% × Rp240.000 = Rp84.000."],
+      ["SMP", "Anggaran kegiatan Rp260.000. Sebanyak 40% digunakan untuk bahan. Berapa dana bahan?", ["Rp104.000", "Rp156.000", "Rp260.000", "Rp105.000"], "40% × Rp260.000 = Rp104.000."],
+      ["SMP", "Anggaran kegiatan Rp280.000. Sebanyak 45% digunakan untuk bahan. Berapa dana bahan?", ["Rp126.000", "Rp154.000", "Rp280.000", "Rp127.000"], "45% × Rp280.000 = Rp126.000."],
+      ["SMP", "Anggaran kegiatan Rp300.000. Sebanyak 50% digunakan untuk bahan. Berapa dana bahan?", ["Rp150.000", "Rp300.000", "Rp151.000", "Rp152.000"], "50% × Rp300.000 = Rp150.000."],
+      ["SMP", "Anggaran kegiatan Rp320.000. Sebanyak 55% digunakan untuk bahan. Berapa dana bahan?", ["Rp176.000", "Rp144.000", "Rp320.000", "Rp177.000"], "55% × Rp320.000 = Rp176.000."],
+      ["SMP", "Harga barang Rp150.000 naik 10%. Berapa harga baru?", ["Rp165.000", "Rp135.000", "Rp150.000", "Rp15.000"], "Rp150.000 + Rp15.000 = Rp165.000."],
+      ["SMP", "Harga barang Rp170.000 naik 15%. Berapa harga baru?", ["Rp195.500", "Rp144.500", "Rp170.000", "Rp25.500"], "Rp170.000 + Rp25.500 = Rp195.500."],
+      ["SMP", "Harga barang Rp190.000 naik 20%. Berapa harga baru?", ["Rp228.000", "Rp152.000", "Rp190.000", "Rp38.000"], "Rp190.000 + Rp38.000 = Rp228.000."],
+      ["SMP", "Harga barang Rp210.000 naik 25%. Berapa harga baru?", ["Rp262.500", "Rp157.500", "Rp210.000", "Rp52.500"], "Rp210.000 + Rp52.500 = Rp262.500."],
+      ["SMP", "Harga barang Rp230.000 naik 30%. Berapa harga baru?", ["Rp299.000", "Rp161.000", "Rp230.000", "Rp69.000"], "Rp230.000 + Rp69.000 = Rp299.000."],
+      ["SMP", "Harga barang Rp250.000 naik 35%. Berapa harga baru?", ["Rp337.500", "Rp162.500", "Rp250.000", "Rp87.500"], "Rp250.000 + Rp87.500 = Rp337.500."],
+      ["SMP", "Harga barang Rp270.000 naik 40%. Berapa harga baru?", ["Rp378.000", "Rp162.000", "Rp270.000", "Rp108.000"], "Rp270.000 + Rp108.000 = Rp378.000."],
+      ["SMP", "Harga barang Rp290.000 naik 45%. Berapa harga baru?", ["Rp420.500", "Rp159.500", "Rp290.000", "Rp130.500"], "Rp290.000 + Rp130.500 = Rp420.500."],
+      ["SMP", "Harga barang Rp310.000 naik 50%. Berapa harga baru?", ["Rp465.000", "Rp155.000", "Rp310.000", "Rp466.000"], "Rp310.000 + Rp155.000 = Rp465.000."],
+      ["SMP", "Harga barang Rp330.000 naik 55%. Berapa harga baru?", ["Rp511.500", "Rp148.500", "Rp330.000", "Rp181.500"], "Rp330.000 + Rp181.500 = Rp511.500."],
+      ["SMP", "Biaya 3 tiket identik Rp33.000. Berapa biaya untuk 5 tiket?", ["Rp55.000", "Rp33.000", "Rp44.000", "Rp66.000"], "Harga satu tiket Rp11.000. Kalikan dengan 5."],
+      ["SMP", "Biaya 4 tiket identik Rp48.000. Berapa biaya untuk 6 tiket?", ["Rp72.000", "Rp48.000", "Rp60.000", "Rp84.000"], "Harga satu tiket Rp12.000. Kalikan dengan 6."],
+      ["SMP", "Biaya 5 tiket identik Rp65.000. Berapa biaya untuk 7 tiket?", ["Rp91.000", "Rp65.000", "Rp78.000", "Rp104.000"], "Harga satu tiket Rp13.000. Kalikan dengan 7."],
+      ["SMP", "Biaya 6 tiket identik Rp84.000. Berapa biaya untuk 8 tiket?", ["Rp112.000", "Rp84.000", "Rp98.000", "Rp126.000"], "Harga satu tiket Rp14.000. Kalikan dengan 8."],
+      ["SMP", "Biaya 7 tiket identik Rp105.000. Berapa biaya untuk 9 tiket?", ["Rp135.000", "Rp105.000", "Rp120.000", "Rp150.000"], "Harga satu tiket Rp15.000. Kalikan dengan 9."],
+      ["SMP", "Biaya 8 tiket identik Rp128.000. Berapa biaya untuk 10 tiket?", ["Rp160.000", "Rp128.000", "Rp144.000", "Rp176.000"], "Harga satu tiket Rp16.000. Kalikan dengan 10."],
+      ["SMP", "Biaya 9 tiket identik Rp153.000. Berapa biaya untuk 11 tiket?", ["Rp187.000", "Rp153.000", "Rp170.000", "Rp204.000"], "Harga satu tiket Rp17.000. Kalikan dengan 11."],
+      ["SMP", "Biaya 10 tiket identik Rp180.000. Berapa biaya untuk 12 tiket?", ["Rp216.000", "Rp180.000", "Rp198.000", "Rp234.000"], "Harga satu tiket Rp18.000. Kalikan dengan 12."],
+      ["SMP", "Biaya 11 tiket identik Rp209.000. Berapa biaya untuk 13 tiket?", ["Rp247.000", "Rp209.000", "Rp228.000", "Rp266.000"], "Harga satu tiket Rp19.000. Kalikan dengan 13."],
+      ["SMP", "Biaya 12 tiket identik Rp240.000. Berapa biaya untuk 14 tiket?", ["Rp280.000", "Rp240.000", "Rp260.000", "Rp300.000"], "Harga satu tiket Rp20.000. Kalikan dengan 14."],
+      ["SMP", "Sebuah barang Rp170.000 mendapat diskon 10% lalu biaya kirim Rp10.000. Berapa total?", ["Rp163.000", "Rp153.000", "Rp180.000", "Rp173.000"], "Harga diskon Rp153.000 + Rp10.000 = Rp163.000."],
+      ["SMP", "Sebuah barang Rp190.000 mendapat diskon 15% lalu biaya kirim Rp10.000. Berapa total?", ["Rp171.500", "Rp161.500", "Rp200.000", "Rp181.500"], "Harga diskon Rp161.500 + Rp10.000 = Rp171.500."],
+      ["SMP", "Sebuah barang Rp210.000 mendapat diskon 20% lalu biaya kirim Rp10.000. Berapa total?", ["Rp178.000", "Rp168.000", "Rp220.000", "Rp188.000"], "Harga diskon Rp168.000 + Rp10.000 = Rp178.000."],
+      ["SMP", "Sebuah barang Rp230.000 mendapat diskon 25% lalu biaya kirim Rp10.000. Berapa total?", ["Rp182.500", "Rp172.500", "Rp240.000", "Rp192.500"], "Harga diskon Rp172.500 + Rp10.000 = Rp182.500."],
+      ["SMP", "Sebuah barang Rp250.000 mendapat diskon 30% lalu biaya kirim Rp10.000. Berapa total?", ["Rp185.000", "Rp175.000", "Rp260.000", "Rp195.000"], "Harga diskon Rp175.000 + Rp10.000 = Rp185.000."],
+      ["SMP", "Sebuah barang Rp270.000 mendapat diskon 35% lalu biaya kirim Rp10.000. Berapa total?", ["Rp185.500", "Rp175.500", "Rp280.000", "Rp195.500"], "Harga diskon Rp175.500 + Rp10.000 = Rp185.500."],
+      ["SMP", "Sebuah barang Rp290.000 mendapat diskon 40% lalu biaya kirim Rp10.000. Berapa total?", ["Rp184.000", "Rp174.000", "Rp300.000", "Rp194.000"], "Harga diskon Rp174.000 + Rp10.000 = Rp184.000."],
+      ["SMA", "Tabungan Rp1.200.000 memperoleh bunga majemuk 2% per tahun selama 2 tahun, tanpa biaya. Berapa saldo akhir?", ["Rp1.248.480", "Rp1.248.000", "Rp1.224.000", "Rp1.258.480"], "Rp1.200.000 × (1 + 2/100)² = Rp1.248.480."],
+      ["SMA", "Tabungan Rp1.400.000 memperoleh bunga majemuk 3% per tahun selama 2 tahun, tanpa biaya. Berapa saldo akhir?", ["Rp1.485.260", "Rp1.484.000", "Rp1.442.000", "Rp1.495.260"], "Rp1.400.000 × (1 + 3/100)² = Rp1.485.260."],
+      ["SMA", "Tabungan Rp1.600.000 memperoleh bunga majemuk 4% per tahun selama 2 tahun, tanpa biaya. Berapa saldo akhir?", ["Rp1.730.560", "Rp1.728.000", "Rp1.664.000", "Rp1.740.560"], "Rp1.600.000 × (1 + 4/100)² = Rp1.730.560."],
+      ["SMA", "Tabungan Rp1.800.000 memperoleh bunga majemuk 5% per tahun selama 2 tahun, tanpa biaya. Berapa saldo akhir?", ["Rp1.984.500", "Rp1.980.000", "Rp1.890.000", "Rp1.994.500"], "Rp1.800.000 × (1 + 5/100)² = Rp1.984.500."],
+      ["SMA", "Tabungan Rp2.000.000 memperoleh bunga majemuk 6% per tahun selama 2 tahun, tanpa biaya. Berapa saldo akhir?", ["Rp2.247.200", "Rp2.240.000", "Rp2.120.000", "Rp2.257.200"], "Rp2.000.000 × (1 + 6/100)² = Rp2.247.200."],
+      ["SMA", "Tabungan Rp2.200.000 memperoleh bunga majemuk 7% per tahun selama 2 tahun, tanpa biaya. Berapa saldo akhir?", ["Rp2.518.780", "Rp2.508.000", "Rp2.354.000", "Rp2.528.780"], "Rp2.200.000 × (1 + 7/100)² = Rp2.518.780."],
+      ["SMA", "Tabungan Rp2.400.000 memperoleh bunga majemuk 8% per tahun selama 2 tahun, tanpa biaya. Berapa saldo akhir?", ["Rp2.799.360", "Rp2.784.000", "Rp2.592.000", "Rp2.809.360"], "Rp2.400.000 × (1 + 8/100)² = Rp2.799.360."],
+      ["SMA", "Tabungan Rp2.600.000 memperoleh bunga majemuk 9% per tahun selama 2 tahun, tanpa biaya. Berapa saldo akhir?", ["Rp3.089.060", "Rp3.068.000", "Rp2.834.000", "Rp3.099.060"], "Rp2.600.000 × (1 + 9/100)² = Rp3.089.060."],
+      ["SMA", "Tabungan Rp2.800.000 memperoleh bunga majemuk 10% per tahun selama 2 tahun, tanpa biaya. Berapa saldo akhir?", ["Rp3.388.000", "Rp3.360.000", "Rp3.080.000", "Rp3.398.000"], "Rp2.800.000 × (1 + 10/100)² = Rp3.388.000."],
+      ["SMA", "Tabungan Rp3.000.000 memperoleh bunga majemuk 11% per tahun selama 2 tahun, tanpa biaya. Berapa saldo akhir?", ["Rp3.696.300", "Rp3.660.000", "Rp3.330.000", "Rp3.706.300"], "Rp3.000.000 × (1 + 11/100)² = Rp3.696.300."],
+      ["SMA", "Peralatan Rp1.300.000 didiskon 20% kemudian 10% dari harga baru. Berapa harga akhir?", ["Rp936.000", "Rp910.000", "Rp1.040.000", "Rp1.170.000"], "Rp1.300.000 × 0,8 × 0,9 = Rp936.000."],
+      ["SMA", "Peralatan Rp1.500.000 didiskon 20% kemudian 10% dari harga baru. Berapa harga akhir?", ["Rp1.080.000", "Rp1.050.000", "Rp1.200.000", "Rp1.350.000"], "Rp1.500.000 × 0,8 × 0,9 = Rp1.080.000."],
+      ["SMA", "Peralatan Rp1.700.000 didiskon 20% kemudian 10% dari harga baru. Berapa harga akhir?", ["Rp1.224.000", "Rp1.190.000", "Rp1.360.000", "Rp1.530.000"], "Rp1.700.000 × 0,8 × 0,9 = Rp1.224.000."],
+      ["SMA", "Peralatan Rp1.900.000 didiskon 20% kemudian 10% dari harga baru. Berapa harga akhir?", ["Rp1.368.000", "Rp1.330.000", "Rp1.520.000", "Rp1.710.000"], "Rp1.900.000 × 0,8 × 0,9 = Rp1.368.000."],
+      ["SMA", "Peralatan Rp2.100.000 didiskon 20% kemudian 10% dari harga baru. Berapa harga akhir?", ["Rp1.512.000", "Rp1.470.000", "Rp1.680.000", "Rp1.890.000"], "Rp2.100.000 × 0,8 × 0,9 = Rp1.512.000."],
+      ["SMA", "Peralatan Rp2.300.000 didiskon 20% kemudian 10% dari harga baru. Berapa harga akhir?", ["Rp1.656.000", "Rp1.610.000", "Rp1.840.000", "Rp2.070.000"], "Rp2.300.000 × 0,8 × 0,9 = Rp1.656.000."],
+      ["SMA", "Peralatan Rp2.500.000 didiskon 20% kemudian 10% dari harga baru. Berapa harga akhir?", ["Rp1.800.000", "Rp1.750.000", "Rp2.000.000", "Rp2.250.000"], "Rp2.500.000 × 0,8 × 0,9 = Rp1.800.000."],
+      ["SMA", "Peralatan Rp2.700.000 didiskon 20% kemudian 10% dari harga baru. Berapa harga akhir?", ["Rp1.944.000", "Rp1.890.000", "Rp2.160.000", "Rp2.430.000"], "Rp2.700.000 × 0,8 × 0,9 = Rp1.944.000."],
+      ["SMA", "Peralatan Rp2.900.000 didiskon 20% kemudian 10% dari harga baru. Berapa harga akhir?", ["Rp2.088.000", "Rp2.030.000", "Rp2.320.000", "Rp2.610.000"], "Rp2.900.000 × 0,8 × 0,9 = Rp2.088.000."],
+      ["SMA", "Peralatan Rp3.100.000 didiskon 20% kemudian 10% dari harga baru. Berapa harga akhir?", ["Rp2.232.000", "Rp2.170.000", "Rp2.480.000", "Rp2.790.000"], "Rp3.100.000 × 0,8 × 0,9 = Rp2.232.000."],
+      ["SMA", "Modal Rp1.400.000 menghasilkan laba 2% terhadap modal. Berapa laba?", ["Rp28.000", "Rp1.428.000", "Rp1.372.000", "Rp38.000"], "Rp1.400.000 × 2% = Rp28.000."],
+      ["SMA", "Modal Rp1.600.000 menghasilkan laba 3% terhadap modal. Berapa laba?", ["Rp48.000", "Rp1.648.000", "Rp1.552.000", "Rp58.000"], "Rp1.600.000 × 3% = Rp48.000."],
+      ["SMA", "Modal Rp1.800.000 menghasilkan laba 4% terhadap modal. Berapa laba?", ["Rp72.000", "Rp1.872.000", "Rp1.728.000", "Rp82.000"], "Rp1.800.000 × 4% = Rp72.000."],
+      ["SMA", "Modal Rp2.000.000 menghasilkan laba 5% terhadap modal. Berapa laba?", ["Rp100.000", "Rp2.100.000", "Rp1.900.000", "Rp110.000"], "Rp2.000.000 × 5% = Rp100.000."],
+      ["SMA", "Modal Rp2.200.000 menghasilkan laba 6% terhadap modal. Berapa laba?", ["Rp132.000", "Rp2.332.000", "Rp2.068.000", "Rp142.000"], "Rp2.200.000 × 6% = Rp132.000."],
+      ["SMA", "Modal Rp2.400.000 menghasilkan laba 7% terhadap modal. Berapa laba?", ["Rp168.000", "Rp2.568.000", "Rp2.232.000", "Rp178.000"], "Rp2.400.000 × 7% = Rp168.000."],
+      ["SMA", "Modal Rp2.600.000 menghasilkan laba 8% terhadap modal. Berapa laba?", ["Rp208.000", "Rp2.808.000", "Rp2.392.000", "Rp218.000"], "Rp2.600.000 × 8% = Rp208.000."],
+      ["SMA", "Modal Rp2.800.000 menghasilkan laba 9% terhadap modal. Berapa laba?", ["Rp252.000", "Rp3.052.000", "Rp2.548.000", "Rp262.000"], "Rp2.800.000 × 9% = Rp252.000."],
+      ["SMA", "Modal Rp3.000.000 menghasilkan laba 10% terhadap modal. Berapa laba?", ["Rp300.000", "Rp3.300.000", "Rp2.700.000", "Rp310.000"], "Rp3.000.000 × 10% = Rp300.000."],
+      ["SMA", "Modal Rp3.200.000 menghasilkan laba 11% terhadap modal. Berapa laba?", ["Rp352.000", "Rp3.552.000", "Rp2.848.000", "Rp362.000"], "Rp3.200.000 × 11% = Rp352.000."],
+      ["SMA", "Keranjang barang berharga Rp1.500.000 pada tahun pertama. Jika harga naik 5% tanpa perubahan jumlah barang, berapa harga tahun berikutnya?", ["Rp1.575.000", "Rp1.500.000", "Rp1.425.000", "Rp1.650.000"], "Rp1.500.000 × 1,05 = Rp1.575.000."],
+      ["SMA", "Keranjang barang berharga Rp1.700.000 pada tahun pertama. Jika harga naik 5% tanpa perubahan jumlah barang, berapa harga tahun berikutnya?", ["Rp1.785.000", "Rp1.700.000", "Rp1.615.000", "Rp1.870.000"], "Rp1.700.000 × 1,05 = Rp1.785.000."],
+      ["SMA", "Keranjang barang berharga Rp1.900.000 pada tahun pertama. Jika harga naik 5% tanpa perubahan jumlah barang, berapa harga tahun berikutnya?", ["Rp1.995.000", "Rp1.900.000", "Rp1.805.000", "Rp2.090.000"], "Rp1.900.000 × 1,05 = Rp1.995.000."],
+      ["SMA", "Keranjang barang berharga Rp2.100.000 pada tahun pertama. Jika harga naik 5% tanpa perubahan jumlah barang, berapa harga tahun berikutnya?", ["Rp2.205.000", "Rp2.100.000", "Rp1.995.000", "Rp2.310.000"], "Rp2.100.000 × 1,05 = Rp2.205.000."],
+      ["SMA", "Keranjang barang berharga Rp2.300.000 pada tahun pertama. Jika harga naik 5% tanpa perubahan jumlah barang, berapa harga tahun berikutnya?", ["Rp2.415.000", "Rp2.300.000", "Rp2.185.000", "Rp2.530.000"], "Rp2.300.000 × 1,05 = Rp2.415.000."],
+      ["SMA", "Keranjang barang berharga Rp2.500.000 pada tahun pertama. Jika harga naik 5% tanpa perubahan jumlah barang, berapa harga tahun berikutnya?", ["Rp2.625.000", "Rp2.500.000", "Rp2.375.000", "Rp2.750.000"], "Rp2.500.000 × 1,05 = Rp2.625.000."],
+      ["SMA", "Keranjang barang berharga Rp2.700.000 pada tahun pertama. Jika harga naik 5% tanpa perubahan jumlah barang, berapa harga tahun berikutnya?", ["Rp2.835.000", "Rp2.700.000", "Rp2.565.000", "Rp2.970.000"], "Rp2.700.000 × 1,05 = Rp2.835.000."],
+      ["SMA", "Keranjang barang berharga Rp2.900.000 pada tahun pertama. Jika harga naik 5% tanpa perubahan jumlah barang, berapa harga tahun berikutnya?", ["Rp3.045.000", "Rp2.900.000", "Rp2.755.000", "Rp3.190.000"], "Rp2.900.000 × 1,05 = Rp3.045.000."],
+      ["SMA", "Keranjang barang berharga Rp3.100.000 pada tahun pertama. Jika harga naik 5% tanpa perubahan jumlah barang, berapa harga tahun berikutnya?", ["Rp3.255.000", "Rp3.100.000", "Rp2.945.000", "Rp3.410.000"], "Rp3.100.000 × 1,05 = Rp3.255.000."],
+      ["SMA", "Keranjang barang berharga Rp3.300.000 pada tahun pertama. Jika harga naik 5% tanpa perubahan jumlah barang, berapa harga tahun berikutnya?", ["Rp3.465.000", "Rp3.300.000", "Rp3.135.000", "Rp3.630.000"], "Rp3.300.000 × 1,05 = Rp3.465.000."],
+      ["SMA", "Dana Rp1.600.000 dibagi dengan rasio kebutuhan : tabungan = 3:1. Berapa tabungan?", ["Rp400.000", "Rp1.200.000", "Rp800.000", "Rp1.600.000"], "Total 4 bagian, tabungan satu bagian = Rp400.000."],
+      ["SMA", "Dana Rp1.800.000 dibagi dengan rasio kebutuhan : tabungan = 4:1. Berapa tabungan?", ["Rp360.000", "Rp1.440.000", "Rp720.000", "Rp1.080.000"], "Total 5 bagian, tabungan satu bagian = Rp360.000."],
+      ["SMA", "Dana Rp1.999.998 dibagi dengan rasio kebutuhan : tabungan = 5:1. Berapa tabungan?", ["Rp333.333", "Rp1.666.665", "Rp666.666", "Rp999.999"], "Total 6 bagian, tabungan satu bagian = Rp333.333."],
+      ["SMA", "Dana Rp2.199.995 dibagi dengan rasio kebutuhan : tabungan = 6:1. Berapa tabungan?", ["Rp314.285", "Rp1.885.710", "Rp628.570", "Rp942.855"], "Total 7 bagian, tabungan satu bagian = Rp314.285."],
+      ["SMA", "Dana Rp2.400.000 dibagi dengan rasio kebutuhan : tabungan = 7:1. Berapa tabungan?", ["Rp300.000", "Rp2.100.000", "Rp600.000", "Rp900.000"], "Total 8 bagian, tabungan satu bagian = Rp300.000."],
+      ["SMA", "Dana Rp2.599.992 dibagi dengan rasio kebutuhan : tabungan = 8:1. Berapa tabungan?", ["Rp288.888", "Rp2.311.104", "Rp577.776", "Rp866.664"], "Total 9 bagian, tabungan satu bagian = Rp288.888."],
+      ["SMA", "Dana Rp2.800.000 dibagi dengan rasio kebutuhan : tabungan = 9:1. Berapa tabungan?", ["Rp280.000", "Rp2.520.000", "Rp560.000", "Rp840.000"], "Total 10 bagian, tabungan satu bagian = Rp280.000."],
+      ["SMA", "Dana Rp2.999.997 dibagi dengan rasio kebutuhan : tabungan = 10:1. Berapa tabungan?", ["Rp272.727", "Rp2.727.270", "Rp545.454", "Rp818.181"], "Total 11 bagian, tabungan satu bagian = Rp272.727."],
+      ["SMA", "Dana Rp3.199.992 dibagi dengan rasio kebutuhan : tabungan = 11:1. Berapa tabungan?", ["Rp266.666", "Rp2.933.326", "Rp533.332", "Rp799.998"], "Total 12 bagian, tabungan satu bagian = Rp266.666."],
+      ["SMA", "Dana Rp3.399.994 dibagi dengan rasio kebutuhan : tabungan = 12:1. Berapa tabungan?", ["Rp261.538", "Rp3.138.456", "Rp523.076", "Rp784.614"], "Total 13 bagian, tabungan satu bagian = Rp261.538."],
+      ["SMA", "Simpanan Rp1.700.000 mendapat bunga tunggal 2% per tahun selama 3 tahun tanpa biaya. Berapa saldo?", ["Rp1.802.000", "Rp1.734.000", "Rp1.768.000", "Rp1.700.000"], "Bunga = modal × 2% × 3; saldo Rp1.802.000."],
+      ["SMA", "Simpanan Rp1.900.000 mendapat bunga tunggal 3% per tahun selama 3 tahun tanpa biaya. Berapa saldo?", ["Rp2.071.000", "Rp1.957.000", "Rp2.014.000", "Rp1.900.000"], "Bunga = modal × 3% × 3; saldo Rp2.071.000."],
+      ["SMA", "Simpanan Rp2.100.000 mendapat bunga tunggal 4% per tahun selama 3 tahun tanpa biaya. Berapa saldo?", ["Rp2.352.000", "Rp2.184.000", "Rp2.268.000", "Rp2.100.000"], "Bunga = modal × 4% × 3; saldo Rp2.352.000."],
+      ["SMA", "Simpanan Rp2.300.000 mendapat bunga tunggal 5% per tahun selama 3 tahun tanpa biaya. Berapa saldo?", ["Rp2.645.000", "Rp2.415.000", "Rp2.530.000", "Rp2.300.000"], "Bunga = modal × 5% × 3; saldo Rp2.645.000."],
+      ["SMA", "Simpanan Rp2.500.000 mendapat bunga tunggal 6% per tahun selama 3 tahun tanpa biaya. Berapa saldo?", ["Rp2.950.000", "Rp2.650.000", "Rp2.800.000", "Rp2.500.000"], "Bunga = modal × 6% × 3; saldo Rp2.950.000."],
+      ["SMA", "Simpanan Rp2.700.000 mendapat bunga tunggal 7% per tahun selama 3 tahun tanpa biaya. Berapa saldo?", ["Rp3.267.000", "Rp2.889.000", "Rp3.078.000", "Rp2.700.000"], "Bunga = modal × 7% × 3; saldo Rp3.267.000."]
+    ];
+
+    // =========================================================================
+    // STATE & DOM
+    // =========================================================================
+    const state = {
+      selectedLevel: "ALL",
+      selectedCount: "10",
+      soundOn: true,
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answered: false,
+      currentOptions: [],
+      history: [],
+      reviewFilter: "all"
+    };
+
+    const STORAGE_KEY = "literasi_numerasi_belanja_cerdas_v1";
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio API untuk efek suara ringan offline
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: parsed.bestScore || 0,
+          gamesPlayed: parsed.gamesPlayed || 0,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : []
+        };
+      } catch {
+        return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+      }
+    }
+
+    function saveSessionStats(newScore, newlyMasteredIndices) {
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      if (newScore > stats.bestScore) stats.bestScore = newScore;
+      const set = new Set(stats.mastered);
+      newlyMasteredIndices.forEach((idx) => set.add(idx));
+      stats.mastered = Array.from(set);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+      renderStats();
+    }
+
+    function renderStats() {
+      const stats = loadStats();
+      $("bestScoreText").textContent = stats.bestScore;
+      $("masteredText").textContent = `${stats.mastered.length} / ${BANK_SOAL.length}`;
+      $("gamesPlayedText").textContent = stats.gamesPlayed;
+    }
+
+    function initBankInfo() {
+      const counts = { SD: 0, SMP: 0, SMA: 0 };
+      BANK_SOAL.forEach(([lvl]) => { if (counts[lvl] !== undefined) counts[lvl]++; });
+      const total = BANK_SOAL.length;
+
+      $("bankBadges").innerHTML = `
+        <span class="pill">📚 Total: ${total} Soal</span>
+        <span class="pill">🌱 SD: ${counts.SD}</span>
+        <span class="pill">🌿 SMP: ${counts.SMP}</span>
+        <span class="pill">🌳 SMA: ${counts.SMA}</span>
+      `;
+      $("cnt-ALL").textContent = `${total} soal campuran`;
+      $("cnt-SD").textContent = `${counts.SD} soal dasar`;
+      $("cnt-SMP").textContent = `${counts.SMP} soal menengah`;
+      $("cnt-SMA").textContent = `${counts.SMA} soal lanjutan`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      ["startScreen", "gameScreen", "resultScreen"].forEach((s) => {
+        $(s).classList.toggle("active", s === id);
+      });
+      $("homeBtn").style.display = id === "startScreen" ? "none" : "inline-block";
+    }
+
+    function startGame() {
+      const stats = loadStats();
+      const masteredSet = new Set([...stats.mastered,...MT.mastered().map(Number)]);
+
+      const filtered = BANK_SOAL
+        .map((q, origIdx) => ({ q, origIdx }))
+        .filter(({ q }) => state.selectedLevel === "ALL" || q[0] === state.selectedLevel);
+
+      // Prioritaskan soal yang belum pernah dikuasai siswa
+      const unmastered = shuffle(filtered.filter((item) => !masteredSet.has(item.origIdx)));
+      const alreadyMastered = shuffle(filtered.filter((item) => masteredSet.has(item.origIdx)));
+      const orderedPool = [...unmastered, ...alreadyMastered];
+
+      const limit = state.selectedCount === "MAX"
+        ? orderedPool.length
+        : Math.min(Number(state.selectedCount), orderedPool.length);
+
+      state.deck = orderedPool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen("gameScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const { q } = state.deck[state.index];
+      const [level, scenarioText, options] = q;
+      const total = state.deck.length;
+      state.answered = false;
+
+      $("hudProgress").textContent = `${state.index + 1} / ${total}`;
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${(state.index / total) * 100}%`;
+
+      const lvlTag = $("qLevelTag");
+      lvlTag.textContent = `Jenjang ${level}`;
+      lvlTag.className = `level-tag level-${level}`;
+
+      $("qNumber").textContent = `Soal #${state.index + 1}`;
+      $("qText").textContent = scenarioText;
+
+      // Acak posisi 4 opsi (index 0 pada data asli adalah jawaban benar)
+      state.currentOptions = shuffle(
+        options.map((text, idx) => ({ text, isCorrect: idx === 0 }))
+      );
+
+      const keys = ["A", "B", "C", "D"];
+      const grid = $("optionsGrid");
+      grid.innerHTML = state.currentOptions.map((opt, idx) => `
+        <button class="option-btn" data-idx="${idx}" type="button">
+          <span class="option-key">${keys[idx]}</span>
+          <span class="option-text">${opt.text}</span>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => submitAnswer(Number(btn.dataset.idx)));
+      });
+
+      $("feedbackBox").className = "feedback-box";
+      $("nextWrap").classList.remove("show");
+      $("nextBtn").textContent = state.index === total - 1
+        ? "Lihat Hasil Akhir 🏆"
+        : "Lanjut Soal Berikutnya ➜";
+    }
+
+    function submitAnswer(pickedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const { q, origIdx } = state.deck[state.index];
+      const [level, scenarioText, , explanation] = q;
+      const pickedOpt = state.currentOptions[pickedIdx];
+      const correctIdx = state.currentOptions.findIndex((o) => o.isCorrect);
+      const correctOpt = state.currentOptions[correctIdx];
+      const isRight = pickedOpt.isCorrect;
+
+      let gained = 0;
+      if (isRight) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = 10 + Math.min((state.streak - 1) * 2, 10);
+        state.score += gained;
+      } else {
+        state.streak = 0;
+      }
+
+      MT.record(String(origIdx),isRight,state.score);state.history.push({
+        origIdx,
+        level,
+        scenarioText,
+        userChoiceText: pickedOpt.text,
+        correctChoiceText: correctOpt.text,
+        explanation,
+        isRight
+      });
+
+      playTone(isRight);
+
+      const buttons = $("optionsGrid").querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === pickedIdx) {
+          btn.classList.add(isRight ? "picked-correct" : "picked-wrong");
+        } else if (!isRight && idx === correctIdx) {
+          btn.classList.add("reveal-right");
+        }
+      });
+
+      const keys = ["A", "B", "C", "D"];
+      const fb = $("feedbackBox");
+      fb.className = `feedback-box show ${isRight ? "correct" : "wrong"}`;
+      $("feedbackHeadline").textContent = isRight
+        ? `🎉 Tepat (${keys[pickedIdx]})! Perhitungan dan keputusan finansialmu cerdas.`
+        : `💡 Belum tepat! Jawaban benar adalah ${keys[correctIdx]} (${correctOpt.text}).`;
+      $("feedbackPoints").textContent = isRight ? `+${gained} poin` : "+0 poin";
+      $("feedbackDesc").textContent = explanation;
+
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextWrap").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.deck.length;
+      const wrong = total - state.correctCount;
+      const acc = Math.round((state.correctCount / total) * 100);
+      const newlyMastered = state.history.filter((h) => h.isRight).map((h) => h.origIdx);
+
+      saveSessionStats(state.score, newlyMastered);
+
+      let emoji = "🌱";
+      let title = "Pembeli Pemula yang Cermat";
+      let sub = "Langkah awal yang baik! Pelajari ulasan perhitungan di bawah agar kecerdasan finansial dan numerasimu makin tajam.";
+      if (acc >= 90) {
+        emoji = "🏆";
+        title = "Konsumen Cerdas & Perencana Finansial Andal";
+        sub = "Luar biasa! Kamu sangat teliti menghitung harga satuan, diskon, pajak, bunga, dan strategi pengelolaan anggaran.";
+      } else if (acc >= 75) {
+        emoji = "🛒";
+        title = "Ahli Belanja Hemat & Bijak";
+        sub = "Hebat! Sebagian besar studi kasus belanja cerdas dan keputusan finansial berhasil kamu pecahkan dengan akurat.";
+      } else if (acc >= 55) {
+        emoji = "💳";
+        title = "Pengelola Anggaran Berkembang";
+        sub = "Cukup mantap! Terus berlatih agar seluruh 320 kasus belanja cerdas dan literasi finansial dapat kamu kuasai.";
+      }
+
+      $("rankEmoji").textContent = emoji;
+      $("rankTitle").textContent = title;
+      $("rankSub").textContent = sub;
+      $("resScore").textContent = state.score;
+      $("resAcc").textContent = `${acc}%`;
+      $("resRatio").textContent = `${state.correctCount} / ${wrong}`;
+      $("resBestStreak").textContent = `🔥 ${state.bestStreak}`;
+
+      state.reviewFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderReview();
+      showScreen("resultScreen");
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isRight)
+        : state.history;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="review-item ok"><div class="review-q">🎯 Sempurna! Tidak ada jawaban keliru pada sesi ini.</div></div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => `
+        <div class="review-item ${item.isRight ? "ok" : "bad"}">
+          <div class="review-q">${idx + 1}. [${item.level}] ${item.scenarioText}</div>
+          <div class="review-meta">
+            ${item.isRight
+              ? `✅ <strong>Jawabanmu (Benar):</strong> ${item.correctChoiceText}`
+              : `❌ <strong>Jawabanmu:</strong> ${item.userChoiceText}<br/>✅ <strong>Jawaban Benar:</strong> ${item.correctChoiceText}`
+            }
+          </div>
+          <div class="review-exp">💡 ${item.explanation}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("#levelOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.querySelectorAll("#countOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = btn.dataset.count;
+      });
+    });
+
+    $("startBtn").addEventListener("click", startGame);
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("replayBtn").addEventListener("click", startGame);
+    $("backMenuBtn").addEventListener("click", () => showScreen("startScreen"));
+    $("homeBtn").addEventListener("click", () => showScreen("startScreen"));
+
+    $("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggle").textContent = state.soundOn ? "🔊 Suara" : "🔇 Bisukan";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("gameScreen").classList.contains("active")) return;
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        if (key === "1" || key === "a") submitAnswer(0);
+        if (key === "2" || key === "b") submitAnswer(1);
+        if (key === "3" || key === "c") submitAnswer(2);
+        if (key === "4" || key === "d") submitAnswer(3);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    initBankInfo();
+    renderStats();
+  
+const MT = (()=>{
+ const key='sln.mastery.v1.21'; let data={items:{},attempts:0,correct:0,best:0},available=true;
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&x.items)data=x;}catch(e){available=false;}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch(e){available=false;}};
+ const id=(l,x)=>l+':'+BANK[l].indexOf(x);
+ const wordId=(l,x)=>l+':'+BANK[l].findIndex(y=>y.w===x.w&&y.h===x.h);
+ const known=()=>(()=>{try{return (loadStats().mastered||[]).map(String)}catch(e){return []}})();
+ const levels=()=>[...new Set(BANK_SOAL.map(q=>q[0]))].map(l=>({name:({SD1:'SD 1–3',SD2:'SD 4–6',SMA:'SMA/SMK'})[l]||l,ids:BANK_SOAL.flatMap((q,i)=>q[0]===l?[String(i)]:[])}));
+ const ids=()=>levels().flatMap(x=>x.ids);
+ const mastered=()=>[...new Set([...known(),...Object.keys(data.items).filter(k=>data.items[k].ok)])].filter(k=>ids().includes(k));
+ const prioritize=(arr,keyFn)=>{const m=new Set(mastered());return arr.slice().sort((a,b)=>Number(m.has(keyFn(a)))-Number(m.has(keyFn(b))));};
+ function render(){const el=document.getElementById('sln-mastery-panel');if(!el)return;const all=ids(),m=new Set(mastered()),done=new Set([...m,...Object.keys(data.items)]);let count=all.filter(k=>done.has(k)).length;const pct=all.length?Math.round(m.size/all.length*100):0;el.querySelector('[data-metrics]').textContent=`Dikerjakan ${count}/${all.length} · Dikuasai ${m.size} (${pct}%) · Akurasi ${data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—'} · Rekor baru ${data.best}`;el.querySelector('progress').max=all.length||1;el.querySelector('progress').value=m.size;el.querySelector('[data-levels]').textContent=levels().map(l=>l.name+': '+l.ids.filter(k=>m.has(k)).length+'/'+l.ids.length).join(' · ');el.querySelector('[data-storage]').textContent=available?'Progres lokal; akurasi dihitung sejak pembaruan.':'Penyimpanan lokal tidak tersedia; progres hanya sementara.';}
+ function record(k,ok,score,skip=false){if(!ids().includes(k))return;const x=data.items[k]||{ok:false};x.ok=x.ok||!!ok;data.items[k]=x;if(!skip){data.attempts++;if(ok)data.correct++;}data.best=Math.max(data.best,Number(score)||0);save();render();}
+ const panel=document.createElement('section');panel.id='sln-mastery-panel';panel.setAttribute('aria-label','Progres pembelajaran');panel.innerHTML='<strong>Progres pembelajaran</strong><p data-metrics></p><progress value="0" max="1" aria-label="Penguasaan soal"></progress><p data-levels></p><small data-storage></small>';const host=document.querySelector('.app')||document.querySelector('main')||document.body;host.append(panel);queueMicrotask(render);
+ return {id,wordId,record,prioritize,mastered};
+})();
+</script>
+</body>
+</html>

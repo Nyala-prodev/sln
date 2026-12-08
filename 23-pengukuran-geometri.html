@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengukuran &amp; Geometri — Literasi Numerasi Tata Ruang (320 Soal)</title>
+  <style>
+    :root {
+      --bg-1: #fef3c7;
+      --bg-2: #f8fafc;
+      --bg-3: #e0f2fe;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #b45309;
+      --primary-dark: #78350f;
+      --primary-light: #fde68a;
+      --accent: #0369a1;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(180, 83, 9, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(180, 83, 9, 0.18);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #78350f 0%, #b45309 55%, #d97706 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* START SCREEN */
+    .hero-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 100%);
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.24rem;
+      color: #78350f;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .bank-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 0 9px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #fcd34d;
+      background: #fffbeb;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #fffbeb;
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.15);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .best-bar {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .best-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #d97706 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(180, 83, 9, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #fffbeb;
+    }
+
+    /* GAME SCREEN */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .hud-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hud-item strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b45309, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .level-SD { background: #dcfce7; color: #166534; }
+    .level-SMP { background: #dbeafe; color: #1e40af; }
+    .level-SMA { background: #fef3c7; color: #92400e; }
+
+    .q-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .scenario-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #78350f;
+      background: #fef3c7;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.07rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.56;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #d97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .q-prompt {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* OPTIONS GRID */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 13px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #fffbeb;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(180, 83, 9, 0.12);
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: #b45309;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .option-btn:hover:not(:disabled) .option-key {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.56;
+      transform: none;
+    }
+
+    .option-btn.picked-correct {
+      opacity: 1 !important;
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .option-btn.picked-correct .option-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .option-btn.picked-wrong {
+      opacity: 1 !important;
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    .option-btn.picked-wrong .option-key {
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    .option-btn.reveal-right {
+      opacity: 0.98 !important;
+      border-color: var(--ok);
+      border-style: dashed;
+      background: var(--ok-bg);
+    }
+
+    .option-btn.reveal-right .option-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-desc {
+      font-size: 0.93rem;
+      line-height: 1.52;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* RESULT SCREEN */
+    .result-hero {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 100%);
+      border: 1px solid #fde68a;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rank-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #78350f;
+    }
+
+    .rank-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .result-actions .primary-btn {
+      margin-top: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left-color: var(--ok); }
+    .review-item.bad { border-left-color: var(--bad); }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 620px) {
+      .hud, .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .q-text {
+        font-size: 1.01rem;
+      }
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* SLN Design System v1 — standalone visual layer */
+:root{--sln-accent:#245eaa;--sln-dark:#194479;--sln-soft:#e1edff;--sln-bg:#f5f9ff;--sln-ink:#17243b;--sln-muted:#526178;--sln-line:#d9e2ef;--sln-shadow:0 5px 0 #dfe6ef,0 12px 28px #20304a0c;--primary:var(--sln-accent);--primary-dark:var(--sln-dark);--primary-light:var(--sln-soft);--primary-soft:var(--sln-soft);--text:var(--sln-ink);--text-muted:var(--sln-muted);--radius:20px;--border:var(--sln-line)}
+body{background:linear-gradient(145deg,var(--sln-soft),var(--sln-bg) 45%,#fff);color:var(--sln-ink);font-family:Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;min-width:0}
+button,input,select{font-family:inherit} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sln-accent);outline-offset:3px} button{touch-action:manipulation} 
+body{padding:20px 12px 36px}.app{max-width:880px;border:1px solid var(--sln-line);border-radius:20px;box-shadow:var(--sln-shadow)}.topbar{background:linear-gradient(125deg,var(--sln-dark),var(--sln-accent));padding:16px 20px}.brand h1{font-size:1.15rem;line-height:1.3}.brand-icon{border:1px solid #ffffff55;border-radius:12px}.brand p{font-size:.8rem}.screen{padding:22px}.hero-box{background:linear-gradient(125deg,var(--sln-soft),var(--sln-bg));border:1px solid var(--sln-line);border-radius:18px;position:relative;overflow:hidden}.hero-box h2{color:var(--sln-dark);font-size:1.4rem}.hero-box p{color:var(--sln-muted)}.pill{border-color:var(--sln-line);color:var(--sln-dark)}.choice-card{border-color:var(--sln-line);border-radius:14px;min-height:58px}.choice-card.selected{background:var(--sln-soft);border-color:var(--sln-accent);box-shadow:0 0 0 2px var(--sln-soft)}.primary-btn{background:var(--sln-accent);box-shadow:0 4px 0 var(--sln-dark);border-radius:14px;min-height:48px}.secondary-btn{border-color:var(--sln-line);min-height:44px}.hud-item,.stat-card,.best-bar{border-color:var(--sln-line);border-radius:14px;background:var(--sln-bg)}.progress-fill{background:var(--sln-accent)}.progress-wrap{background:var(--sln-soft)}.question-card{border-color:var(--sln-line);border-radius:18px;background:var(--sln-bg)}.q-text{color:var(--sln-ink);overflow-wrap:anywhere}.scenario-label,.feed-label,.topic-tag,.clue-label,.domino-label{background:var(--sln-soft);color:var(--sln-dark)}.option-btn,.decision-btn,.phenomenon-btn,.impact-btn,.verdict-btn{min-height:48px;border-radius:14px}.option-btn:not(:disabled),.decision-btn:not(:disabled),.phenomenon-btn:not(:disabled),.impact-btn:not(:disabled),.verdict-btn:not(:disabled){border-color:var(--sln-line)}.result-hero{border-radius:18px}.icon-btn{min-height:40px}.sln-emblem{width:80px;height:80px;float:right;margin:0 0 10px 12px;filter:drop-shadow(0 3px 0 #24304b15)}@media(max-width:550px){body{padding:10px 8px 24px}.screen{padding:15px}.topbar{padding:12px}.hero-box h2{font-size:1.15rem}.sln-emblem{width:58px;height:58px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-item{min-width:0}.options-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-card{min-width:0}.brand h1{font-size:1rem}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>#sln-mastery-panel{margin:16px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#17243b;font:14px/1.5 system-ui,sans-serif}#sln-mastery-panel p{margin:6px 0}#sln-mastery-panel progress{width:100%;height:12px;accent-color:var(--primary,#3356bd)}#sln-mastery-panel small{color:#475569}</style></head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📐</div>
+        <div>
+          <h1>Pengukuran &amp; Geometri</h1>
+          <p>SLN Mini Games · Literasi Numerasi • Tata Ruang, Bangun &amp; Estimasi Spasial</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" type="button" title="Suara">🔊 Suara</button>
+        <button id="homeBtn" class="icon-btn" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box"><svg class="sln-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="7" y="7" width="86" height="86" rx="24" fill="#245eaa"/><circle cx="81" cy="19" r="5" fill="#ffe18a"/><path d="M23 73V26l53 47z" fill="none" stroke="white" stroke-width="5"/><path d="M31 64h24L31 42z" fill="#ffe18a"/></svg>
+        <h2>Ukur Secara Presisi, Rancang Ruang dengan Cerdas!</h2>
+        <p>Dari menghitung kebutuhan keramik, cat dinding, dan kapasitas tangki air, menerapkan teorema Pythagoras dan kesebangunan bayangan, hingga trigonometri sudut elevasi dan optimasi kemasan—pecahkan <strong>320 tantangan pengukuran &amp; geometri</strong>!</p>
+        <div class="bank-badges" id="bankBadges"></div>
+      </div>
+
+      <div class="section-label">1. Pilih Jenjang</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="choice-card selected" data-level="ALL" type="button">
+          <strong>🌐 Semua Jenjang</strong>
+          <span id="cnt-ALL">320 soal campuran</span>
+        </button>
+        <button class="choice-card" data-level="SD" type="button">
+          <strong>🌱 SD</strong>
+          <span id="cnt-SD">107 soal dasar</span>
+        </button>
+        <button class="choice-card" data-level="SMP" type="button">
+          <strong>🌿 SMP</strong>
+          <span id="cnt-SMP">107 soal menengah</span>
+        </button>
+        <button class="choice-card" data-level="SMA" type="button">
+          <strong>🌳 SMA</strong>
+          <span id="cnt-SMA">106 soal lanjutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Pilih Jumlah Soal per Sesi</div>
+      <div class="option-grid" id="countOptions">
+        <button class="choice-card selected" data-count="10" type="button">
+          <strong>⚡ 10 Soal</strong>
+          <span>Main cepat (~4 menit)</span>
+        </button>
+        <button class="choice-card" data-count="20" type="button">
+          <strong>🎯 20 Soal</strong>
+          <span>Latihan standar</span>
+        </button>
+        <button class="choice-card" data-count="35" type="button">
+          <strong>🔥 35 Soal</strong>
+          <span>Tantangan penuh</span>
+        </button>
+        <button class="choice-card" data-count="MAX" type="button">
+          <strong>🏆 Semua Tersedia</strong>
+          <span>Mode maraton</span>
+        </button>
+      </div>
+
+      <div class="best-bar">
+        <span>🏅 Skor Tertinggi: <strong id="bestScoreText">0</strong></span>
+        <span>✅ Dikuasai: <strong id="masteredText">0 / 320</strong></span>
+        <span>📊 Sesi Selesai: <strong id="gamesPlayedText">0</strong></span>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">📐 Mulai Misi Pengukuran &amp; Geometri</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <small>Progres</small>
+          <strong id="hudProgress">1 / 10</strong>
+        </div>
+        <div class="hud-item">
+          <small>Skor</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Streak</small>
+          <strong id="hudStreak">🔥 0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Benar</small>
+          <strong id="hudCorrect">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span id="qLevelTag" class="level-tag level-SD">Jenjang SD</span>
+          <span id="qNumber" class="q-number">Soal #1</span>
+        </div>
+        <div class="scenario-label">📏 Studi Kasus Pengukuran, Tata Ruang &amp; Geometri:</div>
+        <div id="qText" class="q-text">Memuat permasalahan pengukuran dan geometri...</div>
+        <div class="q-prompt">⬇️ Pilih hasil pengukuran atau analisis geometris paling tepat di bawah ini:</div>
+      </div>
+
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+        <div class="feedback-title">
+          <span id="feedbackHeadline"></span>
+          <span id="feedbackPoints"></span>
+        </div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="primary-btn" type="button">Lanjut Soal Berikutnya ➜</button>
+      </div>
+
+      <div class="shortcut-hint">Pintasan keyboard: <strong>1–4 / A–D</strong> = Pilih Jawaban • <strong>Enter / Spasi</strong> = Lanjut</div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankEmoji" class="rank-emoji">📐</div>
+        <div id="rankTitle" class="rank-title">Arsitek Spasial &amp; Ahli Pengukuran Andal</div>
+        <div id="rankSub" class="rank-sub">Luar biasa! Kamu mampu mengukur besaran secara teliti, menalar bentuk ruang, dan memecahkan masalah geometri nyata dengan akurat.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <small>Skor Akhir</small>
+          <strong id="resScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Akurasi</small>
+          <strong id="resAcc">0%</strong>
+        </div>
+        <div class="stat-card">
+          <small>Benar / Salah</small>
+          <strong id="resRatio">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Streak Terbaik</small>
+          <strong id="resBestStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="replayBtn" class="primary-btn" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <button id="backMenuBtn" class="secondary-btn" type="button">⚙️ Ganti Pengaturan</button>
+      </div>
+
+      <div class="review-header">
+        <h3>📝 Ulasan Pengukuran &amp; Langkah Penyelesaian</h3>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Salah Saja</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL LENGKAP: 320 SOAL PENGUKURAN & GEOMETRI KEHIDUPAN SEHARI-HARI
+    // (107 SD + 107 SMP + 106 SMA)
+    // Format: [jenjang, situasiGeometri, [jawabanBenar, pengecoh1, pengecoh2, pengecoh3], pembahasan]
+    // Catatan: Opsi ke-0 selalu jawaban benar; saat ditampilkan urutannya diacak otomatis.
+    // =========================================================================
+    const BANK_SOAL = [
+      // ==================== SD: 50 SOAL ====================
+      ["SD", "Sebuah taman berbentuk persegi panjang berukuran panjang 12 m dan lebar 8 m akan dipasangi pagar di sekelilingnya dengan menyisakan pintu gerbang selebar 2 m. Berapa meter panjang pagar yang dibutuhkan?", [
+        "38 meter",
+        "40 meter",
+        "94 meter",
+        "20 meter"
+      ], "Keliling taman = 2 × (12 + 8) = 40 m. Dikurangi lebar pintu gerbang 2 m = 38 meter."],
+      ["SD", "Lantai ruang tamu berukuran 4 m × 3 m akan dipasang keramik berbentuk persegi berukuran sisi 50 cm. Berapa banyak keramik utuh yang dibutuhkan untuk menutup seluruh lantai?", [
+        "48 buah keramik",
+        "24 buah keramik",
+        "60 buah keramik",
+        "36 buah keramik"
+      ], "Ukuran lantai = 400 cm × 300 cm. Banyak keramik = (400 ÷ 50) × (300 ÷ 50) = 8 × 6 = 48 buah."],
+      ["SD", "Sebidang kebun sayur berbentuk persegi memiliki keliling 36 meter. Berapakah luas kebun sayur tersebut?", [
+        "81 m²",
+        "36 m²",
+        "144 m²",
+        "72 m²"
+      ], "Panjang sisi persegi = 36 ÷ 4 = 9 m. Luas kebun = 9 × 9 = 81 m²."],
+      ["SD", "Sebuah akuarium berbentuk balok berukuran panjang 60 cm, lebar 30 cm, dan tinggi 40 cm diisi air hingga ¾ bagian. Berapa liter air yang ada di dalam akuarium tersebut? (1 liter = 1.000 cm³)", [
+        "54 liter",
+        "72 liter",
+        "48 liter",
+        "36 liter"
+      ], "Volume penuh = 60 × 30 × 40 = 72.000 cm³ = 72 liter. Volume ¾ bagian = ¾ × 72 = 54 liter."],
+      ["SD", "Jarak rumah Budi ke sekolah pada peta berskala 1 : 25.000 adalah 6 cm. Berapa kilometer jarak sebenarnya dari rumah Budi ke sekolah?", [
+        "1,5 km",
+        "15 km",
+        "0,15 km",
+        "2,5 km"
+      ], "Jarak sebenarnya = 6 × 25.000 cm = 150.000 cm = 1.500 m = 1,5 km."],
+      ["SD", "Layar perahu nelayan berbentuk segitiga memiliki panjang alas 4 meter dan tinggi 6 meter. Berapa meter persegi luas kain layar tersebut?", [
+        "12 m²",
+        "24 m²",
+        "10 m²",
+        "18 m²"
+      ], "Luas segitiga = ½ × alas × tinggi = ½ × 4 × 6 = 12 m²."],
+      ["SD", "Sebuah kotak kado berbentuk kubus memiliki panjang rusuk 20 cm. Berapa liter kapasitas volume kotak kado tersebut?", [
+        "8 liter (8.000 cm³)",
+        "4 liter (4.000 cm³)",
+        "12 liter (12.000 cm³)",
+        "6 liter (6.000 cm³)"
+      ], "Volume kubus = 20 × 20 × 20 = 8.000 cm³ = 8 liter."],
+      ["SD", "Ibu membeli 2,5 kg tepung terigu dan 750 gram gula pasir untuk membuat kue. Berapa gram total berat kedua bahan tersebut?", [
+        "3.250 gram",
+        "1.000 gram",
+        "2.750 gram",
+        "3.500 gram"
+      ], "2,5 kg = 2.500 gram. Total berat = 2.500 + 750 = 3.250 gram."],
+      ["SD", "Jam dinding analog di ruang kelas menunjukkan tepat pukul 03.00. Berapa derajat besar sudut terkecil yang dibentuk oleh jarum pendek dan jarum panjang?", [
+        "90° (sudut siku-siku)",
+        "60° (sudut lancip)",
+        "120° (sudut tumpul)",
+        "180° (sudut lurus)"
+      ], "Setiap 1 angka pada jam mewakili 360° ÷ 12 = 30°. Pada pukul 03.00 terbentuk 3 × 30° = 90°."],
+      ["SD", "Sebuah tangki air berkapasitas 300 liter diisi menggunakan keran dengan debit 15 liter per menit. Berapa menit waktu yang diperlukan hingga tangki terisi penuh?", [
+        "20 menit",
+        "15 menit",
+        "25 menit",
+        "30 menit"
+      ], "Waktu pengisian = Volume ÷ Debit = 300 liter ÷ 15 liter/menit = 20 menit."],
+      ["SD", "Papan tulis kelas berbentuk persegi panjang memiliki luas 2,4 m² dan lebar 1,2 m. Berapa meter panjang papan tulis tersebut?", [
+        "2,0 meter",
+        "1,2 meter",
+        "2,88 meter",
+        "1,8 meter"
+      ], "Panjang = Luas ÷ Lebar = 2,4 ÷ 1,2 = 2,0 meter."],
+      ["SD", "Lintasan lari berbentuk lingkaran berdiameter 70 meter (π = 22/7). Jika seorang pelari mengelilingi lintasan sebanyak 2 putaran penuh, berapa meter jarak yang ditempuhnya?", [
+        "440 meter",
+        "220 meter",
+        "880 meter",
+        "350 meter"
+      ], "Keliling 1 putaran = π × d = (22/7) × 70 = 220 m. Untuk 2 putaran = 2 × 220 = 440 meter."],
+      ["SD", "Sebidang tanah berbentuk trapesium memiliki panjang sisi sejajar 14 m dan 20 m serta tinggi 10 m. Berapa meter persegi luas tanah tersebut?", [
+        "170 m²",
+        "340 m²",
+        "140 m²",
+        "200 m²"
+      ], "Luas trapesium = ½ × (14 + 20) × 10 = ½ × 34 × 10 = 170 m²."],
+      ["SD", "Seutas pita hias sepanjang 4,2 meter dipotong menjadi 6 bagian sama panjang untuk membungkus kado. Berapa sentimeter panjang setiap potongan pita?", [
+        "70 cm",
+        "7 cm",
+        "60 cm",
+        "80 cm"
+      ], "4,2 meter = 420 cm. Panjang tiap potong = 420 ÷ 6 = 70 cm."],
+      ["SD", "Bak mandi berbentuk kubus dengan panjang sisi bagian dalam 80 cm sudah terisi air 200 liter. Berapa liter air lagi yang diperlukan agar bak terisi penuh?", [
+        "312 liter",
+        "512 liter",
+        "440 liter",
+        "240 liter"
+      ], "Volume penuh = 80 × 80 × 80 = 512.000 cm³ = 512 liter. Kekurangan air = 512 − 200 = 312 liter."],
+      ["SD", "Sebuah persegi panjang memiliki keliling 44 cm. Jika panjangnya 14 cm, berapakah luas persegi panjang tersebut?", [
+        "112 cm²",
+        "140 cm²",
+        "98 cm²",
+        "126 cm²"
+      ], "Lebar = (44 ÷ 2) − 14 = 22 − 14 = 8 cm. Luas = 14 × 8 = 112 cm²."],
+      ["SD", "Sebuah meja bundar memiliki jari-jari 35 cm (π = 22/7). Berapa sentimeter persegi luas permukaan atas meja tersebut?", [
+        "3.850 cm²",
+        "220 cm²",
+        "1.925 cm²",
+        "7.700 cm²"
+      ], "Luas lingkaran = (22/7) × 35 × 35 = 22 × 5 × 35 = 3.850 cm²."],
+      ["SD", "Kardus kemasan berbentuk balok berukuran panjang 40 cm, lebar 25 cm, dan tinggi 20 cm. Berapa sentimeter persegi luas seluruh permukaan kardus tersebut?", [
+        "4.600 cm²",
+        "2.300 cm²",
+        "20.000 cm²",
+        "4.200 cm²"
+      ], "Luas permukaan = 2 × (40×25 + 40×20 + 25×20) = 2 × (1.000 + 800 + 500) = 4.600 cm²."],
+      ["SD", "Tukang kayu menyambung dua bilah papan yang masing-masing panjangnya 185 cm dan 2,45 m. Jika bagian sambungan saling menumpuk sepanjang 15 cm, berapa sentimeter panjang papan gabungan sekarang?", [
+        "415 cm",
+        "430 cm",
+        "445 cm",
+        "400 cm"
+      ], "2,45 m = 245 cm. Panjang gabungan = 185 + 245 − 15 = 415 cm."],
+      ["SD", "Roda sepeda memiliki jari-jari 28 cm (π = 22/7). Jika roda berputar 50 kali di jalan lurus tanpa selip, berapa meter jarak yang ditempuh sepeda?", [
+        "88 meter",
+        "44 meter",
+        "176 meter",
+        "880 meter"
+      ], "Keliling roda = 2 × (22/7) × 28 = 176 cm. Jarak 50 putaran = 50 × 176 = 8.800 cm = 88 meter."],
+      ["SD", "Atap kanopi garasi berbentuk jajar genjang memiliki panjang alas 6,5 meter dan tinggi 4 meter. Berapa meter persegi luas kanopi tersebut?", [
+        "26 m²",
+        "13 m²",
+        "21 m²",
+        "30 m²"
+      ], "Luas jajar genjang = alas × tinggi = 6,5 × 4 = 26 m²."],
+      ["SD", "Denah rumah digambar dengan skala 1 : 200. Jika ruang keluarga pada denah berukuran 3 cm × 2,5 cm, berapakah luas sebenarnya ruang keluarga tersebut?", [
+        "30 m²",
+        "15 m²",
+        "60 m²",
+        "7,5 m²"
+      ], "Panjang asli = 3 × 200 cm = 6 m; lebar asli = 2,5 × 200 cm = 5 m. Luas sebenarnya = 6 × 5 = 30 m²."],
+      ["SD", "Sebuah teko berisi 4,5 liter air buah akan dituangkan ke dalam gelas-gelas kecil berkapasitas 150 ml. Berapa banyak gelas yang dapat terisi penuh?", [
+        "30 gelas",
+        "25 gelas",
+        "35 gelas",
+        "45 gelas"
+      ], "4,5 liter = 4.500 ml. Banyak gelas = 4.500 ÷ 150 = 30 gelas."],
+      ["SD", "Hiasan dinding berbentuk belah ketupat memiliki panjang diagonal masing-masing 24 cm dan 18 cm. Berapa sentimeter persegi luas hiasan dinding tersebut?", [
+        "216 cm²",
+        "432 cm²",
+        "42 cm²",
+        "192 cm²"
+      ], "Luas belah ketupat = ½ × d₁ × d₂ = ½ × 24 × 18 = 216 cm²."],
+      ["SD", "Kereta api berangkat dari stasiun awal pukul 08.40 dan tiba di stasiun tujuan pukul 11.15. Berapa lama waktu perjalanan kereta api tersebut?", [
+        "2 jam 35 menit",
+        "3 jam 25 menit",
+        "2 jam 25 menit",
+        "3 jam 35 menit"
+      ], "Dari 08.40 ke 11.00 adalah 2 jam 20 menit, ditambah 15 menit menjadi 2 jam 35 menit."],
+      ["SD", "Dinding ruang kelas berukuran panjang 8 m dan tinggi 3,5 m akan dicat. Pada dinding tersebut terdapat 2 jendela masing-masing berukuran 1,5 m × 1 m. Berapa meter persegi luas bagian dinding yang dicat?", [
+        "25 m²",
+        "28 m²",
+        "26,5 m²",
+        "22 m²"
+      ], "Luas dinding total = 8 × 3,5 = 28 m². Dikurangi 2 jendela = 2 × (1,5 × 1) = 3 m² → Luas dicat = 25 m²."],
+      ["SD", "Banyaknya rusuk, titik sudut, dan sisi pada bangun ruang prisma segitiga berturut-turut adalah...", [
+        "9 rusuk, 6 titik sudut, dan 5 sisi",
+        "6 rusuk, 9 titik sudut, dan 5 sisi",
+        "12 rusuk, 8 titik sudut, dan 6 sisi",
+        "8 rusuk, 5 titik sudut, dan 5 sisi"
+      ], "Prisma segitiga memiliki 3 rusuk alas + 3 rusuk tutup + 3 rusuk tegak = 9 rusuk, 6 titik sudut, dan 5 sisi."],
+      ["SD", "Sebidang lahan berbentuk persegi panjang seluas 180 m² memiliki panjang 15 m. Di sekeliling tepi lahan akan ditanami pohon pucuk merah dengan jarak antar pohon 3 m. Berapa banyak pohon yang dibutuhkan?", [
+        "18 pohon",
+        "12 pohon",
+        "20 pohon",
+        "15 pohon"
+      ], "Lebar lahan = 180 ÷ 15 = 12 m. Keliling = 2 × (15 + 12) = 54 m. Banyak pohon = 54 ÷ 3 = 18 pohon."],
+      ["SD", "Suhu di dalam ruang pendingin penyimpanan buah tercatat −4°C, sedangkan suhu di luar ruangan adalah 28°C. Berapa derajat Celcius selisih suhu kedua tempat tersebut?", [
+        "32°C",
+        "24°C",
+        "−32°C",
+        "30°C"
+      ], "Selisih suhu = 28°C − (−4°C) = 28 + 4 = 32°C."],
+      ["SD", "Sebuah layang-layang memiliki luas 300 cm². Jika panjang salah satu diagonalnya adalah 25 cm, berapakah panjang diagonal lainnya?", [
+        "24 cm",
+        "12 cm",
+        "30 cm",
+        "20 cm"
+      ], "Luas = ½ × d₁ × d₂ → 300 = ½ × 25 × d₂ → d₂ = 600 ÷ 25 = 24 cm."],
+      ["SD", "Ibu menuangkan 1,8 liter minyak goreng dari jeriken penuh berkapasitas 5 liter ke dalam botol kaca. Berapa mililiter sisa minyak goreng di dalam jeriken?", [
+        "3.200 ml",
+        "3.800 ml",
+        "2.200 ml",
+        "4.200 ml"
+      ], "Sisa minyak = 5 liter − 1,8 liter = 3,2 liter = 3.200 ml."],
+      ["SD", "Bangun datar segi enam beraturan (heksagon) memiliki sumbu simetri lipat sebanyak...", [
+        "6 sumbu simetri",
+        "3 sumbu simetri",
+        "4 sumbu simetri",
+        "12 sumbu simetri"
+      ], "Segi-n beraturan memiliki tepat n sumbu simetri lipat, sehingga segi enam beraturan memiliki 6 sumbu simetri."],
+      ["SD", "Sebuah kolam ikan berbentuk balok memiliki panjang 3 m, lebar 2 m, dan kedalaman 1,2 m. Berapa liter volume air maksimum yang dapat ditampung kolam tersebut?", [
+        "7.200 liter",
+        "720 liter",
+        "6.000 liter",
+        "72.000 liter"
+      ], "Volume = 3 × 2 × 1,2 = 7,2 m³. Karena 1 m³ = 1.000 liter, maka kapasitasnya = 7.200 liter."],
+      ["SD", "Jarak antara Kota A dan Kota B adalah 135 km. Jika Ayah mengendarai mobil dengan kecepatan rata-rata 60 km/jam tanpa berhenti, berapa lama waktu tempuhnya?", [
+        "2 jam 15 menit",
+        "2 jam 25 menit",
+        "2 jam 30 menit",
+        "2 jam 45 menit"
+      ], "Waktu = 135 ÷ 60 = 2,25 jam. Karena 0,25 jam = ¼ × 60 = 15 menit, waktu tempuh = 2 jam 15 menit."],
+      ["SD", "Sebuah ubin keramik berbentuk persegi memiliki keliling 160 cm. Berapa sentimeter persegi luas permukaan 1 buah ubin tersebut?", [
+        "1.600 cm²",
+        "640 cm²",
+        "400 cm²",
+        "3.200 cm²"
+      ], "Panjang sisi ubin = 160 ÷ 4 = 40 cm. Luas = 40 × 40 = 1.600 cm²."],
+      ["SD", "Sebidang kebun berbentuk gabungan persegi (sisi 10 m) yang menempel rapat pada sisi lebar persegi panjang (panjang 15 m, lebar 10 m). Berapa luas total kebun tersebut?", [
+        "250 m²",
+        "150 m²",
+        "300 m²",
+        "200 m²"
+      ], "Luas persegi = 10 × 10 = 100 m². Luas persegi panjang = 15 × 10 = 150 m². Luas total = 250 m²."],
+      ["SD", "Drum air penuh berkapasitas 240 liter mengalami kebocoran sehingga air menetes keluar dengan debit 4 liter per menit. Berapa lama waktu hingga air di dalam drum habis?", [
+        "60 menit (1 jam)",
+        "40 menit",
+        "80 menit",
+        "50 menit"
+      ], "Waktu = Volume ÷ Debit = 240 ÷ 4 = 60 menit (1 jam)."],
+      ["SD", "Berapa banyak kubus satuan berukuran rusuk 5 cm yang dapat dimasukkan tepat penuh ke dalam kotak balok berukuran 25 cm × 20 cm × 15 cm?", [
+        "60 kubus satuan",
+        "30 kubus satuan",
+        "75 kubus satuan",
+        "45 kubus satuan"
+      ], "Banyak kubus = (25 ÷ 5) × (20 ÷ 5) × (15 ÷ 5) = 5 × 4 × 3 = 60 kubus satuan."],
+      ["SD", "Taman bermain berbentuk setengah lingkaran memiliki diameter 14 m (π = 22/7). Berapa meter panjang pagar yang mengelilingi seluruh tepi taman (termasuk sisi lurus diameternya)?", [
+        "36 meter",
+        "22 meter",
+        "44 meter",
+        "58 meter"
+      ], "Keliling setengah lingkaran tertutup = (½ × 22/7 × 14) + 14 = 22 + 14 = 36 meter."],
+      ["SD", "Selembar karton berukuran 50 cm × 40 cm akan dipotong menjadi kartu-kartu nama berukuran 10 cm × 5 cm. Berapa jumlah kartu nama maksimal yang dapat dibuat?", [
+        "40 kartu",
+        "20 kartu",
+        "50 kartu",
+        "30 kartu"
+      ], "Banyak kartu = (50 ÷ 10) × (40 ÷ 5) = 5 × 8 = 40 kartu nama."],
+      ["SD", "Berapa derajat besar setiap sudut dalam pada rambu lalu lintas berbentuk segitiga sama sisi?", [
+        "60°",
+        "90°",
+        "45°",
+        "120°"
+      ], "Jumlah sudut segitiga adalah 180°. Pada segitiga sama sisi, ketiga sudut sama besar = 180° ÷ 3 = 60°."],
+      ["SD", "Sebuah truk mengangkut 3,2 ton beras, 15 kuintal jagung, dan 300 kg kedelai. Berapa kilogram total berat seluruh muatan truk tersebut?", [
+        "5.000 kg",
+        "4.700 kg",
+        "3.515 kg",
+        "5.500 kg"
+      ], "3,2 ton = 3.200 kg; 15 kuintal = 1.500 kg; kedelai = 300 kg. Total = 3.200 + 1.500 + 300 = 5.000 kg."],
+      ["SD", "Halaman rumah berbentuk persegi panjang berukuran panjang 18 m dan lebar 10 m akan dipasangi pagar keliling dengan biaya Rp85.000 per meter. Berapa total biaya pemasangan pagar tersebut?", [
+        "Rp4.760.000",
+        "Rp2.380.000",
+        "Rp15.300.000",
+        "Rp4.250.000"
+      ], "Keliling halaman = 2 × (18 + 10) = 56 m. Biaya total = 56 × Rp85.000 = Rp4.760.000."],
+      ["SD", "Sebuah kotak penyimpanan kubus tanpa tutup dibuat dari lembaran seng dengan panjang rusuk 30 cm. Berapa sentimeter persegi luas lembaran seng yang diperlukan?", [
+        "4.500 cm²",
+        "5.400 cm²",
+        "3.600 cm²",
+        "2.700 cm²"
+      ], "Kubus tanpa tutup memiliki 5 sisi persegi: Luas = 5 × (30 × 30) = 5 × 900 = 4.500 cm²."],
+      ["SD", "Pada pukul 04.30, berapakah besar sudut terkecil yang terbentuk antara jarum jam dan jarum menit pada jam dinding?", [
+        "45°",
+        "60°",
+        "30°",
+        "75°"
+      ], "Pada pukul 04.30, jarum menit menunjuk angka 6 dan jarum jam berada tepat di tengah angka 4 dan 5 (jarak 1,5 angka = 1,5 × 30° = 45°)."],
+      ["SD", "Dua buah papan persegi masing-masing memiliki panjang sisi 6 cm dan 10 cm. Berapa sentimeter persegi selisih luas kedua papan tersebut?", [
+        "64 cm²",
+        "16 cm²",
+        "36 cm²",
+        "40 cm²"
+      ], "Luas papan besar = 10² = 100 cm²; luas papan kecil = 6² = 36 cm². Selisih = 100 − 36 = 64 cm²."],
+      ["SD", "Sebuah keran mengalirkan air sebanyak 180 liter dalam waktu 12 menit. Berapa liter per menit debit aliran air keran tersebut?", [
+        "15 liter/menit",
+        "12 liter/menit",
+        "18 liter/menit",
+        "20 liter/menit"
+      ], "Debit = Volume ÷ Waktu = 180 liter ÷ 12 menit = 15 liter/menit."],
+      ["SD", "Sebidang sawah berbentuk persegi panjang memiliki perbandingan panjang dan lebar 5 : 3. Jika keliling sawah 64 m, berapakah luas sawah tersebut?", [
+        "240 m²",
+        "120 m²",
+        "320 m²",
+        "180 m²"
+      ], "Setengah keliling (P + L) = 32 m. P = (5/8) × 32 = 20 m, L = (3/8) × 32 = 12 m. Luas = 20 × 12 = 240 m²."],
+      ["SD", "Jaring-jaring bangun ruang yang terdiri atas 1 alas berbentuk persegi dan 4 sisi tegak berbentuk segitiga sama kaki yang bertemu di satu titik puncak akan membentuk bangun...", [
+        "Limas segi empat",
+        "Prisma segi empat",
+        "Limas segitiga",
+        "Kerucut"
+      ], "Bangun ruang dengan alas persegi dan sisi tegak segitiga yang bertemu di titik puncak disebut limas segi empat."],
+      ["SD", "Mengapa memilih ukuran keramik lantai yang membagi habis ukuran panjang dan lebar ruangan membuat pemasangan jauh lebih hemat?", [
+        "Karena keramik tidak perlu banyak dipotong sehingga mengurangi sisa potongan terbuang (waste) dan mempercepat pemasangan.",
+        "Karena keramik yang tidak dipotong harganya otomatis menjadi gratis.",
+        "Karena luas ruangan menjadi lebih kecil setelah dipasang keramik.",
+        "Karena keramik persegi tidak bisa dipasang pada ruangan berbentuk persegi panjang."
+      ], "Perencanaan ukuran modul ubin meminimalkan bahan terbuang serta menjaga kerapian garis nat lantai."],
+
+      // ==================== SMP: 50 SOAL ====================
+      ["SMP", "Sebuah tangga sepanjang 5 meter disandarkan pada dinding tembok tegak. Jika jarak ujung bawah tangga ke dasar tembok adalah 3 meter, berapa tinggi ujung atas tangga dari tanah?", [
+        "4 meter",
+        "2 meter",
+        "3,5 meter",
+        "4,5 meter"
+      ], "Menggunakan Teorema Pythagoras: tinggi = √(5² − 3²) = √(25 − 9) = √16 = 4 meter."],
+      ["SMP", "Sebuah kapal berlayar dari pelabuhan ke arah utara sejauh 24 km, kemudian berbelok tegak lurus ke arah timur sejauh 10 km. Berapa kilometer jarak lurus terpendek kapal dari pelabuhan asal?", [
+        "26 km",
+        "34 km",
+        "28 km",
+        "25 km"
+      ], "Jarak lurus = √(24² + 10²) = √(576 + 100) = √676 = 26 km."],
+      ["SMP", "Pada siang hari yang cerah, sebuah tiang bendera memiliki bayangan sepanjang 6 meter, sementara tongkat tegak setinggi 1,5 meter di dekatnya memiliki bayangan 1,2 meter. Berapa tinggi tiang bendera tersebut?", [
+        "7,5 meter",
+        "4,8 meter",
+        "9,0 meter",
+        "6,5 meter"
+      ], "Dengan kesebangunan segitiga bayangan: Tinggi tiang = (6 ÷ 1,2) × 1,5 = 5 × 1,5 = 7,5 meter."],
+      ["SMP", "Sebuah foto berukuran lebar 20 cm dan tinggi 30 cm ditempel pada karton sehingga tersisa karton selebar 2 cm di sisi kiri, kanan, dan atas. Jika foto dan karton sebangun, berapa lebar sisa karton di bagian bawah?", [
+        "4 cm",
+        "2 cm",
+        "3 cm",
+        "5 cm"
+      ], "Lebar karton = 20 + 2 + 2 = 24 cm. Karena sebangun, tinggi karton = (30/20) × 24 = 36 cm. Sisa bawah = 36 − 30 − 2 = 4 cm."],
+      ["SMP", "Tangki penyimpanan air berbentuk tabung memiliki diameter 140 cm (r = 70 cm = 7 dm) dan tinggi 100 cm (10 dm), dengan π = 22/7. Berapa liter kapasitas maksimum tangki tersebut?", [
+        "1.540 liter",
+        "440 liter",
+        "3.080 liter",
+        "1.400 liter"
+      ], "Volume tabung = πr²t = (22/7) × 7² × 10 = 22 × 7 × 10 = 1.540 dm³ = 1.540 liter."],
+      ["SMP", "Topi ulang tahun berbentuk kerucut memiliki jari-jari alas 7 cm dan tinggi 24 cm (π = 22/7). Berapa sentimeter persegi luas karton minimal untuk membuat selimut 1 buah topi?", [
+        "550 cm²",
+        "528 cm²",
+        "1.232 cm²",
+        "704 cm²"
+      ], "Garis pelukis s = √(7² + 24²) = 25 cm. Luas selimut kerucut = πrs = (22/7) × 7 × 25 = 550 cm²."],
+      ["SMP", "Sebuah kubah masjid berbentuk setengah bola berdiameter 14 m (r = 7 m, π = 22/7) akan dicat permukaan luarnya. Jika 1 kaleng cat cukup untuk mengecat 14 m², berapa kaleng cat yang dibutuhkan?", [
+        "22 kaleng",
+        "44 kaleng",
+        "11 kaleng",
+        "28 kaleng"
+      ], "Luas setengah bola = 2πr² = 2 × (22/7) × 49 = 308 m². Banyak cat = 308 ÷ 14 = 22 kaleng."],
+      ["SMP", "Sebuah loyang pizza berjari-jari 14 cm (π = 22/7) dipotong menjadi beberapa juring sama besar dengan sudut pusat masing-masing 45°. Berapa sentimeter persegi luas 1 potong pizza tersebut?", [
+        "77 cm²",
+        "154 cm²",
+        "44 cm²",
+        "88 cm²"
+      ], "Luas juring = (45°/360°) × (22/7 × 14²) = ⅛ × 616 = 77 cm²."],
+      ["SMP", "Taman kota berbentuk persegi panjang berukuran 40 m × 30 m akan dibuat jalan setapak lurus menyilang diagonal dari satu sudut ke sudut seberangnya. Berapa meter panjang jalan setapak tersebut?", [
+        "50 meter",
+        "70 meter",
+        "35 meter",
+        "45 meter"
+      ], "Diagonal persegi panjang = √(40² + 30²) = √(1.600 + 900) = √2.500 = 50 meter."],
+      ["SMP", "Sebuah bandul logam berbentuk gabungan kerucut dan setengah bola dengan jari-jari sama 3 cm (π = 3,14). Jika tinggi bagian kerucut 4 cm, berapakah volume total bandul tersebut?", [
+        "94,2 cm³",
+        "113,04 cm³",
+        "56,52 cm³",
+        "75,36 cm³"
+      ], "V_kerucut = ⅓π(3²)(4) = 12π; V_setengah_bola = ⅔π(3³) = 18π. Total = 30π = 30 × 3,14 = 94,2 cm³."],
+      ["SMP", "Jarak antara pusat dua roda gigi pada mesin adalah 25 cm. Jika jari-jari roda gigi besar 10 cm dan roda gigi kecil 3 cm, berapa sentimeter panjang sabuk garis singgung persekutuan luar di antara keduanya?", [
+        "24 cm",
+        "22 cm",
+        "20 cm",
+        "18 cm"
+      ], "Panjang garis singgung persekutuan luar = √(p² − (R − r)²) = √(25² − (10 − 3)²) = √(625 − 49) = √576 = 24 cm."],
+      ["SMP", "Pada peta digital, lokasi sebuah kafe berada di koordinat P(−3, 4). Jika pemiliknya membuka cabang baru yang letaknya simetris dicerminkan terhadap sumbu-Y, di manakah koordinat cabang baru tersebut?", [
+        "P'(3, 4)",
+        "P'(−3, −4)",
+        "P'(4, −3)",
+        "P'(3, −4)"
+      ], "Pencerminan titik (x, y) terhadap sumbu-Y menghasilkan (−x, y), sehingga P(−3, 4) menjadi P'(3, 4)."],
+      ["SMP", "Atap sebuah gazebo berbentuk limas persegi beraturan dengan panjang sisi alas 8 m dan tinggi limas 3 m. Berapa meter persegi luas seluruh bidang miring atap gazebo tersebut?", [
+        "80 m²",
+        "64 m²",
+        "48 m²",
+        "96 m²"
+      ], "Tinggi segitiga sisi tegak = √(3² + 4²) = 5 m. Luas 4 segitiga = 4 × (½ × 8 × 5) = 80 m²."],
+      ["SMP", "Seutas kawat sepanjang 1,8 meter (180 cm) digunakan untuk membuat kerangka satu buah balok berukuran 20 cm × 15 cm × 8 cm. Berapa sentimeter sisa kawat setelah kerangka selesai dibuat?", [
+        "8 cm",
+        "12 cm",
+        "4 cm",
+        "16 cm"
+      ], "Panjang kawat 1 balok = 4 × (20 + 15 + 8) = 4 × 43 = 172 cm. Sisa kawat = 180 − 172 = 8 cm."],
+      ["SMP", "Gelas ukur silinder berjari-jari dalam 7 cm berisi air setinggi 10 cm. Kemudian dimasukkan 3 buah kelereng besi padat berjari-jari 3,5 cm hingga tenggelam seluruhnya tanpa air tumpah. Berapa sentimeter kenaikan tinggi permukaan air?", [
+        "3,5 cm",
+        "1,5 cm",
+        "7,0 cm",
+        "2,5 cm"
+      ], "Kenaikan tinggi Δh = (3 × 4/3 π × 3,5³) ÷ (π × 7²) = (4 × 42,875) ÷ 49 = 171,5 ÷ 49 = 3,5 cm."],
+      ["SMP", "Untuk mengukur lebar sungai AD secara tidak langsung, tim survei menancapkan patok membentuk dua segitiga sebangun ADE dan ABC dengan DE sejajar AB. Jika DE = 8 m, AB = 20 m, dan jarak CD = 12 m (titik A, D, C segaris), berapakah lebar sungai AD?", [
+        "8 meter",
+        "12 meter",
+        "10 meter",
+        "6 meter"
+      ], "Kesebangunan: AD / (AD + 12) = DE / AB = 8 / 20 = 2 / 5 → 5 AD = 2 AD + 24 → 3 AD = 24 → AD = 8 meter."],
+      ["SMP", "Dua buah kaleng susu berbentuk tabung memiliki tinggi yang sama, tetapi jari-jari Kaleng B adalah 2 kali jari-jari Kaleng A. Berapa kali lipat volume Kaleng B dibandingkan Kaleng A?", [
+        "4 kali lipat",
+        "2 kali lipat",
+        "8 kali lipat",
+        "6 kali lipat"
+      ], "Karena V = πr²t, memperbesar jari-jari menjadi 2r akan memperbesar volume sebesar 2² = 4 kali lipat."],
+      ["SMP", "Sebuah taman berbentuk belah ketupat dengan panjang setiap sisinya 13 meter dan panjang salah satu diagonalnya 24 meter. Berapa meter persegi luas taman tersebut?", [
+        "120 m²",
+        "240 m²",
+        "156 m²",
+        "312 m²"
+      ], "Setengah diagonal kedua = √(13² − 12²) = 5 m → d₂ = 10 m. Luas = ½ × 24 × 10 = 120 m²."],
+      ["SMP", "Pada sistem koordinat peta kota (skala 1 satuan = 2 km), Stasiun berada di A(2, 1) dan Bandara berada di B(10, 7). Berapa kilometer jarak lurus antara Stasiun dan Bandara?", [
+        "20 km",
+        "10 km",
+        "28 km",
+        "14 km"
+      ], "Jarak pada koordinat = √((10 − 2)² + (7 − 1)²) = √(64 + 36) = 10 satuan. Jarak sebenarnya = 10 × 2 km = 20 km."],
+      ["SMP", "Lintasan lari mengelilingi lapangan berbentuk persegi panjang berukuran 100 m × 70 m yang pada kedua ujung lebarnya menempel setengah lingkaran berdiameter 70 m (π = 22/7). Berapa meter panjang 1 putaran penuh lintasan?", [
+        "420 meter",
+        "340 meter",
+        "560 meter",
+        "310 meter"
+      ], "Keliling = 2 sisi lurus (2 × 100 = 200 m) + 1 lingkaran penuh (22/7 × 70 = 220 m) = 420 meter."],
+      ["SMP", "Drum minyak berbentuk tabung tanpa tutup dengan jari-jari 35 cm dan tinggi 100 cm (π = 22/7) akan dicat seluruh permukaan luarnya. Berapa sentimeter persegi luas permukaan yang dicat?", [
+        "25.850 cm²",
+        "22.000 cm²",
+        "29.700 cm²",
+        "14.850 cm²"
+      ], "Luas tabung tanpa tutup = πr² + 2πrt = (22/7 × 35²) + (2 × 22/7 × 35 × 100) = 3.850 + 22.000 = 25.850 cm²."],
+      ["SMP", "Sebuah drone pemetaan bergerak dari posisi awal (4, −2) digeser (translasi) sejauh 5 satuan ke kanan dan 6 satuan ke atas. Di manakah koordinat posisi drone sekarang?", [
+        "(9, 4)",
+        "(−1, 4)",
+        "(9, −8)",
+        "(10, 3)"
+      ], "Translasi T(5, 6) pada titik (4, −2) menghasilkan (4 + 5, −2 + 6) = (9, 4)."],
+      ["SMP", "Luas sebuah juring lingkaran dengan sudut pusat 120° adalah 462 cm² (π = 22/7). Berapa sentimeter panjang jari-jari lingkaran tersebut?", [
+        "21 cm",
+        "14 cm",
+        "28 cm",
+        "7 cm"
+      ], "(120°/360°) × (22/7)r² = 462 → ⅓ × (22/7)r² = 462 → r² = (462 × 21) ÷ 22 = 441 → r = 21 cm."],
+      ["SMP", "Kemasan cokelat berbentuk prisma segitiga siku-siku memiliki panjang sisi siku-siku alas 6 cm dan 8 cm serta tinggi prisma 15 cm. Berapa sentimeter kubik volume kemasan tersebut?", [
+        "360 cm³",
+        "720 cm³",
+        "240 cm³",
+        "480 cm³"
+      ], "Luas alas segitiga = ½ × 6 × 8 = 24 cm². Volume prisma = 24 × 15 = 360 cm³."],
+      ["SMP", "Tiga buah kota membentuk segitiga dengan jarak AB = 12 km, BC = 16 km, dan AC = 20 km. Sudut apakah yang terbentuk pada posisi Kota B?", [
+        "Sudut siku-siku (90°)",
+        "Sudut lancip (< 90°)",
+        "Sudut tumpul (> 90°)",
+        "Sudut lurus (180°)"
+      ], "Karena 12² + 16² = 144 + 256 = 400 = 20² memenuhi Tripel Pythagoras, sudut di hadapan sisi terpanjang AC (yaitu sudut B) adalah 90°."],
+      ["SMP", "Pada aplikasi desain grafis, sebuah titik sudut logo di koordinat (3, 2) diperbesar (dilatasi) dengan faktor skala k = 4 yang berpusat di titik asal O(0, 0). Koordinat hasil dilatasinya adalah...", [
+        "(12, 8)",
+        "(7, 6)",
+        "(12, 2)",
+        "(3, 8)"
+      ], "Dilatasi dengan pusat O(0, 0) dan faktor skala k = 4 mengalikan setiap koordinat dengan 4: (3 × 4, 2 × 4) = (12, 8)."],
+      ["SMP", "Sebuah mangkuk berbentuk setengah bola berjari-jari dalam 9 cm diisi penuh air, lalu seluruh airnya dituangkan ke dalam gelas silinder berjari-jari 6 cm. Berapa sentimeter tinggi air dalam gelas silinder tersebut?", [
+        "13,5 cm",
+        "9,0 cm",
+        "18,0 cm",
+        "12,0 cm"
+      ], "V_air = ⅔π(9³) = 486π cm³. Tinggi air di silinder = 486π ÷ (π × 6²) = 486 ÷ 36 = 13,5 cm."],
+      ["SMP", "Keliling alas sebuah kerucut adalah 44 cm dan tingginya 24 cm (π = 22/7). Berapa sentimeter kubik volume kerucut tersebut?", [
+        "1.232 cm³",
+        "3.696 cm³",
+        "616 cm³",
+        "1.540 cm³"
+      ], "Jari-jari r = 44 ÷ (2 × 22/7) = 7 cm. Volume kerucut = ⅓ × (22/7) × 7² × 24 = 22 × 7 × 8 = 1.232 cm³."],
+      ["SMP", "Berapa sentimeter panjang busur lingkaran yang menghadap sudut pusat 72° pada sebuah roda berjari-jari 35 cm (π = 22/7)?", [
+        "44 cm",
+        "22 cm",
+        "88 cm",
+        "35 cm"
+      ], "Panjang busur = (72°/360°) × (2 × 22/7 × 35) = ⅕ × 220 = 44 cm."],
+      ["SMP", "Dua buah model rumah yang sebangun memiliki perbandingan tinggi 2 : 3. Jika luas atap model rumah pertama adalah 48 m², berapakah luas atap model rumah kedua?", [
+        "108 m²",
+        "72 m²",
+        "96 m²",
+        "144 m²"
+      ], "Perbandingan luas dua bangun sebangun adalah kuadrat perbandingan panjangnya: (2/3)² = 4/9 → Luas kedua = (9/4) × 48 = 108 m²."],
+      ["SMP", "Sebuah tiang listrik setinggi 12 m ditopang oleh 2 utas kawat baja yang masing-masing diikatkan dari puncak tiang ke pasak di tanah berjarak 5 m dari pangkal tiang. Berapa meter total panjang kawat baja yang dibutuhkan?", [
+        "26 meter",
+        "13 meter",
+        "34 meter",
+        "24 meter"
+      ], "Panjang 1 kawat = √(12² + 5²) = 13 m. Untuk 2 kawat penopang = 2 × 13 = 26 meter."],
+      ["SMP", "Saluran irigasi berbentuk prisma trapesium sama kaki memiliki panjang 10 m, lebar permukaan atas 4 m, lebar dasar 2 m, dan kedalaman 1,5 m. Berapa liter kapasitas air maksimum saluran tersebut?", [
+        "45.000 liter",
+        "4.500 liter",
+        "60.000 liter",
+        "30.000 liter"
+      ], "Luas penampang trapesium = ½ × (4 + 2) × 1,5 = 4,5 m². Volume = 4,5 × 10 = 45 m³ = 45.000 liter."],
+      ["SMP", "Sebuah bola karet dipompa sehingga jari-jarinya membesar dari 7 cm menjadi 14 cm. Berapa perbandingan luas permukaan bola sebelum dan sesudah dipompa?", [
+        "1 : 4",
+        "1 : 2",
+        "1 : 8",
+        "1 : 6"
+      ], "Luas permukaan bola sebanding dengan r², sehingga perbandingannya adalah 7² : 14² = 1 : 4."],
+      ["SMP", "Selembar karton berbentuk setengah lingkaran berjari-jari 14 cm digulung sehingga kedua jari-jarinya bertemu membentuk selimut kerucut. Berapa sentimeter jari-jari alas kerucut yang terbentuk?", [
+        "7 cm",
+        "14 cm",
+        "3,5 cm",
+        "10,5 cm"
+      ], "Keliling alas kerucut (2πr) sama dengan panjang busur setengah lingkaran (π × 14) → 2πr = 14π → r = 7 cm."],
+      ["SMP", "Sebuah hiasan piramida berbentuk limas persegi memiliki volume 400 cm³ dan tinggi 12 cm. Berapa sentimeter panjang rusuk alas persegi piramida tersebut?", [
+        "10 cm",
+        "20 cm",
+        "15 cm",
+        "8 cm"
+      ], "Volume = ⅓ × Luas alas × t → 400 = ⅓ × s² × 12 → 4s² = 400 → s² = 100 → s = 10 cm."],
+      ["SMP", "Pada sistem koordinat taman, sebuah bangku di titik A(5, −2) diputar (rotasi) sebesar 90° berlawanan arah jarum jam terhadap titik pusat O(0, 0). Koordinat posisi barunya adalah...", [
+        "(2, 5)",
+        "(−2, −5)",
+        "(−5, 2)",
+        "(5, 2)"
+      ], "Rotasi 90° berlawanan arah jarum jam terhadap O(0, 0) memetakan (x, y) menjadi (−y, x), sehingga (5, −2) menjadi (2, 5)."],
+      ["SMP", "Wadah es krim berbentuk kerucut dengan diameter 6 cm (r = 3 cm) dan tinggi 12 cm diisi penuh adonan es krim, ditambah 1 sendok setengah bola es krim berjari-jari 3 cm di atasnya. Berapa volume total es krim dalam kelipatan π?", [
+        "54π cm³",
+        "36π cm³",
+        "72π cm³",
+        "45π cm³"
+      ], "V_kerucut = ⅓π(3²)(12) = 36π cm³; V_setengah_bola = ⅔π(3³) = 18π cm³. Total = 36π + 18π = 54π cm³."],
+      ["SMP", "Pada penyangga atap berbentuk segitiga siku-siku ABC (siku-siku di B), dipasang balok penguat BD tegak lurus terhadap sisi miring AC. Jika panjang AD = 9 cm dan CD = 16 cm, berapakah panjang balok BD?", [
+        "12 cm",
+        "12,5 cm",
+        "15 cm",
+        "10 cm"
+      ], "Dalil garis tinggi segitiga siku-siku: BD² = AD × CD = 9 × 16 = 144 → BD = √144 = 12 cm."],
+      ["SMP", "Sebuah kaleng cat berbentuk tabung berdiameter 20 cm dan tinggi 25 cm dililit kertas label mengelilingi seluruh bagian selimutnya (π = 3,14). Berapa sentimeter persegi luas kertas label tersebut?", [
+        "1.570 cm²",
+        "785 cm²",
+        "3.140 cm²",
+        "1.256 cm²"
+      ], "Luas selimut tabung = π × d × t = 3,14 × 20 × 25 = 1.570 cm²."],
+      ["SMP", "Denah kompleks perumahan digambar menggunakan skala panjang 1 : 200. Jika pada denah tersebut sebuah kolam tergambar seluas 15 cm², berapakah luas sebenarnya kolam tersebut?", [
+        "60 m²",
+        "30 m²",
+        "300 m²",
+        "6 m²"
+      ], "Skala luas = 200² = 40.000. Luas sebenarnya = 15 × 40.000 cm² = 600.000 cm² = 60 m²."],
+      ["SMP", "Kemasan minuman A berbentuk limas persegi dengan sisi alas 8 cm dan tinggi 15 cm, sedangkan Kemasan B berbentuk prisma persegi dengan alas dan tinggi yang persis sama. Berapa perbandingan volume Kemasan A terhadap Kemasan B?", [
+        "1 : 3",
+        "1 : 2",
+        "2 : 3",
+        "1 : 4"
+      ], "Untuk luas alas dan tinggi yang sama, volume limas selalu sepertiga (1/3) dari volume prisma."],
+      ["SMP", "Dua buah katrol lingkaran berpusat di M dan N berjarak 15 cm dengan jari-jari masing-masing 6 cm dan 3 cm. Berapa sentimeter panjang sabuk silang (garis singgung persekutuan dalam) di antara kedua katrol?", [
+        "12 cm",
+        "9 cm",
+        "14 cm",
+        "10 cm"
+      ], "Panjang garis singgung persekutuan dalam = √(p² − (R + r)²) = √(15² − (6 + 3)²) = √(225 − 81) = √144 = 12 cm."],
+      ["SMP", "Seorang arsitek merancang pendopo dengan lantai berbentuk segi delapan beraturan (oktagon). Berapa derajat besar setiap sudut dalam pada lantai oktagon beraturan tersebut?", [
+        "135°",
+        "120°",
+        "140°",
+        "108°"
+      ], "Besar sudut dalam segi-n beraturan = ((n − 2) × 180°) ÷ n = (6 × 180°) ÷ 8 = 1.080° ÷ 8 = 135°."],
+      ["SMP", "Tangki air silinder berjari-jari 0,5 m dan tinggi 2 m diisi air setengah penuh (π = 3,14). Berapa liter air yang berada di dalam tangki tersebut?", [
+        "785 liter",
+        "1.570 liter",
+        "392,5 liter",
+        "628 liter"
+      ], "Volume setengah tabung = ½ × 3,14 × (0,5)² × 2 = 0,785 m³ = 785 liter."],
+      ["SMP", "Sebuah rambu segitiga sama sisi memiliki panjang setiap sisinya 10 cm. Berapa sentimeter tinggi segitiga tersebut?", [
+        "5√3 cm (≈ 8,66 cm)",
+        "5√2 cm (≈ 7,07 cm)",
+        "8 cm",
+        "10√3 cm"
+      ], "Garis tinggi membagi alas menjadi dua bagian 5 cm: tinggi = √(10² − 5²) = √75 = 5√3 cm."],
+      ["SMP", "Sebuah peti kayu berbentuk kubus dengan panjang rusuk 1 meter akan dicat seluruh sisi luarnya. Jika 1 kg cat dapat menutup luas 4 m², berapa kilogram cat yang dibutuhkan?", [
+        "1,5 kg",
+        "1,0 kg",
+        "2,0 kg",
+        "2,5 kg"
+      ], "Luas permukaan kubus = 6 × 1² = 6 m². Kebutuhan cat = 6 ÷ 4 = 1,5 kg."],
+      ["SMP", "Seorang tukang las memiliki dua batang besi sepanjang 7 cm dan 11 cm untuk membuat bingkai segitiga. Manakah panjang batang ketiga berikut yang TIDAK MUNGKIN membentuk segitiga tertutup?", [
+        "4 cm",
+        "6 cm",
+        "10 cm",
+        "15 cm"
+      ], "Syarat ketaksamaan segitiga: selisih kedua sisi < sisi ketiga < jumlah kedua sisi → 4 < x < 18. Jadi 4 cm tidak dapat membentuk segitiga."],
+      ["SMP", "Sebuah bola besi padat berjari-jari 6 cm dilebur seluruhnya dan dicetak ulang menjadi bola-bola kecil padat berjari-jari 2 cm. Berapa banyak bola kecil yang terbentuk?", [
+        "27 bola kecil",
+        "9 bola kecil",
+        "18 bola kecil",
+        "3 bola kecil"
+      ], "Perbandingan volume bola = (R / r)³ = (6 / 2)³ = 3³ = 27 bola kecil."],
+      ["SMP", "Papan petunjuk jalur evakuasi berbentuk segitiga siku-siku memiliki sisi miring 17 cm dan salah satu sisi penyikunya 8 cm. Berapa sentimeter keliling papan petunjuk tersebut?", [
+        "40 cm",
+        "35 cm",
+        "42 cm",
+        "38 cm"
+      ], "Sisi penyiku lainnya = √(17² − 8²) = √225 = 15 cm. Keliling = 17 + 8 + 15 = 40 cm."],
+      ["SMP", "Mengapa pipa air bertekanan dan tangki gas dirancang berbentuk silinder melingkar dibandingkan berbentuk balok persegi?", [
+        "Karena penampang lingkaran mendistribusikan tekanan fluida secara merata tanpa konsentrasi tegangan di sudut serta hemat bahan dinding.",
+        "Karena tabung tidak memiliki volume ruang dalam.",
+        "Karena cairan tidak bisa mengalir di dalam pipa berbentuk persegi.",
+        "Karena bangun balok tidak memiliki luas permukaan."
+      ], "Bentuk silinder mendistribusikan gaya tekan secara seragam di sekeliling dinding sehingga jauh lebih kuat dan efisien."],
+
+      // ==================== SMA: 50 SOAL ====================
+      ["SMA", "Seorang pengamat dengan tinggi mata 1,6 m berdiri sejauh 20 m dari kaki menara dan melihat puncak menara dengan sudut elevasi 45°. Berapa meter tinggi menara tersebut?", [
+        "21,6 meter",
+        "20,0 meter",
+        "18,4 meter",
+        "28,3 meter"
+      ], "Tinggi menara = tinggi mata + jarak × tan 45° = 1,6 + 20(1) = 21,6 meter."],
+      ["SMA", "Dari puncak mercusuar setinggi 60 m di atas permukaan laut, seorang penjaga melihat sebuah kapal dengan sudut depresi 30°. Berapa meter jarak mendatar kapal dari kaki mercusuar?", [
+        "60√3 meter (≈ 103,9 m)",
+        "20√3 meter (≈ 34,6 m)",
+        "60 meter",
+        "30√3 meter (≈ 52,0 m)"
+      ], "tan 30° = 60 / jarak → jarak = 60 ÷ (1/√3) = 60√3 meter."],
+      ["SMA", "Dua kapal berangkat dari pelabuhan yang sama: Kapal A berlayar sejauh 8 km dengan arah 030° dan Kapal B berlayar sejauh 10 km dengan arah 090°. Berapa kilometer jarak lurus antara kedua kapal tersebut?", [
+        "2√21 km (≈ 9,17 km)",
+        "6 km",
+        "2√41 km (≈ 12,81 km)",
+        "12 km"
+      ], "Sudut apit = 90° − 30° = 60°. Aturan Cosinus: d = √(8² + 10² − 2(8)(10) cos 60°) = √(64 + 100 − 80) = √84 = 2√21 km."],
+      ["SMA", "Sebidang lahan taman berbentuk segitiga memiliki dua sisi sepanjang 12 m dan 15 m yang mengapit sudut 30°. Berapa meter persegi luas lahan taman tersebut?", [
+        "45 m²",
+        "90 m²",
+        "45√3 m²",
+        "60 m²"
+      ], "Luas segitiga = ½ × a × b × sin C = ½ × 12 × 15 × sin 30° = 90 × ½ = 45 m²."],
+      ["SMA", "Sebuah kamar berbentuk kubus ABCD.EFGH memiliki panjang rusuk 6 meter. Lampu dipasang di sudut langit-langit G dan sakelar di sudut lantai berseberangan A. Berapa meter jarak lurus (diagonal ruang) dari sakelar A ke lampu G?", [
+        "6√3 meter (≈ 10,39 m)",
+        "6√2 meter (≈ 8,49 m)",
+        "12 meter",
+        "18 meter"
+      ], "Panjang diagonal ruang kubus bersisi s adalah s√3 = 6√3 meter."],
+      ["SMA", "Pada ruangan kubus ABCD.EFGH dengan rusuk 4 meter, seekor semut merayap di permukaan dinding dari titik sudut A menuju titik sudut seberang atas G tanpa terbang. Berapa meter panjang lintasan terpendek yang dapat ditempuh semut?", [
+        "4√5 meter (≈ 8,94 m)",
+        "4√3 meter (≈ 6,93 m)",
+        "8 meter",
+        "4√2 + 4 meter (≈ 9,66 m)"
+      ], "Dengan membuka jaring-jaring dua dinding bersebelahan menjadi persegi panjang 8 m × 4 m, lintasan terpendek = √(8² + 4²) = √80 = 4√5 meter."],
+      ["SMA", "Kawat pagar sepanjang 40 meter digunakan untuk memagari kebun berbentuk persegi panjang yang salah satu sisi panjangnya menempel pada tembok lurus (tidak perlu dipagari). Berapa meter persegi luas maksimum kebun yang dapat dipagari?", [
+        "200 m²",
+        "100 m²",
+        "400 m²",
+        "150 m²"
+      ], "Misal lebar = y dan panjang = 40 − 2y. Luas L(y) = 40y − 2y² mencapai puncak saat y = −40/(2×(−2)) = 10 m dan panjang = 20 m → L_maks = 20 × 10 = 200 m²."],
+      ["SMA", "Selembar karton persegi berukuran 12 cm × 12 cm akan dibuat kotak tanpa tutup dengan memotong persegi identik berukuran x cm di keempat sudutnya lalu melipat sisinya. Berapa nilai x agar volume kotak maksimal?", [
+        "2 cm (volume maksimum 128 cm³)",
+        "3 cm (volume maksimum 108 cm³)",
+        "1 cm (volume maksimum 100 cm³)",
+        "4 cm (volume maksimum 64 cm³)"
+      ], "V(x) = x(12 − 2x)² = 4x³ − 48x² + 144x. Turunan V'(x) = 12x² − 96x + 144 = 0 → (x − 2)(x − 6) = 0 → x = 2 cm."],
+      ["SMA", "Sebuah jembatan lengkung dirancang mengikuti kurva parabola y = −0,04x² + 1,6x (x dan y dalam meter, dengan y = 0 adalah permukaan jalan). Berapakah tinggi puncak lengkungan jembatan tersebut?", [
+        "16 meter",
+        "20 meter",
+        "32 meter",
+        "12 meter"
+      ], "Sumbu simetri x_p = −1,6 / (2 × (−0,04)) = 20 m. Tinggi maksimum y(20) = −0,04(400) + 1,6(20) = −16 + 32 = 16 meter."],
+      ["SMA", "Pada peta koordinat (1 satuan = 1 km), menara pemancar berada di pusat P(2, −3) dengan jangkauan sinyal berbentuk lingkaran berjari-jari 5 km. Manakah persamaan batas lingkaran jangkauan sinyal tersebut?", [
+        "(x − 2)² + (y + 3)² = 25",
+        "(x + 2)² + (y − 3)² = 25",
+        "(x − 2)² + (y + 3)² = 5",
+        "(x − 3)² + (y + 2)² = 25"
+      ], "Persamaan lingkaran berpusat di (a, b) dengan jari-jari r adalah (x − a)² + (y − b)² = r² → (x − 2)² + (y + 3)² = 25."],
+      ["SMA", "Jalur rel lurus dimodelkan oleh persamaan 3x + 4y − 12 = 0, sementara sebuah sekolah berada di koordinat (4, 5) dalam satuan ratusan meter. Berapa meter jarak tegak lurus terdekat dari sekolah ke jalur rel tersebut?", [
+        "400 meter (4 satuan)",
+        "500 meter (5 satuan)",
+        "300 meter (3 satuan)",
+        "640 meter (6,4 satuan)"
+      ], "Jarak titik ke garis = |3(4) + 4(5) − 12| ÷ √(3² + 4²) = |12 + 20 − 12| ÷ 5 = 20 ÷ 5 = 4 satuan = 400 meter."],
+      ["SMA", "Sebuah perahu menyeberangi sungai selebar 120 m tegak lurus ke utara dengan kecepatan mesin 4 m/s, sementara arus sungai mengalir ke timur dengan kecepatan 3 m/s. Berapa meter jarak pergeseran perahu ke arah hilir saat mencapai tepi seberang?", [
+        "90 meter",
+        "120 meter",
+        "150 meter",
+        "75 meter"
+      ], "Waktu menyeberang t = 120 m ÷ 4 m/s = 30 detik. Pergeseran ke hilir = v_arus × t = 3 × 30 = 90 meter."],
+      ["SMA", "Sebuah tiang lampu berdiri miring membentuk sudut 75° terhadap permukaan tanah datar. Pada jarak 10 m dari pangkal tiang, sudut elevasi ke puncak tiang adalah 45°. Menggunakan Aturan Sinus, berapakah panjang tiang lampu tersebut?", [
+        "(10/3)√6 meter (≈ 8,16 m)",
+        "5√2 meter (≈ 7,07 m)",
+        "10√3 meter (≈ 17,32 m)",
+        "5√6 meter (≈ 12,25 m)"
+      ], "Sudut di puncak tiang = 180° − 75° − 45° = 60°. Aturan Sinus: L / sin 45° = 10 / sin 60° → L = 10(½√2)/(½√3) = (10/3)√6 m."],
+      ["SMA", "Sebuah kaleng silinder tertutup dirancang untuk menampung volume tetap 54π cm³. Agar luas bahan kaleng seminimal mungkin (efisiensi kemasan maksimum), berapa rasio tinggi t terhadap jari-jari alas r?", [
+        "t : r = 2 : 1 (t = 6 cm, r = 3 cm)",
+        "t : r = 1 : 1 (t = 3 cm, r = 3 cm)",
+        "t : r = 3 : 1 (t = 9 cm, r = 3 cm)",
+        "t : r = 1 : 2 (t = 1,5 cm, r = 3 cm)"
+      ], "Luas permukaan silinder tertutup dengan volume tetap mencapai minimum saat diameter sama dengan tingginya (t = 2r)."],
+      ["SMA", "Pada kubus ABCD.EFGH dengan panjang rusuk 8 cm, titik P adalah titik tengah rusuk EH. Berapakah jarak titik P ke garis diagonal bidang BG?", [
+        "6√2 cm (≈ 8,49 cm)",
+        "8 cm",
+        "4√5 cm (≈ 8,94 cm)",
+        "8√2 cm (≈ 11,31 cm)"
+      ], "Dengan koordinat A(0,0,0), P(0,4,8), B(8,0,0), G(8,8,8): proyeksi P pada garis BG adalah Q(8,6,6), sehingga jarak PQ = √(8² + 2² + (−2)²) = √72 = 6√2 cm."],
+      ["SMA", "Sebuah roda kincir berputar dengan kecepatan sudut konstan 30 putaran per menit (rpm). Berapa sentimeter panjang lintasan melingkar yang ditempuh titik di tepi roda berjari-jari 40 cm dalam waktu 5 detik?", [
+        "200π cm (≈ 628,3 cm)",
+        "100π cm (≈ 314,2 cm)",
+        "400π cm (≈ 1.256,6 cm)",
+        "150π cm (≈ 471,2 cm)"
+      ], "30 rpm = 0,5 putaran/detik → dalam 5 detik berputar 2,5 putaran = 5π radian. Panjang lintasan s = r·θ = 40 × 5π = 200π cm."],
+      ["SMA", "Tangki penampung berbentuk kerucut terbalik berjari-jari atas 2 meter dan tinggi 6 meter diisi air hingga ketinggian 3 meter dari titik ujung bawahnya. Berapa meter kubik volume air di dalam tangki tersebut?", [
+        "π m³ (≈ 3,14 m³)",
+        "4π m³ (≈ 12,57 m³)",
+        "2π m³ (≈ 6,28 m³)",
+        "8π m³ (≈ 25,13 m³)"
+      ], "Dengan kesebangunan kerucut: r_air / 2 = 3 / 6 → r_air = 1 m. Volume air = ⅓π(1²)(3) = π m³."],
+      ["SMA", "Sudut elevasi puncak sebuah menara dari titik A adalah 30°. Setelah pengamat berjalan mendekati menara sejauh 20 meter ke titik B, sudut elevasinya menjadi 60°. Berapa meter tinggi menara diukur dari tinggi mata pengamat?", [
+        "10√3 meter (≈ 17,32 m)",
+        "20√3 meter (≈ 34,64 m)",
+        "10 meter",
+        "15√3 meter (≈ 25,98 m)"
+      ], "Tinggi h = d ÷ (cot 30° − cot 60°) = 20 ÷ (√3 − 1/√3) = 20 ÷ (2/√3) = 10√3 meter."],
+      ["SMA", "Dalam desain akustik gedung konser, dinding ruang berbentuk elips memiliki jarak antar dua titik fokus sebesar 16 m dan panjang sumbu mayor 20 m. Berapa meter panjang semi-sumbu minor (b) ruang elips tersebut?", [
+        "6 meter",
+        "8 meter",
+        "12 meter",
+        "4 meter"
+      ], "Diketahui 2c = 16 → c = 8 m, dan 2a = 20 → a = 10 m. Panjang semi-sumbu minor b = √(a² − c²) = √(100 − 64) = √36 = 6 meter."],
+      ["SMA", "Sebidang taman berbentuk segitiga sembarang ABC memiliki panjang sisi 7 m, 8 m, dan 9 m. Menggunakan rumus Heron, berapakah luas taman tersebut?", [
+        "12√5 m² (≈ 26,83 m²)",
+        "24√5 m² (≈ 53,67 m²)",
+        "28 m²",
+        "14√3 m² (≈ 24,25 m²)"
+      ], "Semi-perimeter s = (7 + 8 + 9) ÷ 2 = 12 m. Luas = √(12 × 5 × 4 × 3) = √720 = 12√5 m²."],
+      ["SMA", "Sebuah drone otonom bergerak lurus dalam ruang 3D dari titik A(1, 2, 0) menuju titik B(5, −1, 12) dalam satuan meter. Berapa meter panjang lintasan perpindahan drone tersebut?", [
+        "13 meter",
+        "17 meter",
+        "15 meter",
+        "19 meter"
+      ], "Jarak 3D |AB| = √((5 − 1)² + (−1 − 2)² + (12 − 0)²) = √(16 + 9 + 144) = √169 = 13 meter."],
+      ["SMA", "Atap gazebo berbentuk limas persegi beraturan T.ABCD memiliki panjang sisi alas 6 m dan panjang rusuk miring TA = 5 m. Berapa meter tinggi puncak atap T dari bidang alas ABCD?", [
+        "√7 meter (≈ 2,65 m)",
+        "4 meter",
+        "√13 meter (≈ 3,61 m)",
+        "3√2 meter (≈ 4,24 m)"
+      ], "Setengah diagonal alas = ½ × 6√2 = 3√2 m. Tinggi limas t = √(5² − (3√2)²) = √(25 − 18) = √7 meter."],
+      ["SMA", "Sebuah papan seluncur sepanjang 4 meter dipasang miring dengan sudut kemiringan 15° terhadap tanah datar. Bentuk trigonometri yang menyatakan tinggi ujung atas papan dari tanah adalah...", [
+        "4 sin 15° meter (≈ 1,04 m)",
+        "4 cos 15° meter (≈ 3,86 m)",
+        "4 tan 15° meter (≈ 1,07 m)",
+        "4 ÷ sin 15° meter"
+      ], "Pada segitiga siku-siku, sisi depan sudut (tinggi) = sisi miring × sin θ = 4 sin 15° meter."],
+      ["SMA", "Pada sebuah titik sambungan struktur kabel, bekerja dua gaya tarik F₁ = 30 N dan F₂ = 50 N yang membentuk sudut 60° satu sama lain. Berapa Newton besar gaya resultannya?", [
+        "70 Newton",
+        "80 Newton",
+        "40 Newton",
+        "60 Newton"
+      ], "Resultan R = √(30² + 50² + 2(30)(50) cos 60°) = √(900 + 2.500 + 1.500) = √4.900 = 70 Newton."],
+      ["SMA", "Seutas kawat sepanjang 24 cm ditekuk membentuk juring lingkaran. Agar luas juring yang terbentuk maksimal, berapa sentimeter panjang jari-jari lingkaran yang harus dibuat?", [
+        "6 cm (luas maksimum 36 cm²)",
+        "4 cm (luas maksimum 32 cm²)",
+        "8 cm (luas maksimum 32 cm²)",
+        "12 cm (luas maksimum 24 cm²)"
+      ], "Keliling juring 2r + s = 24 → s = 24 − 2r. Luas L = ½rs = r(12 − r) = 12r − r², mencapai puncak saat r = 6 cm."],
+      ["SMA", "Sebuah vas kaca dirancang dengan memutar kurva y = √x untuk 0 ≤ x ≤ 4 (satuan desimeter) mengelilingi sumbu-X sejauh 360°. Berapa liter kapasitas volume ruang dalam vas tersebut?", [
+        "8π liter (≈ 25,13 liter)",
+        "4π liter (≈ 12,57 liter)",
+        "16π liter (≈ 50,27 liter)",
+        "2π liter (≈ 6,28 liter)"
+      ], "Volume benda putar V = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx = π [½x²]₀⁴ = 8π dm³ = 8π liter."],
+      ["SMA", "Sebidang lahan parkir berbentuk trapesium siku-siku ABCD memiliki sisi sejajar AB = 20 m dan CD = 12 m dengan sudut A = 90° dan sudut B = 45°. Berapa meter persegi luas lahan parkir tersebut?", [
+        "128 m²",
+        "160 m²",
+        "96 m²",
+        "144 m²"
+      ], "Selisih sisi sejajar = 20 − 12 = 8 m. Karena sudut B = 45°, tinggi trapesium AD = 8 × tan 45° = 8 m. Luas = ½ × (20 + 12) × 8 = 128 m²."],
+      ["SMA", "Pada segitiga ABC, diketahui panjang sisi BC = 10 cm, sudut A = 30°, dan sudut B = 45°. Menggunakan Aturan Sinus, berapakah panjang sisi AC?", [
+        "10√2 cm (≈ 14,14 cm)",
+        "5√2 cm (≈ 7,07 cm)",
+        "10√3 cm (≈ 17,32 cm)",
+        "20 cm"
+      ], "Aturan Sinus: AC / sin B = BC / sin A → AC / sin 45° = 10 / sin 30° → AC = 10 × (½√2) ÷ (½) = 10√2 cm."],
+      ["SMA", "Sebuah reflektor pemanas tenaga surya berbentuk parabola memiliki diameter bukaan 4 m dan kedalaman cekungan 0,5 m. Jika puncak parabola berada di (0, 0) terbuka ke atas (x² = 4py), pada jarak berapa meter dari dasar cekungan titik fokus penerima panas dipasang?", [
+        "2,0 meter",
+        "1,0 meter",
+        "0,5 meter",
+        "4,0 meter"
+      ], "Titik tepi bukaan berada di (2, 0,5). Substitusi ke x² = 4py: 2² = 4p(0,5) → 4 = 2p → p = 2,0 meter."],
+      ["SMA", "Sebuah kubah kaca berbentuk silinder berjari-jari 2 m dipotong miring pada bagian atasnya sehingga memiliki tinggi dinding terpendek 3 m dan tinggi dinding tertinggi 5 m. Berapa meter kubik volume ruang di bawah kubah tersebut?", [
+        "16π m³ (≈ 50,27 m³)",
+        "20π m³ (≈ 62,83 m³)",
+        "12π m³ (≈ 37,70 m³)",
+        "8π m³ (≈ 25,13 m³)"
+      ], "Volume tabung terpancung V = πr² × ½(t₁ + t₂) = π(2²) × ½(3 + 5) = 4π × 4 = 16π m³."],
+      ["SMA", "Sudut kemiringan tangga darurat gedung ditetapkan 37° (sin 37° ≈ 0,6; cos 37° ≈ 0,8). Jika ketinggian lantai dua dari lantai dasar adalah 3,6 meter, berapa meter panjang minimal tangga miring tersebut?", [
+        "6,0 meter",
+        "4,5 meter",
+        "4,8 meter",
+        "5,4 meter"
+      ], "Panjang tangga miring = tinggi ÷ sin 37° = 3,6 ÷ 0,6 = 6,0 meter."],
+      ["SMA", "Pada peta tata ruang koordinat, garis batas taman dirumuskan oleh x + 2y = 10. Jika dibuat jalur pejalan kaki baru yang tegak lurus terhadap batas taman tersebut dan melewati titik (2, 3), persamaan garis jalur baru tersebut adalah...", [
+        "y = 2x − 1",
+        "y = −2x + 7",
+        "y = ½x + 2",
+        "y = −½x + 4"
+      ], "Gradien garis taman m₁ = −½, sehingga gradien tegak lurus m₂ = 2. Melalui (2, 3): y − 3 = 2(x − 2) → y = 2x − 1."],
+      ["SMA", "Kolam renang ukuran standar memiliki panjang 25 m dan lebar 10 m dengan dasar miring landai: kedalaman ujung dangkal 1 m dan kedalaman ujung dalam 2,2 m. Berapa liter volume air penuh kolam renang tersebut?", [
+        "400.000 liter",
+        "250.000 liter",
+        "550.000 liter",
+        "320.000 liter"
+      ], "Luas penampang samping trapesium = ½ × (1 + 2,2) × 25 = 40 m². Volume = 40 × 10 = 400 m³ = 400.000 liter."],
+      ["SMA", "Pada layar perangkat lunak CAD, titik sudut P(4, 3) diputar sebesar 90° berlawanan arah jarum jam terhadap titik pusat rotasi C(1, 1). Di manakah koordinat bayangan titik P'?", [
+        "(−1, 4)",
+        "(−3, 4)",
+        "(3, −2)",
+        "(−2, 3)"
+      ], "Relatif terhadap pusat C(1, 1): (4 − 1, 3 − 1) = (3, 2) → diputar 90° menjadi (−2, 3) → ditambah pusat (1, 1) = (−1, 4)."],
+      ["SMA", "Vektor posisi dua kapal penyelamat dari posko adalah u = 3i + 4j dan v = 5i − 12j (dalam km). Berapakah nilai kosinus sudut apit di antara arah lintasan kedua kapal tersebut?", [
+        "−33/65",
+        "33/65",
+        "−63/65",
+        "−15/65"
+      ], "Perkalian titik u·v = (3)(5) + (4)(−12) = 15 − 48 = −33. Panjang |u| = 5 dan |v| = 13 → cos θ = −33/65."],
+      ["SMA", "Sebuah tenda kemah berbentuk prisma segitiga sama kaki memiliki panjang 3 m, lebar alas 2,4 m, dan tinggi tenda 1,6 m. Berapa meter persegi luas kain terpal yang dibutuhkan untuk menutup atap miring dan dua segitiga depan-belakang (tanpa alas)?", [
+        "15,84 m²",
+        "12,00 m²",
+        "19,68 m²",
+        "13,92 m²"
+      ], "Sisi miring segitiga = √(1,2² + 1,6²) = 2 m. Luas atap miring = 2 × (3 × 2) = 12 m²; dua segitiga = 2 × (½ × 2,4 × 1,6) = 3,84 m². Total = 15,84 m²."],
+      ["SMA", "Tiga jalan raya lurus membentuk area segitiga dengan koordinat titik sudut A(0, 0), B(6, 0), dan C(2, 6) dalam satuan ratusan meter. Koordinat titik berat (centroid) segitiga lokasi air mancur utama adalah...", [
+        "(8/3, 2)",
+        "(4, 3)",
+        "(3, 2)",
+        "(2, 8/3)"
+      ], "Koordinat titik berat segitiga = ((x₁ + x₂ + x₃)/3, (y₁ + y₂ + y₃)/3) = ((0 + 6 + 2)/3, (0 + 0 + 6)/3) = (8/3, 2)."],
+      ["SMA", "Sebuah bak penampung air berbentuk limas persegi terpancung (frustum) memiliki panjang sisi alas bawah 2 m, sisi permukaan atas 4 m, dan tinggi 1,5 m. Berapa liter kapasitas volume air maksimumnya?", [
+        "14.000 liter",
+        "15.000 liter",
+        "12.000 liter",
+        "18.000 liter"
+      ], "V = (h/3) × (L₁ + L₂ + √(L₁·L₂)) = (1,5/3) × (4 + 16 + √64) = 0,5 × 28 = 14 m³ = 14.000 liter."],
+      ["SMA", "Sebuah tikungan jalan raya menghubungkan dua jalur lurus melalui busur lingkaran berjari-jari 120 meter dengan sudut belok 60°. Berapa meter panjang lengkung jalan busur tersebut?", [
+        "40π meter (≈ 125,66 m)",
+        "20π meter (≈ 62,83 m)",
+        "60π meter (≈ 188,50 m)",
+        "120π meter (≈ 376,99 m)"
+      ], "Panjang busur s = (60°/360°) × 2π(120) = ⅙ × 240π = 40π meter."],
+      ["SMA", "Pada sebuah kubus ABCD.EFGH dengan panjang rusuk 6 cm, berapakah nilai kosinus sudut antara diagonal ruang AG dan bidang alas ABCD?", [
+        "√6 / 3 (≈ 0,816)",
+        "√3 / 3 (≈ 0,577)",
+        "√2 / 2 (≈ 0,707)",
+        "1 / 2 (0,500)"
+      ], "Proyeksi AG pada bidang alas adalah AC = 6√2 cm dan panjang AG = 6√3 cm. cos α = AC / AG = 6√2 / 6√3 = √6 / 3."],
+      ["SMA", "Sebuah bola basket berjari-jari 12 cm dimasukkan tepat menyinggung keenam sisi dalam sebuah kotak kubus berukuran rusuk 24 cm. Berapa perbandingan volume bola terhadap volume kotak kubus tersebut?", [
+        "π / 6 (≈ 52,36%)",
+        "π / 4 (≈ 78,54%)",
+        "2π / 3 (≈ 209,4%)",
+        "π / 8 (≈ 39,27%)"
+      ], "V_bola / V_kubus = (4/3 π r³) / (2r)³ = (4/3 π r³) / (8 r³) = π / 6 (sekitar 52,36% ruang terisi bola)."],
+      ["SMA", "Suatu area taman bunga dibatasi oleh kurva parabola y = 4 − x² dan sumbu-X (dalam satuan meter). Berapa meter persegi luas taman bunga tersebut?", [
+        "32/3 m² (≈ 10,67 m²)",
+        "16/3 m² (≈ 5,33 m²)",
+        "8 m²",
+        "12 m²"
+      ], "Titik potong sumbu-X di x = −2 dan x = 2. Luas = ∫₋₂² (4 − x²) dx = 2 × [4x − ⅓x³]₀² = 2 × (8 − 8/3) = 32/3 m²."],
+      ["SMA", "Sebuah satelit observasi mengorbit Bumi pada lintasan melingkar di ketinggian 600 km di atas permukaan Bumi (jari-jari Bumi R = 6.400 km). Jika satelit menyapu sudut pusat 0,3 radian, berapa kilometer panjang lintasan orbitnya?", [
+        "2.100 km",
+        "1.920 km",
+        "180 km",
+        "2.300 km"
+      ], "Jari-jari orbit dari pusat Bumi r = 6.400 + 600 = 7.000 km. Panjang busur orbit s = r·θ = 7.000 × 0,3 = 2.100 km."],
+      ["SMA", "Pada bidang koordinat tata ruang, berapakah luas daerah segitiga yang dibatasi oleh garis 2x + 3y = 12 dengan sumbu-X positif dan sumbu-Y positif?", [
+        "12 satuan luas",
+        "24 satuan luas",
+        "6 satuan luas",
+        "18 satuan luas"
+      ], "Garis memotong sumbu-X di (6, 0) dan sumbu-Y di (0, 4). Luas segitiga siku-siku = ½ × 6 × 4 = 12 satuan luas."],
+      ["SMA", "Sebuah tangga lipat memiliki dua kaki sama panjang masing-masing 2,5 meter. Saat dibuka penuh, kedua kaki membentuk sudut 60° pada engsel puncak. Berapa meter jarak mendatar antara kedua ujung kaki tangga di lantai?", [
+        "2,5 meter",
+        "5,0 meter",
+        "2,5√2 meter",
+        "1,25 meter"
+      ], "Segitiga sama kaki dengan sudut puncak 60° otomatis memiliki dua sudut alas masing-masing 60° (segitiga sama sisi), sehingga jarak kedua kaki = 2,5 meter."],
+      ["SMA", "Lingkaran dengan persamaan x² + y² − 6x + 8y − 11 = 0 merepresentasikan batas jangkauan alat penyiram air otomatis (sprinkler) di taman. Di manakah koordinat alat dan berapa meter jari-jari siramannya?", [
+        "Pusat (3, −4) dengan jari-jari 6 meter",
+        "Pusat (−3, 4) dengan jari-jari 6 meter",
+        "Pusat (3, −4) dengan jari-jari 36 meter",
+        "Pusat (6, −8) dengan jari-jari 11 meter"
+      ], "Pusat (−A/2, −B/2) = (3, −4), dan jari-jari r = √(3² + (−4)² − (−11)) = √(9 + 16 + 11) = √36 = 6 meter."],
+      ["SMA", "Sebuah balon cuaca stratosfer bergerak dari posko P sejauh 6 km ke arah timur, 8 km ke arah utara, dan naik vertikal setinggi 24 km. Berapa kilometer jarak garis lurus 3D balon dari posko P?", [
+        "26 km",
+        "38 km",
+        "28 km",
+        "25 km"
+      ], "Jarak lurus 3D = √(6² + 8² + 24²) = √(36 + 64 + 576) = √676 = 26 km."],
+      ["SMA", "Dalam perancangan kemasan dan panel modular ramah lingkungan, mengapa bentuk segi enam beraturan (struktur sarang lebah) memiliki efisiensi tertinggi?", [
+        "Karena segi enam beraturan dapat menyusun bidang rapat tanpa celah (teselasi) dengan keliling dinding paling hemat untuk luas yang sama.",
+        "Karena segi enam tidak memiliki titik sudut.",
+        "Karena luas segi enam selalu nol apabila disusun bersebelahan.",
+        "Karena lingkaran dapat menyusun bidang tanpa celah sama sekali."
+      ], "Teorema Sarang Lebah membuktikan segi enam beraturan meminimalkan total panjang batas pada pengubinan bidang luas seragam."],
+      ["SMA", "Sebuah papan iklan berbentuk segitiga memiliki panjang sisi 13 m, 14 m, dan 15 m. Berapa meter jari-jari lingkaran dalam (inradius) yang dapat dibuat menyinggung ketiga sisi papan iklan tersebut?", [
+        "4 meter",
+        "8,125 meter",
+        "3 meter",
+        "5 meter"
+      ], "Semi-perimeter s = (13+14+15)÷2 = 21 m; Luas Heron = √(21 × 8 × 7 × 6) = 84 m². Jari-jari lingkaran dalam r = Luas ÷ s = 84 ÷ 21 = 4 meter."],
+      ["SMA", "Apa manfaat utama penguasaan literasi pengukuran dan geometri dalam kehidupan sehari-hari maupun dunia kerja modern?", [
+        "Memampukan individu merancang tata ruang efisien, mengestimasi kebutuhan bahan dan biaya secara akurat tanpa pemborosan, serta bernalar spasial kritis.",
+        "Menghafal rumus bangun ruang tanpa pernah mengukur benda nyata di sekitar.",
+        "Membeli bahan bangunan secara berlebihan tanpa perhitungan karena menganggap estimasi tidak penting.",
+        "Mengabaikan skala denah saat merancang perabotan rumah."
+      ], "Literasi spasial dan pengukuran menghubungkan penalaran geometris dengan efisiensi sumber daya nyata."],
+      // Soal tambahan tahap 3C
+      ["SD", "Lantai persegi panjang berukuran 12 m × 3 m. Berapa luas?", ["36 m²", "39 m²", "33 m²", "72 m²"], "Luas = 12 × 3 = 36."],
+      ["SD", "Lantai persegi panjang berukuran 14 m × 4 m. Berapa luas?", ["56 m²", "60 m²", "52 m²", "112 m²"], "Luas = 14 × 4 = 56."],
+      ["SD", "Lantai persegi panjang berukuran 16 m × 5 m. Berapa luas?", ["80 m²", "85 m²", "75 m²", "160 m²"], "Luas = 16 × 5 = 80."],
+      ["SD", "Lantai persegi panjang berukuran 18 m × 6 m. Berapa luas?", ["108 m²", "114 m²", "102 m²", "216 m²"], "Luas = 18 × 6 = 108."],
+      ["SD", "Lantai persegi panjang berukuran 20 m × 7 m. Berapa luas?", ["140 m²", "147 m²", "133 m²", "280 m²"], "Luas = 20 × 7 = 140."],
+      ["SD", "Lantai persegi panjang berukuran 22 m × 8 m. Berapa luas?", ["176 m²", "184 m²", "168 m²", "352 m²"], "Luas = 22 × 8 = 176."],
+      ["SD", "Lantai persegi panjang berukuran 24 m × 9 m. Berapa luas?", ["216 m²", "225 m²", "207 m²", "432 m²"], "Luas = 24 × 9 = 216."],
+      ["SD", "Lantai persegi panjang berukuran 26 m × 10 m. Berapa luas?", ["260 m²", "270 m²", "250 m²", "520 m²"], "Luas = 26 × 10 = 260."],
+      ["SD", "Lantai persegi panjang berukuran 28 m × 11 m. Berapa luas?", ["308 m²", "319 m²", "297 m²", "616 m²"], "Luas = 28 × 11 = 308."],
+      ["SD", "Lantai persegi panjang berukuran 30 m × 12 m. Berapa luas?", ["360 m²", "372 m²", "348 m²", "720 m²"], "Luas = 30 × 12 = 360."],
+      ["SD", "Bingkai persegi memiliki sisi 13 cm. Berapa kelilingnya?", ["52 cm", "26 cm", "39 cm", "65 cm"], "Keliling = 4 × 13 = 52."],
+      ["SD", "Bingkai persegi memiliki sisi 15 cm. Berapa kelilingnya?", ["60 cm", "30 cm", "45 cm", "75 cm"], "Keliling = 4 × 15 = 60."],
+      ["SD", "Bingkai persegi memiliki sisi 17 cm. Berapa kelilingnya?", ["68 cm", "34 cm", "51 cm", "85 cm"], "Keliling = 4 × 17 = 68."],
+      ["SD", "Bingkai persegi memiliki sisi 19 cm. Berapa kelilingnya?", ["76 cm", "38 cm", "57 cm", "95 cm"], "Keliling = 4 × 19 = 76."],
+      ["SD", "Bingkai persegi memiliki sisi 21 cm. Berapa kelilingnya?", ["84 cm", "42 cm", "63 cm", "105 cm"], "Keliling = 4 × 21 = 84."],
+      ["SD", "Bingkai persegi memiliki sisi 23 cm. Berapa kelilingnya?", ["92 cm", "46 cm", "69 cm", "115 cm"], "Keliling = 4 × 23 = 92."],
+      ["SD", "Bingkai persegi memiliki sisi 25 cm. Berapa kelilingnya?", ["100 cm", "50 cm", "75 cm", "125 cm"], "Keliling = 4 × 25 = 100."],
+      ["SD", "Bingkai persegi memiliki sisi 27 cm. Berapa kelilingnya?", ["108 cm", "54 cm", "81 cm", "135 cm"], "Keliling = 4 × 27 = 108."],
+      ["SD", "Bingkai persegi memiliki sisi 29 cm. Berapa kelilingnya?", ["116 cm", "58 cm", "87 cm", "145 cm"], "Keliling = 4 × 29 = 116."],
+      ["SD", "Bingkai persegi memiliki sisi 31 cm. Berapa kelilingnya?", ["124 cm", "62 cm", "93 cm", "155 cm"], "Keliling = 4 × 31 = 124."],
+      ["SD", "Pita sepanjang 3 meter dipotong menjadi sentimeter. Berapa panjang total dalam cm?", ["300 cm", "30 cm", "3000 cm", "310 cm"], "1 m = 100 cm; 3 × 100 = 300."],
+      ["SD", "Pita sepanjang 4 meter dipotong menjadi sentimeter. Berapa panjang total dalam cm?", ["400 cm", "40 cm", "4000 cm", "410 cm"], "1 m = 100 cm; 4 × 100 = 400."],
+      ["SD", "Pita sepanjang 5 meter dipotong menjadi sentimeter. Berapa panjang total dalam cm?", ["500 cm", "50 cm", "5000 cm", "510 cm"], "1 m = 100 cm; 5 × 100 = 500."],
+      ["SD", "Pita sepanjang 6 meter dipotong menjadi sentimeter. Berapa panjang total dalam cm?", ["600 cm", "60 cm", "6000 cm", "610 cm"], "1 m = 100 cm; 6 × 100 = 600."],
+      ["SD", "Pita sepanjang 7 meter dipotong menjadi sentimeter. Berapa panjang total dalam cm?", ["700 cm", "70 cm", "7000 cm", "710 cm"], "1 m = 100 cm; 7 × 100 = 700."],
+      ["SD", "Pita sepanjang 8 meter dipotong menjadi sentimeter. Berapa panjang total dalam cm?", ["800 cm", "80 cm", "8000 cm", "810 cm"], "1 m = 100 cm; 8 × 100 = 800."],
+      ["SD", "Pita sepanjang 9 meter dipotong menjadi sentimeter. Berapa panjang total dalam cm?", ["900 cm", "90 cm", "9000 cm", "910 cm"], "1 m = 100 cm; 9 × 100 = 900."],
+      ["SD", "Pita sepanjang 10 meter dipotong menjadi sentimeter. Berapa panjang total dalam cm?", ["1000 cm", "100 cm", "10000 cm", "1010 cm"], "1 m = 100 cm; 10 × 100 = 1000."],
+      ["SD", "Pita sepanjang 11 meter dipotong menjadi sentimeter. Berapa panjang total dalam cm?", ["1100 cm", "110 cm", "11000 cm", "1110 cm"], "1 m = 100 cm; 11 × 100 = 1100."],
+      ["SD", "Pita sepanjang 12 meter dipotong menjadi sentimeter. Berapa panjang total dalam cm?", ["1200 cm", "120 cm", "12000 cm", "1210 cm"], "1 m = 100 cm; 12 × 100 = 1200."],
+      ["SD", "Kotak kubus memiliki rusuk 3 cm. Berapa volumenya?", ["27 cm³", "9 cm³", "30 cm³", "24 cm³"], "Volume = 3³ = 27."],
+      ["SD", "Kotak kubus memiliki rusuk 4 cm. Berapa volumenya?", ["64 cm³", "16 cm³", "68 cm³", "60 cm³"], "Volume = 4³ = 64."],
+      ["SD", "Kotak kubus memiliki rusuk 5 cm. Berapa volumenya?", ["125 cm³", "25 cm³", "130 cm³", "120 cm³"], "Volume = 5³ = 125."],
+      ["SD", "Kotak kubus memiliki rusuk 6 cm. Berapa volumenya?", ["216 cm³", "36 cm³", "222 cm³", "210 cm³"], "Volume = 6³ = 216."],
+      ["SD", "Kotak kubus memiliki rusuk 7 cm. Berapa volumenya?", ["343 cm³", "49 cm³", "350 cm³", "336 cm³"], "Volume = 7³ = 343."],
+      ["SD", "Kotak kubus memiliki rusuk 8 cm. Berapa volumenya?", ["512 cm³", "64 cm³", "520 cm³", "504 cm³"], "Volume = 8³ = 512."],
+      ["SD", "Kotak kubus memiliki rusuk 9 cm. Berapa volumenya?", ["729 cm³", "81 cm³", "738 cm³", "720 cm³"], "Volume = 9³ = 729."],
+      ["SD", "Kotak kubus memiliki rusuk 10 cm. Berapa volumenya?", ["1000 cm³", "100 cm³", "1010 cm³", "990 cm³"], "Volume = 10³ = 1000."],
+      ["SD", "Kotak kubus memiliki rusuk 11 cm. Berapa volumenya?", ["1331 cm³", "121 cm³", "1342 cm³", "1320 cm³"], "Volume = 11³ = 1331."],
+      ["SD", "Kotak kubus memiliki rusuk 12 cm. Berapa volumenya?", ["1728 cm³", "144 cm³", "1740 cm³", "1716 cm³"], "Volume = 12³ = 1728."],
+      ["SD", "Kebun persegi panjang panjang 16 m dan lebar 3 m. Berapa keliling?", ["38 m", "19 m", "35 m", "40 m"], "2 × (16+3) = 38."],
+      ["SD", "Kebun persegi panjang panjang 18 m dan lebar 4 m. Berapa keliling?", ["44 m", "22 m", "40 m", "46 m"], "2 × (18+4) = 44."],
+      ["SD", "Kebun persegi panjang panjang 20 m dan lebar 5 m. Berapa keliling?", ["50 m", "25 m", "45 m", "52 m"], "2 × (20+5) = 50."],
+      ["SD", "Kebun persegi panjang panjang 22 m dan lebar 6 m. Berapa keliling?", ["56 m", "28 m", "50 m", "58 m"], "2 × (22+6) = 56."],
+      ["SD", "Kebun persegi panjang panjang 24 m dan lebar 7 m. Berapa keliling?", ["62 m", "31 m", "55 m", "64 m"], "2 × (24+7) = 62."],
+      ["SD", "Kebun persegi panjang panjang 26 m dan lebar 8 m. Berapa keliling?", ["68 m", "34 m", "60 m", "70 m"], "2 × (26+8) = 68."],
+      ["SD", "Kebun persegi panjang panjang 28 m dan lebar 9 m. Berapa keliling?", ["74 m", "37 m", "65 m", "76 m"], "2 × (28+9) = 74."],
+      ["SD", "Kebun persegi panjang panjang 30 m dan lebar 10 m. Berapa keliling?", ["80 m", "40 m", "70 m", "82 m"], "2 × (30+10) = 80."],
+      ["SD", "Kebun persegi panjang panjang 32 m dan lebar 11 m. Berapa keliling?", ["86 m", "43 m", "75 m", "88 m"], "2 × (32+11) = 86."],
+      ["SD", "Kebun persegi panjang panjang 34 m dan lebar 12 m. Berapa keliling?", ["92 m", "46 m", "80 m", "94 m"], "2 × (34+12) = 92."],
+      ["SD", "Tangki menampung 3 liter air. Berapa kapasitasnya dalam mililiter?", ["3000 mL", "300 mL", "30 mL", "3100 mL"], "1 L = 1.000 mL; 3 × 1.000 = 3000."],
+      ["SD", "Tangki menampung 4 liter air. Berapa kapasitasnya dalam mililiter?", ["4000 mL", "400 mL", "40 mL", "4100 mL"], "1 L = 1.000 mL; 4 × 1.000 = 4000."],
+      ["SD", "Tangki menampung 5 liter air. Berapa kapasitasnya dalam mililiter?", ["5000 mL", "500 mL", "50 mL", "5100 mL"], "1 L = 1.000 mL; 5 × 1.000 = 5000."],
+      ["SD", "Tangki menampung 6 liter air. Berapa kapasitasnya dalam mililiter?", ["6000 mL", "600 mL", "60 mL", "6100 mL"], "1 L = 1.000 mL; 6 × 1.000 = 6000."],
+      ["SD", "Tangki menampung 7 liter air. Berapa kapasitasnya dalam mililiter?", ["7000 mL", "700 mL", "70 mL", "7100 mL"], "1 L = 1.000 mL; 7 × 1.000 = 7000."],
+      ["SD", "Tangki menampung 8 liter air. Berapa kapasitasnya dalam mililiter?", ["8000 mL", "800 mL", "80 mL", "8100 mL"], "1 L = 1.000 mL; 8 × 1.000 = 8000."],
+      ["SD", "Tangki menampung 9 liter air. Berapa kapasitasnya dalam mililiter?", ["9000 mL", "900 mL", "90 mL", "9100 mL"], "1 L = 1.000 mL; 9 × 1.000 = 9000."],
+      ["SMP", "Tangga bersandar pada dinding; jarak kaki ke dinding 9 m dan tinggi ujung 12 m. Berapa panjang tangga?", ["15 m", "18 m", "21 m", "12 m"], "√((9)²+(12)²) = 15."],
+      ["SMP", "Tangga bersandar pada dinding; jarak kaki ke dinding 12 m dan tinggi ujung 16 m. Berapa panjang tangga?", ["20 m", "24 m", "28 m", "16 m"], "√((12)²+(16)²) = 20."],
+      ["SMP", "Tangga bersandar pada dinding; jarak kaki ke dinding 15 m dan tinggi ujung 20 m. Berapa panjang tangga?", ["25 m", "30 m", "35 m", "20 m"], "√((15)²+(20)²) = 25."],
+      ["SMP", "Tangga bersandar pada dinding; jarak kaki ke dinding 18 m dan tinggi ujung 24 m. Berapa panjang tangga?", ["30 m", "36 m", "42 m", "24 m"], "√((18)²+(24)²) = 30."],
+      ["SMP", "Tangga bersandar pada dinding; jarak kaki ke dinding 21 m dan tinggi ujung 28 m. Berapa panjang tangga?", ["35 m", "42 m", "49 m", "28 m"], "√((21)²+(28)²) = 35."],
+      ["SMP", "Tangga bersandar pada dinding; jarak kaki ke dinding 24 m dan tinggi ujung 32 m. Berapa panjang tangga?", ["40 m", "48 m", "56 m", "32 m"], "√((24)²+(32)²) = 40."],
+      ["SMP", "Tangga bersandar pada dinding; jarak kaki ke dinding 27 m dan tinggi ujung 36 m. Berapa panjang tangga?", ["45 m", "54 m", "63 m", "36 m"], "√((27)²+(36)²) = 45."],
+      ["SMP", "Tangga bersandar pada dinding; jarak kaki ke dinding 30 m dan tinggi ujung 40 m. Berapa panjang tangga?", ["50 m", "60 m", "70 m", "40 m"], "√((30)²+(40)²) = 50."],
+      ["SMP", "Tangga bersandar pada dinding; jarak kaki ke dinding 33 m dan tinggi ujung 44 m. Berapa panjang tangga?", ["55 m", "66 m", "77 m", "44 m"], "√((33)²+(44)²) = 55."],
+      ["SMP", "Tangga bersandar pada dinding; jarak kaki ke dinding 36 m dan tinggi ujung 48 m. Berapa panjang tangga?", ["60 m", "72 m", "84 m", "48 m"], "√((36)²+(48)²) = 60."],
+      ["SMP", "Peta berskala 1: 13000. Jarak pada peta 3 cm. Berapa jarak sebenarnya?", ["390 m", "39 m", "3900 m", "400 m"], "3 × 13000 cm = 390 m."],
+      ["SMP", "Peta berskala 1: 15000. Jarak pada peta 4 cm. Berapa jarak sebenarnya?", ["600 m", "60 m", "6000 m", "610 m"], "4 × 15000 cm = 600 m."],
+      ["SMP", "Peta berskala 1: 17000. Jarak pada peta 5 cm. Berapa jarak sebenarnya?", ["850 m", "85 m", "8500 m", "860 m"], "5 × 17000 cm = 850 m."],
+      ["SMP", "Peta berskala 1: 19000. Jarak pada peta 6 cm. Berapa jarak sebenarnya?", ["1140 m", "114 m", "11400 m", "1150 m"], "6 × 19000 cm = 1140 m."],
+      ["SMP", "Peta berskala 1: 21000. Jarak pada peta 7 cm. Berapa jarak sebenarnya?", ["1470 m", "147 m", "14700 m", "1480 m"], "7 × 21000 cm = 1470 m."],
+      ["SMP", "Peta berskala 1: 23000. Jarak pada peta 8 cm. Berapa jarak sebenarnya?", ["1840 m", "184 m", "18400 m", "1850 m"], "8 × 23000 cm = 1840 m."],
+      ["SMP", "Peta berskala 1: 25000. Jarak pada peta 9 cm. Berapa jarak sebenarnya?", ["2250 m", "225 m", "22500 m", "2260 m"], "9 × 25000 cm = 2250 m."],
+      ["SMP", "Peta berskala 1: 27000. Jarak pada peta 10 cm. Berapa jarak sebenarnya?", ["2700 m", "270 m", "27000 m", "2710 m"], "10 × 27000 cm = 2700 m."],
+      ["SMP", "Peta berskala 1: 29000. Jarak pada peta 11 cm. Berapa jarak sebenarnya?", ["3190 m", "319 m", "31900 m", "3200 m"], "11 × 29000 cm = 3190 m."],
+      ["SMP", "Peta berskala 1: 31000. Jarak pada peta 12 cm. Berapa jarak sebenarnya?", ["3720 m", "372 m", "37200 m", "3730 m"], "12 × 31000 cm = 3720 m."],
+      ["SMP", "Balok berukuran 14 cm × 3 cm × 5 cm. Berapa volume?", ["210 cm³", "224 cm³", "196 cm³", "215 cm³"], "Volume = 14×3×5 = 210."],
+      ["SMP", "Balok berukuran 16 cm × 4 cm × 6 cm. Berapa volume?", ["384 cm³", "400 cm³", "368 cm³", "390 cm³"], "Volume = 16×4×6 = 384."],
+      ["SMP", "Balok berukuran 18 cm × 5 cm × 7 cm. Berapa volume?", ["630 cm³", "648 cm³", "612 cm³", "637 cm³"], "Volume = 18×5×7 = 630."],
+      ["SMP", "Balok berukuran 20 cm × 6 cm × 8 cm. Berapa volume?", ["960 cm³", "980 cm³", "940 cm³", "968 cm³"], "Volume = 20×6×8 = 960."],
+      ["SMP", "Balok berukuran 22 cm × 7 cm × 9 cm. Berapa volume?", ["1386 cm³", "1408 cm³", "1364 cm³", "1395 cm³"], "Volume = 22×7×9 = 1386."],
+      ["SMP", "Balok berukuran 24 cm × 8 cm × 10 cm. Berapa volume?", ["1920 cm³", "1944 cm³", "1896 cm³", "1930 cm³"], "Volume = 24×8×10 = 1920."],
+      ["SMP", "Balok berukuran 26 cm × 9 cm × 11 cm. Berapa volume?", ["2574 cm³", "2600 cm³", "2548 cm³", "2585 cm³"], "Volume = 26×9×11 = 2574."],
+      ["SMP", "Balok berukuran 28 cm × 10 cm × 12 cm. Berapa volume?", ["3360 cm³", "3388 cm³", "3332 cm³", "3372 cm³"], "Volume = 28×10×12 = 3360."],
+      ["SMP", "Balok berukuran 30 cm × 11 cm × 13 cm. Berapa volume?", ["4290 cm³", "4320 cm³", "4260 cm³", "4303 cm³"], "Volume = 30×11×13 = 4290."],
+      ["SMP", "Balok berukuran 32 cm × 12 cm × 14 cm. Berapa volume?", ["5376 cm³", "5408 cm³", "5344 cm³", "5390 cm³"], "Volume = 32×12×14 = 5376."],
+      ["SMP", "Segitiga memiliki alas 30 cm dan tinggi 3 cm. Berapa luas?", ["45 cm²", "90 cm²", "48 cm²", "42 cm²"], "½ × 30 × 3 = 45."],
+      ["SMP", "Segitiga memiliki alas 34 cm dan tinggi 4 cm. Berapa luas?", ["68 cm²", "136 cm²", "72 cm²", "64 cm²"], "½ × 34 × 4 = 68."],
+      ["SMP", "Segitiga memiliki alas 38 cm dan tinggi 5 cm. Berapa luas?", ["95 cm²", "190 cm²", "100 cm²", "90 cm²"], "½ × 38 × 5 = 95."],
+      ["SMP", "Segitiga memiliki alas 42 cm dan tinggi 6 cm. Berapa luas?", ["126 cm²", "252 cm²", "132 cm²", "120 cm²"], "½ × 42 × 6 = 126."],
+      ["SMP", "Segitiga memiliki alas 46 cm dan tinggi 7 cm. Berapa luas?", ["161 cm²", "322 cm²", "168 cm²", "154 cm²"], "½ × 46 × 7 = 161."],
+      ["SMP", "Segitiga memiliki alas 50 cm dan tinggi 8 cm. Berapa luas?", ["200 cm²", "400 cm²", "208 cm²", "192 cm²"], "½ × 50 × 8 = 200."],
+      ["SMP", "Segitiga memiliki alas 54 cm dan tinggi 9 cm. Berapa luas?", ["243 cm²", "486 cm²", "252 cm²", "234 cm²"], "½ × 54 × 9 = 243."],
+      ["SMP", "Segitiga memiliki alas 58 cm dan tinggi 10 cm. Berapa luas?", ["290 cm²", "580 cm²", "300 cm²", "280 cm²"], "½ × 58 × 10 = 290."],
+      ["SMP", "Segitiga memiliki alas 62 cm dan tinggi 11 cm. Berapa luas?", ["341 cm²", "682 cm²", "352 cm²", "330 cm²"], "½ × 62 × 11 = 341."],
+      ["SMP", "Segitiga memiliki alas 66 cm dan tinggi 12 cm. Berapa luas?", ["396 cm²", "792 cm²", "408 cm²", "384 cm²"], "½ × 66 × 12 = 396."],
+      ["SMP", "Bayangan tiang 6 m, bayangan patok 2 m dengan tinggi 3 m. Berapa tinggi tiang jika sudut matahari sama?", ["9 m", "6 m", "12 m", "18 m"], "Rasio tinggi/bayangan = 3/2; tinggi = 3/2 × 6 = 9."],
+      ["SMP", "Bayangan tiang 8 m, bayangan patok 2 m dengan tinggi 3 m. Berapa tinggi tiang jika sudut matahari sama?", ["12 m", "8 m", "16 m", "24 m"], "Rasio tinggi/bayangan = 3/2; tinggi = 3/2 × 8 = 12."],
+      ["SMP", "Bayangan tiang 10 m, bayangan patok 2 m dengan tinggi 3 m. Berapa tinggi tiang jika sudut matahari sama?", ["15 m", "10 m", "20 m", "30 m"], "Rasio tinggi/bayangan = 3/2; tinggi = 3/2 × 10 = 15."],
+      ["SMP", "Bayangan tiang 12 m, bayangan patok 2 m dengan tinggi 3 m. Berapa tinggi tiang jika sudut matahari sama?", ["18 m", "12 m", "24 m", "36 m"], "Rasio tinggi/bayangan = 3/2; tinggi = 3/2 × 12 = 18."],
+      ["SMP", "Bayangan tiang 14 m, bayangan patok 2 m dengan tinggi 3 m. Berapa tinggi tiang jika sudut matahari sama?", ["21 m", "14 m", "28 m", "42 m"], "Rasio tinggi/bayangan = 3/2; tinggi = 3/2 × 14 = 21."],
+      ["SMP", "Bayangan tiang 16 m, bayangan patok 2 m dengan tinggi 3 m. Berapa tinggi tiang jika sudut matahari sama?", ["24 m", "16 m", "32 m", "48 m"], "Rasio tinggi/bayangan = 3/2; tinggi = 3/2 × 16 = 24."],
+      ["SMP", "Bayangan tiang 18 m, bayangan patok 2 m dengan tinggi 3 m. Berapa tinggi tiang jika sudut matahari sama?", ["27 m", "18 m", "36 m", "54 m"], "Rasio tinggi/bayangan = 3/2; tinggi = 3/2 × 18 = 27."],
+      ["SMP", "Bayangan tiang 20 m, bayangan patok 2 m dengan tinggi 3 m. Berapa tinggi tiang jika sudut matahari sama?", ["30 m", "20 m", "40 m", "60 m"], "Rasio tinggi/bayangan = 3/2; tinggi = 3/2 × 20 = 30."],
+      ["SMP", "Bayangan tiang 22 m, bayangan patok 2 m dengan tinggi 3 m. Berapa tinggi tiang jika sudut matahari sama?", ["33 m", "22 m", "44 m", "66 m"], "Rasio tinggi/bayangan = 3/2; tinggi = 3/2 × 22 = 33."],
+      ["SMP", "Bayangan tiang 24 m, bayangan patok 2 m dengan tinggi 3 m. Berapa tinggi tiang jika sudut matahari sama?", ["36 m", "24 m", "48 m", "72 m"], "Rasio tinggi/bayangan = 3/2; tinggi = 3/2 × 24 = 36."],
+      ["SMP", "Lingkaran memiliki jari-jari 21 cm. Gunakan π = 22/7. Berapa keliling?", ["132 cm", "66 cm", "264 cm", "139 cm"], "2 × 22/7 × 21 = 132."],
+      ["SMP", "Lingkaran memiliki jari-jari 28 cm. Gunakan π = 22/7. Berapa keliling?", ["176 cm", "88 cm", "352 cm", "183 cm"], "2 × 22/7 × 28 = 176."],
+      ["SMP", "Lingkaran memiliki jari-jari 35 cm. Gunakan π = 22/7. Berapa keliling?", ["220 cm", "110 cm", "440 cm", "227 cm"], "2 × 22/7 × 35 = 220."],
+      ["SMP", "Lingkaran memiliki jari-jari 42 cm. Gunakan π = 22/7. Berapa keliling?", ["264 cm", "132 cm", "528 cm", "271 cm"], "2 × 22/7 × 42 = 264."],
+      ["SMP", "Lingkaran memiliki jari-jari 49 cm. Gunakan π = 22/7. Berapa keliling?", ["308 cm", "154 cm", "616 cm", "315 cm"], "2 × 22/7 × 49 = 308."],
+      ["SMP", "Lingkaran memiliki jari-jari 56 cm. Gunakan π = 22/7. Berapa keliling?", ["352 cm", "176 cm", "704 cm", "359 cm"], "2 × 22/7 × 56 = 352."],
+      ["SMP", "Lingkaran memiliki jari-jari 63 cm. Gunakan π = 22/7. Berapa keliling?", ["396 cm", "198 cm", "792 cm", "403 cm"], "2 × 22/7 × 63 = 396."],
+      ["SMA", "Pengamat berada 12 m dari kaki menara. Sudut elevasi 45°, tinggi mata diabaikan. Berapa tinggi menara?", ["12 m", "24 m", "13 m", "11 m"], "tan 45° = 1, sehingga tinggi = 12 m."],
+      ["SMA", "Pengamat berada 14 m dari kaki menara. Sudut elevasi 45°, tinggi mata diabaikan. Berapa tinggi menara?", ["14 m", "28 m", "15 m", "13 m"], "tan 45° = 1, sehingga tinggi = 14 m."],
+      ["SMA", "Pengamat berada 16 m dari kaki menara. Sudut elevasi 45°, tinggi mata diabaikan. Berapa tinggi menara?", ["16 m", "32 m", "17 m", "15 m"], "tan 45° = 1, sehingga tinggi = 16 m."],
+      ["SMA", "Pengamat berada 18 m dari kaki menara. Sudut elevasi 45°, tinggi mata diabaikan. Berapa tinggi menara?", ["18 m", "36 m", "19 m", "17 m"], "tan 45° = 1, sehingga tinggi = 18 m."],
+      ["SMA", "Pengamat berada 20 m dari kaki menara. Sudut elevasi 45°, tinggi mata diabaikan. Berapa tinggi menara?", ["20 m", "40 m", "21 m", "19 m"], "tan 45° = 1, sehingga tinggi = 20 m."],
+      ["SMA", "Pengamat berada 22 m dari kaki menara. Sudut elevasi 45°, tinggi mata diabaikan. Berapa tinggi menara?", ["22 m", "44 m", "23 m", "21 m"], "tan 45° = 1, sehingga tinggi = 22 m."],
+      ["SMA", "Pengamat berada 24 m dari kaki menara. Sudut elevasi 45°, tinggi mata diabaikan. Berapa tinggi menara?", ["24 m", "48 m", "25 m", "23 m"], "tan 45° = 1, sehingga tinggi = 24 m."],
+      ["SMA", "Pengamat berada 26 m dari kaki menara. Sudut elevasi 45°, tinggi mata diabaikan. Berapa tinggi menara?", ["26 m", "52 m", "27 m", "25 m"], "tan 45° = 1, sehingga tinggi = 26 m."],
+      ["SMA", "Pengamat berada 28 m dari kaki menara. Sudut elevasi 45°, tinggi mata diabaikan. Berapa tinggi menara?", ["28 m", "56 m", "29 m", "27 m"], "tan 45° = 1, sehingga tinggi = 28 m."],
+      ["SMA", "Pengamat berada 30 m dari kaki menara. Sudut elevasi 45°, tinggi mata diabaikan. Berapa tinggi menara?", ["30 m", "60 m", "31 m", "29 m"], "tan 45° = 1, sehingga tinggi = 30 m."],
+      ["SMA", "Titik A(0,0) dan B(9,12) pada bidang koordinat. Berapa jaraknya?", ["15", "21", "12", "18"], "√((9)²+(12)²) = 15."],
+      ["SMA", "Titik A(0,0) dan B(12,16) pada bidang koordinat. Berapa jaraknya?", ["20", "28", "16", "24"], "√((12)²+(16)²) = 20."],
+      ["SMA", "Titik A(0,0) dan B(15,20) pada bidang koordinat. Berapa jaraknya?", ["25", "35", "20", "30"], "√((15)²+(20)²) = 25."],
+      ["SMA", "Titik A(0,0) dan B(18,24) pada bidang koordinat. Berapa jaraknya?", ["30", "42", "24", "36"], "√((18)²+(24)²) = 30."],
+      ["SMA", "Titik A(0,0) dan B(21,28) pada bidang koordinat. Berapa jaraknya?", ["35", "49", "28", "42"], "√((21)²+(28)²) = 35."],
+      ["SMA", "Titik A(0,0) dan B(24,32) pada bidang koordinat. Berapa jaraknya?", ["40", "56", "32", "48"], "√((24)²+(32)²) = 40."],
+      ["SMA", "Titik A(0,0) dan B(27,36) pada bidang koordinat. Berapa jaraknya?", ["45", "63", "36", "54"], "√((27)²+(36)²) = 45."],
+      ["SMA", "Titik A(0,0) dan B(30,40) pada bidang koordinat. Berapa jaraknya?", ["50", "70", "40", "60"], "√((30)²+(40)²) = 50."],
+      ["SMA", "Titik A(0,0) dan B(33,44) pada bidang koordinat. Berapa jaraknya?", ["55", "77", "44", "66"], "√((33)²+(44)²) = 55."],
+      ["SMA", "Titik A(0,0) dan B(36,48) pada bidang koordinat. Berapa jaraknya?", ["60", "84", "48", "72"], "√((36)²+(48)²) = 60."],
+      ["SMA", "Silinder berjari-jari 21 cm dan tinggi 14 cm. Dengan π = 22/7, berapa volumenya?", ["19404 cm³", "9702 cm³", "38808 cm³", "6468 cm³"], "πr²h = 22/7 × (21)² × 14 = 19404."],
+      ["SMA", "Silinder berjari-jari 28 cm dan tinggi 16 cm. Dengan π = 22/7, berapa volumenya?", ["39424 cm³", "19712 cm³", "78848 cm³", "9856 cm³"], "πr²h = 22/7 × (28)² × 16 = 39424."],
+      ["SMA", "Silinder berjari-jari 35 cm dan tinggi 18 cm. Dengan π = 22/7, berapa volumenya?", ["69300 cm³", "34650 cm³", "138600 cm³", "13860 cm³"], "πr²h = 22/7 × (35)² × 18 = 69300."],
+      ["SMA", "Silinder berjari-jari 42 cm dan tinggi 20 cm. Dengan π = 22/7, berapa volumenya?", ["110880 cm³", "55440 cm³", "221760 cm³", "18480 cm³"], "πr²h = 22/7 × (42)² × 20 = 110880."],
+      ["SMA", "Silinder berjari-jari 49 cm dan tinggi 22 cm. Dengan π = 22/7, berapa volumenya?", ["166012 cm³", "83006 cm³", "332024 cm³", "23716 cm³"], "πr²h = 22/7 × (49)² × 22 = 166012."],
+      ["SMA", "Silinder berjari-jari 56 cm dan tinggi 24 cm. Dengan π = 22/7, berapa volumenya?", ["236544 cm³", "118272 cm³", "473088 cm³", "29568 cm³"], "πr²h = 22/7 × (56)² × 24 = 236544."],
+      ["SMA", "Silinder berjari-jari 63 cm dan tinggi 26 cm. Dengan π = 22/7, berapa volumenya?", ["324324 cm³", "162162 cm³", "648648 cm³", "36036 cm³"], "πr²h = 22/7 × (63)² × 26 = 324324."],
+      ["SMA", "Silinder berjari-jari 70 cm dan tinggi 28 cm. Dengan π = 22/7, berapa volumenya?", ["431200 cm³", "215600 cm³", "862400 cm³", "43120 cm³"], "πr²h = 22/7 × (70)² × 28 = 431200."],
+      ["SMA", "Silinder berjari-jari 77 cm dan tinggi 30 cm. Dengan π = 22/7, berapa volumenya?", ["559020 cm³", "279510 cm³", "1118040 cm³", "50820 cm³"], "πr²h = 22/7 × (77)² × 30 = 559020."],
+      ["SMA", "Silinder berjari-jari 84 cm dan tinggi 32 cm. Dengan π = 22/7, berapa volumenya?", ["709632 cm³", "354816 cm³", "1419264 cm³", "59136 cm³"], "πr²h = 22/7 × (84)² × 32 = 709632."],
+      ["SMA", "Persegi panjang berkeliling 60 m. Berapa luas maksimum?", ["225 m²", "450 m²", "240 m²", "210 m²"], "Pada keliling tetap, luas maksimum saat panjang = lebar = 15 m."],
+      ["SMA", "Persegi panjang berkeliling 68 m. Berapa luas maksimum?", ["289 m²", "578 m²", "306 m²", "272 m²"], "Pada keliling tetap, luas maksimum saat panjang = lebar = 17 m."],
+      ["SMA", "Persegi panjang berkeliling 76 m. Berapa luas maksimum?", ["361 m²", "722 m²", "380 m²", "342 m²"], "Pada keliling tetap, luas maksimum saat panjang = lebar = 19 m."],
+      ["SMA", "Persegi panjang berkeliling 84 m. Berapa luas maksimum?", ["441 m²", "882 m²", "462 m²", "420 m²"], "Pada keliling tetap, luas maksimum saat panjang = lebar = 21 m."],
+      ["SMA", "Persegi panjang berkeliling 92 m. Berapa luas maksimum?", ["529 m²", "1058 m²", "552 m²", "506 m²"], "Pada keliling tetap, luas maksimum saat panjang = lebar = 23 m."],
+      ["SMA", "Persegi panjang berkeliling 100 m. Berapa luas maksimum?", ["625 m²", "1250 m²", "650 m²", "600 m²"], "Pada keliling tetap, luas maksimum saat panjang = lebar = 25 m."],
+      ["SMA", "Persegi panjang berkeliling 108 m. Berapa luas maksimum?", ["729 m²", "1458 m²", "756 m²", "702 m²"], "Pada keliling tetap, luas maksimum saat panjang = lebar = 27 m."],
+      ["SMA", "Persegi panjang berkeliling 116 m. Berapa luas maksimum?", ["841 m²", "1682 m²", "870 m²", "812 m²"], "Pada keliling tetap, luas maksimum saat panjang = lebar = 29 m."],
+      ["SMA", "Persegi panjang berkeliling 124 m. Berapa luas maksimum?", ["961 m²", "1922 m²", "992 m²", "930 m²"], "Pada keliling tetap, luas maksimum saat panjang = lebar = 31 m."],
+      ["SMA", "Persegi panjang berkeliling 132 m. Berapa luas maksimum?", ["1089 m²", "2178 m²", "1122 m²", "1056 m²"], "Pada keliling tetap, luas maksimum saat panjang = lebar = 33 m."],
+      ["SMA", "Bangun diperbesar dengan faktor skala 3. Luas awal 16 cm². Berapa luas hasil?", ["144 cm²", "48 cm²", "160 cm²", "128 cm²"], "Luas berubah dengan kuadrat faktor skala: 16 × 3²."],
+      ["SMA", "Bangun diperbesar dengan faktor skala 4. Luas awal 18 cm². Berapa luas hasil?", ["288 cm²", "72 cm²", "306 cm²", "270 cm²"], "Luas berubah dengan kuadrat faktor skala: 18 × 4²."],
+      ["SMA", "Bangun diperbesar dengan faktor skala 5. Luas awal 20 cm². Berapa luas hasil?", ["500 cm²", "100 cm²", "520 cm²", "480 cm²"], "Luas berubah dengan kuadrat faktor skala: 20 × 5²."],
+      ["SMA", "Bangun diperbesar dengan faktor skala 6. Luas awal 22 cm². Berapa luas hasil?", ["792 cm²", "132 cm²", "814 cm²", "770 cm²"], "Luas berubah dengan kuadrat faktor skala: 22 × 6²."],
+      ["SMA", "Bangun diperbesar dengan faktor skala 7. Luas awal 24 cm². Berapa luas hasil?", ["1176 cm²", "168 cm²", "1200 cm²", "1152 cm²"], "Luas berubah dengan kuadrat faktor skala: 24 × 7²."],
+      ["SMA", "Bangun diperbesar dengan faktor skala 8. Luas awal 26 cm². Berapa luas hasil?", ["1664 cm²", "208 cm²", "1690 cm²", "1638 cm²"], "Luas berubah dengan kuadrat faktor skala: 26 × 8²."],
+      ["SMA", "Bangun diperbesar dengan faktor skala 9. Luas awal 28 cm². Berapa luas hasil?", ["2268 cm²", "252 cm²", "2296 cm²", "2240 cm²"], "Luas berubah dengan kuadrat faktor skala: 28 × 9²."],
+      ["SMA", "Bangun diperbesar dengan faktor skala 10. Luas awal 30 cm². Berapa luas hasil?", ["3000 cm²", "300 cm²", "3030 cm²", "2970 cm²"], "Luas berubah dengan kuadrat faktor skala: 30 × 10²."],
+      ["SMA", "Bangun diperbesar dengan faktor skala 11. Luas awal 32 cm². Berapa luas hasil?", ["3872 cm²", "352 cm²", "3904 cm²", "3840 cm²"], "Luas berubah dengan kuadrat faktor skala: 32 × 11²."],
+      ["SMA", "Bangun diperbesar dengan faktor skala 12. Luas awal 34 cm². Berapa luas hasil?", ["4896 cm²", "408 cm²", "4930 cm²", "4862 cm²"], "Luas berubah dengan kuadrat faktor skala: 34 × 12²."],
+      ["SMA", "Kotak kubus dengan rusuk 3 cm diperbesar menjadi dua kali rusuk awal. Berapa volume baru?", ["216 cm³", "54 cm³", "108 cm³", "432 cm³"], "Volume = (6)³ = 216."],
+      ["SMA", "Kotak kubus dengan rusuk 4 cm diperbesar menjadi dua kali rusuk awal. Berapa volume baru?", ["512 cm³", "128 cm³", "256 cm³", "1024 cm³"], "Volume = (8)³ = 512."],
+      ["SMA", "Kotak kubus dengan rusuk 5 cm diperbesar menjadi dua kali rusuk awal. Berapa volume baru?", ["1000 cm³", "250 cm³", "500 cm³", "2000 cm³"], "Volume = (10)³ = 1000."],
+      ["SMA", "Kotak kubus dengan rusuk 6 cm diperbesar menjadi dua kali rusuk awal. Berapa volume baru?", ["1728 cm³", "432 cm³", "864 cm³", "3456 cm³"], "Volume = (12)³ = 1728."],
+      ["SMA", "Kotak kubus dengan rusuk 7 cm diperbesar menjadi dua kali rusuk awal. Berapa volume baru?", ["2744 cm³", "686 cm³", "1372 cm³", "5488 cm³"], "Volume = (14)³ = 2744."],
+      ["SMA", "Kotak kubus dengan rusuk 8 cm diperbesar menjadi dua kali rusuk awal. Berapa volume baru?", ["4096 cm³", "1024 cm³", "2048 cm³", "8192 cm³"], "Volume = (16)³ = 4096."]
+    ];
+
+    // =========================================================================
+    // STATE & DOM
+    // =========================================================================
+    const state = {
+      selectedLevel: "ALL",
+      selectedCount: "10",
+      soundOn: true,
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answered: false,
+      currentOptions: [],
+      history: [],
+      reviewFilter: "all"
+    };
+
+    const STORAGE_KEY = "literasi_numerasi_pengukuran_geometri_v1";
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio API untuk efek suara ringan offline
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: parsed.bestScore || 0,
+          gamesPlayed: parsed.gamesPlayed || 0,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : []
+        };
+      } catch {
+        return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+      }
+    }
+
+    function saveSessionStats(newScore, newlyMasteredIndices) {
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      if (newScore > stats.bestScore) stats.bestScore = newScore;
+      const set = new Set(stats.mastered);
+      newlyMasteredIndices.forEach((idx) => set.add(idx));
+      stats.mastered = Array.from(set);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+      renderStats();
+    }
+
+    function renderStats() {
+      const stats = loadStats();
+      $("bestScoreText").textContent = stats.bestScore;
+      $("masteredText").textContent = `${stats.mastered.length} / ${BANK_SOAL.length}`;
+      $("gamesPlayedText").textContent = stats.gamesPlayed;
+    }
+
+    function initBankInfo() {
+      const counts = { SD: 0, SMP: 0, SMA: 0 };
+      BANK_SOAL.forEach(([lvl]) => { if (counts[lvl] !== undefined) counts[lvl]++; });
+      const total = BANK_SOAL.length;
+
+      $("bankBadges").innerHTML = `
+        <span class="pill">📚 Total: ${total} Soal</span>
+        <span class="pill">🌱 SD: ${counts.SD}</span>
+        <span class="pill">🌿 SMP: ${counts.SMP}</span>
+        <span class="pill">🌳 SMA: ${counts.SMA}</span>
+      `;
+      $("cnt-ALL").textContent = `${total} soal campuran`;
+      $("cnt-SD").textContent = `${counts.SD} soal dasar`;
+      $("cnt-SMP").textContent = `${counts.SMP} soal menengah`;
+      $("cnt-SMA").textContent = `${counts.SMA} soal lanjutan`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      ["startScreen", "gameScreen", "resultScreen"].forEach((s) => {
+        $(s).classList.toggle("active", s === id);
+      });
+      $("homeBtn").style.display = id === "startScreen" ? "none" : "inline-block";
+    }
+
+    function startGame() {
+      const stats = loadStats();
+      const masteredSet = new Set([...stats.mastered,...MT.mastered().map(Number)]);
+
+      const filtered = BANK_SOAL
+        .map((q, origIdx) => ({ q, origIdx }))
+        .filter(({ q }) => state.selectedLevel === "ALL" || q[0] === state.selectedLevel);
+
+      // Prioritaskan soal yang belum pernah dikuasai siswa
+      const unmastered = shuffle(filtered.filter((item) => !masteredSet.has(item.origIdx)));
+      const alreadyMastered = shuffle(filtered.filter((item) => masteredSet.has(item.origIdx)));
+      const orderedPool = [...unmastered, ...alreadyMastered];
+
+      const limit = state.selectedCount === "MAX"
+        ? orderedPool.length
+        : Math.min(Number(state.selectedCount), orderedPool.length);
+
+      state.deck = orderedPool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen("gameScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const { q } = state.deck[state.index];
+      const [level, scenarioText, options] = q;
+      const total = state.deck.length;
+      state.answered = false;
+
+      $("hudProgress").textContent = `${state.index + 1} / ${total}`;
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${(state.index / total) * 100}%`;
+
+      const lvlTag = $("qLevelTag");
+      lvlTag.textContent = `Jenjang ${level}`;
+      lvlTag.className = `level-tag level-${level}`;
+
+      $("qNumber").textContent = `Soal #${state.index + 1}`;
+      $("qText").textContent = scenarioText;
+
+      // Acak posisi 4 opsi (index 0 pada data asli adalah jawaban benar)
+      state.currentOptions = shuffle(
+        options.map((text, idx) => ({ text, isCorrect: idx === 0 }))
+      );
+
+      const keys = ["A", "B", "C", "D"];
+      const grid = $("optionsGrid");
+      grid.innerHTML = state.currentOptions.map((opt, idx) => `
+        <button class="option-btn" data-idx="${idx}" type="button">
+          <span class="option-key">${keys[idx]}</span>
+          <span class="option-text">${opt.text}</span>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => submitAnswer(Number(btn.dataset.idx)));
+      });
+
+      $("feedbackBox").className = "feedback-box";
+      $("nextWrap").classList.remove("show");
+      $("nextBtn").textContent = state.index === total - 1
+        ? "Lihat Hasil Akhir 🏆"
+        : "Lanjut Soal Berikutnya ➜";
+    }
+
+    function submitAnswer(pickedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const { q, origIdx } = state.deck[state.index];
+      const [level, scenarioText, , explanation] = q;
+      const pickedOpt = state.currentOptions[pickedIdx];
+      const correctIdx = state.currentOptions.findIndex((o) => o.isCorrect);
+      const correctOpt = state.currentOptions[correctIdx];
+      const isRight = pickedOpt.isCorrect;
+
+      let gained = 0;
+      if (isRight) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = 10 + Math.min((state.streak - 1) * 2, 10);
+        state.score += gained;
+      } else {
+        state.streak = 0;
+      }
+
+      MT.record(String(origIdx),isRight,state.score);state.history.push({
+        origIdx,
+        level,
+        scenarioText,
+        userChoiceText: pickedOpt.text,
+        correctChoiceText: correctOpt.text,
+        explanation,
+        isRight
+      });
+
+      playTone(isRight);
+
+      const buttons = $("optionsGrid").querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === pickedIdx) {
+          btn.classList.add(isRight ? "picked-correct" : "picked-wrong");
+        } else if (!isRight && idx === correctIdx) {
+          btn.classList.add("reveal-right");
+        }
+      });
+
+      const keys = ["A", "B", "C", "D"];
+      const fb = $("feedbackBox");
+      fb.className = `feedback-box show ${isRight ? "correct" : "wrong"}`;
+      $("feedbackHeadline").textContent = isRight
+        ? `🎉 Tepat (${keys[pickedIdx]})! Pengukuran dan analisis geometrimu presisi.`
+        : `💡 Belum tepat! Jawaban benar adalah ${keys[correctIdx]} (${correctOpt.text}).`;
+      $("feedbackPoints").textContent = isRight ? `+${gained} poin` : "+0 poin";
+      $("feedbackDesc").textContent = explanation;
+
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextWrap").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.deck.length;
+      const wrong = total - state.correctCount;
+      const acc = Math.round((state.correctCount / total) * 100);
+      const newlyMastered = state.history.filter((h) => h.isRight).map((h) => h.origIdx);
+
+      saveSessionStats(state.score, newlyMastered);
+
+      let emoji = "🌱";
+      let title = "Perancang Spasial Pemula";
+      let sub = "Langkah awal yang baik! Pelajari ulasan perhitungan di bawah agar penalaran ukuran, bangun, dan ruangmu makin tajam.";
+      if (acc >= 90) {
+        emoji = "🏆";
+        title = "Arsitek Spasial & Ahli Pengukuran Andal";
+        sub = "Luar biasa! Kamu sangat presisi mengukur satuan, menghitung luas dan volume, serta memecahkan tantangan geometri nyata.";
+      } else if (acc >= 75) {
+        emoji = "📐";
+        title = "Ahli Tata Ruang & Geometri Cermat";
+        sub = "Hebat! Sebagian besar studi kasus pengukuran, bangunan, dan proyeksi spasial berhasil kamu selesaikan dengan akurat.";
+      } else if (acc >= 55) {
+        emoji = "🧭";
+        title = "Penalar Geometri Berkembang";
+        sub = "Cukup mantap! Terus berlatih agar seluruh 320 kasus pengukuran dan geometri kehidupan sehari-hari dapat kamu kuasai.";
+      }
+
+      $("rankEmoji").textContent = emoji;
+      $("rankTitle").textContent = title;
+      $("rankSub").textContent = sub;
+      $("resScore").textContent = state.score;
+      $("resAcc").textContent = `${acc}%`;
+      $("resRatio").textContent = `${state.correctCount} / ${wrong}`;
+      $("resBestStreak").textContent = `🔥 ${state.bestStreak}`;
+
+      state.reviewFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderReview();
+      showScreen("resultScreen");
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isRight)
+        : state.history;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="review-item ok"><div class="review-q">🎯 Sempurna! Tidak ada jawaban keliru pada sesi ini.</div></div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => `
+        <div class="review-item ${item.isRight ? "ok" : "bad"}">
+          <div class="review-q">${idx + 1}. [${item.level}] ${item.scenarioText}</div>
+          <div class="review-meta">
+            ${item.isRight
+              ? `✅ <strong>Jawabanmu (Benar):</strong> ${item.correctChoiceText}`
+              : `❌ <strong>Jawabanmu:</strong> ${item.userChoiceText}<br/>✅ <strong>Jawaban Benar:</strong> ${item.correctChoiceText}`
+            }
+          </div>
+          <div class="review-exp">💡 ${item.explanation}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("#levelOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.querySelectorAll("#countOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = btn.dataset.count;
+      });
+    });
+
+    $("startBtn").addEventListener("click", startGame);
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("replayBtn").addEventListener("click", startGame);
+    $("backMenuBtn").addEventListener("click", () => showScreen("startScreen"));
+    $("homeBtn").addEventListener("click", () => showScreen("startScreen"));
+
+    $("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggle").textContent = state.soundOn ? "🔊 Suara" : "🔇 Bisukan";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("gameScreen").classList.contains("active")) return;
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        if (key === "1" || key === "a") submitAnswer(0);
+        if (key === "2" || key === "b") submitAnswer(1);
+        if (key === "3" || key === "c") submitAnswer(2);
+        if (key === "4" || key === "d") submitAnswer(3);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    initBankInfo();
+    renderStats();
+  
+const MT = (()=>{
+ const key='sln.mastery.v1.23'; let data={items:{},attempts:0,correct:0,best:0},available=true;
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&x.items)data=x;}catch(e){available=false;}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch(e){available=false;}};
+ const id=(l,x)=>l+':'+BANK[l].indexOf(x);
+ const wordId=(l,x)=>l+':'+BANK[l].findIndex(y=>y.w===x.w&&y.h===x.h);
+ const known=()=>(()=>{try{return (loadStats().mastered||[]).map(String)}catch(e){return []}})();
+ const levels=()=>[...new Set(BANK_SOAL.map(q=>q[0]))].map(l=>({name:({SD1:'SD 1–3',SD2:'SD 4–6',SMA:'SMA/SMK'})[l]||l,ids:BANK_SOAL.flatMap((q,i)=>q[0]===l?[String(i)]:[])}));
+ const ids=()=>levels().flatMap(x=>x.ids);
+ const mastered=()=>[...new Set([...known(),...Object.keys(data.items).filter(k=>data.items[k].ok)])].filter(k=>ids().includes(k));
+ const prioritize=(arr,keyFn)=>{const m=new Set(mastered());return arr.slice().sort((a,b)=>Number(m.has(keyFn(a)))-Number(m.has(keyFn(b))));};
+ function render(){const el=document.getElementById('sln-mastery-panel');if(!el)return;const all=ids(),m=new Set(mastered()),done=new Set([...m,...Object.keys(data.items)]);let count=all.filter(k=>done.has(k)).length;const pct=all.length?Math.round(m.size/all.length*100):0;el.querySelector('[data-metrics]').textContent=`Dikerjakan ${count}/${all.length} · Dikuasai ${m.size} (${pct}%) · Akurasi ${data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—'} · Rekor baru ${data.best}`;el.querySelector('progress').max=all.length||1;el.querySelector('progress').value=m.size;el.querySelector('[data-levels]').textContent=levels().map(l=>l.name+': '+l.ids.filter(k=>m.has(k)).length+'/'+l.ids.length).join(' · ');el.querySelector('[data-storage]').textContent=available?'Progres lokal; akurasi dihitung sejak pembaruan.':'Penyimpanan lokal tidak tersedia; progres hanya sementara.';}
+ function record(k,ok,score,skip=false){if(!ids().includes(k))return;const x=data.items[k]||{ok:false};x.ok=x.ok||!!ok;data.items[k]=x;if(!skip){data.attempts++;if(ok)data.correct++;}data.best=Math.max(data.best,Number(score)||0);save();render();}
+ const panel=document.createElement('section');panel.id='sln-mastery-panel';panel.setAttribute('aria-label','Progres pembelajaran');panel.innerHTML='<strong>Progres pembelajaran</strong><p data-metrics></p><progress value="0" max="1" aria-label="Penguasaan soal"></progress><p data-levels></p><small data-storage></small>';const host=document.querySelector('.app')||document.querySelector('main')||document.body;host.append(panel);queueMicrotask(render);
+ return {id,wordId,record,prioritize,mastered};
+})();
+</script>
+</body>
+</html>

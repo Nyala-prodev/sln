@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data &amp; Peluang — Literasi Numerasi &amp; Statistika (320 Soal)</title>
+  <style>
+    :root {
+      --bg-1: #dbeafe;
+      --bg-2: #f8fafc;
+      --bg-3: #e0e7ff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #bfdbfe;
+      --accent: #0284c7;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(29, 78, 216, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(29, 78, 216, 0.18);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* START SCREEN */
+    .hero-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.24rem;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .bank-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 0 9px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .choice-card strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .best-bar {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .best-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #eff6ff;
+    }
+
+    /* GAME SCREEN */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hud-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .hud-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hud-item strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .level-SD { background: #dcfce7; color: #166534; }
+    .level-SMP { background: #dbeafe; color: #1e40af; }
+    .level-SMA { background: #fef3c7; color: #92400e; }
+
+    .q-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .scenario-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      background: #dbeafe;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.07rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.56;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .q-prompt {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* OPTIONS GRID */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 13px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(29, 78, 216, 0.12);
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .option-btn:hover:not(:disabled) .option-key {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.56;
+      transform: none;
+    }
+
+    .option-btn.picked-correct {
+      opacity: 1 !important;
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .option-btn.picked-correct .option-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .option-btn.picked-wrong {
+      opacity: 1 !important;
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    .option-btn.picked-wrong .option-key {
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    .option-btn.reveal-right {
+      opacity: 0.98 !important;
+      border-color: var(--ok);
+      border-style: dashed;
+      background: var(--ok-bg);
+    }
+
+    .option-btn.reveal-right .option-key {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-desc {
+      font-size: 0.93rem;
+      line-height: 1.52;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* RESULT SCREEN */
+    .result-hero {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rank-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .rank-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .result-actions .primary-btn {
+      margin-top: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-header h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left-color: var(--ok); }
+    .review-item.bad { border-left-color: var(--bad); }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 620px) {
+      .hud, .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .q-text {
+        font-size: 1.01rem;
+      }
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* SLN Design System v1 — standalone visual layer */
+:root{--sln-accent:#245eaa;--sln-dark:#194479;--sln-soft:#e1edff;--sln-bg:#f5f9ff;--sln-ink:#17243b;--sln-muted:#526178;--sln-line:#d9e2ef;--sln-shadow:0 5px 0 #dfe6ef,0 12px 28px #20304a0c;--primary:var(--sln-accent);--primary-dark:var(--sln-dark);--primary-light:var(--sln-soft);--primary-soft:var(--sln-soft);--text:var(--sln-ink);--text-muted:var(--sln-muted);--radius:20px;--border:var(--sln-line)}
+body{background:linear-gradient(145deg,var(--sln-soft),var(--sln-bg) 45%,#fff);color:var(--sln-ink);font-family:Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;min-width:0}
+button,input,select{font-family:inherit} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sln-accent);outline-offset:3px} button{touch-action:manipulation} 
+body{padding:20px 12px 36px}.app{max-width:880px;border:1px solid var(--sln-line);border-radius:20px;box-shadow:var(--sln-shadow)}.topbar{background:linear-gradient(125deg,var(--sln-dark),var(--sln-accent));padding:16px 20px}.brand h1{font-size:1.15rem;line-height:1.3}.brand-icon{border:1px solid #ffffff55;border-radius:12px}.brand p{font-size:.8rem}.screen{padding:22px}.hero-box{background:linear-gradient(125deg,var(--sln-soft),var(--sln-bg));border:1px solid var(--sln-line);border-radius:18px;position:relative;overflow:hidden}.hero-box h2{color:var(--sln-dark);font-size:1.4rem}.hero-box p{color:var(--sln-muted)}.pill{border-color:var(--sln-line);color:var(--sln-dark)}.choice-card{border-color:var(--sln-line);border-radius:14px;min-height:58px}.choice-card.selected{background:var(--sln-soft);border-color:var(--sln-accent);box-shadow:0 0 0 2px var(--sln-soft)}.primary-btn{background:var(--sln-accent);box-shadow:0 4px 0 var(--sln-dark);border-radius:14px;min-height:48px}.secondary-btn{border-color:var(--sln-line);min-height:44px}.hud-item,.stat-card,.best-bar{border-color:var(--sln-line);border-radius:14px;background:var(--sln-bg)}.progress-fill{background:var(--sln-accent)}.progress-wrap{background:var(--sln-soft)}.question-card{border-color:var(--sln-line);border-radius:18px;background:var(--sln-bg)}.q-text{color:var(--sln-ink);overflow-wrap:anywhere}.scenario-label,.feed-label,.topic-tag,.clue-label,.domino-label{background:var(--sln-soft);color:var(--sln-dark)}.option-btn,.decision-btn,.phenomenon-btn,.impact-btn,.verdict-btn{min-height:48px;border-radius:14px}.option-btn:not(:disabled),.decision-btn:not(:disabled),.phenomenon-btn:not(:disabled),.impact-btn:not(:disabled),.verdict-btn:not(:disabled){border-color:var(--sln-line)}.result-hero{border-radius:18px}.icon-btn{min-height:40px}.sln-emblem{width:80px;height:80px;float:right;margin:0 0 10px 12px;filter:drop-shadow(0 3px 0 #24304b15)}@media(max-width:550px){body{padding:10px 8px 24px}.screen{padding:15px}.topbar{padding:12px}.hero-box h2{font-size:1.15rem}.sln-emblem{width:58px;height:58px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-item{min-width:0}.options-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-card{min-width:0}.brand h1{font-size:1rem}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>#sln-mastery-panel{margin:16px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#17243b;font:14px/1.5 system-ui,sans-serif}#sln-mastery-panel p{margin:6px 0}#sln-mastery-panel progress{width:100%;height:12px;accent-color:var(--primary,#3356bd)}#sln-mastery-panel small{color:#475569}</style></head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📊</div>
+        <div>
+          <h1>Data &amp; Peluang</h1>
+          <p>SLN Mini Games · Literasi Numerasi • Analisis Grafik, Statistika &amp; Probabilitas</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" type="button" title="Suara">🔊 Suara</button>
+        <button id="homeBtn" class="icon-btn" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box"><svg class="sln-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="7" y="7" width="86" height="86" rx="24" fill="#245eaa"/><circle cx="81" cy="19" r="5" fill="#ffe18a"/><path d="M26 24v51h51" fill="none" stroke="white" stroke-width="5"/><g fill="#ffe18a"><rect x="35" y="51" width="10" height="18" rx="2"/><rect x="50" y="37" width="10" height="32" rx="2"/><rect x="65" y="25" width="10" height="44" rx="2"/></g></svg>
+        <h2>Baca Data Secara Kritis, Hitung Peluang Secara Cermat!</h2>
+        <p>Dari menafsirkan piktogram, diagram batang, dan diagram lingkaran, menghitung mean–median–modus dan simpangan baku, hingga menganalisis peluang kejadian dan bias survei—pecahkan <strong>320 tantangan data &amp; peluang</strong>!</p>
+        <div class="bank-badges" id="bankBadges"></div>
+      </div>
+
+      <div class="section-label">1. Pilih Jenjang</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="choice-card selected" data-level="ALL" type="button">
+          <strong>🌐 Semua Jenjang</strong>
+          <span id="cnt-ALL">320 soal campuran</span>
+        </button>
+        <button class="choice-card" data-level="SD" type="button">
+          <strong>🌱 SD</strong>
+          <span id="cnt-SD">107 soal dasar</span>
+        </button>
+        <button class="choice-card" data-level="SMP" type="button">
+          <strong>🌿 SMP</strong>
+          <span id="cnt-SMP">107 soal menengah</span>
+        </button>
+        <button class="choice-card" data-level="SMA" type="button">
+          <strong>🌳 SMA</strong>
+          <span id="cnt-SMA">106 soal lanjutan</span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Pilih Jumlah Soal per Sesi</div>
+      <div class="option-grid" id="countOptions">
+        <button class="choice-card selected" data-count="10" type="button">
+          <strong>⚡ 10 Soal</strong>
+          <span>Main cepat (~4 menit)</span>
+        </button>
+        <button class="choice-card" data-count="20" type="button">
+          <strong>🎯 20 Soal</strong>
+          <span>Latihan standar</span>
+        </button>
+        <button class="choice-card" data-count="35" type="button">
+          <strong>🔥 35 Soal</strong>
+          <span>Tantangan penuh</span>
+        </button>
+        <button class="choice-card" data-count="MAX" type="button">
+          <strong>🏆 Semua Tersedia</strong>
+          <span>Mode maraton</span>
+        </button>
+      </div>
+
+      <div class="best-bar">
+        <span>🏅 Skor Tertinggi: <strong id="bestScoreText">0</strong></span>
+        <span>✅ Dikuasai: <strong id="masteredText">0 / 320</strong></span>
+        <span>📊 Sesi Selesai: <strong id="gamesPlayedText">0</strong></span>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">📊 Mulai Misi Data &amp; Peluang</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <small>Progres</small>
+          <strong id="hudProgress">1 / 10</strong>
+        </div>
+        <div class="hud-item">
+          <small>Skor</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Streak</small>
+          <strong id="hudStreak">🔥 0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Benar</small>
+          <strong id="hudCorrect">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span id="qLevelTag" class="level-tag level-SD">Jenjang SD</span>
+          <span id="qNumber" class="q-number">Soal #1</span>
+        </div>
+        <div class="scenario-label">📈 Studi Kasus Data, Grafik &amp; Peluang:</div>
+        <div id="qText" class="q-text">Memuat data dan grafik...</div>
+        <div class="q-prompt">⬇️ Pilih analisis atau hasil perhitungan paling tepat di bawah ini:</div>
+      </div>
+
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+        <div class="feedback-title">
+          <span id="feedbackHeadline"></span>
+          <span id="feedbackPoints"></span>
+        </div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="primary-btn" type="button">Lanjut Soal Berikutnya ➜</button>
+      </div>
+
+      <div class="shortcut-hint">Pintasan keyboard: <strong>1–4 / A–D</strong> = Pilih Jawaban • <strong>Enter / Spasi</strong> = Lanjut</div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankEmoji" class="rank-emoji">📊</div>
+        <div id="rankTitle" class="rank-title">Analis Data &amp; Ahli Peluang Andal</div>
+        <div id="rankSub" class="rank-sub">Luar biasa! Kamu mampu membaca grafik secara teliti, menghitung ukuran statistika, dan menalar peluang dengan akurat.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <small>Skor Akhir</small>
+          <strong id="resScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Akurasi</small>
+          <strong id="resAcc">0%</strong>
+        </div>
+        <div class="stat-card">
+          <small>Benar / Salah</small>
+          <strong id="resRatio">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Streak Terbaik</small>
+          <strong id="resBestStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="replayBtn" class="primary-btn" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <button id="backMenuBtn" class="secondary-btn" type="button">⚙️ Ganti Pengaturan</button>
+      </div>
+
+      <div class="review-header">
+        <h3>📝 Ulasan Analisis Data &amp; Langkah Penyelesaian</h3>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Salah Saja</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL LENGKAP: 320 SOAL DATA, GRAFIK & PELUANG
+    // (107 SD + 107 SMP + 106 SMA)
+    // Format: [jenjang, situasiDataPeluang, [jawabanBenar, pengecoh1, pengecoh2, pengecoh3], pembahasan]
+    // Catatan: Opsi ke-0 selalu jawaban benar; saat ditampilkan urutannya diacak otomatis.
+    // =========================================================================
+    const BANK_SOAL = [
+      // ==================== SD: 50 SOAL ====================
+      ["SD", "Tabel peminjaman buku perpustakaan minggu ini mencatat: Senin 24 buku, Selasa 18 buku, Rabu 31 buku, Kamis 22 buku, dan Jumat 35 buku. Berapa selisih peminjaman pada hari paling ramai dan hari paling sepi?", [
+        "17 buku",
+        "13 buku",
+        "11 buku",
+        "19 buku"
+      ], "Hari paling ramai adalah Jumat (35 buku) dan paling sepi adalah Selasa (18 buku). Selisih = 35 − 18 = 17 buku."],
+      ["SD", "Pada piktogram hasil panen kebun sekolah, 1 gambar keranjang mewakili 5 kg buah. Jika baris Mangga memiliki 6 gambar keranjang dan baris Jeruk memiliki 4 gambar keranjang, berapa total berat panen kedua buah tersebut?", [
+        "50 kg",
+        "10 kg",
+        "30 kg",
+        "45 kg"
+      ], "Total gambar = 6 + 4 = 10 keranjang. Karena 1 keranjang = 5 kg, total berat panen = 10 × 5 kg = 50 kg."],
+      ["SD", "Diagram batang pengunjung kantin sehat mencatat: Senin 45 siswa, Selasa 50 siswa, Rabu 40 siswa, Kamis 55 siswa, dan Jumat 60 siswa. Berapa jumlah seluruh pengunjung kantin selama 5 hari tersebut?", [
+        "250 siswa",
+        "240 siswa",
+        "260 siswa",
+        "235 siswa"
+      ], "Jumlah pengunjung = 45 + 50 + 40 + 55 + 60 = 250 siswa."],
+      ["SD", "Hasil survei warna tas kesukaan 12 siswa kelas 4 adalah: Merah, Biru, Hijau, Biru, Kuning, Biru, Merah, Biru, Hijau, Biru, Kuning, Merah. Warna apakah yang menjadi modus (paling sering muncul) dari data tersebut?", [
+        "Biru (muncul 5 kali)",
+        "Merah (muncul 4 kali)",
+        "Hijau (muncul 3 kali)",
+        "Kuning (muncul 3 kali)"
+      ], "Frekuensi masing-masing: Biru = 5, Merah = 3, Hijau = 2, Kuning = 2. Jadi modusnya adalah Biru."],
+      ["SD", "Nilai ulangan Matematika Rani dalam 4 kali pertemuan adalah 80, 85, 90, dan 85. Berapa nilai rata-rata (mean) ulangan Rani?", [
+        "85",
+        "84",
+        "86",
+        "82,5"
+      ], "Rata-rata = (80 + 85 + 90 + 85) ÷ 4 = 340 ÷ 4 = 85."],
+      ["SD", "Dalam skala peluang kejadian sehari-hari, pernyataan 'Matahari terbit dari sebelah timur pada pagi hari' termasuk kejadian yang...", [
+        "Pasti terjadi",
+        "Mungkin terjadi",
+        "Mustahil terjadi",
+        "Jarang terjadi"
+      ], "Rotasi Bumi dari barat ke timur menyebabkan matahari selalu terbit di timur setiap pagi, sehingga peluangnya pasti terjadi."],
+      ["SD", "Sebuah dadu bersisi enam standar bernomor 1, 2, 3, 4, 5, dan 6 dilempar satu kali. Bagaimana peluang munculnya mata dadu angka 7?", [
+        "Mustahil terjadi (peluang 0)",
+        "Pasti terjadi",
+        "Sama besar kemungkinannya dengan angka 6",
+        "Sangat mungkin terjadi"
+      ], "Pada dadu bersisi enam standar hanya terdapat angka 1 sampai 6, sehingga muncul angka 7 adalah mustahil."],
+      ["SD", "Diagram garis suhu udara di halaman sekolah mencatat: pukul 06.00 = 22°C, pukul 08.00 = 25°C, pukul 10.00 = 29°C, pukul 12.00 = 32°C, pukul 14.00 = 31°C. Pada rentang waktu manakah terjadi kenaikan suhu paling besar?", [
+        "Pukul 08.00 sampai 10.00 (naik 4°C)",
+        "Pukul 06.00 sampai 08.00 (naik 3°C)",
+        "Pukul 10.00 sampai 12.00 (naik 3°C)",
+        "Pukul 12.00 sampai 14.00 (turun 1°C)"
+      ], "Kenaikan pukul 06.00–08.00 = 3°C; pukul 08.00–10.00 = 4°C; pukul 10.00–12.00 = 3°C. Kenaikan terbesar terjadi pukul 08.00–10.00."],
+      ["SD", "Diagram lingkaran hobi olahraga 40 siswa menunjukkan: 50% menyukai sepak bola, 25% menyukai bulu tangkis, dan sisanya menyukai renang. Berapa banyak siswa yang menyukai renang?", [
+        "10 siswa",
+        "20 siswa",
+        "15 siswa",
+        "25 siswa"
+      ], "Persentase renang = 100% − 50% − 25% = 25%. Banyak siswa = 25% × 40 = 10 siswa."],
+      ["SD", "Tabel penjualan es krim rasa buah mencatat: Stroberi 38 cup, Cokelat 54 cup, Vanila 41 cup, dan Mangga 29 cup. Berapa selisih penjualan rasa Cokelat dan rasa Mangga?", [
+        "25 cup",
+        "16 cup",
+        "23 cup",
+        "13 cup"
+      ], "Selisih = 54 − 29 = 25 cup."],
+      ["SD", "Pada piktogram kendaraan di tempat parkir sekolah, 1 gambar ikon mewakili 4 sepeda motor. Jika pada baris parkir guru terdapat 3 gambar penuh dan 1 gambar setengah ikon, berapa banyak sepeda motor di sana?", [
+        "14 sepeda motor",
+        "12 sepeda motor",
+        "16 sepeda motor",
+        "13 sepeda motor"
+      ], "3 ikon penuh = 3 × 4 = 12 motor, ditambah setengah ikon = ½ × 4 = 2 motor. Total = 14 sepeda motor."],
+      ["SD", "Tinggi badan 5 anggota regu pramuka (dalam cm) adalah 142, 138, 145, 140, dan 147. Jika data diurutkan dari terpendek ke tertinggi, berapakah nilai tengah (median) tinggi badan mereka?", [
+        "142 cm",
+        "145 cm",
+        "140 cm",
+        "143 cm"
+      ], "Urutan data: 138, 140, 142, 145, 147. Nilai yang berada tepat di posisi ke-3 (tengah) adalah 142 cm."],
+      ["SD", "Di dalam kantong kain tertutup terdapat 7 kelereng merah dan 3 kelereng biru yang sama ukurannya. Jika Dika mengambil 1 kelereng tanpa melihat, warna apa yang lebih mungkin terambil?", [
+        "Kelereng merah, karena jumlahnya lebih banyak daripada kelereng biru.",
+        "Kelereng biru, karena jumlahnya lebih sedikit.",
+        "Keduanya sama persis kemungkinannya.",
+        "Kelereng kuning, karena warnanya cerah."
+      ], "Karena 7 kelereng merah lebih banyak dibanding 3 kelereng biru, peluang terambil merah lebih besar."],
+      ["SD", "Tabel jadwal perjalanan bus kota menunjukkan bus berangkat dari Terminal A pukul 07.15 dan tiba di Halte Perpustakaan pukul 07.50. Berapa menit lama perjalanan bus tersebut?", [
+        "35 menit",
+        "45 menit",
+        "25 menit",
+        "30 menit"
+      ], "Dari 07.15 ke 07.50 selisih waktunya adalah 50 − 15 = 35 menit."],
+      ["SD", "Sinta membaca buku cerita selama 5 hari berturut-turut dengan jumlah halaman: 12, 15, 10, 13, dan 15 halaman. Berapa rata-rata banyak halaman yang dibaca Sinta setiap hari?", [
+        "13 halaman",
+        "15 halaman",
+        "12 halaman",
+        "14 halaman"
+      ], "Total halaman = 12 + 15 + 10 + 13 + 15 = 65 halaman. Rata-rata = 65 ÷ 5 = 13 halaman."],
+      ["SD", "Diagram batang pengumpulan botol plastik daur ulang mencatat: Kelas 4A = 28 kg, Kelas 4B = 34 kg, Kelas 5A = 31 kg, dan Kelas 5B = 39 kg. Kelas mana saja yang berhasil melampaui target 32 kg?", [
+        "Kelas 4B dan Kelas 5B",
+        "Kelas 4A dan Kelas 5A",
+        "Hanya Kelas 5B",
+        "Semua kelas melampaui target"
+      ], "Yang nilainya lebih dari 32 kg adalah Kelas 4B (34 kg) dan Kelas 5B (39 kg)."],
+      ["SD", "Pernyataan 'Besok sore akan turun hujan di kota kita' pada bulan puncak musim hujan termasuk kejadian yang...", [
+        "Mungkin terjadi",
+        "Mustahil terjadi",
+        "Pasti 100% terjadi setiap detik",
+        "Tidak dapat diamati"
+      ], "Cuaca hujan pada musim hujan memiliki kemungkinan besar terjadi, namun tidak mutlak pasti setiap hari."],
+      ["SD", "Data berat badan (dalam kg) 6 siswa adalah: 32, 35, 30, 38, 34, dan 31. Berapa selisih berat badan tertinggi dan terendah (jangkauan) dari kelompok siswa tersebut?", [
+        "8 kg",
+        "6 kg",
+        "7 kg",
+        "9 kg"
+      ], "Berat tertinggi = 38 kg, berat terendah = 30 kg. Selisih (jangkauan) = 38 − 30 = 8 kg."],
+      ["SD", "Pada piktogram penghijauan kota, 1 gambar pohon mewakili 10 bibit pohon. Desa Sukamaju menanam 70 bibit pohon, sedangkan Desa Mekarsari menanam 50 bibit pohon. Berapa selisih gambar pohon kedua desa pada piktogram?", [
+        "2 gambar pohon",
+        "20 gambar pohon",
+        "7 gambar pohon",
+        "5 gambar pohon"
+      ], "Sukamaju = 70 ÷ 10 = 7 gambar; Mekarsari = 50 ÷ 10 = 5 gambar. Selisihnya = 7 − 5 = 2 gambar pohon."],
+      ["SD", "Tabel penjualan roti koperasi sekolah mencatat: Senin 42 buah, Selasa 36 buah, Rabu 48 buah, dan Kamis 39 buah. Urutan hari dari penjualan paling sedikit ke paling banyak adalah...", [
+        "Selasa, Kamis, Senin, Rabu",
+        "Rabu, Senin, Kamis, Selasa",
+        "Selasa, Senin, Kamis, Rabu",
+        "Kamis, Selasa, Senin, Rabu"
+      ], "Urutan nilai dari terkecil: 36 (Selasa), 39 (Kamis), 42 (Senin), 48 (Rabu)."],
+      ["SD", "Diagram lingkaran kegiatan ekstrakurikuler 36 siswa menunjukkan seperempat (¼) lingkaran adalah klub Sains. Berapa banyak siswa yang mengikuti klub Sains?", [
+        "9 siswa",
+        "12 siswa",
+        "18 siswa",
+        "6 siswa"
+      ], "Banyak siswa = ¼ × 36 = 9 siswa."],
+      ["SD", "Budi menabung setiap minggu selama 4 minggu dengan jumlah Rp12.000, Rp15.000, Rp10.000, dan Rp11.000. Berapa rata-rata tabungan mingguan Budi?", [
+        "Rp12.000",
+        "Rp11.500",
+        "Rp12.500",
+        "Rp13.000"
+      ], "Total = 12.000 + 15.000 + 10.000 + 11.000 = Rp48.000. Rata-rata = Rp48.000 ÷ 4 = Rp12.000."],
+      ["SD", "Sebuah kotak berisi 1 bola kuning, 5 bola hijau, dan 4 bola biru. Jika diambil 1 bola secara acak tanpa melihat, warna bola mana yang paling kecil kemungkinannya terambil?", [
+        "Bola kuning",
+        "Bola hijau",
+        "Bola biru",
+        "Semua warna sama kemungkinannya"
+      ], "Bola kuning hanya berjumlah 1 dari 10 bola sehingga paling kecil kemungkinannya terambil."],
+      ["SD", "Grafik batang ganda peserta lomba melukis menunjukkan: Kelas 4 diikuti 14 siswa laki-laki dan 16 siswa perempuan, sedangkan Kelas 5 diikuti 12 siswa laki-laki dan 18 siswa perempuan. Berapa total peserta perempuan dari kedua kelas?", [
+        "34 siswa perempuan",
+        "26 siswa perempuan",
+        "30 siswa perempuan",
+        "60 siswa perempuan"
+      ], "Total peserta perempuan = 16 + 18 = 34 siswa perempuan."],
+      ["SD", "Tabel pengunjung museum akhir pekan mencatat 145 pengunjung pada hari Sabtu dan 185 pengunjung pada hari Minggu. Berapa total pengunjung museum selama akhir pekan tersebut?", [
+        "330 pengunjung",
+        "320 pengunjung",
+        "340 pengunjung",
+        "40 pengunjung"
+      ], "Total pengunjung = 145 + 185 = 330 pengunjung."],
+      ["SD", "Ukuran sepatu 10 siswa kelas 5 adalah: 35, 36, 37, 36, 38, 36, 35, 37, 36, 39. Ukuran sepatu manakah yang menjadi modus?", [
+        "Ukuran 36 (muncul 4 kali)",
+        "Ukuran 35 (muncul 3 kali)",
+        "Ukuran 37 (muncul 3 kali)",
+        "Ukuran 39 (muncul 1 kali)"
+      ], "Frekuensi: 36 muncul 4 kali, 35 muncul 2 kali, 37 muncul 2 kali, 38 muncul 1 kali, 39 muncul 1 kali. Modus = 36."],
+      ["SD", "Manakah di antara peristiwa berikut yang tergolong MUSTAHIL terjadi?", [
+        "Seekor kucing bertelur dan menetas menjadi anak ayam.",
+        "Turun hujan deras pada siang hari.",
+        "Mendapat angka 6 saat melempar dadu sekali.",
+        "Menemukan uang koin di dalam tas sekolah."
+      ], "Secara biologis kucing adalah mamalia melahirkan dan tidak mungkin menetas menjadi ayam, sehingga mustahil."],
+      ["SD", "Diagram garis pertumbuhan tinggi tanaman kacang hijau mencatat: Hari 1 = 2 cm, Hari 2 = 4 cm, Hari 3 = 7 cm, Hari 4 = 11 cm, Hari 5 = 16 cm. Berapa sentimeter pertambahan tinggi tanaman dari Hari 2 ke Hari 5?", [
+        "12 cm",
+        "14 cm",
+        "9 cm",
+        "16 cm"
+      ], "Pertambahan tinggi = Tinggi Hari 5 − Tinggi Hari 2 = 16 cm − 4 cm = 12 cm."],
+      ["SD", "Dalam 3 hari berturut-turut, Ayah berlari pagi sejauh 2 km, 4 km, dan 3 km. Berapa kilometer jarak rata-rata lari pagi Ayah setiap hari?", [
+        "3 km",
+        "4 km",
+        "2,5 km",
+        "3,5 km"
+      ], "Rata-rata = (2 + 4 + 3) ÷ 3 = 9 ÷ 3 = 3 km."],
+      ["SD", "Piktogram panen telur peternakan Pak Hasan menggunakan 1 gambar telur untuk mewakili 12 butir telur. Jika pada hari Senin tercatat 5 gambar telur, berapa butir telur yang dipanen?", [
+        "60 butir telur",
+        "50 butir telur",
+        "72 butir telur",
+        "17 butir telur"
+      ], "Banyak telur = 5 × 12 butir = 60 butir telur."],
+      ["SD", "Tabel nilai kuis IPA kelas 5: Nilai 60 (3 siswa), Nilai 70 (5 siswa), Nilai 80 (9 siswa), Nilai 90 (6 siswa), Nilai 100 (2 siswa). Jika KKM adalah 75, berapa banyak siswa yang nilainya di atas KKM?", [
+        "17 siswa",
+        "8 siswa",
+        "22 siswa",
+        "9 siswa"
+      ], "Nilai di atas 75 adalah nilai 80, 90, dan 100. Banyak siswa = 9 + 6 + 2 = 17 siswa."],
+      ["SD", "Pada pelemparan satu keping uang logam yang seimbang (sisi Angka dan sisi Gambar), bagaimana peluang munculnya sisi Gambar dibandingkan sisi Angka?", [
+        "Sama besar kemungkinannya (50% banding 50%)",
+        "Sisi Gambar jauh lebih pasti muncul daripada sisi Angka",
+        "Sisi Angka mustahil muncul",
+        "Sisi Gambar tiga kali lebih sering muncul"
+      ], "Koin seimbang memiliki 2 sisi yang identik peluangnya sehingga peluang Angka dan Gambar sama besar."],
+      ["SD", "Diagram batang curah hujan di suatu daerah menunjukkan: Januari 320 mm, Februari 290 mm, Juli 45 mm, Agustus 30 mm. Bulan manakah yang paling kering berdasarkan grafik tersebut?", [
+        "Agustus (30 mm)",
+        "Juli (45 mm)",
+        "Februari (290 mm)",
+        "Januari (320 mm)"
+      ], "Bulan paling kering ditunjukkan oleh batang terendah, yaitu Agustus sebesar 30 mm."],
+      ["SD", "Nilai dua kali ulangan Bahasa Indonesia Dika adalah 75 dan 80. Berapa nilai ulangan ketiga yang harus diraih Dika agar rata-rata ketiga ulangannya tepat 80?", [
+        "85",
+        "80",
+        "90",
+        "75"
+      ], "Jumlah nilai untuk rata-rata 80 dari 3 ulangan = 3 × 80 = 240. Nilai ketiga = 240 − (75 + 80) = 85."],
+      ["SD", "Diagram lingkaran cara siswa berangkat ke sekolah menunjukkan: 50% berjalan kaki, 25% bersepeda, dan sisanya diantar orang tua. Berapa persen siswa yang diantar orang tua?", [
+        "25%",
+        "50%",
+        "15%",
+        "35%"
+      ], "Satu lingkaran penuh = 100%. Persentase diantar = 100% − 50% − 25% = 25%."],
+      ["SD", "Tabel pengunjung perpustakaan keliling mencatat 64 anak pada hari Senin dan 49 anak pada hari Jumat. Berapa selisih pengunjung kedua hari tersebut?", [
+        "15 anak",
+        "13 anak",
+        "25 anak",
+        "17 anak"
+      ], "Selisih = 64 − 49 = 15 anak."],
+      ["SD", "Hasil pelemparan sebuah dadu sebanyak 10 kali tercatat sebagai berikut: 2, 5, 3, 5, 1, 6, 5, 4, 2, 5. Mata dadu manakah yang paling sering muncul?", [
+        "Mata dadu 5 (muncul 4 kali)",
+        "Mata dadu 2 (muncul 3 kali)",
+        "Mata dadu 6 (muncul 2 kali)",
+        "Mata dadu 3 (muncul 2 kali)"
+      ], "Mata dadu 5 muncul sebanyak 4 kali, lebih banyak daripada mata dadu lainnya."],
+      ["SD", "Tabel survei buah favorit siswa kelas 4 mencatat: Apel (8 siswa), Pisang (11 siswa), Jeruk (7 siswa), dan Mangga (10 siswa). Berapa jumlah seluruh siswa yang mengikuti survei?", [
+        "36 siswa",
+        "34 siswa",
+        "38 siswa",
+        "35 siswa"
+      ], "Jumlah responden = 8 + 11 + 7 + 10 = 36 siswa."],
+      ["SD", "Pada piktogram bank sampah, 1 simbol botol mewakili 20 botol plastik. Jika terkumpul 180 botol plastik, berapa banyak simbol botol yang harus digambar pada piktogram?", [
+        "9 simbol botol",
+        "8 simbol botol",
+        "10 simbol botol",
+        "18 simbol botol"
+      ], "Banyak simbol = 180 ÷ 20 = 9 simbol botol."],
+      ["SD", "Di dalam stoples bening hanya berisi 15 permen rasa stroberi tanpa ada rasa lain. Jika Nisa mengambil 1 permen dari stoples itu, kejadian terambilnya permen rasa stroberi adalah...", [
+        "Pasti terjadi",
+        "Mustahil terjadi",
+        "Kecil kemungkinannya terjadi",
+        "Tidak dapat ditentukan"
+      ], "Karena seluruh isi stoples adalah permen stroberi, pengambilan 1 permen pasti menghasilkan rasa stroberi."],
+      ["SD", "Diagram garis jumlah pengunjung taman kota mencatat: pukul 07.00 = 40 orang, pukul 09.00 = 85 orang, pukul 12.00 = 30 orang, pukul 16.00 = 110 orang. Pukul berapakah taman kota paling ramai dikunjungi?", [
+        "Pukul 16.00 (110 orang)",
+        "Pukul 09.00 (85 orang)",
+        "Pukul 07.00 (40 orang)",
+        "Pukul 12.00 (30 orang)"
+      ], "Titik tertinggi pada diagram garis berada pada pukul 16.00 dengan 110 orang."],
+      ["SD", "Hasil pengukuran suhu kelas pada 4 waktu berbeda adalah 26°C, 28°C, 27°C, dan 27°C. Berapa suhu rata-rata kelas tersebut?", [
+        "27°C",
+        "27,5°C",
+        "26,5°C",
+        "28°C"
+      ], "Rata-rata = (26 + 28 + 27 + 27) ÷ 4 = 108 ÷ 4 = 27°C."],
+      ["SD", "Data 7 nilai kuis siswa yang sudah diurutkan adalah: 65, 70, 75, 80, 85, 90, 95. Berapakah median (nilai tengah) data tersebut?", [
+        "80",
+        "75",
+        "85",
+        "77,5"
+      ], "Untuk 7 data terurut, nilai tengah berada di urutan ke-(7+1)÷2 = ke-4, yaitu 80."],
+      ["SD", "Terdapat 5 kartu bernomor 1, 2, 3, 4, dan 5 yang dibalik tertutup di meja. Jika kamu mengambil 1 kartu secara acak, manakah yang lebih besar kemungkinannya terambil: kartu bernomor ganjil atau genap?", [
+        "Kartu bernomor ganjil (ada 3 kartu: 1, 3, 5 dibanding 2 kartu genap: 2, 4)",
+        "Kartu bernomor genap (ada 3 kartu genap)",
+        "Keduanya sama besar kemungkinannya",
+        "Kartu bernomor 6"
+      ], "Bilangan ganjil ada 3 (1, 3, 5) sedangkan bilangan genap hanya 2 (2, 4), sehingga kartu ganjil lebih besar peluangnya."],
+      ["SD", "Tabel pemakaian air bersih keluarga Pak Andi mencatat: Januari 18 m³, Februari 16 m³, dan Maret 20 m³. Berapa total pemakaian air selama 3 bulan (triwulan pertama) tersebut?", [
+        "54 m³",
+        "52 m³",
+        "56 m³",
+        "48 m³"
+      ], "Total pemakaian = 18 + 16 + 20 = 54 m³."],
+      ["SD", "Diagram batang penjualan alat tulis koperasi dalam seminggu menunjukkan: Pulpen 65 buah, Pensil 50 buah, Penghapus 40 buah, Penggaris 25 buah. Berapa kali lipat penjualan Pensil dibanding Penggaris?", [
+        "2 kali lipat",
+        "3 kali lipat",
+        "25 kali lipat",
+        "1,5 kali lipat"
+      ], "Pensil = 50 buah, Penggaris = 25 buah. Perbandingannya = 50 ÷ 25 = 2 kali lipat."],
+      ["SD", "Hasil lompat jauh 5 siswa (dalam cm) adalah 210, 235, 195, 240, dan 220. Berapa selisih lompatan terjauh dan terdekat?", [
+        "45 cm",
+        "30 cm",
+        "40 cm",
+        "25 cm"
+      ], "Lompatan terjauh = 240 cm, terdekat = 195 cm. Selisih = 240 − 195 = 45 cm."],
+      ["SD", "Pada piktogram pengunjung pameran sains, 1 gambar orang mewakili 15 pengunjung. Jika terdapat 4 gambar utuh dan 1 gambar setengah orang, berapa total pengunjung yang diwakili?", [
+        "67,5 atau sekitar 68 pengunjung (4 × 15 + 7,5)",
+        "60 pengunjung",
+        "75 pengunjung",
+        "45 pengunjung"
+      ], "4 gambar utuh = 4 × 15 = 60, setengah gambar = ½ × 15 = 7,5 → total = 67,5 (pada soal piktogram sebaiknya digunakan bilangan kelipatan genap agar tidak pecah)."],
+      ["SD", "Di dalam laci gelap terdapat 2 pasang (4 buah) kaus kaki putih dan 2 pasang (4 buah) kaus kaki hitam. Jika mengambil 1 kaus kaki secara acak, bagaimana peluang terambil warna putih vs hitam?", [
+        "Sama besar kemungkinannya (4 putih dan 4 hitam)",
+        "Warna putih pasti terambil",
+        "Warna hitam mustahil terambil",
+        "Warna putih dua kali lebih besar peluangnya"
+      ], "Jumlah kaus kaki putih dan hitam sama banyak (masing-masing 4 buah), sehingga peluangnya sama besar."],
+      ["SD", "Mengapa data hasil survei kelas sering disajikan dalam bentuk diagram batang dibandingkan hanya daftar angka acak?", [
+        "Agar perbandingan jumlah antar kategori terlihat jelas, cepat dibaca, dan mudah diambil kesimpulannya.",
+        "Agar angka-angka asli menjadi tersembunyi dan sulit dihitung.",
+        "Karena diagram batang selalu mengubah angka kecil menjadi besar.",
+        "Supaya data tidak perlu dicatat dengan teliti."
+      ], "Visualisasi diagram batang memudahkan pembaca membandingkan frekuensi antar kategori secara sekilas dan akurat."],
+
+      // ==================== SMP: 50 SOAL ====================
+      ["SMP", "Tabel frekuensi nilai ulangan Matematika: Nilai 6 (4 siswa), Nilai 7 (6 siswa), Nilai 8 (7 siswa), Nilai 9 (3 siswa). Berapa nilai rata-rata (mean) ulangan kelas tersebut?", [
+        "7,45",
+        "7,50",
+        "7,25",
+        "7,60"
+      ], "Jumlah nilai = (6×4) + (7×6) + (8×7) + (9×3) = 24 + 42 + 56 + 27 = 149. Banyak siswa = 4+6+7+3 = 20. Mean = 149 ÷ 20 = 7,45."],
+      ["SMP", "Data waktu lari (dalam detik) 10 siswa adalah: 14, 16, 13, 15, 18, 15, 17, 14, 16, 19. Berapakah median dari data tersebut?", [
+        "15,5 detik",
+        "15 detik",
+        "16 detik",
+        "15,7 detik"
+      ], "Urutan data: 13, 14, 14, 15, 15, 16, 16, 17, 18, 19. Untuk 10 data, median = rata-rata data ke-5 dan ke-6 = (15 + 16) ÷ 2 = 15,5 detik."],
+      ["SMP", "Diagram lingkaran (dalam derajat) ekstrakurikuler 180 siswa menunjukkan: Basket 90°, Futsal 120°, Voli 60°, dan sisanya Bulu Tangkis. Berapa banyak siswa yang mengikuti Bulu Tangkis?", [
+        "45 siswa",
+        "60 siswa",
+        "30 siswa",
+        "90 siswa"
+      ], "Sudut Bulu Tangkis = 360° − (90° + 120° + 60°) = 90°. Banyak siswa = (90° / 360°) × 180 = ¼ × 180 = 45 siswa."],
+      ["SMP", "Rata-rata nilai ulangan 18 siswa putri adalah 82, sedangkan rata-rata nilai 12 siswa putra adalah 77. Berapa rata-rata nilai gabungan seluruh 30 siswa tersebut?", [
+        "80",
+        "79,5",
+        "80,5",
+        "79"
+      ], "Total nilai = (18 × 82) + (12 × 77) = 1.476 + 924 = 2.400. Rata-rata gabungan = 2.400 ÷ 30 = 80."],
+      ["SMP", "Dua buah dadu bersisi enam dilempar secara bersamaan satu kali. Berapa peluang munculnya kedua mata dadu berjumlah 8?", [
+        "5/36",
+        "6/36 (1/6)",
+        "4/36 (1/9)",
+        "8/36 (2/9)"
+      ], "Pasangan berjumlah 8 ada 5: (2,6), (3,5), (4,4), (5,3), (6,2) dari 36 ruang sampel → Peluang = 5/36."],
+      ["SMP", "Dua keping uang logam seimbang dilempar bersamaan sebanyak 120 kali. Berapa frekuensi harapan munculnya kedua sisi Gambar?", [
+        "30 kali",
+        "60 kali",
+        "40 kali",
+        "20 kali"
+      ], "Ruang sampel = {AA, AG, GA, GG}, peluang GG = ¼. Frekuensi harapan = ¼ × 120 = 30 kali."],
+      ["SMP", "Berdasarkan prakiraan cuaca, peluang turun hujan di suatu kota hari ini adalah 0,35. Berapa peluang hari ini TIDAK turun hujan?", [
+        "0,65",
+        "0,35",
+        "0,75",
+        "0,55"
+      ], "Menggunakan aturan komplemen: P(tidak hujan) = 1 − P(hujan) = 1 − 0,35 = 0,65."],
+      ["SMP", "Di sebuah usaha kecil, gaji 4 orang staf masing-masing Rp4.000.000 per bulan, sedangkan gaji 1 orang manajer adalah Rp24.000.000 per bulan. Ukuran pemusatan manakah yang paling tepat menggambarkan gaji umum pekerja di sana?", [
+        "Median (Rp4.000.000), karena Mean (Rp8.000.000) tertarik naik oleh nilai ekstrem manajer.",
+        "Mean (Rp8.000.000), karena semua staf menerima tepat Rp8.000.000.",
+        "Jangkauan (Rp20.000.000) sebagai gaji rata-rata.",
+        "Keduanya memberikan nilai yang sama persis."
+      ], "Saat data memiliki nilai ekstrem (outlier), median jauh lebih representatif dibandingkan mean."],
+      ["SMP", "Diagram lingkaran anggaran keluarga dari penghasilan Rp4.000.000 menunjukkan: 35% kebutuhan pangan, 25% transportasi, 15% pendidikan, dan sisanya ditabung. Berapa rupiah dana yang ditabung?", [
+        "Rp1.000.000",
+        "Rp1.400.000",
+        "Rp600.000",
+        "Rp1.200.000"
+      ], "Persentase tabungan = 100% − (35% + 25% + 15%) = 25%. Dana ditabung = 25% × Rp4.000.000 = Rp1.000.000."],
+      ["SMP", "Tiga keping uang logam dilempar bersamaan satu kali. Berapa peluang munculnya tepat 2 sisi Angka dan 1 sisi Gambar?", [
+        "3/8",
+        "2/8 (1/4)",
+        "1/8",
+        "4/8 (1/2)"
+      ], "Ruang sampel 3 koin ada 8 kejadian. Kejadian tepat 2 Angka ada 3: {AAG, AGA, GAA} → Peluang = 3/8."],
+      ["SMP", "Data suhu maksimum harian (dalam °C) selama seminggu adalah: 31, 33, 30, 33, 34, 29, 33. Berapa nilai jangkauan dan modus berturut-turut?", [
+        "5°C dan 33°C",
+        "4°C dan 33°C",
+        "5°C dan 31°C",
+        "6°C dan 33°C"
+      ], "Jangkauan = Maksimum − Minimum = 34 − 29 = 5°C. Modus = 33°C (muncul 3 kali)."],
+      ["SMP", "Diketahui rata-rata dari lima bilangan 6, 8, 7, 9, dan x adalah 8. Berapakah nilai x?", [
+        "10",
+        "8",
+        "9",
+        "11"
+      ], "Jumlah 5 bilangan = 5 × 8 = 40. Nilai x = 40 − (6 + 8 + 7 + 9) = 40 − 30 = 10."],
+      ["SMP", "Sebuah kotak berisi 5 bola merah, 4 bola biru, dan 3 bola hijau. Jika diambil 1 bola secara acak, berapa peluang terambilnya bola BUKAN merah?", [
+        "7/12",
+        "5/12",
+        "4/12 (1/3)",
+        "3/12 (1/4)"
+      ], "Total bola = 12. Bola bukan merah = 4 biru + 3 hijau = 7 bola → Peluang = 7/12."],
+      ["SMP", "Dalam percobaan melempar botol plastik (bottle flip) sebanyak 80 kali, botol berhasil mendarat berdiri tegak sebanyak 18 kali. Berapa peluang empiris botol berdiri tegak?", [
+        "9/40 (atau 0,225)",
+        "18/62",
+        "1/4 (atau 0,25)",
+        "9/50 (atau 0,18)"
+      ], "Peluang empiris = frekuensi kejadian ÷ banyak percobaan = 18/80 = 9/40 = 0,225."],
+      ["SMP", "Dari satu set kartu remi (52 kartu tanpa joker) diambil 1 kartu secara acak. Berapa peluang terambil kartu As atau kartu berjenis Hati?", [
+        "4/13 (16/52)",
+        "17/52",
+        "5/52",
+        "1/4 (13/52)"
+      ], "Banyak kartu As = 4, kartu Hati = 13, irisan (As Hati) = 1. Jumlah = 4 + 13 − 1 = 16 kartu → Peluang = 16/52 = 4/13."],
+      ["SMP", "Diagram batang anggota klub robotika menunjukkan peningkatan dari 40 siswa pada tahun 2024 menjadi 50 siswa pada tahun 2025. Berapa persentase kenaikan anggotanya?", [
+        "25%",
+        "10%",
+        "20%",
+        "125%"
+      ], "Kenaikan = 50 − 40 = 10 siswa. Persentase kenaikan = (10 / 40) × 100% = 25%."],
+      ["SMP", "Rata-rata tinggi badan 5 pemain basket adalah 182 cm. Setelah 1 pemain dengan tinggi 178 cm diganti oleh pemain baru, rata-ratanya naik menjadi 184 cm. Berapa tinggi pemain baru tersebut?", [
+        "188 cm",
+        "186 cm",
+        "184 cm",
+        "190 cm"
+      ], "Kenaikan rata-rata 2 cm untuk 5 orang berarti total tinggi bertambah 5 × 2 = 10 cm. Tinggi baru = 178 + 10 = 188 cm."],
+      ["SMP", "Tabel frekuensi nilai kelas 8 (25 siswa): Nilai 5 (2), Nilai 6 (5), Nilai 7 (8), Nilai 8 (6), Nilai 9 (4). Berapakah median dari data tersebut?", [
+        "7",
+        "7,5",
+        "8",
+        "6,5"
+      ], "Median dari 25 data terurut adalah data ke-(25+1)÷2 = ke-13. Frekuensi kumulatif: nilai 5 (2), nilai 6 (7), nilai 7 (15) → data ke-13 adalah 7."],
+      ["SMP", "Kupon undian bazar sekolah diberi nomor 1 sampai 30. Jika panitia mengambil 1 kupon pemenang secara acak, berapa peluang terpilihnya nomor kelipatan 3?", [
+        "1/3 (10/30)",
+        "3/30 (1/10)",
+        "9/30 (3/10)",
+        "1/2 (15/30)"
+      ], "Kelipatan 3 antara 1–30 ada 10 bilangan (3, 6, 9, 12, 15, 18, 21, 24, 27, 30) → Peluang = 10/30 = 1/3."],
+      ["SMP", "Dua dadu dilempar bersamaan satu kali. Berapa peluang munculnya kedua mata dadu bernomor sama (kembar)?", [
+        "1/6 (6/36)",
+        "2/36 (1/18)",
+        "1/12 (3/36)",
+        "1/36"
+      ], "Mata dadu kembar ada 6: (1,1), (2,2), (3,3), (4,4), (5,5), (6,6) dari 36 hasil → Peluang = 6/36 = 1/6."],
+      ["SMP", "Sebuah dadu bersisi enam dilempar sebanyak 90 kali. Berapa frekuensi harapan munculnya mata dadu yang merupakan faktor dari 6?", [
+        "60 kali",
+        "45 kali",
+        "30 kali",
+        "75 kali"
+      ], "Faktor dari 6 pada dadu ada 4: {1, 2, 3, 6}, sehingga peluangnya = 4/6 = 2/3. Frekuensi harapan = (2/3) × 90 = 60 kali."],
+      ["SMP", "Grafik garis ekspor-impor suatu negara (dalam miliar USD) mencatat: 2023 (Ekspor 250, Impor 220), 2024 (Ekspor 265, Impor 245), 2025 (Ekspor 290, Impor 240). Tahun manakah surplus perdagangannya terbesar?", [
+        "Tahun 2025 (surplus 50 miliar USD)",
+        "Tahun 2023 (surplus 30 miliar USD)",
+        "Tahun 2024 (surplus 20 miliar USD)",
+        "Tahun 2024 (surplus 45 miliar USD)"
+      ], "Surplus = Ekspor − Impor: 2023 = 30; 2024 = 20; 2025 = 50 miliar USD."],
+      ["SMP", "Di dalam kantong terdapat 3 kelereng merah dan 2 kelereng putih. Jika diambil 2 kelereng sekaligus secara acak, berapa peluang terambilnya 1 merah dan 1 putih?", [
+        "3/5 (6/10)",
+        "2/5 (4/10)",
+        "1/5 (2/10)",
+        "1/2 (5/10)"
+      ], "Banyak pasangan total = 10 cara. Pasangan (1 merah, 1 putih) = 3 × 2 = 6 cara → Peluang = 6/10 = 3/5."],
+      ["SMP", "Jika setiap nilai dalam suatu kelompok data masing-masing ditambah 5 poin, bagaimana perubahan nilai rata-rata (mean) dan jangkauannya (range)?", [
+        "Rata-rata bertambah 5 poin, sedangkan jangkauannya tetap tidak berubah.",
+        "Rata-rata dan jangkauan keduanya bertambah 5 poin.",
+        "Rata-rata tetap, sedangkan jangkauan bertambah 5 poin.",
+        "Rata-rata dan jangkauan keduanya tetap tidak berubah."
+      ], "Penambahan konstanta menggeser seluruh data sebesar +5 (mean ikut +5), tetapi jarak antara data terbesar dan terkecil tetap."],
+      ["SMP", "Diagram lingkaran mata pencaharian 250 warga desa menunjukkan sektor Pertanian memiliki sudut pusat 144°. Berapa banyak warga yang bekerja di sektor Pertanian?", [
+        "100 warga",
+        "144 warga",
+        "90 warga",
+        "110 warga"
+      ], "Banyak warga = (144° / 360°) × 250 = (2/5) × 250 = 100 warga."],
+      ["SMP", "Sebuah roda putar (spinner) dibagi menjadi 8 juring sama besar bernomor 1 sampai 8. Jika roda diputar sekali, berapa peluang jarum berhenti pada bilangan prima?", [
+        "1/2 (4/8)",
+        "3/8",
+        "5/8",
+        "1/4 (2/8)"
+      ], "Bilangan prima dari 1–8 ada 4: {2, 3, 5, 7} dari 8 juring → Peluang = 4/8 = 1/2."],
+      ["SMP", "Rata-rata nilai ulangan 9 siswa adalah 76. Setelah nilai Andi digabungkan, rata-ratanya menjadi 77,5. Berapakah nilai ulangan Andi?", [
+        "91",
+        "89,5",
+        "88",
+        "92,5"
+      ], "Total nilai 10 siswa = 10 × 77,5 = 775. Total 9 siswa = 9 × 76 = 684. Nilai Andi = 775 − 684 = 91."],
+      ["SMP", "Peluang turun hujan di Kota A adalah 0,4 dan peluang turun hujan di Kota B adalah 0,5 (kedua kejadian saling bebas). Berapa peluang kedua kota tersebut turun hujan pada waktu bersamaan?", [
+        "0,20",
+        "0,90",
+        "0,10",
+        "0,45"
+      ], "Untuk dua kejadian saling bebas: P(A dan B) = P(A) × P(B) = 0,4 × 0,5 = 0,20."],
+      ["SMP", "Data penjualan sepatu (dalam pasang) selama 11 hari berturut-turut adalah: 12, 15, 14, 18, 15, 20, 16, 15, 19, 13, 17. Berapa modus dan mediannya?", [
+        "Modus = 15 dan Median = 15",
+        "Modus = 15 dan Median = 16",
+        "Modus = 16 dan Median = 15",
+        "Modus = 18 dan Median = 16"
+      ], "Urutan 11 data: 12, 13, 14, 15, 15, 15, 16, 17, 18, 19, 20. Modus = 15 (3 kali), Median (data ke-6) = 15."],
+      ["SMP", "Dalam sebuah kotak terdapat 20 lampu pijar, 3 di antaranya rusak. Jika diambil 1 lampu secara acak untuk dipasang, berapa peluang terambilnya lampu yang berfungsi baik?", [
+        "17/20 (0,85)",
+        "3/20 (0,15)",
+        "17/23",
+        "4/5 (0,80)"
+      ], "Lampu baik = 20 − 3 = 17 lampu dari 20 → Peluang = 17/20 = 0,85."],
+      ["SMP", "Kartu bernomor 1 sampai 10 dikocok. Diambil 1 kartu secara acak lalu dikembalikan lagi, diulang sebanyak 150 kali. Berapa frekuensi harapan terambilnya kartu bernomor genap?", [
+        "75 kali",
+        "60 kali",
+        "90 kali",
+        "50 kali"
+      ], "Bilangan genap dari 1–10 ada 5 (2, 4, 6, 8, 10), peluang = 5/10 = ½. Frekuensi harapan = ½ × 150 = 75 kali."],
+      ["SMP", "Mengapa grafik batang yang memotong sumbu tegak sehingga dimulai dari angka 95 (bukan dari 0) dapat menyesatkan pembaca?", [
+        "Karena selisih kecil seperti 96 dan 98 tampak seolah-olah melonjak berkali-kali lipat secara visual.",
+        "Karena grafik batang dilarang menggunakan angka di atas 50.",
+        "Karena sumbu tegak harus selalu berisi nama hari.",
+        "Karena angka 95 tidak dapat digambarkan pada kertas."
+      ], "Pemotongan skala sumbu vertikal (truncated axis) mendistorsi proporsi visual antar batang."],
+      ["SMP", "Dua dadu dilempar bersamaan satu kali. Berapa peluang munculnya jumlah kedua mata dadu kurang dari 5?", [
+        "1/6 (6/36)",
+        "1/9 (4/36)",
+        "5/18 (10/36)",
+        "1/12 (3/36)"
+      ], "Jumlah < 5 berarti jumlah 2, 3, atau 4: (1,1), (1,2), (2,1), (1,3), (2,2), (3,1) → ada 6 dari 36 = 1/6."],
+      ["SMP", "Diagram lingkaran penjualan buah toko segar mencatat: Mangga 30%, Jeruk 25%, Apel 20%, dan Pisang 25%. Jika buah Jeruk terjual sebanyak 50 kg, berapa kilogram total seluruh buah yang terjual?", [
+        "200 kg",
+        "150 kg",
+        "250 kg",
+        "175 kg"
+      ], "25% (¼ bagian) = 50 kg → Total seluruh buah (100%) = 4 × 50 kg = 200 kg."],
+      ["SMP", "Dua keping uang logam dan satu buah dadu dilempar secara bersamaan. Berapa banyak anggota ruang sampel dari percobaan tersebut?", [
+        "24 titik sampel",
+        "10 titik sampel",
+        "12 titik sampel",
+        "36 titik sampel"
+      ], "Banyak titik sampel = 2 × 2 × 6 = 24 titik sampel."],
+      ["SMP", "Satu keping koin dan satu buah dadu dilempar bersamaan. Berapa peluang munculnya sisi Gambar pada koin DAN mata dadu bilangan genap pada dadu?", [
+        "1/4 (3/12)",
+        "1/2 (6/12)",
+        "1/6 (2/12)",
+        "2/3 (8/12)"
+      ], "P(Gambar) = ½, P(Genap) = 3/6 = ½. Peluang gabungan = ½ × ½ = ¼."],
+      ["SMP", "Massa 8 paket kiriman (dalam kg) adalah: 2, 3, 5, 4, 6, 3, 4, 5. Berapakah nilai mean dan median dari data massa paket tersebut?", [
+        "Mean = 4 kg dan Median = 4 kg",
+        "Mean = 4 kg dan Median = 4,5 kg",
+        "Mean = 4,5 kg dan Median = 4 kg",
+        "Mean = 3,5 kg dan Median = 4 kg"
+      ], "Total = 32 kg → Mean = 32 ÷ 8 = 4 kg. Urutan: 2, 3, 3, 4, 4, 5, 5, 6 → Median = (4 + 4) ÷ 2 = 4 kg."],
+      ["SMP", "Dari 32 siswa di kelas, 18 siswa menyukai Matematika, 15 siswa menyukai IPA, dan 5 siswa tidak menyukai keduanya. Jika dipilih 1 siswa secara acak, berapa peluang terpilih siswa yang menyukai KEDUANYA?", [
+        "3/16 (6/32)",
+        "1/8 (4/32)",
+        "1/4 (8/32)",
+        "5/32"
+      ], "Siswa yang suka minimal satu = 32 − 5 = 27. Suka keduanya = (18 + 15) − 27 = 6 siswa → Peluang = 6/32 = 3/16."],
+      ["SMP", "Peluang seorang peserta lulus uji kompetensi sertifikasi adalah 0,65. Jika ujian diikuti oleh 400 peserta, berapa perkiraan banyak peserta yang lulus?", [
+        "260 peserta",
+        "140 peserta",
+        "240 peserta",
+        "280 peserta"
+      ], "Frekuensi harapan lulus = 0,65 × 400 = 260 peserta."],
+      ["SMP", "Mengapa saat melempar koin 10 kali hasilnya bisa saja 7 Gambar dan 3 Angka, tetapi saat dilempar 10.000 kali proporsi Gambar sangat mendekati 50%?", [
+        "Karena berlaku Hukum Bilangan Besar (Law of Large Numbers), di mana frekuensi relatif mendekati peluang teoretis saat percobaan diulang sangat banyak.",
+        "Karena koin berubah bentuk setelah dilempar 1.000 kali.",
+        "Karena lemparan ke-11 selalu bergantian Angka dan Gambar secara kaku.",
+        "Karena peluang teoretis hanya berlaku pada bilangan kelipatan 10.000."
+      ], "Hukum Bilangan Besar menjelaskan konvergensi frekuensi empiris menuju peluang teoretis pada sampel besar."],
+      ["SMP", "Data skor kuis 7 siswa yang telah diurutkan adalah: 62, 68, 72, 78, 84, 88, 94. Berapakah nilai kuartil bawah (Q₁) dan kuartil atas (Q₃) berturut-turut?", [
+        "68 dan 88",
+        "72 dan 84",
+        "65 dan 91",
+        "68 dan 84"
+      ], "Median (Q₂) adalah data ke-4 (78). Bagian bawah {62, 68, 72} memiliki tengah Q₁ = 68; bagian atas {84, 88, 94} memiliki tengah Q₃ = 88."],
+      ["SMP", "Sebuah kode loker terdiri dari 1 angka ganjil diikuti 1 huruf vokal (A, I, U, E, O). Jika seseorang menebak kode tersebut satu kali secara acak, berapa peluang tebakannya langsung benar?", [
+        "1/25",
+        "1/10",
+        "1/50",
+        "1/15"
+      ], "Angka ganjil ada 5 (1,3,5,7,9) dan huruf vokal ada 5 → Total kode = 5 × 5 = 25 kemungkinan → Peluang = 1/25."],
+      ["SMP", "Rata-rata berat badan 10 siswa adalah 48 kg. Jika 2 siswa dengan berat 42 kg dan 46 kg pindah kelompok, berapa rata-rata berat badan 8 siswa yang tersisa?", [
+        "49 kg",
+        "48,5 kg",
+        "50 kg",
+        "47,5 kg"
+      ], "Total awal = 10 × 48 = 480 kg. Sisa total = 480 − (42 + 46) = 392 kg. Rata-rata 8 siswa = 392 ÷ 8 = 49 kg."],
+      ["SMP", "Jika hari lahir seseorang terdistribusi merata sepanjang 7 hari dalam seminggu, berapa peluang seseorang lahir pada akhir pekan (Sabtu atau Minggu)?", [
+        "2/7",
+        "1/7",
+        "5/7",
+        "2/5"
+      ], "Terdapat 2 hari akhir pekan (Sabtu, Minggu) dari 7 hari → Peluang = 2/7."],
+      ["SMP", "Diagram garis konsumsi listrik rumah tangga mencatat pemakaian bulan Mei sebesar 320 kWh dan bulan Juni turun menjadi 280 kWh. Berapa persen penurunan konsumsi listrik tersebut?", [
+        "12,5%",
+        "40%",
+        "14,3%",
+        "10%"
+      ], "Penurunan = 320 − 280 = 40 kWh. Persentase penurunan = (40 / 320) × 100% = 12,5%."],
+      ["SMP", "Sebuah kantong berisi 6 bola hijau dan sejumlah bola kuning. Jika peluang terambilnya 1 bola hijau secara acak adalah 3/5, berapa banyak bola kuning di dalam kantong?", [
+        "4 bola kuning",
+        "10 bola kuning",
+        "6 bola kuning",
+        "9 bola kuning"
+      ], "P(hijau) = 6 / (6 + k) = 3/5 → 3(6 + k) = 30 → 6 + k = 10 → k = 4 bola kuning."],
+      ["SMP", "Diketahui kumpulan data: 4, 5, 6, 6, 6, 7, 8. Berapakah selisih antara nilai mean dan modus data tersebut?", [
+        "0 (mean dan modus sama-sama bernilai 6)",
+        "1",
+        "0,5",
+        "2"
+      ], "Jumlah = 42 ÷ 7 = 6 (Mean = 6). Modus = 6. Selisih keduanya = 6 − 6 = 0."],
+      ["SMP", "Di dalam kotak terdapat 4 bola merah dan 6 bola biru. Diambil 2 bola satu per satu TANPA pengembalian. Berapa peluang terambilnya kedua bola berwarna merah?", [
+        "2/15 (12/90)",
+        "4/25 (16/100)",
+        "1/6 (15/90)",
+        "4/15 (24/90)"
+      ], "Peluang pertama merah = 4/10; setelah terambil 1 merah tersisa 3 merah dari 9 bola → Peluang kedua merah = 3/9. Total = (4/10) × (3/9) = 12/90 = 2/15."],
+      ["SMP", "Tabel kontingensi moda transportasi 100 siswa: Kelas 7 (Jalan kaki 20, Sepeda/Bus 30), Kelas 8 (Jalan kaki 15, Sepeda/Bus 35). Jika dipilih acak dari siswa Kelas 8 saja, berapa peluang ia berjalan kaki?", [
+        "3/10 (15/50)",
+        "3/20 (15/100)",
+        "7/20 (35/100)",
+        "3/7 (15/35)"
+      ], "Total siswa Kelas 8 = 15 + 35 = 50 siswa. Yang berjalan kaki = 15 siswa → Peluang bersyarat = 15/50 = 3/10."],
+      ["SMP", "Mengapa dalam survei preferensi produk, hasil wawancara terhadap 500 responden acak jauh lebih dapat dipercaya dibandingkan bertanya hanya kepada 5 teman dekat?", [
+        "Ukuran sampel yang lebih besar dan dipilih secara acak memperkecil kesalahan sampling serta lebih mewakili keragaman populasi.",
+        "Karena 500 responden pasti memberikan jawaban yang sama persis.",
+        "Karena survei kepada 5 teman dekat dilarang oleh ilmu matematika.",
+        "Karena angka 500 tidak memiliki nilai rata-rata."
+      ], "Sampel acak yang memadai mengurangi bias seleksi dan meningkatkan keandalan generalisasi data."],
+
+      // ==================== SMA: 50 SOAL ====================
+      ["SMA", "Tabel distribusi frekuensi tinggi badan 40 siswa: 150–154 cm (6), 155–159 cm (10), 160–164 cm (14), 165–169 cm (10). Berapakah nilai median data berkelompok tersebut?", [
+        "160,93 cm (159,5 + (4/14)×5)",
+        "162,00 cm",
+        "159,50 cm",
+        "161,50 cm"
+      ], "Letak median = data ke-20 (berada di kelas 160–164, Tb = 159,5, fk = 16, f = 14, p = 5). Me = 159,5 + ((20 − 16)/14) × 5 = 159,5 + 1,43 = 160,93 cm."],
+      ["SMA", "Pada distribusi frekuensi berkelompok: kelas 60–69 berfrekuensi 7, kelas 70–79 berfrekuensi 15, dan kelas 80–89 berfrekuensi 11. Berapakah nilai modus data tersebut?", [
+        "76,17 (69,5 + (8/12)×10)",
+        "74,50",
+        "75,00",
+        "77,50"
+      ], "Kelas modus 70–79 (Tb = 69,5, p = 10, d₁ = 15 − 7 = 8, d₂ = 15 − 11 = 4). Mo = 69,5 + (8 / (8 + 4)) × 10 = 69,5 + 6,67 = 76,17."],
+      ["SMA", "Setiap nilai ujian dalam suatu kelas dikalikan 1,2 lalu ditambah 5 sebagai penyesuaian skala. Jika rata-rata awal adalah 60 dan simpangan baku awal adalah 10, berapa rata-rata dan simpangan baku barunya?", [
+        "Rata-rata = 77 dan Simpangan baku = 12",
+        "Rata-rata = 77 dan Simpangan baku = 17",
+        "Rata-rata = 72 dan Simpangan baku = 12",
+        "Rata-rata = 77 dan Simpangan baku = 10"
+      ], "Mean baru = 1,2(60) + 5 = 77. Simpangan baku hanya dipengaruhi faktor pengali (tidak terpengaruh penjumlahan konstanta): s baru = 1,2 × 10 = 12."],
+      ["SMA", "Diketahui data tunggal: 4, 6, 8, 10, dan 12. Berapakah nilai simpangan rata-rata (mean deviation) dari data tersebut?", [
+        "2,4",
+        "2,0",
+        "3,0",
+        "1,6"
+      ], "Mean = 8. Jumlah selisih mutlak = |4−8| + |6−8| + |8−8| + |10−8| + |12−8| = 4 + 2 + 0 + 2 + 4 = 12. SR = 12 ÷ 5 = 2,4."],
+      ["SMA", "Hitunglah varians (ragam) populasi dari kumpulan data: 2, 4, 6, 8, dan 10.", [
+        "8",
+        "4",
+        "40",
+        "2,83"
+      ], "Mean μ = 6. Kuadrat simpangan: (2−6)² + (4−6)² + (6−6)² + (8−6)² + (10−6)² = 16 + 4 + 0 + 4 + 16 = 40. Varians σ² = 40 ÷ 5 = 8."],
+      ["SMA", "Suatu dataset memiliki kuartil bawah Q₁ = 20 dan kuartil atas Q₃ = 36. Menggunakan aturan pagar Tukeys (Q₃ + 1,5 × IQR), berapakah batas atas sebelum suatu nilai dikategorikan sebagai pencilan atas (upper outlier)?", [
+        "60",
+        "52",
+        "44",
+        "54"
+      ], "IQR = Q₃ − Q₁ = 36 − 20 = 16. Batas atas = 36 + (1,5 × 16) = 36 + 24 = 60."],
+      ["SMA", "Dari 8 calon pengurus OSIS akan dipilih 3 orang sebagai tim delegasi konferensi tanpa membedakan jabatan. Berapa banyak kombinasi tim yang dapat dibentuk?", [
+        "56 cara",
+        "336 cara",
+        "24 cara",
+        "28 cara"
+      ], "Kombinasi C(8,3) = 8! / (3! × 5!) = (8 × 7 × 6) / (3 × 2 × 1) = 56 cara."],
+      ["SMA", "Dari 7 finalis lomba lari 100 meter akan ditentukan Juara 1, Juara 2, dan Juara 3. Berapa banyak susunan pemenang yang mungkin terjadi?", [
+        "210 susunan",
+        "35 susunan",
+        "343 susunan",
+        "42 susunan"
+      ], "Permutasi P(7,3) = 7 × 6 × 5 = 210 susunan."],
+      ["SMA", "Sebuah kotak berisi 5 bola merah dan 4 bola biru. Jika diambil 3 bola sekaligus secara acak, berapa peluang terambilnya 2 bola merah dan 1 bola biru?", [
+        "10/21 (40/84)",
+        "5/21 (20/84)",
+        "1/3 (28/84)",
+        "5/14 (30/84)"
+      ], "Banyak cara = C(5,2) × C(4,1) = 10 × 4 = 40. Ruang sampel = C(9,3) = 84 → Peluang = 40/84 = 10/21."],
+      ["SMA", "Sebuah dadu bersisi enam dilempar sekali. Berapa peluang munculnya mata dadu bilangan prima ATAU bilangan kelipatan 4?", [
+        "2/3 (4/6)",
+        "1/2 (3/6)",
+        "5/6",
+        "1/3 (2/6)"
+      ], "Prima = {2, 3, 5} dan Kelipatan 4 = {4} (saling lepas). Gabungan = {2, 3, 4, 5} ada 4 hasil → Peluang = 4/6 = 2/3."],
+      ["SMA", "Kartu bernomor 1 sampai 20 dikocok. Jika diambil 1 kartu secara acak, berapa peluang terambilnya nomor kelipatan 3 ATAU kelipatan 4?", [
+        "1/2 (10/20)",
+        "11/20",
+        "9/20",
+        "2/5 (8/20)"
+      ], "Kelipatan 3 = {3,6,9,12,15,18} (6); Kelipatan 4 = {4,8,12,16,20} (5); Irisan = {12} (1). Total = 6 + 5 − 1 = 10 → Peluang = 10/20 = 1/2."],
+      ["SMA", "Dalam sebuah kotak terdapat 4 bola merah dan 6 bola putih. Diambil 2 bola satu per satu tanpa pengembalian. Jika diketahui bola pertama terambil merah, berapa peluang bola kedua terambil putih?", [
+        "2/3 (6/9)",
+        "3/5 (6/10)",
+        "4/15",
+        "1/3 (3/9)"
+      ], "Peluang bersyarat P(Putih₂ | Merah₁): setelah 1 merah terambil, tersisa 6 putih dari total 9 bola → Peluang = 6/9 = 2/3."],
+      ["SMA", "Diketahui dua kejadian A dan B memiliki peluang P(A) = 0,4, P(B) = 0,5, dan P(A ∩ B) = 0,2. Manakah kesimpulan yang tepat mengenai hubungan kejadian A dan B?", [
+        "A dan B saling bebas (independen), karena P(A) × P(B) = 0,4 × 0,5 = 0,2 = P(A ∩ B).",
+        "A dan B saling lepas, karena P(A ∩ B) ≠ 0.",
+        "A dan B saling bergantung karena peluangnya berbeda.",
+        "Kejadian B mustahil terjadi setelah A."
+      ], "Syarat dua kejadian saling bebas adalah P(A ∩ B) = P(A) × P(B), yang terpenuhi karena 0,4 × 0,5 = 0,20."],
+      ["SMA", "Peluang seorang pemanah mengenai sasaran pada setiap bidikan adalah 0,8. Jika ia memanah 3 kali secara independen, berapa peluang sekurang-kurangnya 1 panah mengenai sasaran?", [
+        "0,992 (1 − 0,2³)",
+        "0,512 (0,8³)",
+        "0,800",
+        "0,960"
+      ], "P(minimal 1 kena) = 1 − P(semua meleset) = 1 − (0,2)³ = 1 − 0,008 = 0,992."],
+      ["SMA", "Variabel acak diskrit X menyatakan banyak sisi Gambar yang muncul pada pelemparan 3 koin seimbang. Berapakah nilai ekspektasi (rata-rata teoretis) E(X)?", [
+        "1,5",
+        "1,0",
+        "2,0",
+        "0,5"
+      ], "Untuk distribusi binomial B(n=3, p=0,5), nilai ekspektasi E(X) = n × p = 3 × 0,5 = 1,5."],
+      ["SMA", "Seorang pemain basket memiliki peluang memasukkan lemparan bebas sebesar 0,7. Jika ia melakukan 3 kali lemparan bebas, berapa peluang tepat 2 lemparan masuk?", [
+        "0,441 (3 × 0,7² × 0,3)",
+        "0,147 (0,7² × 0,3)",
+        "0,343 (0,7³)",
+        "0,490"
+      ], "P(X=2) = C(3,2) × (0,7)² × (0,3)¹ = 3 × 0,49 × 0,3 = 0,441."],
+      ["SMA", "Enam pengurus rapat duduk mengelilingi meja bundar. Jika ketua dan sekretaris harus selalu duduk berdampingan, berapa banyak susunan duduk melingkar yang berbeda?", [
+        "48 susunan",
+        "120 susunan",
+        "24 susunan",
+        "720 susunan"
+      ], "Ketua & sekretaris diikat menjadi 1 unsur (total 5 unsur melingkar = (5−1)! = 24), lalu keduanya bisa bertukar posisi (× 2!) = 48 susunan."],
+      ["SMA", "Berapa banyak susunan kata berbeda yang dapat dibentuk dari semua huruf pada kata 'STATISTIKA'?", [
+        "75.600 susunan",
+        "3.628.800 susunan",
+        "151.200 susunan",
+        "37.800 susunan"
+      ], "Kata 'STATISTIKA' terdiri dari 10 huruf dengan S(2), T(3), A(2), I(2), K(1). Permutasi = 10! / (2! × 3! × 2! × 2!) = 3.628.800 / 48 = 75.600."],
+      ["SMA", "Data statistik menunjukkan penjualan es krim dan jumlah pengunjung pantai meningkat bersamaan setiap bulan Juli–Agustus. Kesimpulan analitis yang tepat mengenai korelasi dan kausalitas adalah...", [
+        "Keduanya berkorelasi positif karena dipengaruhi faktor ketiga (variabel perancu/confounding) yaitu musim libur & cuaca panas, bukan es krim menyebabkan orang berenang.",
+        "Membeli es krim secara langsung memaksa orang pergi ke pantai.",
+        "Berenang di pantai secara kimiawi mengubah air laut menjadi es krim.",
+        "Data tersebut membuktikan tidak ada hubungan apa pun dengan cuaca."
+      ], "Korelasi tidak otomatis berarti hubungan sebab-akibat langsung (correlation does not imply causation)."],
+      ["SMA", "Sebuah sekolah memiliki 600 siswa kelas X, 500 siswa kelas XI, dan 400 siswa kelas XII. Jika peneliti ingin mengambil sampel acak berstrata (stratified sampling) sebanyak 150 siswa secara proporsional, berapa sampel dari kelas XI?", [
+        "50 siswa",
+        "60 siswa",
+        "40 siswa",
+        "45 siswa"
+      ], "Total siswa = 1.500. Proporsi kelas XI = 500 / 1.500 = 1/3. Sampel kelas XI = (1/3) × 150 = 50 siswa."],
+      ["SMA", "Hasil analisis regresi menunjukkan koefisien korelasi Pearson r = −0,92 antara durasi bermain gim tanpa batas dan indeks prestasi akademik. Interpretasi yang paling tepat adalah...", [
+        "Terdapat hubungan linear negatif yang sangat kuat: semakin tinggi durasi bermain gim berlebih, cenderung semakin rendah indeks prestasi.",
+        "Terdapat hubungan linear positif yang sangat kuat.",
+        "Tidak ada hubungan sama sekali antara kedua variabel.",
+        "Koefisien korelasi bernilai negatif berarti datanya salah hitung."
+      ], "Nilai r mendekati −1 menunjukkan korelasi linear negatif yang sangat kuat."],
+      ["SMA", "Persamaan garis regresi linear pengaruh biaya promosi x (juta rupiah) terhadap omzet penjualan y (juta rupiah) adalah ŷ = 15 + 4,5x. Berapa prediksi omzet penjualan jika biaya promosi sebesar Rp6 juta?", [
+        "Rp42 juta",
+        "Rp27 juta",
+        "Rp39 juta",
+        "Rp45 juta"
+      ], "Substitusi x = 6: ŷ = 15 + 4,5(6) = 15 + 27 = 42 (Rp42 juta)."],
+      ["SMA", "Sebuah mobil menempuh perjalanan dari Kota P ke Kota Q dengan kecepatan rata-rata 60 km/jam, lalu kembali lewat rute yang sama dengan kecepatan 40 km/jam. Berapa kecepatan rata-rata seluruh perjalanan pergi-pulang?", [
+        "48 km/jam (rata-rata harmonis)",
+        "50 km/jam",
+        "52 km/jam",
+        "45 km/jam"
+      ], "Untuk jarak yang sama, kecepatan rata-rata menggunakan rata-rata harmonis: v = (2 × 60 × 40) / (60 + 40) = 4.800 / 100 = 48 km/jam."],
+      ["SMA", "Pada distribusi frekuensi berkelompok berjumlah 50 observasi: kelas 40–49 (6), 50–59 (10), 60–69 (14), 70–79 (20). Berapakah nilai Desil ke-4 (D₄) data tersebut?", [
+        "62,36 (59,5 + (4/14)×10)",
+        "60,00",
+        "64,50",
+        "61,50"
+      ], "Letak D₄ = (4/10) × 50 = data ke-20 (kelas 60–69, Tb = 59,5, fk = 16, f = 14, p = 10). D₄ = 59,5 + ((20 − 16)/14) × 10 = 62,36."],
+      ["SMA", "Berapa banyak bilangan ratusan (3 angka berbeda) yang nilainya lebih besar dari 500 yang dapat disusun dari angka-angka 2, 3, 5, 6, 7, dan 8?", [
+        "80 bilangan",
+        "120 bilangan",
+        "60 bilangan",
+        "96 bilangan"
+      ], "Posisi ratusan (>500) bisa diisi 4 angka {5,6,7,8}; puluhan sisa 5 angka; satuan sisa 4 angka → 4 × 5 × 4 = 80 bilangan."],
+      ["SMA", "Dari 10 lampu dalam kemasan terdapat 2 lampu rusak. Jika teknisi mengambil 3 lampu sekaligus secara acak, berapa peluang ketiga lampu tersebut semuanya berfungsi baik?", [
+        "7/15 (56/120)",
+        "8/15",
+        "1/15",
+        "28/45"
+      ], "Lampu baik = 8. Peluang = C(8,3) / C(10,3) = 56 / 120 = 7/15."],
+      ["SMA", "Skor tes bakat skolastik berdistribusi normal dengan mean μ = 100 dan simpangan baku σ = 15. Berdasarkan aturan empiris (68–95–99,7), sekitar berapa persen peserta memperoleh skor antara 85 dan 115?", [
+        "Sekitar 68%",
+        "Sekitar 95%",
+        "Sekitar 50%",
+        "Sekitar 99,7%"
+      ], "Rentang 85 hingga 115 adalah μ ± 1σ (100 ± 15), yang dalam distribusi normal mencakup sekitar 68% populasi."],
+      ["SMA", "Nilai ujian Matematika Budi adalah 84 (mean kelas 72, simpangan baku 6), sedangkan nilai Fisikanya 78 (mean kelas 66, simpangan baku 8). Berdasarkan nilai baku (z-score), pada pelajaran manakah posisi relatif Budi lebih unggul?", [
+        "Matematika (z = +2,0 dibanding Fisika z = +1,5)",
+        "Fisika (z = +2,0 dibanding Matematika z = +1,5)",
+        "Keduanya sama unggul karena selisih terhadap mean sama-sama 12 poin",
+        "Tidak dapat dibandingkan karena mata pelajarannya berbeda"
+      ], "z(Matematika) = (84 − 72)/6 = +2,0; z(Fisika) = (78 − 66)/8 = +1,5. Posisi relatif Matematika lebih tinggi."],
+      ["SMA", "Rani dan Sinta sepakat bertemu di perpustakaan antara pukul 12.00 dan 13.00. Masing-masing datang secara acak dan hanya menunggu maksimal 15 menit (¼ jam). Menggunakan peluang geometri luas, berapa peluang mereka bertemu?", [
+        "7/16 (0,4375)",
+        "1/4 (0,25)",
+        "9/16 (0,5625)",
+        "1/2 (0,50)"
+      ], "Pada persegi satuan [0,1]², daerah |x − y| ≤ 1/4 memiliki luas 1 − 2 × ½ × (3/4)² = 1 − 9/16 = 7/16."],
+      ["SMA", "Suatu penyakit langka diderita 1% populasi. Sebuah alat tes memiliki sensitivitas 99% dan tingkat positif palsu 5%. Jika seseorang mendapat hasil tes positif, mengapa secara probabilitas Bayes ia masih berpeluang besar sehat?", [
+        "Karena jumlah populasi sehat (99%) jauh lebih besar daripada yang sakit (1%), sehingga 5% positif palsu dari kelompok sehat menghasilkan lebih banyak kasus positif dibanding kelompok sakit.",
+        "Karena alat tes selalu rusak 100%.",
+        "Karena penyakit langka berarti semua orang pasti tertular.",
+        "Karena nilai 1% lebih besar daripada 99%."
+      ], "Dalam populasi 10.000 orang: 100 sakit (99 positif benar) vs 9.900 sehat (495 positif palsu), sehingga P(Sakit|Positif) = 99/594 ≈ 16,7%."],
+      ["SMA", "Tabel distribusi berkelompok: kelas 10–14 (frekuensi 2), 15–19 (frekuensi 5), 20–24 (frekuensi 3). Berapakah nilai rata-rata (mean) perkiraan menggunakan titik tengah kelas?", [
+        "17,5",
+        "17,0",
+        "18,0",
+        "16,5"
+      ], "Titik tengah: 12, 17, 22. Jumlah = (12×2) + (17×5) + (22×3) = 24 + 85 + 66 = 175. Mean = 175 ÷ 10 = 17,5."],
+      ["SMA", "Suatu distribusi data memiliki kuartil bawah Q₁ = 44 dan kuartil atas Q₃ = 62. Berapakah nilai simpangan kuartil (jangkauan semi-interkuartil) distribusi tersebut?", [
+        "9",
+        "18",
+        "53",
+        "36"
+      ], "Simpangan kuartil Qd = ½ × (Q₃ − Q₁) = ½ × (62 − 44) = ½ × 18 = 9."],
+      ["SMA", "Berapa banyak cara membagikan 5 hadiah yang berbeda kepada 3 pemenang kuis jika setiap pemenang diperbolehkan menerima lebih dari satu hadiah (atau tidak mendapat hadiah)?", [
+        "243 cara (3⁵)",
+        "125 cara (5³)",
+        "15 cara (5 × 3)",
+        "60 cara (P(5,3))"
+      ], "Setiap dari 5 hadiah memiliki 3 pilihan penerima: 3 × 3 × 3 × 3 × 3 = 3⁵ = 243 cara."],
+      ["SMA", "Dua buah dadu bersisi enam dilempar secara bersamaan satu kali. Berapa peluang munculnya kedua mata dadu berjumlah bilangan prima?", [
+        "5/12 (15/36)",
+        "1/2 (18/36)",
+        "1/3 (12/36)",
+        "7/18 (14/36)"
+      ], "Jumlah prima: 2 (1 cara), 3 (2 cara), 5 (4 cara), 7 (6 cara), 11 (2 cara). Total = 1+2+4+6+2 = 15 hasil → Peluang = 15/36 = 5/12."],
+      ["SMA", "Dari satu set kartu remi (52 kartu) diambil 4 kartu sekaligus secara acak. Manakah bentuk kombinasi yang menyatakan peluang terambilnya tepat 2 kartu King?", [
+        "[C(4,2) × C(48,2)] / C(52,4)",
+        "C(4,2) / C(52,4)",
+        "[C(4,2) × C(50,2)] / C(52,4)",
+        "2 / 52"
+      ], "Terdapat 4 kartu King dan 48 kartu bukan King; memilih 2 King dan 2 bukan King dari 4 kartu terambil adalah [C(4,2) × C(48,2)] / C(52,4)."],
+      ["SMA", "Suatu kelompok data memiliki rata-rata 75 dan simpangan baku 8. Jika ditambahkan satu data baru yang nilainya tepat 75, bagaimana perubahan rata-rata dan simpangan bakunya?", [
+        "Rata-rata tetap 75, sedangkan simpangan baku menjadi sedikit lebih kecil.",
+        "Rata-rata dan simpangan baku keduanya tetap tidak berubah.",
+        "Rata-rata naik, sedangkan simpangan baku tetap.",
+        "Rata-rata tetap 75, sedangkan simpangan baku membesar."
+      ], "Menambah nilai yang sama dengan mean menjaga mean tetap 75, tetapi menambah pembagi n sementara jumlah kuadrat simpangan tetap sehingga varians/simpangan baku mengecil."],
+      ["SMA", "Pada diagram kotak-garis (Box Plot), bagian kotak (box) yang membentang dari Q₁ hingga Q₃ mewakili persentase data sebesar...", [
+        "50% bagian tengah data",
+        "25% bagian tengah data",
+        "75% seluruh data",
+        "100% seluruh data"
+      ], "Rentang antara kuartil pertama (persentil ke-25) dan kuartil ketiga (persentil ke-75) memuat tepat 50% observasi tengah."],
+      ["SMA", "Sebuah diagram pencar (scatter plot) menampilkan titik-titik data yang menyebar merata secara acak tanpa membentuk pola naik maupun turun. Nilai koefisien korelasi linear r paling mendekati...", [
+        "0",
+        "+1",
+        "−1",
+        "+0,95"
+      ], "Sebaran titik acak tanpa tren linear menandakan tidak adanya korelasi linear (r ≈ 0)."],
+      ["SMA", "Sebuah pengembang aplikasi hanya menyurvei kepuasan pengguna melalui notifikasi di dalam aplikasi kepada pengguna yang aktif login minggu ini. Jenis bias statistik apa yang terjadi?", [
+        "Survivorship / Selection Bias (pengguna yang kecewa dan sudah menghapus aplikasi tidak terwakili dalam sampel).",
+        "Bias pembulatan desimal.",
+        "Kesalahan penjumlahan frekuensi kumulatif.",
+        "Tidak ada bias karena semua pengguna aktif sudah ditanya."
+      ], "Mengabaikan pengguna yang telah berhenti memakai layanan menghasilkan estimasi kepuasan yang terlalu optimistis."],
+      ["SMA", "Peluang seorang penjaga gawang menahan tendangan penalti adalah 0,25. Jika ia menghadapi 4 tendangan penalti secara independen, berapa peluang TIDAK SATU PUN tendangan berhasil ia tahan?", [
+        "81/256 (≈ 0,316)",
+        "1/256 (≈ 0,004)",
+        "3/4 (0,750)",
+        "175/256 (≈ 0,684)"
+      ], "Peluang gagal menahan 1 penalti = 1 − 0,25 = 0,75 = 3/4. Untuk 4 penalti independen = (3/4)⁴ = 81/256 ≈ 0,316."],
+      ["SMA", "Dari 6 siswa putra dan 4 siswa putri akan dipilih tim debat beranggotakan 4 orang yang terdiri dari sekurang-kurangnya 3 siswa putri. Berapa banyak cara pemilihan tim tersebut?", [
+        "25 cara",
+        "24 cara",
+        "15 cara",
+        "30 cara"
+      ], "Kasus 1 (3 putri, 1 putra) = C(4,3)×C(6,1) = 4×6 = 24. Kasus 2 (4 putri, 0 putra) = C(4,4)×C(6,0) = 1×1 = 1. Total = 24 + 1 = 25 cara."],
+      ["SMA", "Portofolio A memiliki rata-rata imbal hasil 10% dengan simpangan baku 2%, sedangkan Portofolio B memiliki rata-rata imbal hasil 20% dengan simpangan baku 6%. Menggunakan Koefisien Variasi (KV = s / mean), mana yang risikonya relatif lebih stabil per satuan imbal hasil?", [
+        "Portofolio A (KV = 20% dibanding Portofolio B KV = 30%)",
+        "Portofolio B (KV = 20% dibanding Portofolio A KV = 30%)",
+        "Keduanya memiliki koefisien variasi yang sama",
+        "Portofolio B karena simpangan bakunya lebih besar"
+      ], "KV(A) = 2/10 = 20%; KV(B) = 6/20 = 30%. Koefisien variasi lebih kecil menunjukkan risiko relatif per satuan return lebih rendah."],
+      ["SMA", "Peluang seorang pelamar kerja lolos tes tertulis adalah 0,7 dan peluang lolos wawancara adalah 0,8 (kedua tahap saling bebas). Berapa peluang pelamar tersebut lolos PADA SALAH SATU tahap saja?", [
+        "0,38",
+        "0,56",
+        "0,14",
+        "0,94"
+      ], "P(lolos tulis & gagal wawancara) + P(gagal tulis & lolos wawancara) = (0,7 × 0,2) + (0,3 × 0,8) = 0,14 + 0,24 = 0,38."],
+      ["SMA", "Berapa banyak garis diagonal yang dapat ditarik di dalam sebuah segi-10 beraturan (dekagon)?", [
+        "35 diagonal",
+        "45 diagonal",
+        "90 diagonal",
+        "40 diagonal"
+      ], "Banyak segmen penghubung 2 titik sudut = C(10,2) = 45. Dikurangi 10 sisi luar → 45 − 10 = 35 diagonal."],
+      ["SMA", "Sebuah lembaga survei melaporkan dukungan Kandidat A sebesar 48% dan Kandidat B sebesar 46% dengan margin of error ±3% pada tingkat kepercayaan 95%. Bagaimana interpretasi statistik yang benar?", [
+        "Kedua kandidat berada dalam kondisi imbang secara statistik (statistical tie) karena selisih 2% masih berada di dalam rentang margin of error ±3%.",
+        "Kandidat A dipastikan 100% menang telak.",
+        "Kandidat B dipastikan unggul mutlak.",
+        "Hasil survei tidak sah karena jumlahnya bukan 100%."
+      ], "Karena interval kepercayaan A [45%–51%] dan B [43%–49%] saling tumpang tindih, keunggulan 2% belum signifikan secara statistik."],
+      ["SMA", "Di dalam laci terdapat 4 kaus kaki hitam dan 2 kaus kaki putih yang terpisah satuan. Jika diambil 2 kaus kaki sekaligus secara acak, berapa peluang terambilnya sepasang kaus kaki berwarna sama?", [
+        "7/15",
+        "6/15 (2/5)",
+        "8/15",
+        "1/3 (5/15)"
+      ], "Cara terambil 2 hitam = C(4,2) = 6; cara terambil 2 putih = C(2,2) = 1. Total ruang sampel = C(6,2) = 15 → Peluang = (6 + 1)/15 = 7/15."],
+      ["SMA", "Sebuah tiket undian bazar dijual seharga Rp10.000. Pemegang tiket berpeluang 1/100 memenangkan hadiah utama Rp600.000 dan 99/100 tidak mendapat hadiah. Berapakah nilai harapan (expected value) keuntungan bersih per tiket bagi pembeli?", [
+        "−Rp4.000 (rata-rata rugi Rp4.000 per tiket)",
+        "+Rp6.000",
+        "Rp0 (tepat impas)",
+        "−Rp10.000"
+      ], "Nilai harapan hadiah = (1/100)×Rp600.000 + (99/100)×Rp0 = Rp6.000. Dikurangi harga tiket Rp10.000 → E(keuntungan) = −Rp4.000."],
+      ["SMA", "Apa keunggulan utama metode probability sampling (pengambilan sampel acak) dibandingkan convenience sampling (mengambil responden yang kebetulan lewat saja)?", [
+        "Setiap anggota populasi memiliki peluang terpilih yang diketahui dan bukan nol, sehingga memungkinkan estimasi parameter populasi serta perhitungan margin of error secara ilmiah.",
+        "Biayanya selalu nol rupiah tanpa perencanaan.",
+        "Hanya memerlukan 1 orang responden untuk mewakili jutaan penduduk.",
+        "Memastikan responden menjawab sesuai keinginan peneliti."
+      ], "Probability sampling mencegah bias pemilihan subjektif dan menjadi dasar validitas inferensi statistika."],
+      ["SMA", "Bagaimana cara menghitung peluang munculnya sekurang-kurangnya 1 angka 6 pada 4 kali pelemparan dadu bersisi enam?", [
+        "1 − (5/6)⁴ = 671/1.296 (≈ 51,8%)",
+        "4 × (1/6) = 4/6 (≈ 66,7%)",
+        "(1/6)⁴ = 1/1.296",
+        "1 − (1/6)⁴ = 1.295/1.296"
+      ], "P(minimal satu angka 6) = 1 − P(tidak ada angka 6 dalam 4 lemparan) = 1 − (5/6)⁴ = 1 − 625/1.296 = 671/1.296."],
+      ["SMA", "Apa manfaat utama menguasai literasi data, grafik, dan peluang bagi warga negara di era informasi modern?", [
+        "Mampu menafsirkan informasi kuantitatif secara kritis, terhindar dari manipulasi grafik maupun ilusi peluang, serta mengambil keputusan berbasis bukti.",
+        "Menghafal rumus statistik tanpa memahami konteks datanya.",
+        "Percaya sepenuhnya pada setiap grafik viral di media sosial tanpa memeriksa sumber dan skalanya.",
+        "Menganggap bahwa peristiwa berpeluang 90% pasti selalu terjadi tanpa pengecualian."
+      ], "Literasi data dan probabilitas membentuk nalar kritis dalam menghadapi ketidakpastian dan banjir informasi."],
+      // Soal tambahan tahap 3C
+      ["SD", "Perpustakaan mencatat 12, 5, dan 3 peminjam pada tiga jam berbeda. Berapa jumlah peminjam?", ["20", "21", "19", "23"], "12+5+3=20."],
+      ["SD", "Perpustakaan mencatat 14, 6, dan 4 peminjam pada tiga jam berbeda. Berapa jumlah peminjam?", ["24", "25", "23", "27"], "14+6+4=24."],
+      ["SD", "Perpustakaan mencatat 16, 7, dan 5 peminjam pada tiga jam berbeda. Berapa jumlah peminjam?", ["28", "29", "27", "31"], "16+7+5=28."],
+      ["SD", "Perpustakaan mencatat 18, 8, dan 6 peminjam pada tiga jam berbeda. Berapa jumlah peminjam?", ["32", "33", "31", "35"], "18+8+6=32."],
+      ["SD", "Perpustakaan mencatat 20, 9, dan 7 peminjam pada tiga jam berbeda. Berapa jumlah peminjam?", ["36", "37", "35", "39"], "20+9+7=36."],
+      ["SD", "Perpustakaan mencatat 22, 10, dan 8 peminjam pada tiga jam berbeda. Berapa jumlah peminjam?", ["40", "41", "39", "43"], "22+10+8=40."],
+      ["SD", "Perpustakaan mencatat 24, 11, dan 9 peminjam pada tiga jam berbeda. Berapa jumlah peminjam?", ["44", "45", "43", "47"], "24+11+9=44."],
+      ["SD", "Perpustakaan mencatat 26, 12, dan 10 peminjam pada tiga jam berbeda. Berapa jumlah peminjam?", ["48", "49", "47", "51"], "26+12+10=48."],
+      ["SD", "Perpustakaan mencatat 28, 13, dan 11 peminjam pada tiga jam berbeda. Berapa jumlah peminjam?", ["52", "53", "51", "55"], "28+13+11=52."],
+      ["SD", "Perpustakaan mencatat 30, 14, dan 12 peminjam pada tiga jam berbeda. Berapa jumlah peminjam?", ["56", "57", "55", "59"], "30+14+12=56."],
+      ["SD", "Kelas A mengumpulkan 13 buku dan kelas B 5 buku. Berapa selisihnya?", ["8", "18", "9", "10"], "13 − 5 = 8."],
+      ["SD", "Kelas A mengumpulkan 15 buku dan kelas B 6 buku. Berapa selisihnya?", ["9", "21", "10", "11"], "15 − 6 = 9."],
+      ["SD", "Kelas A mengumpulkan 17 buku dan kelas B 7 buku. Berapa selisihnya?", ["10", "24", "11", "12"], "17 − 7 = 10."],
+      ["SD", "Kelas A mengumpulkan 19 buku dan kelas B 8 buku. Berapa selisihnya?", ["11", "27", "12", "13"], "19 − 8 = 11."],
+      ["SD", "Kelas A mengumpulkan 21 buku dan kelas B 9 buku. Berapa selisihnya?", ["12", "30", "13", "14"], "21 − 9 = 12."],
+      ["SD", "Kelas A mengumpulkan 23 buku dan kelas B 10 buku. Berapa selisihnya?", ["13", "33", "14", "15"], "23 − 10 = 13."],
+      ["SD", "Kelas A mengumpulkan 25 buku dan kelas B 11 buku. Berapa selisihnya?", ["14", "36", "15", "16"], "25 − 11 = 14."],
+      ["SD", "Kelas A mengumpulkan 27 buku dan kelas B 12 buku. Berapa selisihnya?", ["15", "39", "16", "17"], "27 − 12 = 15."],
+      ["SD", "Kelas A mengumpulkan 29 buku dan kelas B 13 buku. Berapa selisihnya?", ["16", "42", "17", "18"], "29 − 13 = 16."],
+      ["SD", "Kelas A mengumpulkan 31 buku dan kelas B 14 buku. Berapa selisihnya?", ["17", "45", "18", "19"], "31 − 14 = 17."],
+      ["SD", "Satu ikon buku mewakili 3 buku. Pada piktogram ada 5 ikon. Berapa jumlah buku?", ["15", "18", "10", "16"], "3 × 5 = 15."],
+      ["SD", "Satu ikon buku mewakili 4 buku. Pada piktogram ada 6 ikon. Berapa jumlah buku?", ["24", "28", "18", "25"], "4 × 6 = 24."],
+      ["SD", "Satu ikon buku mewakili 5 buku. Pada piktogram ada 7 ikon. Berapa jumlah buku?", ["35", "40", "28", "36"], "5 × 7 = 35."],
+      ["SD", "Satu ikon buku mewakili 6 buku. Pada piktogram ada 8 ikon. Berapa jumlah buku?", ["48", "54", "40", "49"], "6 × 8 = 48."],
+      ["SD", "Satu ikon buku mewakili 7 buku. Pada piktogram ada 9 ikon. Berapa jumlah buku?", ["63", "70", "54", "64"], "7 × 9 = 63."],
+      ["SD", "Satu ikon buku mewakili 8 buku. Pada piktogram ada 10 ikon. Berapa jumlah buku?", ["80", "88", "70", "81"], "8 × 10 = 80."],
+      ["SD", "Satu ikon buku mewakili 9 buku. Pada piktogram ada 11 ikon. Berapa jumlah buku?", ["99", "108", "88", "100"], "9 × 11 = 99."],
+      ["SD", "Satu ikon buku mewakili 10 buku. Pada piktogram ada 12 ikon. Berapa jumlah buku?", ["120", "130", "108", "121"], "10 × 12 = 120."],
+      ["SD", "Satu ikon buku mewakili 11 buku. Pada piktogram ada 13 ikon. Berapa jumlah buku?", ["143", "154", "130", "144"], "11 × 13 = 143."],
+      ["SD", "Satu ikon buku mewakili 12 buku. Pada piktogram ada 14 ikon. Berapa jumlah buku?", ["168", "180", "154", "169"], "12 × 14 = 168."],
+      ["SD", "Empat hari pengamatan mencatat 15, 17, 19, 21 pengunjung. Berapa rata-rata?", ["18", "17", "19", "21"], "Jumlah dibagi 4 = 18."],
+      ["SD", "Empat hari pengamatan mencatat 17, 19, 21, 23 pengunjung. Berapa rata-rata?", ["20", "19", "21", "23"], "Jumlah dibagi 4 = 20."],
+      ["SD", "Empat hari pengamatan mencatat 19, 21, 23, 25 pengunjung. Berapa rata-rata?", ["22", "21", "23", "25"], "Jumlah dibagi 4 = 22."],
+      ["SD", "Empat hari pengamatan mencatat 21, 23, 25, 27 pengunjung. Berapa rata-rata?", ["24", "23", "25", "27"], "Jumlah dibagi 4 = 24."],
+      ["SD", "Empat hari pengamatan mencatat 23, 25, 27, 29 pengunjung. Berapa rata-rata?", ["26", "25", "27", "29"], "Jumlah dibagi 4 = 26."],
+      ["SD", "Empat hari pengamatan mencatat 25, 27, 29, 31 pengunjung. Berapa rata-rata?", ["28", "27", "29", "31"], "Jumlah dibagi 4 = 28."],
+      ["SD", "Empat hari pengamatan mencatat 27, 29, 31, 33 pengunjung. Berapa rata-rata?", ["30", "29", "31", "33"], "Jumlah dibagi 4 = 30."],
+      ["SD", "Empat hari pengamatan mencatat 29, 31, 33, 35 pengunjung. Berapa rata-rata?", ["32", "31", "33", "35"], "Jumlah dibagi 4 = 32."],
+      ["SD", "Empat hari pengamatan mencatat 31, 33, 35, 37 pengunjung. Berapa rata-rata?", ["34", "33", "35", "37"], "Jumlah dibagi 4 = 34."],
+      ["SD", "Empat hari pengamatan mencatat 33, 35, 37, 39 pengunjung. Berapa rata-rata?", ["36", "35", "37", "39"], "Jumlah dibagi 4 = 36."],
+      ["SD", "Data tinggi tanaman (cm): 16, 21, 18, 17. Berapa nilai tertinggi?", ["21 cm", "16 cm", "18 cm", "17 cm"], "Nilai terbesar adalah 21."],
+      ["SD", "Data tinggi tanaman (cm): 18, 23, 20, 19. Berapa nilai tertinggi?", ["23 cm", "18 cm", "20 cm", "19 cm"], "Nilai terbesar adalah 23."],
+      ["SD", "Data tinggi tanaman (cm): 20, 25, 22, 21. Berapa nilai tertinggi?", ["25 cm", "20 cm", "22 cm", "21 cm"], "Nilai terbesar adalah 25."],
+      ["SD", "Data tinggi tanaman (cm): 22, 27, 24, 23. Berapa nilai tertinggi?", ["27 cm", "22 cm", "24 cm", "23 cm"], "Nilai terbesar adalah 27."],
+      ["SD", "Data tinggi tanaman (cm): 24, 29, 26, 25. Berapa nilai tertinggi?", ["29 cm", "24 cm", "26 cm", "25 cm"], "Nilai terbesar adalah 29."],
+      ["SD", "Data tinggi tanaman (cm): 26, 31, 28, 27. Berapa nilai tertinggi?", ["31 cm", "26 cm", "28 cm", "27 cm"], "Nilai terbesar adalah 31."],
+      ["SD", "Data tinggi tanaman (cm): 28, 33, 30, 29. Berapa nilai tertinggi?", ["33 cm", "28 cm", "30 cm", "29 cm"], "Nilai terbesar adalah 33."],
+      ["SD", "Data tinggi tanaman (cm): 30, 35, 32, 31. Berapa nilai tertinggi?", ["35 cm", "30 cm", "32 cm", "31 cm"], "Nilai terbesar adalah 35."],
+      ["SD", "Data tinggi tanaman (cm): 32, 37, 34, 33. Berapa nilai tertinggi?", ["37 cm", "32 cm", "34 cm", "33 cm"], "Nilai terbesar adalah 37."],
+      ["SD", "Data tinggi tanaman (cm): 34, 39, 36, 35. Berapa nilai tertinggi?", ["39 cm", "34 cm", "36 cm", "35 cm"], "Nilai terbesar adalah 39."],
+      ["SD", "Dalam kotak ada 3 kelereng merah dan 5 biru. Berapa jumlah seluruh kelereng?", ["8", "9", "7", "10"], "3+5=8."],
+      ["SD", "Dalam kotak ada 4 kelereng merah dan 6 biru. Berapa jumlah seluruh kelereng?", ["10", "11", "9", "12"], "4+6=10."],
+      ["SD", "Dalam kotak ada 5 kelereng merah dan 7 biru. Berapa jumlah seluruh kelereng?", ["12", "13", "11", "14"], "5+7=12."],
+      ["SD", "Dalam kotak ada 6 kelereng merah dan 8 biru. Berapa jumlah seluruh kelereng?", ["14", "15", "13", "16"], "6+8=14."],
+      ["SD", "Dalam kotak ada 7 kelereng merah dan 9 biru. Berapa jumlah seluruh kelereng?", ["16", "17", "15", "18"], "7+9=16."],
+      ["SD", "Dalam kotak ada 8 kelereng merah dan 10 biru. Berapa jumlah seluruh kelereng?", ["18", "19", "17", "20"], "8+10=18."],
+      ["SD", "Dalam kotak ada 9 kelereng merah dan 11 biru. Berapa jumlah seluruh kelereng?", ["20", "21", "19", "22"], "9+11=20."],
+      ["SMP", "Nilai lima kuis: 12, 14, 16, 18, 20. Berapa median?", ["16", "14", "18", "20"], "Nilai tengah urutan adalah 16."],
+      ["SMP", "Nilai lima kuis: 14, 16, 18, 20, 22. Berapa median?", ["18", "16", "20", "22"], "Nilai tengah urutan adalah 18."],
+      ["SMP", "Nilai lima kuis: 16, 18, 20, 22, 24. Berapa median?", ["20", "18", "22", "24"], "Nilai tengah urutan adalah 20."],
+      ["SMP", "Nilai lima kuis: 18, 20, 22, 24, 26. Berapa median?", ["22", "20", "24", "26"], "Nilai tengah urutan adalah 22."],
+      ["SMP", "Nilai lima kuis: 20, 22, 24, 26, 28. Berapa median?", ["24", "22", "26", "28"], "Nilai tengah urutan adalah 24."],
+      ["SMP", "Nilai lima kuis: 22, 24, 26, 28, 30. Berapa median?", ["26", "24", "28", "30"], "Nilai tengah urutan adalah 26."],
+      ["SMP", "Nilai lima kuis: 24, 26, 28, 30, 32. Berapa median?", ["28", "26", "30", "32"], "Nilai tengah urutan adalah 28."],
+      ["SMP", "Nilai lima kuis: 26, 28, 30, 32, 34. Berapa median?", ["30", "28", "32", "34"], "Nilai tengah urutan adalah 30."],
+      ["SMP", "Nilai lima kuis: 28, 30, 32, 34, 36. Berapa median?", ["32", "30", "34", "36"], "Nilai tengah urutan adalah 32."],
+      ["SMP", "Nilai lima kuis: 30, 32, 34, 36, 38. Berapa median?", ["34", "32", "36", "38"], "Nilai tengah urutan adalah 34."],
+      ["SMP", "Data penjualan: 13, 16, 16, 20, 22. Berapa modus?", ["16", "13", "20", "22"], "16 muncul dua kali, paling sering."],
+      ["SMP", "Data penjualan: 15, 18, 18, 22, 24. Berapa modus?", ["18", "15", "22", "24"], "18 muncul dua kali, paling sering."],
+      ["SMP", "Data penjualan: 17, 20, 20, 24, 26. Berapa modus?", ["20", "17", "24", "26"], "20 muncul dua kali, paling sering."],
+      ["SMP", "Data penjualan: 19, 22, 22, 26, 28. Berapa modus?", ["22", "19", "26", "28"], "22 muncul dua kali, paling sering."],
+      ["SMP", "Data penjualan: 21, 24, 24, 28, 30. Berapa modus?", ["24", "21", "28", "30"], "24 muncul dua kali, paling sering."],
+      ["SMP", "Data penjualan: 23, 26, 26, 30, 32. Berapa modus?", ["26", "23", "30", "32"], "26 muncul dua kali, paling sering."],
+      ["SMP", "Data penjualan: 25, 28, 28, 32, 34. Berapa modus?", ["28", "25", "32", "34"], "28 muncul dua kali, paling sering."],
+      ["SMP", "Data penjualan: 27, 30, 30, 34, 36. Berapa modus?", ["30", "27", "34", "36"], "30 muncul dua kali, paling sering."],
+      ["SMP", "Data penjualan: 29, 32, 32, 36, 38. Berapa modus?", ["32", "29", "36", "38"], "32 muncul dua kali, paling sering."],
+      ["SMP", "Data penjualan: 31, 34, 34, 38, 40. Berapa modus?", ["34", "31", "38", "40"], "34 muncul dua kali, paling sering."],
+      ["SMP", "Dari 30 siswa, 3 memilih klub musik. Berapa persentasenya?", ["10%", "20%", "30%", "40%"], "3 ÷ 30 × 100% = 10%."],
+      ["SMP", "Dari 40 siswa, 4 memilih klub musik. Berapa persentasenya?", ["10%", "20%", "30%", "40%"], "4 ÷ 40 × 100% = 10%."],
+      ["SMP", "Dari 50 siswa, 5 memilih klub musik. Berapa persentasenya?", ["10%", "20%", "30%", "40%"], "5 ÷ 50 × 100% = 10%."],
+      ["SMP", "Dari 60 siswa, 6 memilih klub musik. Berapa persentasenya?", ["10%", "20%", "30%", "40%"], "6 ÷ 60 × 100% = 10%."],
+      ["SMP", "Dari 70 siswa, 7 memilih klub musik. Berapa persentasenya?", ["10%", "20%", "30%", "40%"], "7 ÷ 70 × 100% = 10%."],
+      ["SMP", "Dari 80 siswa, 8 memilih klub musik. Berapa persentasenya?", ["10%", "20%", "30%", "40%"], "8 ÷ 80 × 100% = 10%."],
+      ["SMP", "Dari 90 siswa, 9 memilih klub musik. Berapa persentasenya?", ["10%", "20%", "30%", "40%"], "9 ÷ 90 × 100% = 10%."],
+      ["SMP", "Dari 100 siswa, 10 memilih klub musik. Berapa persentasenya?", ["10%", "20%", "30%", "40%"], "10 ÷ 100 × 100% = 10%."],
+      ["SMP", "Dari 110 siswa, 11 memilih klub musik. Berapa persentasenya?", ["10%", "20%", "30%", "40%"], "11 ÷ 110 × 100% = 10%."],
+      ["SMP", "Dari 120 siswa, 12 memilih klub musik. Berapa persentasenya?", ["10%", "20%", "30%", "40%"], "12 ÷ 120 × 100% = 10%."],
+      ["SMP", "Dadu adil dilempar 90 kali. Berapa frekuensi harapan muncul angka 5?", ["15", "30", "45", "90"], "Peluang 1/6 × 90 = 15."],
+      ["SMP", "Dadu adil dilempar 102 kali. Berapa frekuensi harapan muncul angka 5?", ["17", "34", "51", "102"], "Peluang 1/6 × 102 = 17."],
+      ["SMP", "Dadu adil dilempar 114 kali. Berapa frekuensi harapan muncul angka 5?", ["19", "38", "57", "114"], "Peluang 1/6 × 114 = 19."],
+      ["SMP", "Dadu adil dilempar 126 kali. Berapa frekuensi harapan muncul angka 5?", ["21", "42", "63", "126"], "Peluang 1/6 × 126 = 21."],
+      ["SMP", "Dadu adil dilempar 138 kali. Berapa frekuensi harapan muncul angka 5?", ["23", "46", "69", "138"], "Peluang 1/6 × 138 = 23."],
+      ["SMP", "Dadu adil dilempar 150 kali. Berapa frekuensi harapan muncul angka 5?", ["25", "50", "75", "150"], "Peluang 1/6 × 150 = 25."],
+      ["SMP", "Dadu adil dilempar 162 kali. Berapa frekuensi harapan muncul angka 5?", ["27", "54", "81", "162"], "Peluang 1/6 × 162 = 27."],
+      ["SMP", "Dadu adil dilempar 174 kali. Berapa frekuensi harapan muncul angka 5?", ["29", "58", "87", "174"], "Peluang 1/6 × 174 = 29."],
+      ["SMP", "Dadu adil dilempar 186 kali. Berapa frekuensi harapan muncul angka 5?", ["31", "62", "93", "186"], "Peluang 1/6 × 186 = 31."],
+      ["SMP", "Dadu adil dilempar 198 kali. Berapa frekuensi harapan muncul angka 5?", ["33", "66", "99", "198"], "Peluang 1/6 × 198 = 33."],
+      ["SMP", "Data suhu 16, 20, 23, 27 derajat. Berapa jangkauan?", ["11°", "4°", "7°", "15°"], "Maksimum − minimum = 27 − 16 = 11."],
+      ["SMP", "Data suhu 18, 22, 25, 29 derajat. Berapa jangkauan?", ["11°", "4°", "7°", "15°"], "Maksimum − minimum = 29 − 18 = 11."],
+      ["SMP", "Data suhu 20, 24, 27, 31 derajat. Berapa jangkauan?", ["11°", "4°", "7°", "15°"], "Maksimum − minimum = 31 − 20 = 11."],
+      ["SMP", "Data suhu 22, 26, 29, 33 derajat. Berapa jangkauan?", ["11°", "4°", "7°", "15°"], "Maksimum − minimum = 33 − 22 = 11."],
+      ["SMP", "Data suhu 24, 28, 31, 35 derajat. Berapa jangkauan?", ["11°", "4°", "7°", "15°"], "Maksimum − minimum = 35 − 24 = 11."],
+      ["SMP", "Data suhu 26, 30, 33, 37 derajat. Berapa jangkauan?", ["11°", "4°", "7°", "15°"], "Maksimum − minimum = 37 − 26 = 11."],
+      ["SMP", "Data suhu 28, 32, 35, 39 derajat. Berapa jangkauan?", ["11°", "4°", "7°", "15°"], "Maksimum − minimum = 39 − 28 = 11."],
+      ["SMP", "Data suhu 30, 34, 37, 41 derajat. Berapa jangkauan?", ["11°", "4°", "7°", "15°"], "Maksimum − minimum = 41 − 30 = 11."],
+      ["SMP", "Data suhu 32, 36, 39, 43 derajat. Berapa jangkauan?", ["11°", "4°", "7°", "15°"], "Maksimum − minimum = 43 − 32 = 11."],
+      ["SMP", "Data suhu 34, 38, 41, 45 derajat. Berapa jangkauan?", ["11°", "4°", "7°", "15°"], "Maksimum − minimum = 45 − 34 = 11."],
+      ["SMP", "Jumlah nilai 3 siswa adalah 51. Jika satu siswa tambahan mendapat 21, berapa rata-rata baru?", ["18", "17", "19", "21"], "(51+21) ÷ 4 = 18."],
+      ["SMP", "Jumlah nilai 4 siswa adalah 76. Jika satu siswa tambahan mendapat 24, berapa rata-rata baru?", ["20", "19", "21", "24"], "(76+24) ÷ 5 = 20."],
+      ["SMP", "Jumlah nilai 5 siswa adalah 105. Jika satu siswa tambahan mendapat 27, berapa rata-rata baru?", ["22", "21", "23", "27"], "(105+27) ÷ 6 = 22."],
+      ["SMP", "Jumlah nilai 6 siswa adalah 138. Jika satu siswa tambahan mendapat 30, berapa rata-rata baru?", ["24", "23", "25", "30"], "(138+30) ÷ 7 = 24."],
+      ["SMP", "Jumlah nilai 7 siswa adalah 175. Jika satu siswa tambahan mendapat 33, berapa rata-rata baru?", ["26", "25", "27", "33"], "(175+33) ÷ 8 = 26."],
+      ["SMP", "Jumlah nilai 8 siswa adalah 216. Jika satu siswa tambahan mendapat 36, berapa rata-rata baru?", ["28", "27", "29", "36"], "(216+36) ÷ 9 = 28."],
+      ["SMP", "Jumlah nilai 9 siswa adalah 261. Jika satu siswa tambahan mendapat 39, berapa rata-rata baru?", ["30", "29", "31", "39"], "(261+39) ÷ 10 = 30."],
+      ["SMA", "Data populasi: 9, 12, 15. Berapa jumlah kuadrat selisih setiap nilai dari rata-ratanya?", ["18", "9", "27", "36"], "Rata-rata 12; jumlah kuadrat = 3² + 0 + 3² = 18."],
+      ["SMA", "Data populasi: 10, 14, 18. Berapa jumlah kuadrat selisih setiap nilai dari rata-ratanya?", ["32", "16", "48", "64"], "Rata-rata 14; jumlah kuadrat = 4² + 0 + 4² = 32."],
+      ["SMA", "Data populasi: 11, 16, 21. Berapa jumlah kuadrat selisih setiap nilai dari rata-ratanya?", ["50", "25", "75", "100"], "Rata-rata 16; jumlah kuadrat = 5² + 0 + 5² = 50."],
+      ["SMA", "Data populasi: 12, 18, 24. Berapa jumlah kuadrat selisih setiap nilai dari rata-ratanya?", ["72", "36", "108", "144"], "Rata-rata 18; jumlah kuadrat = 6² + 0 + 6² = 72."],
+      ["SMA", "Data populasi: 13, 20, 27. Berapa jumlah kuadrat selisih setiap nilai dari rata-ratanya?", ["98", "49", "147", "196"], "Rata-rata 20; jumlah kuadrat = 7² + 0 + 7² = 98."],
+      ["SMA", "Data populasi: 14, 22, 30. Berapa jumlah kuadrat selisih setiap nilai dari rata-ratanya?", ["128", "64", "192", "256"], "Rata-rata 22; jumlah kuadrat = 8² + 0 + 8² = 128."],
+      ["SMA", "Data populasi: 15, 24, 33. Berapa jumlah kuadrat selisih setiap nilai dari rata-ratanya?", ["162", "81", "243", "324"], "Rata-rata 24; jumlah kuadrat = 9² + 0 + 9² = 162."],
+      ["SMA", "Data populasi: 16, 26, 36. Berapa jumlah kuadrat selisih setiap nilai dari rata-ratanya?", ["200", "100", "300", "400"], "Rata-rata 26; jumlah kuadrat = 10² + 0 + 10² = 200."],
+      ["SMA", "Data populasi: 17, 28, 39. Berapa jumlah kuadrat selisih setiap nilai dari rata-ratanya?", ["242", "121", "363", "484"], "Rata-rata 28; jumlah kuadrat = 11² + 0 + 11² = 242."],
+      ["SMA", "Data populasi: 18, 30, 42. Berapa jumlah kuadrat selisih setiap nilai dari rata-ratanya?", ["288", "144", "432", "576"], "Rata-rata 30; jumlah kuadrat = 12² + 0 + 12² = 288."],
+      ["SMA", "Data populasi terdiri dari 10 dan 16. Berapa simpangan baku populasi?", ["3", "6", "9", "4"], "Varians = (3²+3²)/2 = 9; akar varians = 3."],
+      ["SMA", "Data populasi terdiri dari 11 dan 19. Berapa simpangan baku populasi?", ["4", "8", "16", "5"], "Varians = (4²+4²)/2 = 16; akar varians = 4."],
+      ["SMA", "Data populasi terdiri dari 12 dan 22. Berapa simpangan baku populasi?", ["5", "10", "25", "6"], "Varians = (5²+5²)/2 = 25; akar varians = 5."],
+      ["SMA", "Data populasi terdiri dari 13 dan 25. Berapa simpangan baku populasi?", ["6", "12", "36", "7"], "Varians = (6²+6²)/2 = 36; akar varians = 6."],
+      ["SMA", "Data populasi terdiri dari 14 dan 28. Berapa simpangan baku populasi?", ["7", "14", "49", "8"], "Varians = (7²+7²)/2 = 49; akar varians = 7."],
+      ["SMA", "Data populasi terdiri dari 15 dan 31. Berapa simpangan baku populasi?", ["8", "16", "64", "9"], "Varians = (8²+8²)/2 = 64; akar varians = 8."],
+      ["SMA", "Data populasi terdiri dari 16 dan 34. Berapa simpangan baku populasi?", ["9", "18", "81", "10"], "Varians = (9²+9²)/2 = 81; akar varians = 9."],
+      ["SMA", "Data populasi terdiri dari 17 dan 37. Berapa simpangan baku populasi?", ["10", "20", "100", "11"], "Varians = (10²+10²)/2 = 100; akar varians = 10."],
+      ["SMA", "Data populasi terdiri dari 18 dan 40. Berapa simpangan baku populasi?", ["11", "22", "121", "12"], "Varians = (11²+11²)/2 = 121; akar varians = 11."],
+      ["SMA", "Data populasi terdiri dari 19 dan 43. Berapa simpangan baku populasi?", ["12", "24", "144", "13"], "Varians = (12²+12²)/2 = 144; akar varians = 12."],
+      ["SMA", "Dalam percobaan independen, peluang sukses 1/2. Jika dilakukan 28 kali, berapa nilai harapan jumlah sukses?", ["14", "28", "15", "13"], "E(X) = 28 × 1/2 = 14."],
+      ["SMA", "Dalam percobaan independen, peluang sukses 1/2. Jika dilakukan 32 kali, berapa nilai harapan jumlah sukses?", ["16", "32", "17", "15"], "E(X) = 32 × 1/2 = 16."],
+      ["SMA", "Dalam percobaan independen, peluang sukses 1/2. Jika dilakukan 36 kali, berapa nilai harapan jumlah sukses?", ["18", "36", "19", "17"], "E(X) = 36 × 1/2 = 18."],
+      ["SMA", "Dalam percobaan independen, peluang sukses 1/2. Jika dilakukan 40 kali, berapa nilai harapan jumlah sukses?", ["20", "40", "21", "19"], "E(X) = 40 × 1/2 = 20."],
+      ["SMA", "Dalam percobaan independen, peluang sukses 1/2. Jika dilakukan 44 kali, berapa nilai harapan jumlah sukses?", ["22", "44", "23", "21"], "E(X) = 44 × 1/2 = 22."],
+      ["SMA", "Dalam percobaan independen, peluang sukses 1/2. Jika dilakukan 48 kali, berapa nilai harapan jumlah sukses?", ["24", "48", "25", "23"], "E(X) = 48 × 1/2 = 24."],
+      ["SMA", "Dalam percobaan independen, peluang sukses 1/2. Jika dilakukan 52 kali, berapa nilai harapan jumlah sukses?", ["26", "52", "27", "25"], "E(X) = 52 × 1/2 = 26."],
+      ["SMA", "Dalam percobaan independen, peluang sukses 1/2. Jika dilakukan 56 kali, berapa nilai harapan jumlah sukses?", ["28", "56", "29", "27"], "E(X) = 56 × 1/2 = 28."],
+      ["SMA", "Dalam percobaan independen, peluang sukses 1/2. Jika dilakukan 60 kali, berapa nilai harapan jumlah sukses?", ["30", "60", "31", "29"], "E(X) = 60 × 1/2 = 30."],
+      ["SMA", "Dalam percobaan independen, peluang sukses 1/2. Jika dilakukan 64 kali, berapa nilai harapan jumlah sukses?", ["32", "64", "33", "31"], "E(X) = 64 × 1/2 = 32."],
+      ["SMA", "Dari 150 responden, 30 memilih opsi A. Jika sampel representatif, berapa estimasi pemilih A dari populasi 1500?", ["300", "150", "450", "600"], "Proporsi 20%; estimasi = 20% × 1500 = 300."],
+      ["SMA", "Dari 170 responden, 34 memilih opsi A. Jika sampel representatif, berapa estimasi pemilih A dari populasi 1700?", ["340", "170", "510", "680"], "Proporsi 20%; estimasi = 20% × 1700 = 340."],
+      ["SMA", "Dari 190 responden, 38 memilih opsi A. Jika sampel representatif, berapa estimasi pemilih A dari populasi 1900?", ["380", "190", "570", "760"], "Proporsi 20%; estimasi = 20% × 1900 = 380."],
+      ["SMA", "Dari 210 responden, 42 memilih opsi A. Jika sampel representatif, berapa estimasi pemilih A dari populasi 2100?", ["420", "210", "630", "840"], "Proporsi 20%; estimasi = 20% × 2100 = 420."],
+      ["SMA", "Dari 230 responden, 46 memilih opsi A. Jika sampel representatif, berapa estimasi pemilih A dari populasi 2300?", ["460", "230", "690", "920"], "Proporsi 20%; estimasi = 20% × 2300 = 460."],
+      ["SMA", "Dari 250 responden, 50 memilih opsi A. Jika sampel representatif, berapa estimasi pemilih A dari populasi 2500?", ["500", "250", "750", "1000"], "Proporsi 20%; estimasi = 20% × 2500 = 500."],
+      ["SMA", "Dari 270 responden, 54 memilih opsi A. Jika sampel representatif, berapa estimasi pemilih A dari populasi 2700?", ["540", "270", "810", "1080"], "Proporsi 20%; estimasi = 20% × 2700 = 540."],
+      ["SMA", "Dari 290 responden, 58 memilih opsi A. Jika sampel representatif, berapa estimasi pemilih A dari populasi 2900?", ["580", "290", "870", "1160"], "Proporsi 20%; estimasi = 20% × 2900 = 580."],
+      ["SMA", "Dari 310 responden, 62 memilih opsi A. Jika sampel representatif, berapa estimasi pemilih A dari populasi 3100?", ["620", "310", "930", "1240"], "Proporsi 20%; estimasi = 20% × 3100 = 620."],
+      ["SMA", "Dari 330 responden, 66 memilih opsi A. Jika sampel representatif, berapa estimasi pemilih A dari populasi 3300?", ["660", "330", "990", "1320"], "Proporsi 20%; estimasi = 20% × 3300 = 660."],
+      ["SMA", "Satu kelompok berisi 3 orang. Berapa cara memilih dua orang tanpa memperhatikan urutan?", ["3", "6", "12", "4"], "C(3,2) = 3 × 2 / 2 = 3."],
+      ["SMA", "Satu kelompok berisi 4 orang. Berapa cara memilih dua orang tanpa memperhatikan urutan?", ["6", "12", "10", "20"], "C(4,2) = 4 × 3 / 2 = 6."],
+      ["SMA", "Satu kelompok berisi 5 orang. Berapa cara memilih dua orang tanpa memperhatikan urutan?", ["10", "20", "15", "30"], "C(5,2) = 5 × 4 / 2 = 10."],
+      ["SMA", "Satu kelompok berisi 6 orang. Berapa cara memilih dua orang tanpa memperhatikan urutan?", ["15", "30", "21", "42"], "C(6,2) = 6 × 5 / 2 = 15."],
+      ["SMA", "Satu kelompok berisi 7 orang. Berapa cara memilih dua orang tanpa memperhatikan urutan?", ["21", "42", "28", "56"], "C(7,2) = 7 × 6 / 2 = 21."],
+      ["SMA", "Satu kelompok berisi 8 orang. Berapa cara memilih dua orang tanpa memperhatikan urutan?", ["28", "56", "36", "72"], "C(8,2) = 8 × 7 / 2 = 28."],
+      ["SMA", "Satu kelompok berisi 9 orang. Berapa cara memilih dua orang tanpa memperhatikan urutan?", ["36", "72", "45", "90"], "C(9,2) = 9 × 8 / 2 = 36."],
+      ["SMA", "Satu kelompok berisi 10 orang. Berapa cara memilih dua orang tanpa memperhatikan urutan?", ["45", "90", "55", "110"], "C(10,2) = 10 × 9 / 2 = 45."],
+      ["SMA", "Satu kelompok berisi 11 orang. Berapa cara memilih dua orang tanpa memperhatikan urutan?", ["55", "110", "66", "132"], "C(11,2) = 11 × 10 / 2 = 55."],
+      ["SMA", "Satu kelompok berisi 12 orang. Berapa cara memilih dua orang tanpa memperhatikan urutan?", ["66", "132", "78", "156"], "C(12,2) = 12 × 11 / 2 = 66."],
+      ["SMA", "Dua kelompok masing-masing 3 dan 6 siswa memiliki rata-rata 17 dan 23. Berapa rata-rata gabungan?", ["21", "19", "20", "23"], "(3×17 + 6×23) / 9 = 21."],
+      ["SMA", "Dua kelompok masing-masing 4 dan 8 siswa memiliki rata-rata 19 dan 25. Berapa rata-rata gabungan?", ["23", "21", "22", "25"], "(4×19 + 8×25) / 12 = 23."],
+      ["SMA", "Dua kelompok masing-masing 5 dan 10 siswa memiliki rata-rata 21 dan 27. Berapa rata-rata gabungan?", ["25", "23", "24", "27"], "(5×21 + 10×27) / 15 = 25."],
+      ["SMA", "Dua kelompok masing-masing 6 dan 12 siswa memiliki rata-rata 23 dan 29. Berapa rata-rata gabungan?", ["27", "25", "26", "29"], "(6×23 + 12×29) / 18 = 27."],
+      ["SMA", "Dua kelompok masing-masing 7 dan 14 siswa memiliki rata-rata 25 dan 31. Berapa rata-rata gabungan?", ["29", "27", "28", "31"], "(7×25 + 14×31) / 21 = 29."],
+      ["SMA", "Dua kelompok masing-masing 8 dan 16 siswa memiliki rata-rata 27 dan 33. Berapa rata-rata gabungan?", ["31", "29", "30", "33"], "(8×27 + 16×33) / 24 = 31."]
+    ];
+
+    // =========================================================================
+    // STATE & DOM
+    // =========================================================================
+    const state = {
+      selectedLevel: "ALL",
+      selectedCount: "10",
+      soundOn: true,
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answered: false,
+      currentOptions: [],
+      history: [],
+      reviewFilter: "all"
+    };
+
+    const STORAGE_KEY = "literasi_numerasi_data_peluang_v1";
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio API untuk efek suara ringan offline
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: parsed.bestScore || 0,
+          gamesPlayed: parsed.gamesPlayed || 0,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : []
+        };
+      } catch {
+        return { bestScore: 0, gamesPlayed: 0, mastered: [] };
+      }
+    }
+
+    function saveSessionStats(newScore, newlyMasteredIndices) {
+      const stats = loadStats();
+      stats.gamesPlayed += 1;
+      if (newScore > stats.bestScore) stats.bestScore = newScore;
+      const set = new Set(stats.mastered);
+      newlyMasteredIndices.forEach((idx) => set.add(idx));
+      stats.mastered = Array.from(set);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+      renderStats();
+    }
+
+    function renderStats() {
+      const stats = loadStats();
+      $("bestScoreText").textContent = stats.bestScore;
+      $("masteredText").textContent = `${stats.mastered.length} / ${BANK_SOAL.length}`;
+      $("gamesPlayedText").textContent = stats.gamesPlayed;
+    }
+
+    function initBankInfo() {
+      const counts = { SD: 0, SMP: 0, SMA: 0 };
+      BANK_SOAL.forEach(([lvl]) => { if (counts[lvl] !== undefined) counts[lvl]++; });
+      const total = BANK_SOAL.length;
+
+      $("bankBadges").innerHTML = `
+        <span class="pill">📚 Total: ${total} Soal</span>
+        <span class="pill">🌱 SD: ${counts.SD}</span>
+        <span class="pill">🌿 SMP: ${counts.SMP}</span>
+        <span class="pill">🌳 SMA: ${counts.SMA}</span>
+      `;
+      $("cnt-ALL").textContent = `${total} soal campuran`;
+      $("cnt-SD").textContent = `${counts.SD} soal dasar`;
+      $("cnt-SMP").textContent = `${counts.SMP} soal menengah`;
+      $("cnt-SMA").textContent = `${counts.SMA} soal lanjutan`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      ["startScreen", "gameScreen", "resultScreen"].forEach((s) => {
+        $(s).classList.toggle("active", s === id);
+      });
+      $("homeBtn").style.display = id === "startScreen" ? "none" : "inline-block";
+    }
+
+    function startGame() {
+      const stats = loadStats();
+      const masteredSet = new Set([...stats.mastered,...MT.mastered().map(Number)]);
+
+      const filtered = BANK_SOAL
+        .map((q, origIdx) => ({ q, origIdx }))
+        .filter(({ q }) => state.selectedLevel === "ALL" || q[0] === state.selectedLevel);
+
+      // Prioritaskan soal yang belum pernah dikuasai siswa
+      const unmastered = shuffle(filtered.filter((item) => !masteredSet.has(item.origIdx)));
+      const alreadyMastered = shuffle(filtered.filter((item) => masteredSet.has(item.origIdx)));
+      const orderedPool = [...unmastered, ...alreadyMastered];
+
+      const limit = state.selectedCount === "MAX"
+        ? orderedPool.length
+        : Math.min(Number(state.selectedCount), orderedPool.length);
+
+      state.deck = orderedPool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen("gameScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const { q } = state.deck[state.index];
+      const [level, scenarioText, options] = q;
+      const total = state.deck.length;
+      state.answered = false;
+
+      $("hudProgress").textContent = `${state.index + 1} / ${total}`;
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${(state.index / total) * 100}%`;
+
+      const lvlTag = $("qLevelTag");
+      lvlTag.textContent = `Jenjang ${level}`;
+      lvlTag.className = `level-tag level-${level}`;
+
+      $("qNumber").textContent = `Soal #${state.index + 1}`;
+      $("qText").textContent = scenarioText;
+
+      // Acak posisi 4 opsi (index 0 pada data asli adalah jawaban benar)
+      state.currentOptions = shuffle(
+        options.map((text, idx) => ({ text, isCorrect: idx === 0 }))
+      );
+
+      const keys = ["A", "B", "C", "D"];
+      const grid = $("optionsGrid");
+      grid.innerHTML = state.currentOptions.map((opt, idx) => `
+        <button class="option-btn" data-idx="${idx}" type="button">
+          <span class="option-key">${keys[idx]}</span>
+          <span class="option-text">${opt.text}</span>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => submitAnswer(Number(btn.dataset.idx)));
+      });
+
+      $("feedbackBox").className = "feedback-box";
+      $("nextWrap").classList.remove("show");
+      $("nextBtn").textContent = state.index === total - 1
+        ? "Lihat Hasil Akhir 🏆"
+        : "Lanjut Soal Berikutnya ➜";
+    }
+
+    function submitAnswer(pickedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const { q, origIdx } = state.deck[state.index];
+      const [level, scenarioText, , explanation] = q;
+      const pickedOpt = state.currentOptions[pickedIdx];
+      const correctIdx = state.currentOptions.findIndex((o) => o.isCorrect);
+      const correctOpt = state.currentOptions[correctIdx];
+      const isRight = pickedOpt.isCorrect;
+
+      let gained = 0;
+      if (isRight) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        gained = 10 + Math.min((state.streak - 1) * 2, 10);
+        state.score += gained;
+      } else {
+        state.streak = 0;
+      }
+
+      MT.record(String(origIdx),isRight,state.score);state.history.push({
+        origIdx,
+        level,
+        scenarioText,
+        userChoiceText: pickedOpt.text,
+        correctChoiceText: correctOpt.text,
+        explanation,
+        isRight
+      });
+
+      playTone(isRight);
+
+      const buttons = $("optionsGrid").querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === pickedIdx) {
+          btn.classList.add(isRight ? "picked-correct" : "picked-wrong");
+        } else if (!isRight && idx === correctIdx) {
+          btn.classList.add("reveal-right");
+        }
+      });
+
+      const keys = ["A", "B", "C", "D"];
+      const fb = $("feedbackBox");
+      fb.className = `feedback-box show ${isRight ? "correct" : "wrong"}`;
+      $("feedbackHeadline").textContent = isRight
+        ? `🎉 Tepat (${keys[pickedIdx]})! Analisis data dan peluangmu akurat.`
+        : `💡 Belum tepat! Jawaban benar adalah ${keys[correctIdx]} (${correctOpt.text}).`;
+      $("feedbackPoints").textContent = isRight ? `+${gained} poin` : "+0 poin";
+      $("feedbackDesc").textContent = explanation;
+
+      $("hudScore").textContent = state.score;
+      $("hudStreak").textContent = `🔥 ${state.streak}`;
+      $("hudCorrect").textContent = state.correctCount;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextWrap").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.deck.length;
+      const wrong = total - state.correctCount;
+      const acc = Math.round((state.correctCount / total) * 100);
+      const newlyMastered = state.history.filter((h) => h.isRight).map((h) => h.origIdx);
+
+      saveSessionStats(state.score, newlyMastered);
+
+      let emoji = "🌱";
+      let title = "Pengamat Data Pemula";
+      let sub = "Langkah awal yang baik! Pelajari ulasan perhitungan di bawah agar kemampuan membaca grafik dan peluangmu makin tajam.";
+      if (acc >= 90) {
+        emoji = "🏆";
+        title = "Analis Data & Ahli Peluang Andal";
+        sub = "Luar biasa! Kamu sangat cermat menafsirkan grafik, menghitung statistika, dan menalar probabilitas secara kritis.";
+      } else if (acc >= 75) {
+        emoji = "📊";
+        title = "Ahli Statistika & Grafik Cermat";
+        sub = "Hebat! Sebagian besar studi kasus data, ukuran pemusatan, dan peluang berhasil kamu pecahkan dengan tepat.";
+      } else if (acc >= 55) {
+        emoji = "📈";
+        title = "Penalar Data Berkembang";
+        sub = "Cukup mantap! Terus berlatih agar seluruh 320 kasus data, grafik, dan peluang dapat kamu kuasai.";
+      }
+
+      $("rankEmoji").textContent = emoji;
+      $("rankTitle").textContent = title;
+      $("rankSub").textContent = sub;
+      $("resScore").textContent = state.score;
+      $("resAcc").textContent = `${acc}%`;
+      $("resRatio").textContent = `${state.correctCount} / ${wrong}`;
+      $("resBestStreak").textContent = `🔥 ${state.bestStreak}`;
+
+      state.reviewFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      renderReview();
+      showScreen("resultScreen");
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isRight)
+        : state.history;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="review-item ok"><div class="review-q">🎯 Sempurna! Tidak ada jawaban keliru pada sesi ini.</div></div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, idx) => `
+        <div class="review-item ${item.isRight ? "ok" : "bad"}">
+          <div class="review-q">${idx + 1}. [${item.level}] ${item.scenarioText}</div>
+          <div class="review-meta">
+            ${item.isRight
+              ? `✅ <strong>Jawabanmu (Benar):</strong> ${item.correctChoiceText}`
+              : `❌ <strong>Jawabanmu:</strong> ${item.userChoiceText}<br/>✅ <strong>Jawaban Benar:</strong> ${item.correctChoiceText}`
+            }
+          </div>
+          <div class="review-exp">💡 ${item.explanation}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("#levelOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.querySelectorAll("#countOptions .choice-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countOptions .choice-card").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = btn.dataset.count;
+      });
+    });
+
+    $("startBtn").addEventListener("click", startGame);
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("replayBtn").addEventListener("click", startGame);
+    $("backMenuBtn").addEventListener("click", () => showScreen("startScreen"));
+    $("homeBtn").addEventListener("click", () => showScreen("startScreen"));
+
+    $("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggle").textContent = state.soundOn ? "🔊 Suara" : "🔇 Bisukan";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("gameScreen").classList.contains("active")) return;
+      const key = e.key.toLowerCase();
+      if (!state.answered) {
+        if (key === "1" || key === "a") submitAnswer(0);
+        if (key === "2" || key === "b") submitAnswer(1);
+        if (key === "3" || key === "c") submitAnswer(2);
+        if (key === "4" || key === "d") submitAnswer(3);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    initBankInfo();
+    renderStats();
+  
+const MT = (()=>{
+ const key='sln.mastery.v1.22'; let data={items:{},attempts:0,correct:0,best:0},available=true;
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&x.items)data=x;}catch(e){available=false;}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch(e){available=false;}};
+ const id=(l,x)=>l+':'+BANK[l].indexOf(x);
+ const wordId=(l,x)=>l+':'+BANK[l].findIndex(y=>y.w===x.w&&y.h===x.h);
+ const known=()=>(()=>{try{return (loadStats().mastered||[]).map(String)}catch(e){return []}})();
+ const levels=()=>[...new Set(BANK_SOAL.map(q=>q[0]))].map(l=>({name:({SD1:'SD 1–3',SD2:'SD 4–6',SMA:'SMA/SMK'})[l]||l,ids:BANK_SOAL.flatMap((q,i)=>q[0]===l?[String(i)]:[])}));
+ const ids=()=>levels().flatMap(x=>x.ids);
+ const mastered=()=>[...new Set([...known(),...Object.keys(data.items).filter(k=>data.items[k].ok)])].filter(k=>ids().includes(k));
+ const prioritize=(arr,keyFn)=>{const m=new Set(mastered());return arr.slice().sort((a,b)=>Number(m.has(keyFn(a)))-Number(m.has(keyFn(b))));};
+ function render(){const el=document.getElementById('sln-mastery-panel');if(!el)return;const all=ids(),m=new Set(mastered()),done=new Set([...m,...Object.keys(data.items)]);let count=all.filter(k=>done.has(k)).length;const pct=all.length?Math.round(m.size/all.length*100):0;el.querySelector('[data-metrics]').textContent=`Dikerjakan ${count}/${all.length} · Dikuasai ${m.size} (${pct}%) · Akurasi ${data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—'} · Rekor baru ${data.best}`;el.querySelector('progress').max=all.length||1;el.querySelector('progress').value=m.size;el.querySelector('[data-levels]').textContent=levels().map(l=>l.name+': '+l.ids.filter(k=>m.has(k)).length+'/'+l.ids.length).join(' · ');el.querySelector('[data-storage]').textContent=available?'Progres lokal; akurasi dihitung sejak pembaruan.':'Penyimpanan lokal tidak tersedia; progres hanya sementara.';}
+ function record(k,ok,score,skip=false){if(!ids().includes(k))return;const x=data.items[k]||{ok:false};x.ok=x.ok||!!ok;data.items[k]=x;if(!skip){data.attempts++;if(ok)data.correct++;}data.best=Math.max(data.best,Number(score)||0);save();render();}
+ const panel=document.createElement('section');panel.id='sln-mastery-panel';panel.setAttribute('aria-label','Progres pembelajaran');panel.innerHTML='<strong>Progres pembelajaran</strong><p data-metrics></p><progress value="0" max="1" aria-label="Penguasaan soal"></progress><p data-levels></p><small data-storage></small>';const host=document.querySelector('.app')||document.querySelector('main')||document.body;host.append(panel);queueMicrotask(render);
+ return {id,wordId,record,prioritize,mastered};
+})();
+</script>
+</body>
+</html>
