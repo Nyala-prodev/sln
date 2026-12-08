@@ -338,7 +338,7 @@ function initializeWorkspace() {
 
   const fullscreenButtons = [document.querySelector("#fullscreen-toggle"),document.querySelector("#home-fullscreen")].filter(Boolean);
   const syncFullscreen = () => {const active=Boolean(document.fullscreenElement); fullscreenButtons.forEach(b=>{b.querySelector("span").textContent=active?"Keluar layar penuh":"Layar penuh";b.setAttribute("aria-label",active?"Keluar dari layar penuh":"Aktifkan layar penuh");b.setAttribute("aria-pressed",String(active));});if(!active&&state.windowMode==="maximized"){state.windowMode="open";syncWindowState();}};
-  fullscreenButtons.forEach(b=>{b.disabled=!document.fullscreenEnabled;b.addEventListener("click",async()=>{const msg=document.querySelector("#fullscreen-message");try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();msg.textContent="";}catch(e){msg.textContent="Mode layar penuh tidak tersedia pada browser ini.";}syncFullscreen();});});
+  fullscreenButtons.forEach(b=>{b.disabled=!document.fullscreenEnabled;b.addEventListener("click",async()=>{const msg=document.querySelector("#fullscreen-message");try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();if(msg)msg.textContent="";}catch(e){if(msg)msg.textContent="Mode layar penuh tidak tersedia pada browser ini.";}syncFullscreen();});});
   document.addEventListener("fullscreenchange",syncFullscreen);syncFullscreen();
   createTabs();
   updateTabOrientation(compactLayout);
