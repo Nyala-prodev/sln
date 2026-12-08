@@ -366,6 +366,10 @@ function initializeWorkspace() {
       button.setAttribute("aria-label", active ? "Keluar dari layar penuh" : "Aktifkan layar penuh");
       button.setAttribute("aria-pressed", String(active));
     });
+    if (!active && state.windowMode === "maximized") {
+      state.windowMode = "open";
+      syncWindowState();
+    }
   };
 
   fullscreenButtons.forEach((button) => {
